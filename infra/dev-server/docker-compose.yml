@@ -1,0 +1,93 @@
+# SUFFA shared development server (ADR 0010).
+# PostgreSQL for every developer's database, MinIO for files (S3 API) and
+# Mailpit to catch test emails.
+#
+#   cp .env.example .env        # then set the two passwords (README.md)
+#   docker compose up -d
+#
+# Everything listens on 127.0.0.1 only. Publish it to the team with
+# Tailscale (see README.md). Development and seed data only, never real students.
+
+name: suffa-dev
+
+configs:
+  # Runs once, the first time PostgreSQL starts with an empty data volume.
+  # Written inline, not mounted from a folder, so that Docker Desktop on
+  # Windows does not stop the first start to ask whether it may share a folder.
+  lock_down_sql:
+    content: |
+      -- Nobody connects to a database unless they are given access.
+      -- Developer databases are created later with scripts/add-developer.sh.
+      REVOKE ALL ON DATABASE suffa_shared FROM PUBLIC;
+      REVOKE CONNECT ON DATABASE postgres FROM PUBLIC;
+      REVOKE CONNECT ON DATABASE template1 FROM PUBLIC;
+
+services:
+  postgres:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: suffa_admin
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?Set POSTGRES_ADMIN_PASSWORD in .env}
+      POSTGRES_DB: suffa_shared
+      TZ: UTC
+    ports:
+      # Left side: the port on this computer. Use POSTGRES_PORT=5433 in .env
+      # when another PostgreSQL already uses 5432 here.
+      - "${BIND_IP:-127.0.0.1}:${POSTGRES_PORT:-5432}:5432"
+    configs:
+      - source: lock_down_sql
+        target: /docker-entrypoint-initdb.d/01-lock-down.sql
+    volumes:
+      # PostgreSQL 18 images keep data under /var/lib/postgresql/<version>/
+      - pgdata:/var/lib/postgresql
+    shm_size: 256mb
+    healthcheck:
+      # Over TCP on purpose. While the image sets itself up it runs a temporary
+      # server on the socket only, so this turns healthy only when the real
+      # server is ready.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U suffa_admin -d suffa_shared"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  mailpit:
+    # Catches every email the apps send in development. Web inbox on port 8025.
+    image: axllent/mailpit:v1.35.0
+    restart: unless-stopped
+    environment:
+      MP_MAX_MESSAGES: 2000
+    ports:
+      - "${BIND_IP:-127.0.0.1}:1025:1025" # SMTP
+      - "${BIND_IP:-127.0.0.1}:8025:8025" # web inbox
+
+  minio:
+    # MinIO stopped publishing its own community images in Oct 2025. This is
+    # Chainguard's free build of the same server. Pin it by digest in .env
+    # (MINIO_IMAGE) once it is running; README.md lists a digest known to work.
+    image: ${MINIO_IMAGE:-cgr.dev/chainguard/minio:latest}
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-suffa-minio-admin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD in .env}
+    ports:
+      - "${BIND_IP:-127.0.0.1}:9000:9000" # S3 API
+      - "${BIND_IP:-127.0.0.1}:9001:9001" # web console
+    volumes:
+      - miniodata:/data
+
+  mc:
+    # MinIO command-line client for one-off jobs. It is not started by `up`:
+    #   docker compose run --rm mc ls suffa
+    # It signs in as the MinIO admin from .env, so nothing secret is typed.
+    profiles: ["tools"]
+    image: ${MINIO_CLIENT_IMAGE:-cgr.dev/chainguard/minio-client:latest}
+    environment:
+      MC_HOST_suffa: http://${MINIO_ROOT_USER:-suffa-minio-admin}:${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD in .env}@minio:9000
+    depends_on:
+      - minio
+
+volumes:
+  pgdata:
+  miniodata:

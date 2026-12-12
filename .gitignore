@@ -1,0 +1,60 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Dependencies and builds
+node_modules/
+.pnpm-store/
+.next/
+out/
+dist/
+build/
+.turbo/
+coverage/
+*.tsbuildinfo
+
+# Env and secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.jks
+*.keystore
+google-services.json
+GoogleService-Info.plist
+*firebase-adminsdk*.json
+*service-account*.json
+
+# Dev server (infra/dev-server): generated developer settings and backups
+infra/dev-server/developers/
+infra/dev-server/backups/
+*.env
+*.sql.gz
+*.sql.gz.part
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Editors
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Flutter / Dart
+apps/mobile/.dart_tool/
+apps/mobile/.flutter-plugins*
+apps/mobile/build/
+apps/mobile/.fvm/flutter_sdk
+**/android/local.properties
+**/android/key.properties
+
+# Playwright
+test-results/
+playwright-report/
+
+# Claude Code local settings
+.claude/settings.local.json

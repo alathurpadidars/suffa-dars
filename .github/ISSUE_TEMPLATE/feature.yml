@@ -1,0 +1,30 @@
+name: Feature request
+description: Suggest a new feature or improvement
+labels: ["type:feature"]
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: User story
+      description: "As a <student / teacher / admin …>, I want … so that …"
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance criteria
+      description: A checklist of what must be true when this is done
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: input
+    id: module
+    attributes:
+      label: Module
+      description: e.g. auth, curriculum, payments, learning, live, doubts (see docs/04-architecture.md §5)
+  - type: textarea
+    id: design
+    attributes:
+      label: Screens / examples
+      description: Sketch, Figma/Penpot link, or screenshots

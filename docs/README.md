@@ -53,6 +53,7 @@ On 11 Dec 2026 the project lead accepted all the defaults, so these are working 
 | 22 | [Modular development guide](22-modular-development-guide.md) | How four developers build in modules: seats, ownership, rules, recipes, week-by-week plan |
 | 23 | [Start here](23-start-here.md) | What to do on day one and in week one, seat by seat |
 | 25 | [Google Play](25-play-store.md) | Opening the Play Console account and publishing the first Android release: account type, closed test, store listing, data safety, signing, dates |
+| 26 | [Apple App Store](26-app-store.md) | Apple developer account for ADSA (D-U-N-S, domain email, fee waiver) and App Store rules for the later iOS app |
 | — | [Glossary](glossary.md) | Dars, technical and project terms |
 | — | [Decisions (ADRs)](decisions/) | Architecture Decision Records |
 | — | [Academics data](academics/) | Course structure and module distribution (from the PDFs) |

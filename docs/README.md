@@ -52,6 +52,7 @@ On 11 Dec 2026 the project lead accepted all the defaults, so these are working 
 | 21 | [Operations and support](21-operations-and-support.md) | Support desk, moderation, incidents, runbooks |
 | 22 | [Modular development guide](22-modular-development-guide.md) | How four developers build in modules: seats, ownership, rules, recipes, week-by-week plan |
 | 23 | [Start here](23-start-here.md) | What to do on day one and in week one, seat by seat |
+| 27 | [GitHub repository rules](27-github-repository-rules.md) | `main` branch protection, merge settings, CI checks, CODEOWNERS, access and security settings |
 | — | [Glossary](glossary.md) | Dars, technical and project terms |
 | — | [Decisions (ADRs)](decisions/) | Architecture Decision Records |
 | — | [Academics data](academics/) | Course structure and module distribution (from the PDFs) |

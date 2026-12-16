@@ -1,0 +1,78 @@
+# CI for every pull request and every push to main.
+# The two job names, "checks" and "pr-title", are REQUIRED status checks in the
+# main-branch ruleset (docs/27-github-repository-rules.md). Renaming a job
+# blocks every pull request until the ruleset is updated too.
+name: CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Repository rules (secrets, TypeScript only, large files)
+        run: bash .github/scripts/check-repo-rules.sh
+
+      # The steps below start working by themselves once the monorepo is
+      # scaffolded (pnpm-lock.yaml exists). Until then they are skipped.
+      - name: Set up Node.js
+        if: hashFiles('pnpm-lock.yaml') != ''
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+
+      - name: Install
+        if: hashFiles('pnpm-lock.yaml') != ''
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile
+
+      - name: Lint (Biome)
+        if: hashFiles('pnpm-lock.yaml') != ''
+        run: pnpm lint
+
+      - name: Type-check
+        if: hashFiles('pnpm-lock.yaml') != ''
+        run: pnpm typecheck
+
+      - name: Tests
+        if: hashFiles('pnpm-lock.yaml') != ''
+        run: pnpm test
+
+  pr-title:
+    name: pr-title
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Pull requests are squash-merged, so the PR title becomes the commit
+      # message on main. It must be a Conventional Commit.
+      - name: PR title is a Conventional Commit
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          pattern='^(feat|fix|docs|chore|refactor|test|perf|build|ci|style|revert)(\([a-z0-9._/-]+\))?!?: .+'
+          if printf '%s' "$TITLE" | grep -Eq "$pattern"; then
+            echo "OK: $TITLE"
+          else
+            echo "::error::PR title must look like 'feat(payments): add refund approval'. Got: $TITLE"
+            echo "Allowed types: feat fix docs chore refactor test perf build ci style revert. See CONTRIBUTING.md."
+            exit 1
+          fi

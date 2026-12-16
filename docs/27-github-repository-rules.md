@@ -2,7 +2,7 @@
 
 What GitHub enforces on [alathurpadidars/suffa-dars](https://github.com/alathurpadidars/suffa-dars), why, and how a maintainer changes it. The everyday workflow for developers is in [CONTRIBUTING.md](../CONTRIBUTING.md) and [09 §4–5](09-sdlc-and-workflow.md#4-git-workflow).
 
-**Set up:** 16 Dec 2026. Anyone who changes a setting on GitHub updates this page in the same week (settings are not in git, so this page is their only record).
+**Prepared:** 16 Dec 2026 (files in PR #4; the GitHub settings are applied by an admin, steps in §9). Anyone who changes a setting on GitHub updates this page in the same week (settings are not in git, so this page is their only record).
 
 ## 1. Summary
 
@@ -13,7 +13,7 @@ What GitHub enforces on [alathurpadidars/suffa-dars](https://github.com/alathurp
 
 ## 2. The `main` ruleset
 
-Settings → Rules → Rulesets → [`main`](https://github.com/alathurpadidars/suffa-dars/rules). Target: the default branch.
+Settings → Rules → Rulesets → [`main`](https://github.com/alathurpadidars/suffa-dars/rules). Target: the default branch. The ruleset is kept as [`.github/rulesets/main.json`](../.github/rulesets/main.json): an admin creates or restores it with **New ruleset → Import a ruleset** and that file. When the ruleset changes on GitHub, export it (⋯ → Export) and commit the file in the same week.
 
 | Rule | Setting | Why |
 |---|---|---|
@@ -25,7 +25,7 @@ Settings → Rules → Rulesets → [`main`](https://github.com/alathurpadidars/
 | Require approval of the most recent push | on | The last person who pushed cannot be the only approver |
 | Require conversation resolution | on | Review comments are answered, not ignored |
 | Allowed merge method | Squash only | See §1 |
-| Require status checks | `checks`, `pr-title` (GitHub Actions) | CI must pass; see §4. Added after the CI workflow reached `main` |
+| Require status checks | `checks`, `pr-title` (GitHub Actions) | CI must pass; see §4. Import the ruleset only after the CI workflow is on `main`, or no PR can merge |
 | Require code owner review | **off for now** | `CODEOWNERS` lists only the project lead until the seat usernames are known; turn it on when every seat line is filled ([00, still needed #1](00-open-questions.md#-still-needed-from-the-project-lead)) |
 | Bypass list | Repository admin role, **for pull requests only** | Lets an admin merge an unapproved PR in an emergency or while working alone. Every bypass is logged under Rules → Insights |
 
@@ -89,3 +89,15 @@ Because it is public: never commit anything that is not fit to publish (secrets,
 ## 8. Changing these rules
 
 Open a PR that changes this page and explains why; an admin changes the setting on GitHub after the PR is approved. A change that weakens protection for good (for example removing required reviews) needs an ADR.
+
+## 9. One-time setup steps for an admin
+
+The settings in §2 and §3 cannot be changed by an AI agent through the API in our setup, so an admin does them once in the browser (about five minutes):
+
+1. Merge the PR that added `.github/workflows/ci.yml` (PR #4), so the `checks` and `pr-title` jobs exist on `main`.
+2. **Ruleset:** [Settings → Rules → Rulesets](https://github.com/alathurpadidars/suffa-dars/settings/rules) → **New ruleset → Import a ruleset** → choose `.github/rulesets/main.json` from your clone → check it shows *Active* and the rules in §2 → **Create**.
+3. **Merge settings:** [Settings → General](https://github.com/alathurpadidars/suffa-dars/settings), section *Pull Requests*: untick *Allow merge commits* and *Allow rebase merging*; keep *Allow squash merging* with default message *Pull request title and description*; tick *Always suggest updating pull request branches*, *Allow auto-merge* and *Automatically delete head branches*.
+4. **Security:** [Settings → Advanced Security](https://github.com/alathurpadidars/suffa-dars/settings/security_analysis): enable *Private vulnerability reporting*, *Dependabot alerts*, *Dependabot security updates*, and *CodeQL analysis → Default*. Secret scanning and push protection are already on.
+5. **Organisation:** the four steps in §5.
+
+Check: open any PR; the merge box should say a review is required and list `checks` and `pr-title`.

@@ -2,14 +2,14 @@
 
 What GitHub enforces on [alathurpadidars/suffa-dars](https://github.com/alathurpadidars/suffa-dars), why, and how a maintainer changes it. The everyday workflow for developers is in [CONTRIBUTING.md](../CONTRIBUTING.md) and [09 §4–5](09-sdlc-and-workflow.md#4-git-workflow).
 
-**Prepared:** 16 Dec 2026 (files in PR #4; the GitHub settings are applied by an admin, steps in §9). Anyone who changes a setting on GitHub updates this page in the same week (settings are not in git, so this page is their only record).
+**Set up:** 16 Dec 2026 (files in PR #4; the GitHub settings in §2–4 were applied the same evening from the `alathurpadidars` account). Anyone who changes a setting on GitHub updates this page in the same week (settings are not in git, so this page is their only record).
 
 ## 1. Summary
 
 - `main` is protected by a **ruleset** named `main`: no direct pushes, no force-push, no deletion; every change comes through a pull request with **1 approval**, resolved comments and green CI.
 - Pull requests are **squash-merged** only, so `main` has one commit per PR and its message is the PR title (a Conventional Commit, checked by CI).
-- **Repository admins** can merge a PR without the approval (needed while the project lead is the only reviewer). They still cannot push to `main` directly.
-- Secret scanning with push protection, Dependabot alerts and security updates, and private vulnerability reporting are on.
+- **Repository admins** can merge a PR without the approval. They still cannot push to `main` directly. The repository belongs to the personal account `alathurpadidars` (not an organisation), so that account is the only admin; collaborators such as `NavarMP` have Write and cannot bypass.
+- Secret scanning with push protection, Dependabot alerts, malware alerts and grouped security updates, CodeQL default setup and private vulnerability reporting are on.
 
 ## 2. The `main` ruleset
 
@@ -25,7 +25,7 @@ Settings → Rules → Rulesets → [`main`](https://github.com/alathurpadidars/
 | Require approval of the most recent push | on | The last person who pushed cannot be the only approver |
 | Require conversation resolution | on | Review comments are answered, not ignored |
 | Allowed merge method | Squash only | See §1 |
-| Require status checks | `checks`, `pr-title` (GitHub Actions) | CI must pass; see §4. Import the ruleset only after the CI workflow is on `main`, or no PR can merge |
+| Require status checks | `checks`, `pr-title` (GitHub Actions) | CI must pass; see §4. A PR opened before `ci.yml` reached `main` gets the checks after **Update branch** |
 | Require code owner review | **off for now** | `CODEOWNERS` lists only the project lead until the seat usernames are known; turn it on when every seat line is filled ([00, still needed #1](00-open-questions.md#-still-needed-from-the-project-lead)) |
 | Bypass list | Repository admin role, **for pull requests only** | Lets an admin merge an unapproved PR in an emergency or while working alone. Every bypass is logged under Rules → Insights |
 
@@ -56,21 +56,24 @@ The fuller CI in [09 §6](09-sdlc-and-workflow.md#6-code-quality-gates-ci) (API 
 
 ## 5. People and access
 
+The repository is owned by the **personal account** `alathurpadidars`, not by a GitHub organisation. On a personal account there are only two levels: the owner (admin) and collaborators (Write).
+
 | Who | Access | How |
 |---|---|---|
-| Organisation owners | Owner of `alathurpadidars` | **At least two** trusted people (project lead + one committee member or mentor), so the project never depends on one account |
-| Seat developers | **Write** on this repository | Org member, added to a team (for example `developers`) that has Write. Not Admin |
-| Volunteers, alumni helpers | **Triage** or **Write** on this repository only | After the contributor agreement ([09 §11](09-sdlc-and-workflow.md#11-contribution-by-outside-volunteers)) |
-| Bots and AI agents | Through a person's account or the Claude GitHub App | A person opens or reviews every agent PR |
+| `alathurpadidars` (ADSA account) | Owner / admin | The only account that can change settings or bypass the ruleset |
+| Seat developers, project lead (`NavarMP`) | Collaborator (Write) | [Settings → Collaborators](https://github.com/alathurpadidars/suffa-dars/settings/access) → Add people |
+| Volunteers, alumni helpers | Collaborator (Write) | After the contributor agreement ([09 §11](09-sdlc-and-workflow.md#11-contribution-by-outside-volunteers)) |
+| AI agents | Act through a person's or the ADSA account | A person reviews every agent PR |
 
-When someone joins or leaves, follow [20 §3](20-handover-and-maintenance.md#3-handover-and-the-yearly-review): add or remove them from the team, update `CODEOWNERS` and the seat table in [22 §2](22-modular-development-guide.md#2-the-four-seats) in one PR.
+Pull requests opened by agents from the project's Claude sessions are authored by `alathurpadidars`, so a collaborator (today `NavarMP`) can approve them; a PR cannot be approved by its own author.
 
-**Organisation settings the owners must set by hand** (they cannot be set from this repository):
+When someone joins or leaves, follow [20 §3](20-handover-and-maintenance.md#3-handover-and-the-yearly-review): add or remove them as collaborator, update `CODEOWNERS` and the seat table in [22 §2](22-modular-development-guide.md#2-the-four-seats) in one PR.
 
-1. Require two-factor authentication for everyone: [Organization → Authentication security](https://github.com/organizations/alathurpadidars/settings/security).
-2. Base permission for members = **No permission** or **Read**, so access comes from teams: [Organization → Member privileges](https://github.com/organizations/alathurpadidars/settings/member_privileges).
-3. Create the `developers` team and give it Write on `suffa-dars`: [Organization → Teams](https://github.com/orgs/alathurpadidars/teams).
-4. Add a second owner: [Organization → People](https://github.com/orgs/alathurpadidars/people).
+**Still to do by the account holder:**
+
+1. Turn on two-factor authentication for `alathurpadidars` (it is off): [Settings → Password and authentication](https://github.com/settings/security). Save the recovery codes in the ADSA password manager. Every collaborator should turn it on for their own account too.
+2. Keep the account's sign-in (today a Google account) and recovery codes with two trusted people, so the project never depends on one person.
+3. Later, consider moving the repository to a free GitHub **organisation** owned by ADSA, which allows several owners, teams and an organisation-wide 2FA rule. A transfer keeps issues, PRs and redirects, but it is a big step: record it in an ADR first.
 
 ## 6. If a secret is pushed
 
@@ -90,14 +93,12 @@ Because it is public: never commit anything that is not fit to publish (secrets,
 
 Open a PR that changes this page and explains why; an admin changes the setting on GitHub after the PR is approved. A change that weakens protection for good (for example removing required reviews) needs an ADR.
 
-## 9. One-time setup steps for an admin
+## 9. Restoring the settings
 
-The settings in §2 and §3 cannot be changed by an AI agent through the API in our setup, so an admin does them once in the browser (about five minutes):
+If the settings are ever lost (for example after moving the repository), the admin repeats what was done on 16 Dec 2026:
 
-1. Merge the PR that added `.github/workflows/ci.yml` (PR #4), so the `checks` and `pr-title` jobs exist on `main`.
-2. **Ruleset:** [Settings → Rules → Rulesets](https://github.com/alathurpadidars/suffa-dars/settings/rules) → **New ruleset → Import a ruleset** → choose `.github/rulesets/main.json` from your clone → check it shows *Active* and the rules in §2 → **Create**.
-3. **Merge settings:** [Settings → General](https://github.com/alathurpadidars/suffa-dars/settings), section *Pull Requests*: untick *Allow merge commits* and *Allow rebase merging*; keep *Allow squash merging* with default message *Pull request title and description*; tick *Always suggest updating pull request branches*, *Allow auto-merge* and *Automatically delete head branches*.
-4. **Security:** [Settings → Advanced Security](https://github.com/alathurpadidars/suffa-dars/settings/security_analysis): enable *Private vulnerability reporting*, *Dependabot alerts*, *Dependabot security updates*, and *CodeQL analysis → Default*. Secret scanning and push protection are already on.
-5. **Organisation:** the four steps in §5.
+1. **Ruleset:** [Settings → Rules → Rulesets](https://github.com/alathurpadidars/suffa-dars/settings/rules) → **New ruleset → Import a ruleset** → `.github/rulesets/main.json` → **Create**. The CI workflow must already be on `main`.
+2. **Merge settings:** [Settings → General](https://github.com/alathurpadidars/suffa-dars/settings), *Pull Requests*: only *Allow squash merging* (default message *Pull request title and description*); tick *Always suggest updating pull request branches*, *Allow auto-merge*, *Automatically delete head branches*.
+3. **Security:** [Settings → Advanced Security](https://github.com/alathurpadidars/suffa-dars/settings/security_analysis): private vulnerability reporting, dependency graph, Dependabot alerts, malware alerts, security updates, grouped security updates, CodeQL → Default, secret protection with push protection. Leave the paid AI scan features off.
 
 Check: open any PR; the merge box should say a review is required and list `checks` and `pr-title`.

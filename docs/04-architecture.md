@@ -28,7 +28,7 @@
 | Video (live) | **LiveKit** (Cloud; open source) — React + Flutter SDKs | — | Live classes inside SUFFA, recorded to our storage ([ADR 0006](decisions/0006-video-in-platform.md)) |
 | Payments | **Razorpay** | API v1 | Your choice; UPI + cards + international |
 | OTP delivery | **Firebase Authentication** for SMS OTP (web + Android) + **WhatsApp Business Platform** (authentication templates) for WhatsApp OTP | — | Phone and WhatsApp OTP required at launch ([ADR 0008](decisions/0008-sign-in-methods.md)); Firebase chosen for SMS ([ADR 0012](decisions/0012-firebase-phone-otp.md)) |
-| Email | **Amazon SES** (or Resend) | — | Cheap transactional email |
+| Email | **Resend** (HTTPS API) in staging and production; **Mailpit** on the dev server in development | — | Your choice ([ADR 0014](decisions/0014-resend-transactional-email.md)); sign-in codes, invitations, receipts, reminders. See [24-email](24-email.md) |
 | Push | **Firebase Cloud Messaging** | — | Free; Android, iOS, web (same Firebase project as phone OTP) |
 | Mobile | **Flutter** (stable), Riverpod, go_router, Dio | stable channel | Your choice; see [14](14-mobile-app.md) |
 | Monorepo | **pnpm workspaces + Turborepo** | pnpm 10+, turbo 2 | Shared packages, cached builds |
@@ -53,7 +53,7 @@ flowchart LR
   P --> CF[Cloudflare Stream]
   P --> S3[(Amazon S3<br/>MinIO in development)]
   P --> LK[LiveKit<br/>live classes]
-  P --> SES[Email - SES]
+  P --> EM[Email - Resend]
   P --> FCM[Push - FCM]
   P --> WA[WhatsApp Business API<br/>OTP + notifications]
   P --> FB[Firebase Auth<br/>SMS OTP]
@@ -239,13 +239,15 @@ How to set up a developer machine and the dev server: [18-environment-setup](18-
 | Files, production | AWS S3 Mumbai + Glacier for masters | $2–5 |
 | Video (recorded), production | Cloudflare Stream | $50–75 at 300 students (grows with minutes watched) |
 | Video (live, from P2) | LiveKit Cloud (Ship plan) | $50–70 |
-| Email | Amazon SES | ~$1 |
+| Email | Resend ([24 §11](24-email.md#11-limits-and-cost)) | $0 on the free plan while building; $20 (Pro) from admissions |
 | Monitoring | Sentry free, UptimeRobot free | $0 |
 | Domain + DNS | Registrar + Cloudflare DNS (free) | ~₹1,500/year |
 | OTP + notifications | Firebase SMS + WhatsApp Business Platform | ~$30–60 (depends on how many students choose SMS) |
 | **Total in production** | | **≈ $170–300 / month (≈ ₹14,000–25,000)** |
 
 Until the cloud is switched on (≈ 1 Jan 2027) the running cost is about **$5 a month**.
+
+> ⏳ The total above was worked out with Amazon SES for email (about $1). Resend's Pro plan adds about **$19 a month** (≈ ₹1,600) once real students arrive ([ADR 0014](decisions/0014-resend-transactional-email.md)). `TODO(lead): confirm with the budget (Q7)`; the budget in [07](07-finance.md) is not changed yet.
 
 **Alternative (all-AWS, phase 3+ if needed):** ECS Fargate or App Runner + RDS PostgreSQL + CloudFront, all in Mumbai. More control and data residency, but needs more DevOps skill. Revisit when monthly users > 5,000 or cost > ₹25,000/month.
 
@@ -303,3 +305,4 @@ Video is served from Cloudflare Stream's own address (`customer-<code>.cloudflar
 | [0011](decisions/0011-cloudflare-stream.md) | Cloudflare Stream for recorded lessons | Accepted |
 | [0012](decisions/0012-firebase-phone-otp.md) | Firebase Authentication for mobile-number (SMS) OTP | Accepted |
 | [0013](decisions/0013-no-redis-at-launch.md) | No Redis at launch | Accepted |
+| [0014](decisions/0014-resend-transactional-email.md) | Resend for transactional email; Mailpit in development | Accepted |

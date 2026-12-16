@@ -22,3 +22,4 @@ An ADR records **one important decision**: the context, the options, what we cho
 | [0011](0011-cloudflare-stream.md) | Cloudflare Stream for recorded lessons | Accepted |
 | [0012](0012-firebase-phone-otp.md) | Firebase Authentication for mobile-number (SMS) OTP | Accepted |
 | [0013](0013-no-redis-at-launch.md) | No Redis at launch | Accepted |
+| [0014](0014-resend-transactional-email.md) | Resend for transactional email; Mailpit in development | Accepted |

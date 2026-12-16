@@ -35,6 +35,13 @@
 | **Module (code)** | A vertical feature slice in the API (`apps/api/src/modules/<name>`) with an owner |
 | **Feature flag** | Switch to turn a feature on/off without deploying |
 | **OTP** | One-time password/code sent by WhatsApp, SMS or email |
+| **Transactional email** | An email one person receives because of something they did or are enrolled in (a sign-in code, a receipt, a class reminder). The opposite is marketing email sent to a list |
+| **Resend** | The service that sends our email in staging and production ([24](24-email.md)) |
+| **Mailpit** | The test inbox on the dev server that catches every email sent in development |
+| **SPF** | A DNS record listing the servers allowed to send email for a domain |
+| **DKIM** | A signature on each email, checked with a public key in the domain's DNS, proving the email is from the domain and was not changed |
+| **DMARC** | A DNS record telling mail providers what to do with email that fails SPF and DKIM, and where to send reports |
+| **Bounce** | An email the receiving server refused, usually because the address does not exist |
 | **DLT** | India's TRAI registration system required for commercial SMS (sender ID + templates). Not needed by us while Firebase sends the SMS codes |
 | **D-U-N-S** | Business identifier needed for organisation accounts on Google Play/Apple |
 | **VOD** | Video on demand (recorded lessons) |

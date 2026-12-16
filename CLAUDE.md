@@ -10,7 +10,7 @@ Full documentation: `docs/README.md`. Questions and their accepted defaults: `do
 ## Hard rules
 1. **Never write religious content.** Do not generate or "improve" fiqh rulings, hadith text or translations, Quran text, tafsir, Malayalam explanations of kitab content, or answers to students' doubts. Academic content comes only from approved asatid via the academic team. If a task needs such content, leave a clearly marked placeholder (`TODO(academic): …`) and say so.
 2. **Quran text** is only ever copied from a verified source file provided by the academic team, never typed or generated.
-3. **No secrets or real personal data.** Never read, print or commit `.env*` files, API keys, Razorpay/WhatsApp/Cloudflare/Firebase credentials, service-account JSON, or production data. Use seed data. (`.env.example` files with placeholder values are the only exception.)
+3. **No secrets or real personal data.** Never read, print or commit `.env*` files, API keys, Razorpay/WhatsApp/Cloudflare/Firebase/Resend credentials, service-account JSON, or production data. Use seed data. (`.env.example` files with placeholder values are the only exception.)
 4. **Money is integers in paise** (`amount_minor`). Never use floats for money.
 5. **Payment and video status come from verified webhooks**, never from the browser.
 6. **Gender-track privacy:** women's-track data is visible only to permitted staff; always filter by permission and track in repositories, and add a test.
@@ -25,7 +25,7 @@ Full documentation: `docs/README.md`. Questions and their accepted defaults: `do
 - `docs/` documentation · `.claude/skills/` project skills · `infra/dev-server` shared development database and storage
 
 ## How development runs (ADR 0010)
-Local-first: web, API and worker run on the developer's machine (`pnpm dev`). PostgreSQL and MinIO (S3 API) run on the shared dev server `suffa-dev`, reached over Tailscale; each developer has their own database and bucket. No Redis (ADR 0013). Recorded video is Cloudflare Stream (ADR 0011); SMS OTP is Firebase Authentication, exchanged for our own session in the API (ADR 0012). Production is cloud-only.
+Local-first: web, API and worker run on the developer's machine (`pnpm dev`). PostgreSQL and MinIO (S3 API) run on the shared dev server `suffa-dev`, reached over Tailscale; each developer has their own database and bucket. No Redis (ADR 0013). Recorded video is Cloudflare Stream (ADR 0011); SMS OTP is Firebase Authentication, exchanged for our own session in the API (ADR 0012). Email goes to Mailpit on the dev server in development and through Resend in staging and production, always through the `EmailProvider` interface (ADR 0014, `docs/24-email.md`). Production is cloud-only.
 
 ## Module contract
 Four developer seats own the modules; see `docs/22-modular-development-guide.md` before changing a module you do not own. Each API feature module lives in `apps/api/src/modules/<module>/` with `README.md` (owner, backup owner, tables, events), `index.ts`, `routes.ts`, `service.ts`, `repository.ts`, `schemas.ts`, `events.ts`, tests. A module only queries **its own tables**; it uses other modules through their exported service functions or events. Use the `new-module` skill.

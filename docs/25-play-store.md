@@ -11,72 +11,79 @@ Steps marked 👤 can only be done by the project lead or a trustee (identity, m
 
 ## 1. The short version: what must start now
 
-Launch is about **53 days** away. Google's rules turn that into a fixed chain:
+✅ **Decided 16 Dec 2026 by the project lead:** an **organisation account in ADSA's name**, from the start (no personal account in between).
+
+Launch is about **53 days** away. The organisation route has no 12-tester rule, but it waits on a **D-U-N-S number** from Dun & Bradstreet, which Google says is free and D&B India says can take **up to 30 working days**. Thirty working days from 18 Dec is about **29 Jan 2027**, so the D-U-N-S request is now the **critical path** for the Android app:
 
 ```mermaid
 flowchart LR
-  A[Open account<br/>+ verify identity<br/>by 20 Dec] --> B[First build in<br/>internal testing<br/>by 5 Jan]
-  B --> C[Closed test with<br/>≥ 12 testers starts<br/>by 8 Jan]
-  C --> D[14 days pass<br/>≈ 22 Jan<br/>apply for production]
-  D --> E[Google review<br/>≤ 7 days<br/>≈ 29 Jan]
-  E --> F[Production release<br/>reviewed, held<br/>until launch]
-  F --> G[Live on<br/>8 Feb 2027]
+  A[ADSA documents ready<br/>D-U-N-S applied<br/>by 18 Dec] --> B[D-U-N-S number<br/>arrives<br/>≈ 1–30 working days]
+  B --> C[Open org account<br/>+ verification<br/>a few days]
+  C --> D[Internal + closed<br/>testing<br/>at least a few days]
+  D --> E[Production review<br/>up to ≈ 7 days<br/>managed publishing]
+  E --> F[Live on<br/>8 Feb 2027]
 ```
 
-1. 👤 **This week:** decide the account type (§2), open the account, pay US$25, verify identity and an Android phone.
-2. 👤 **This month:** find **20–25 testers** who will keep the app installed and actually use it for two weeks in January (§6).
-3. 🛠 **By 5 Jan 2027:** a signed build that runs (sign-in and "My Courses" is enough) in internal testing.
-4. **By 8 Jan 2027 at the latest:** closed test open with at least 12 testers opted in. Every day later than 8 Jan pushes the public release towards or past launch day.
+1. 👤 **Tomorrow (17–18 Dec):** collect ADSA's registration documents and **apply for the D-U-N-S number** (§4a). Every day of delay here is a day off the end.
+2. 👤 **The same days:** create the dedicated ADSA Google account (§3) and add `alathurpadidars.in` to Google Search Console (§4a step 4), so website verification is instant later.
+3. 🛠 **Meanwhile, nothing waits:** seat D builds and tests the app on emulators and phones with debug builds; seat C builds the privacy and account-deletion pages; marketing prepares the store listing (§5–§10).
+4. 👤 **Checkpoint 8 Jan 2027:** if the D-U-N-S number has not arrived, decide between paying D&B India for its **express service** (D&B says a number within about 24 hours for a fee; ask them for the price) or launching on the **web app first** with Android shortly after (§12).
 
-> ⚠️ The old plan in [08](08-timeline-and-roadmap.md) started closed testing on 20 Jan. With a personal account that is **too late**: 20 Jan + 14 days + up to 7 days of review = 10 Feb. This document moves it to 8 Jan; a thin early build is fine, because later builds can be added to the same test without restarting the 14 days.
+> Why this is tighter than it looks: after the number arrives, Google still verifies the organisation (documents + website), then reviews the first production release. Plan on **about 10 days** from D-U-N-S to "live". A number on 29 Jan therefore means about 8 Feb, with no margin.
 
 ---
 
-## 2. Choose the account type
+## 2. The two account types (for the record)
 
-| | **Personal account** | **Organisation account** |
+| | **Personal account** | **Organisation account** ✅ chosen |
 |---|---|---|
-| In whose name | One person (a trustee or the project lead) | ADSA, as a registered body |
-| Needs | Government ID of that person, a credit/debit card (not prepaid), an Android phone (Android 10+) | **D-U-N-S number** for ADSA, an official organisation document, an ID of the contact person, a website verified through Google Search Console |
-| Before the first public release | **Closed test: ≥ 12 testers opted in for 14 days in a row**, then "Apply for production" (review usually ≤ 7 days) | No such test |
-| Time to get ready | Days | D-U-N-S is free but takes **up to 30 working days** in India (a paid express service exists); then organisation verification |
-| Name shown on Google Play | The developer name chosen, backed by a person's verified identity | ADSA's verified name |
-| Handover over the years | Tied to one person ([20](20-handover-and-maintenance.md) handover is harder) | Belongs to the association |
+| In whose name | One person | ADSA, as a registered body |
+| Needs | Government ID of that person, a card, an Android phone (Android 10+) | **D-U-N-S number** for ADSA, an **official organisation document**, an ID of the contact person, a website verified through Google Search Console, a card |
+| Before the first public release | Closed test: ≥ 12 testers opted in for 14 days in a row, then "Apply for production" | **No such test** |
+| Time to get ready | Days | D-U-N-S up to 30 working days in India (paid express exists), then organisation verification |
+| Name shown on Google Play | The developer name, backed by a person's identity | ADSA's verified name |
+| Handover over the years | Tied to one person | Belongs to the association ([20](20-handover-and-maintenance.md)) |
 
-**Recommended (🟡 default, decided by the project lead on a card in the project thread):** open a **personal account now** so that launch is safe, apply for ADSA's **D-U-N-S number in parallel**, and after launch **transfer the app** to an ADSA organisation account. Google's app transfer keeps all users, ratings, reviews and statistics; the second account costs another US$25. Closed-test groups do not transfer (they are not needed after launch anyway).
-
-Education apps are **not** in the list of apps that must use an organisation account (that list is finance, health, VPN and government apps).
-
-`TODO(lead):` which trustee's name the personal account will be in, and whether ADSA is a registered trust or society with a registration certificate and PAN (needed for D-U-N-S; same documents as Razorpay, [00 "Still needed" row 3](00-open-questions.md#-still-needed-from-the-project-lead)).
+Education apps are **not** in the list of apps that must use an organisation account (finance, health, VPN and government apps), so this was a free choice. A personal account is not a practical fallback once January starts, because its 14-day test would end after launch (§12). Apps can be transferred between accounts later, keeping users and reviews.
 
 ---
 
 ## 3. Before you sign up (👤, 30 minutes)
 
-1. **A dedicated Google account for ADSA**, not anyone's private Gmail. Use the project's shared address that is already stored in the password manager (or create one such as a `play@` address on the ADSA domain). It becomes the Play Console **owner**.
+1. **A dedicated Google account for ADSA**, not anyone's private Gmail. Use the project's shared address that is already stored in the password manager (or create one such as a `play@` address on the ADSA domain). It becomes the Play Console **owner**, and it should also be the **owner of `alathurpadidars.in` in Search Console**, so that Play approves the website automatically.
    - Turn on **2-Step Verification** with two phones of two different trustees as backup, and store the recovery codes in the password manager ([00 "Still needed" row 5](00-open-questions.md#-still-needed-from-the-project-lead)).
-   - Developers never sign in as the owner. They are invited later as users with limited permissions (§4 step 7).
-2. The trustee whose name the account will be in has ready:
-   - an official photo ID (Aadhaar, PAN card, passport or driving licence) whose name matches exactly what will be typed in the payments profile;
-   - a Visa or Mastercard credit or debit card enabled for international payments in **the same name** (Google does not accept prepaid cards); US$25 is about ₹2,100–2,300 with international charges;
-   - their own Android phone, Android 10 or newer, not rooted.
-3. A **contact phone and email** that ADSA will keep for years; Google verifies both with one-time codes.
+   - Developers never sign in as the owner. They are invited later as users with limited permissions (§4b step 6).
+2. **ADSA's documents**, the same set Razorpay and Meta need ([00 "Still needed" row 3](00-open-questions.md#-still-needed-from-the-project-lead)):
+   - the **registration certificate** of the body (trust deed / society registration), showing the exact legal name and address;
+   - ADSA's **PAN**; a recent document showing the address (utility bill or bank statement in ADSA's name) is useful if D&B or Google asks;
+   - the **contact person's photo ID** (a trustee or office bearer), Aadhaar, PAN card, passport or driving licence.
+3. A **Visa or Mastercard credit or debit card enabled for international payments** for the US$25 fee (Google does not accept prepaid cards). US$25 is about ₹2,100–2,300 with charges.
+4. A **phone number and email that ADSA will keep for years**; Google verifies the contact email, contact phone, developer email and developer phone with one-time codes.
+
+`TODO(lead):` is ADSA (or the body that will publish the app) a registered trust or society with a certificate and PAN? If the publisher is a different registered body, its name is what users will see on Google Play. Without a registered body there is no D-U-N-S and no organisation account.
 
 ---
 
-## 4. Open the account (👤 + 🛠, about an hour, then a wait)
+## 4. Open the account
 
-1. Sign in to the dedicated Google account and open **play.google.com/console/signup**.
-2. Choose **"Yourself"** (personal) or **"An organisation or business"** (organisation; only once the D-U-N-S number exists).
+### 4a. D-U-N-S number and website (👤, start 17–18 Dec)
+
+1. Check first whether ADSA already has a D-U-N-S number: Apple's free D-U-N-S lookup tool or D&B India's site can search by legal name and address.
+2. If not, apply at **Dun & Bradstreet India** (dnb.co.in, "Get a D-U-N-S Number") using the **free** option. Type the legal name and address **exactly** as on the registration certificate; Google compares them later, and any difference (spelling, "Association" vs "Assn.", PIN code) causes a rejection.
+3. Answer D&B's calls and emails quickly; most delays come from unanswered verification calls. Write the request number into the project's account list.
+4. With the dedicated Google account, add `alathurpadidars.in` to **Google Search Console** (Domain property, verified with a DNS TXT record in Cloudflare). `TODO(lead):` who can add the TXT record in Cloudflare (same open point as email, [24](24-email.md)).
+5. 👤 **8 Jan checkpoint:** no number yet → ask D&B India for the express service price and decide (§12).
+
+### 4b. Sign up (👤 + 🛠, about an hour once the number exists)
+
+1. Sign in to the dedicated Google account and open **play.google.com/console/signup**. Choose **"An organisation or business"**.
+2. Create or pick the Google **payments profile** of type *Organisation* with the D-U-N-S number; the organisation name and address come from D&B's record.
 3. Fill in:
-   - **Developer name** (shown on Google Play): `SUFFA Online Dars`. 🟡 If a personal account rejects an organisation-like name, use `SUFFA Online Dars – ADSA` or the trustee's name and record it here.
-   - **Legal name and address**: from the Google payments profile, exactly as on the ID.
-   - **Contact email, contact phone, developer email** (the developer email is public on the store listing). Verify each with the code Google sends.
-   - Answer the questions about previous Android experience and how many apps you plan to publish honestly; they do not block anything.
-4. Accept the **Developer Distribution Agreement** and pay the **US$25** one-time fee.
-5. **Identity verification:** upload the ID when asked. It usually takes a few days; Google may ask for more documents, so check the Play Console inbox and the owner's email daily.
-6. **Device verification (personal accounts):** on the Play Console home page start "Verify that you have access to an Android device", scan the QR code with the trustee's phone, install the **Play Console** app, sign in as the owner and tap **Verify**. It takes about a minute.
-7. **Invite the team** (Settings → Users and permissions):
+   - **Developer name** (shown on Google Play): `SUFFA Online Dars` (or `ADSA – SUFFA Online Dars`; it should be clearly linked to the verified organisation).
+   - **Organisation phone and website** (`https://alathurpadidars.in`), **contact name, email and phone**, **developer email and phone** (the developer email is public on the store listing). Verify each with the code Google sends.
+4. Accept the **Developer Distribution Agreement** and pay **US$25** once.
+5. **Verification:** upload the official organisation document and the contact person's ID when asked; request **website verification** from Account details (approved automatically if the same Google account owns the site in Search Console). Check the Play Console inbox and the owner's email daily; Google may ask for more.
+6. **Invite the team** (Settings → Users and permissions):
 
    | Who | Permissions |
    |---|---|
@@ -84,12 +91,7 @@ Education apps are **not** in the list of apps that must use an organisation acc
    | Seat D (Android developer) and a backup | Release to testing tracks, manage store listing, view app information; **not** production release, **not** financial data |
    | Marketing team | Manage store listing only |
 
-8. 🛠 Write the date, the developer name used and who holds the owner login into [`docs/20-handover-and-maintenance.md`](20-handover-and-maintenance.md)'s account list (no passwords, ever, in the repo).
-
-**If you are going the organisation route as well (recommended in parallel):**
-
-- 👤 Apply for a free D-U-N-S number at Dun & Bradstreet India (dnb.co.in) with ADSA's legal name and address **exactly** as on its registration certificate. Expect up to 30 working days.
-- 👤 Add `alathurpadidars.in` to **Google Search Console** with the same Google account (DNS TXT record on Cloudflare), so that Play's website verification is approved automatically.
+7. 🛠 Write the date, the developer name, the D-U-N-S number and who holds the owner login into [`docs/20-handover-and-maintenance.md`](20-handover-and-maintenance.md)'s account list (no passwords, ever, in the repo).
 
 ---
 
@@ -117,23 +119,21 @@ Then complete **Dashboard → Set up your app** (all of it is required before an
 
 ---
 
-## 6. Testing tracks and the 14-day closed test
+## 6. Testing tracks
 
 | Track | Who | Review by Google | Use |
 |---|---|---|---|
 | **Internal testing** | Up to 100 named Google accounts (the four developers, the lead) | No, available in minutes | Every build first lands here |
-| **Closed testing** ("Alpha") | Testers in a **Google Group** we own, e.g. `suffa-app-testers@googlegroups.com` | Yes, first review can take a few days | The 14-day test for a personal account |
+| **Closed testing** ("Alpha") | Testers in a **Google Group** we own, e.g. `suffa-app-testers@googlegroups.com` | Yes, first review can take a few days | A short test with teachers and students before launch |
 | **Open testing** | Anyone with the link | Yes | Not used at launch |
 | **Production** | Everyone in the chosen countries | Yes | 8 Feb |
 
-**Running the closed test so that it counts:**
+An organisation account does **not** need the 14-day, 12-tester test. We still run a **short closed test** before launch, because low-end phones, Malayalam text and older users find problems that developers do not:
 
-1. 👤 Recruit **20–25 testers**, not 12: teachers, committee members, Alathurpadi students with Android phones, family of the team. Some will uninstall or opt out, and a tester who opts out and back in restarts **their** 14 days.
-2. 🛠 Create the Google Group, add the testers' Gmail addresses, attach the group to the closed track, and share the **opt-in link**. Each tester must open the link, press "Become a tester", then install from the Play Store.
-3. Keep **at least 12 opted in continuously for 14 days**. Google also looks at **engagement**: ask testers to open the app every few days, play a lesson, and send feedback (a short WhatsApp group or a Google Form is fine for the test team; this is staff use, not student use).
-4. 🛠 Push new builds to the same closed track whenever ready (weekly). New builds do **not** restart the 14 days.
-5. On day 15 (≈ 22 Jan): **Dashboard → Apply for production**. Answer three sets of questions: about the closed test (how testers were recruited, what feedback came in, what changed), about the app (audience, value), and about production readiness. Keep notes during the test so these answers are easy (§10 template).
-6. Google's answer usually comes within **7 days**. If it says "not enough testers or engagement", the test continues; that is why it must start by 8 Jan.
+1. 👤 Recruit **15–20 testers**: teachers, committee members, Alathurpadi students with Android phones, family of the team.
+2. 🛠 Create a Google Group, add the testers' Gmail addresses, attach the group to the closed track, and share the **opt-in link**. Each tester opens the link, presses "Become a tester", then installs from the Play Store.
+3. Ask testers to sign in, play a lesson in audio mode, open notes and the schedule, and report problems (a short WhatsApp group or form for the test team is fine; this is staff use, not student use). Keep the §10 notes table.
+4. 🛠 Push new builds to the same track whenever ready. Until the account exists, testers use **debug APKs** shared by seat D, so testing does not wait for D-U-N-S.
 
 ---
 
@@ -224,31 +224,31 @@ Date | Build | Testers opted in | What testers reported | What we changed
 
 ---
 
-## 12. Dates (personal-account path)
+## 12. Dates (organisation path)
 
 | By (2026–27) | Hijri ≈ | What | Who |
 |---|---|---|---|
-| 18 Dec | 9 Rajab | Account type decided; dedicated Google account ready | 👤 |
-| 20 Dec | 11 Rajab | Account opened, fee paid, ID + device verification sent; D-U-N-S applied for | 👤 |
-| 24 Dec | 15 Rajab | Team invited; app created; testers' Gmail list ≥ 20 | 👤 🛠 |
-| 31 Dec | 22 Rajab | Privacy policy and account-deletion web pages live (dev or production URL that stays); content rating, target audience, data safety done | 🛠 seat C/D |
-| 5 Jan | 27 Rajab | First signed AAB in internal testing; Firebase SHA fingerprints added; demo login works | 🛠 seat D |
-| **8 Jan** | **30 Rajab** | **Closed test open, ≥ 12 (aim 20+) testers opted in** | 👤 🛠 |
-| 8–21 Jan | | Weekly builds to the closed track; testers use the app; notes kept | 🛠 |
-| **22 Jan** | **14 Sha'ban** | **Apply for production** | 🛠 + 👤 |
-| ≈ 29 Jan | 21 Sha'ban | Google's answer; production access granted | — |
-| 1 Feb | 24 Sha'ban | Release-candidate build sent for **production review** with **Managed publishing** on, so it does not go live by itself | 🛠 |
+| **18 Dec** | **9 Rajab** | ADSA documents gathered; **D-U-N-S applied for**; dedicated Google account ready; Search Console set up for `alathurpadidars.in` | 👤 |
+| 24 Dec | 15 Rajab | Testers' Gmail list ≥ 15; upload key created and stored (§10) | 👤 🛠 |
+| 31 Dec | 22 Rajab | Privacy policy and account-deletion web pages live at a URL that will stay; store listing text and graphics drafted | 🛠 seat C, marketing |
+| 5 Jan | 27 Rajab | Debug build in testers' hands (sign-in, My Courses) | 🛠 seat D |
+| **8 Jan** | **30 Rajab** | **Checkpoint:** D-U-N-S arrived? If not, decide: pay for D&B express, or plan B below | 👤 |
+| D-U-N-S + 1 day | | Play Console sign-up, fee, documents, website verification | 👤 |
+| D-U-N-S + ≈ 4 days | | Account verified; team invited; app created; app content forms done (§5, §7); first AAB in internal testing; Firebase SHA fingerprints of the Play app signing key added; demo login works | 🛠 |
+| ≤ 25 Jan | ≤ 17 Sha'ban | Closed test running with testers | 🛠 👤 |
+| **≤ 1 Feb** | **≤ 24 Sha'ban** | Release candidate sent for **production review** with **Managed publishing** on, so it does not go live by itself. The first review of a new account can take up to about 7 days | 🛠 |
 | 4 Feb | 27 Sha'ban | Review passed; code freeze | — |
 | **8 Feb** | **1 Ramadan** | Press **Publish** in Managed publishing; app live in India and worldwide | 👤 |
-| After launch | Shawwal | D-U-N-S ready → open ADSA organisation account → transfer the app → close the personal account and ask Google to refund its fee | 👤 |
 
-**If the closed test cannot start by 8 Jan:** the web app (PWA) carries launch and the Android app follows within two weeks. Students are told "App coming soon" on the website ([08 §3](08-timeline-and-roadmap.md#3-plan-b)).
+**Latest safe date for the D-U-N-S number: ≈ 25 Jan 2027.** Later than that, the Android app cannot reliably be live on 8 Feb.
+
+**Plan B** if the number is late: launch on the **web app (installable PWA)** on 8 Feb and publish the Android app as soon as Google approves it, normally within one to two weeks. Students see "Android app coming soon" on the website ([08 §3](08-timeline-and-roadmap.md#3-plan-b)). A personal account is no longer a quick fallback after 8 Jan, because its 14-day test would itself finish after launch.
 
 ---
 
 ## 13. Sources (checked 16 Dec 2026)
 
-- [App testing requirements for new personal developer accounts](https://support.google.com/googleplay/android-developer/answer/14151465) (12 testers, 14 days, apply for production, review ≤ 7 days)
+- [App testing requirements for new personal developer accounts](https://support.google.com/googleplay/android-developer/answer/14151465) (12 testers, 14 days; applies to personal accounts only)
 - [Required information to create a Play Console developer account](https://support.google.com/googleplay/android-developer/answer/13628312) (personal vs organisation fields, D-U-N-S)
 - [Get started with Play Console](https://support.google.com/googleplay/android-developer/answer/6112435) (US$25 fee, card types, steps)
 - [Verify your developer identity information](https://support.google.com/googleplay/android-developer/answer/10841920) and [Verify your website](https://support.google.com/googleplay/android-developer/answer/13205715)

@@ -35,7 +35,8 @@ gantt
   GitHub org, domain, password manager               :d2, 2026-12-12, 5d
   Razorpay KYC + international request               :crit, d3, 2026-12-12, 30d
   Meta Business verification + WhatsApp OTP template :crit, d4, 2026-12-12, 21d
-  Play Console account (+ D-U-N-S or testers)        :crit, a0, 2026-12-12, 10d
+  D-U-N-S for ADSA (up to 30 working days)           :crit, a0, 2026-12-18, 42d
+  Play Console organisation account + verification   :crit, a0b, after a0, 4d
   Cloud production set up (Vercel, Railway, Neon, S3) :crit, d7, 2026-12-28, 10d
   section Design
   Brand basics + key screens                         :des, 2026-12-12, 12d
@@ -64,8 +65,7 @@ gantt
   App sign-in (Firebase SMS OTP, WhatsApp, Google)   :crit, a2, 2026-12-18, 10d
   My Courses, lesson player, audio, notes            :crit, a3, 2026-12-28, 14d
   Schedule, push, ask a doubt, profile               :a4, 2027-01-11, 9d
-  Closed testing, 14 days (teachers + students)      :crit, a5, 2027-01-08, 14d
-  Apply for production on Play                       :milestone, a6, 2027-01-22, 0d
+  Testing with teachers + students (debug, then Play) :crit, a5, 2027-01-05, 25d
   Production review (managed publishing)             :crit, a7, 2027-02-01, 4d
   section Phase 2 (after launch)
   In-app live classes (LiveKit)                      :crit, l1, 2027-02-08, 18d
@@ -91,8 +91,8 @@ The seat-by-seat weekly plan is in [22 §12](22-modular-development-guide.md#12-
 | 17 Dec 2026 | 8 Rajab | **Foundation ready** | Scaffold merged, CI green, `pnpm dev` works for all four, curriculum seeded, Flutter app starts, accounts owned by ADSA |
 | 8 Jan 2027 | 30 Rajab | **Production in the cloud** | Web, API, database and storage running on the production accounts; backups and monitoring on; live Razorpay keys |
 | 9 Jan 2027 | 1 Sha'ban | **Admissions open** | Sign-up (SMS via Firebase, WhatsApp if Meta has approved, email, Google), course pages, payment & receipt work in production; policies live |
-| 8 Jan 2027 | 30 Rajab | **Android app in closed testing** | ≥ 12 (aim 20+) testers opted in; an early build (sign-in, My Courses) is enough, later builds join the same test ([25](25-play-store.md)) |
-| 22 Jan 2027 | 14 Sha'ban | **Android app: apply for production** | 14-day closed test complete; Google answers within ≈ 7 days |
+| 8 Jan 2027 | 30 Rajab | **D-U-N-S checkpoint** | ADSA's D-U-N-S number received, or a decision taken on D&B's paid express service / plan B ([25 §12](25-play-store.md#12-dates-organisation-path)) |
+| ≤ 25 Jan 2027 | ≤ 17 Sha'ban | **Play organisation account verified** | App created, closed test running; latest safe date for Android at launch |
 | 1 Feb 2027 | 24 Sha'ban | **Android app submitted** | Release candidate in production review with managed publishing; published by hand on launch day |
 | 25 Jan 2027 | 17 Sha'ban | **Feature complete (MVP)** | Lesson player, notes, schedule, admin, notifications done; UAT starts |
 | 4 Feb 2027 | 27 Sha'ban | **Code freeze** | No open P1 bugs; restore drill passed; first month of lessons uploaded |

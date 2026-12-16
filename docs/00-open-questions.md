@@ -19,7 +19,7 @@ Accepting the defaults settles the choices. These are different: each is a **fac
 | # | What is needed | Why a default cannot supply it | Needed by | Questions |
 |---|---|---|---|---|
 | 1 | **Names of the four developers**, the seat each one takes, and their GitHub usernames; the alumni mentor, if there is one | Reviews, `CODEOWNERS`, Tailscale invitations and personal databases are per person. Until then work is assigned by seat letter | This week | R1, Q8 |
-| 2 | **Google Play Console account**, and who owns it | A new personal account must run a 14-day closed test with 12 testers before release | Opened this week; closed test started by ≈ 8 Jan 2027. Step-by-step: [25](25-play-store.md) | H3 |
+| 2 | **Google Play Console account**: decided 16 Dec 2026 as an **organisation account in ADSA's name**. Still needed: ADSA's registration certificate and PAN, and the **D-U-N-S number** request | Only ADSA can apply for its D-U-N-S number (free, up to 30 working days in India) | D-U-N-S applied for by 18 Dec 2026; checkpoint 8 Jan 2027. Step-by-step: [25](25-play-store.md) | H3 |
 | 3 | **The registered body that collects the fees**: its name, PAN and bank account | Razorpay will not activate without them, and its checks take weeks. Meta's business verification for WhatsApp needs the same documents | Start now; active before admissions open (≈ 9 Jan 2027) | Q3 |
 | 4 | **A Chartered Accountant's advice**: fees or donations, GST, and payments from students abroad | These are legal questions. Until the advice arrives the plan is Indian payments first, international after approval | Before admissions open | K4, K5, K8 |
 | 5 | **A password manager organisation and an ADSA-owned email** for every account, with two people holding recovery; later a GitHub organisation for the repository | Only the association can create and own these. Development secrets already exist on the dev server and need a safe home | Password manager this week; the rest before launch | I2, I3 |
@@ -164,7 +164,7 @@ What I found in `Academic/`:
 |---|---|---|
 | H1 ☑️ | When should **iOS** follow, and is there someone with a Mac? (Android at launch is decided.) | iOS in phase 4, when a Mac and Apple developer account ($99/yr) are available. |
 | H2 ☑️ | **In-app payments**: Apple/Google take a cut for digital content bought inside apps. OK to sell courses **only on the website**, with the app for watching? | Yes: purchase on web, app is "reader" style. |
-| H3 ⏳ | **Google Play account** in whose name, opened this week? An **organisation** account needs a D-U-N-S number for the registered entity (can take time); a **personal** account must first run a 14-day closed test with 12+ testers. | Organisation account if the D-U-N-S number can be obtained by early January; otherwise a personal account of a trustee, starting the 14-day closed test by ≈ 8 Jan. |
+| ~~H3~~ ✅ | **Google Play account** in whose name? | **Answered 16 Dec 2026:** an **organisation account in ADSA's name** from the start. Needs a D-U-N-S number (applied for by 18 Dec); if it has not arrived by 8 Jan, decide on D&B's paid express service or web-first launch. [25](25-play-store.md) |
 
 ## I. Technology and infrastructure
 

@@ -35,7 +35,7 @@ gantt
   GitHub org, domain, password manager               :d2, 2026-12-12, 5d
   Razorpay KYC + international request               :crit, d3, 2026-12-12, 30d
   Meta Business verification + WhatsApp OTP template :crit, d4, 2026-12-12, 21d
-  D-U-N-S for ADSA (up to 30 working days)           :crit, a0, 2026-12-18, 42d
+  D-U-N-S for ADSA (Apple tool, ≤ 5 business days)   :crit, a0, 2026-12-17, 8d
   Play Console organisation account + verification   :crit, a0b, after a0, 4d
   Cloud production set up (Vercel, Railway, Neon, S3) :crit, d7, 2026-12-28, 10d
   section Design
@@ -91,7 +91,7 @@ The seat-by-seat weekly plan is in [22 §12](22-modular-development-guide.md#12-
 | 17 Dec 2026 | 8 Rajab | **Foundation ready** | Scaffold merged, CI green, `pnpm dev` works for all four, curriculum seeded, Flutter app starts, accounts owned by ADSA |
 | 8 Jan 2027 | 30 Rajab | **Production in the cloud** | Web, API, database and storage running on the production accounts; backups and monitoring on; live Razorpay keys |
 | 9 Jan 2027 | 1 Sha'ban | **Admissions open** | Sign-up (SMS via Firebase, WhatsApp if Meta has approved, email, Google), course pages, payment & receipt work in production; policies live |
-| 8 Jan 2027 | 30 Rajab | **D-U-N-S checkpoint** | ADSA's D-U-N-S number received, or a decision taken on D&B's paid express service / plan B ([25 §12](25-play-store.md#12-dates-organisation-path)) |
+| 2 Jan 2027 | 24 Rajab | **D-U-N-S checkpoint** | ADSA's D-U-N-S number received, or chased and a decision taken on D&B's paid express service / plan B ([25 §12](25-play-store.md#12-dates-organisation-path)) |
 | ≤ 25 Jan 2027 | ≤ 17 Sha'ban | **Play organisation account verified** | App created, closed test running; latest safe date for Android at launch |
 | 1 Feb 2027 | 24 Sha'ban | **Android app submitted** | Release candidate in production review with managed publishing; published by hand on launch day |
 | 25 Jan 2027 | 17 Sha'ban | **Feature complete (MVP)** | Lesson player, notes, schedule, admin, notifications done; UAT starts |

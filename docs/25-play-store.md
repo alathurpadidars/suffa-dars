@@ -13,23 +13,23 @@ Steps marked 👤 can only be done by the project lead or a trustee (identity, m
 
 ✅ **Decided 16 Dec 2026 by the project lead:** an **organisation account in ADSA's name**, from the start (no personal account in between).
 
-Launch is about **53 days** away. The organisation route has no 12-tester rule, but it waits on a **D-U-N-S number** from Dun & Bradstreet, which Google says is free and D&B India says can take **up to 30 working days**. Thirty working days from 18 Dec is about **29 Jan 2027**, so the D-U-N-S request is now the **critical path** for the Android app:
+Launch is about **53 days** away. The organisation route has no 12-tester rule, but it waits on a **D-U-N-S number** from Dun & Bradstreet. Requested through **Apple's free D-U-N-S tool**, D&B issues it in **up to 5 business days** (about 24 Dec if requested on 17 Dec); through D&B India's own free form it can take up to 30 working days. The D-U-N-S request is the **critical path** for the Android app:
 
 ```mermaid
 flowchart LR
-  A[ADSA documents ready<br/>D-U-N-S applied<br/>by 18 Dec] --> B[D-U-N-S number<br/>arrives<br/>≈ 1–30 working days]
+  A[ADSA documents ready<br/>D-U-N-S applied<br/>by 18 Dec] --> B[D-U-N-S number<br/>arrives<br/>≈ 5 business days]
   B --> C[Open org account<br/>+ verification<br/>a few days]
   C --> D[Internal + closed<br/>testing<br/>at least a few days]
   D --> E[Production review<br/>up to ≈ 7 days<br/>managed publishing]
   E --> F[Live on<br/>8 Feb 2027]
 ```
 
-1. 👤 **Tomorrow (17–18 Dec):** collect ADSA's registration documents and **apply for the D-U-N-S number** (§4a). Every day of delay here is a day off the end.
+1. 👤 **Tomorrow (17–18 Dec):** collect ADSA's registration documents and **request the D-U-N-S number through Apple's free tool** (§4a). Every day of delay here is a day off the end.
 2. 👤 **The same days:** create the dedicated ADSA Google account (§3) and add `alathurpadidars.in` to Google Search Console (§4a step 4), so website verification is instant later.
 3. 🛠 **Meanwhile, nothing waits:** seat D builds and tests the app on emulators and phones with debug builds; seat C builds the privacy and account-deletion pages; marketing prepares the store listing (§5–§10).
-4. 👤 **Checkpoint 8 Jan 2027:** if the D-U-N-S number has not arrived, decide between paying D&B India for its **express service** (D&B says a number within about 24 hours for a fee; ask them for the price) or launching on the **web app first** with Android shortly after (§12).
+4. 👤 **Checkpoint 2 Jan 2027:** if the D-U-N-S number has not arrived, chase D&B and consider D&B India's paid **express service** (about 24 hours; ask them for the price); the last resort is launching on the **web app first** with Android shortly after (§12).
 
-> Why this is tighter than it looks: after the number arrives, Google still verifies the organisation (documents + website), then reviews the first production release. Plan on **about 10 days** from D-U-N-S to "live". A number on 29 Jan therefore means about 8 Feb, with no margin.
+> Why this is tighter than it looks: after the number arrives, Google still verifies the organisation (documents + website), then reviews the first production release. Plan on **about 10 days** from D-U-N-S to "live". A number later than about 25 Jan means the app is unlikely to be live on 8 Feb.
 
 ---
 
@@ -40,7 +40,7 @@ flowchart LR
 | In whose name | One person | ADSA, as a registered body |
 | Needs | Government ID of that person, a card, an Android phone (Android 10+) | **D-U-N-S number** for ADSA, an **official organisation document**, an ID of the contact person, a website verified through Google Search Console, a card |
 | Before the first public release | Closed test: ≥ 12 testers opted in for 14 days in a row, then "Apply for production" | **No such test** |
-| Time to get ready | Days | D-U-N-S up to 30 working days in India (paid express exists), then organisation verification |
+| Time to get ready | Days | D-U-N-S: up to 5 business days via Apple's free tool (up to 30 working days via D&B India's form), then organisation verification |
 | Name shown on Google Play | The developer name, backed by a person's identity | ADSA's verified name |
 | Handover over the years | Tied to one person | Belongs to the association ([20](20-handover-and-maintenance.md)) |
 
@@ -68,11 +68,13 @@ Education apps are **not** in the list of apps that must use an organisation acc
 
 ### 4a. D-U-N-S number and website (👤, start 17–18 Dec)
 
-1. Check first whether ADSA already has a D-U-N-S number: Apple's free D-U-N-S lookup tool or D&B India's site can search by legal name and address.
-2. If not, apply at **Dun & Bradstreet India** (dnb.co.in, "Get a D-U-N-S Number") using the **free** option. Type the legal name and address **exactly** as on the registration certificate; Google compares them later, and any difference (spelling, "Association" vs "Assn.", PIN code) causes a rejection.
+1. Open **Apple's free D-U-N-S lookup**: <https://developer.apple.com/enroll/duns-lookup/> (sign in with any free Apple Account if asked). Search ADSA by legal name and address; if it already has a number, note it.
+2. If not, submit the request **from the same tool**. Apple passes it to Dun & Bradstreet; Apple says to **allow up to 5 business days**, free (D&B India also says Apple-developer requests are assigned free within 5 business days). The number is the same worldwide D&B number that Google Play accepts, and it is also what the iOS app will need later ([H1](00-open-questions.md#h-mobile-app-flutter)). If it takes more than two weeks, contact D&B at <https://support.dnb.com/?CUST=APPLEDEV>.
+   - Alternative: D&B India's own free form (<https://www.dnb.co.in/duns>), which can take up to 30 business days. Use Apple's tool first.
+   - Type the legal name and address **exactly** as on the registration certificate; Google compares them later, and any difference (spelling, "Association" vs "Assn.", PIN code) causes a rejection.
 3. Answer D&B's calls and emails quickly; most delays come from unanswered verification calls. Write the request number into the project's account list.
 4. With the dedicated Google account, add `alathurpadidars.in` to **Google Search Console** (Domain property, verified with a DNS TXT record in Cloudflare). `TODO(lead):` who can add the TXT record in Cloudflare (same open point as email, [24](24-email.md)).
-5. 👤 **8 Jan checkpoint:** no number yet → ask D&B India for the express service price and decide (§12).
+5. 👤 **2 Jan checkpoint:** no number yet → chase D&B, ask D&B India for the express price, and decide (§12).
 
 ### 4b. Sign up (👤 + 🛠, about an hour once the number exists)
 
@@ -228,11 +230,12 @@ Date | Build | Testers opted in | What testers reported | What we changed
 
 | By (2026–27) | Hijri ≈ | What | Who |
 |---|---|---|---|
-| **18 Dec** | **9 Rajab** | ADSA documents gathered; **D-U-N-S applied for**; dedicated Google account ready; Search Console set up for `alathurpadidars.in` | 👤 |
+| **18 Dec** | **9 Rajab** | ADSA documents gathered; **D-U-N-S requested via Apple's tool**; dedicated Google account ready; Search Console set up for `alathurpadidars.in` | 👤 |
 | 24 Dec | 15 Rajab | Testers' Gmail list ≥ 15; upload key created and stored (§10) | 👤 🛠 |
 | 31 Dec | 22 Rajab | Privacy policy and account-deletion web pages live at a URL that will stay; store listing text and graphics drafted | 🛠 seat C, marketing |
 | 5 Jan | 27 Rajab | Debug build in testers' hands (sign-in, My Courses) | 🛠 seat D |
-| **8 Jan** | **30 Rajab** | **Checkpoint:** D-U-N-S arrived? If not, decide: pay for D&B express, or plan B below | 👤 |
+| ≈ 24 Dec | 15 Rajab | D-U-N-S number expected (up to 5 business days) | — |
+| **2 Jan** | **24 Rajab** | **Checkpoint:** D-U-N-S arrived? If not, chase D&B, consider paid express; plan B below if it slips past ≈ 25 Jan | 👤 |
 | D-U-N-S + 1 day | | Play Console sign-up, fee, documents, website verification | 👤 |
 | D-U-N-S + ≈ 4 days | | Account verified; team invited; app created; app content forms done (§5, §7); first AAB in internal testing; Firebase SHA fingerprints of the Play app signing key added; demo login works | 🛠 |
 | ≤ 25 Jan | ≤ 17 Sha'ban | Closed test running with testers | 🛠 👤 |
@@ -259,6 +262,8 @@ Date | Build | Testers opted in | What testers reported | What we changed
 - [Support 16 KB page sizes](https://developer.android.com/guide/practices/page-sizes)
 - [Account deletion requirements](https://support.google.com/googleplay/android-developer/answer/13327111)
 - [Android developer verification in Play Console](https://developer.android.com/developer-verification/guides/google-play-console) (package names registered automatically when an app is created)
+- [Apple: D-U-N-S Number](https://developer.apple.com/support/d-u-n-s/) (free lookup and request tool, up to 5 business days)
+- [Google: D-U-N-S for Play Console](https://support.google.com/googleplay/android-developer/answer/13634888) (name and address must match the payments profile)
 - [D-U-N-S number timeline, Dun & Bradstreet India](https://www.dnb.co.in/blog/duns-number-timeline) (free, up to 30 business days; paid express exists)
 
 Rules change often. Re-check these pages before each step and update this document in the same PR.

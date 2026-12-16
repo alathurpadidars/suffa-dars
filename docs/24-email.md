@@ -171,6 +171,15 @@ When the domain is added, Resend gives the exact records. They follow this patte
 
 **Always copy the values from the Resend dashboard**, never from this table. `TODO(lead): the mailbox that receives DMARC reports`.
 
+**What the public DNS shows today** (checked 16 Dec 2026): `alathurpadidars.in` is on **Cloudflare DNS**. It has no MX record, no SPF record and no DMARC record, and none of Resend's usual record names exist yet. So nothing that sends or receives email for the dars today can be disturbed by this setup. A DMARC record for the root domain itself is ADSA's decision and is not part of this page.
+
+**Adding the records on Cloudflare.** Resend offers two ways ([its Cloudflare guide](https://resend.com/docs/knowledge-base/cloudflare)):
+
+1. **Automatic (recommended).** On the domain's page in Resend, press **Sign in to Cloudflare** and allow Resend to edit the zone's DNS. Resend adds records 1 to 3 itself. Only the person who owns the Cloudflare account can give this permission.
+2. **Manual.** In Cloudflare open the zone, then DNS → Records → Add record, once per record. In the **Name** box leave out the root domain: for a sending domain `<sub>.alathurpadidars.in` type `resend._domainkey.<sub>` and `send.<sub>`. Set the MX priority to 10, and keep every record **DNS only**.
+
+Record 4 (DMARC) is always added by hand: type TXT, name `_dmarc.<sub>`, content `v=DMARC1; p=none;` until a reports mailbox exists. Then press **Verify DNS Records** in Resend.
+
 Rules for whoever edits the DNS:
 
 - **Add, never change.** All four records live under the sending subdomain. Do not touch the root domain's existing MX, SPF or other records: they belong to the website and to any mailboxes ADSA already has.
@@ -191,6 +200,7 @@ Rules for whoever edits the DNS:
 Key rules:
 
 - Every key is **sending access only** and **locked to the sending domain**. A full-access key exists only while an admin sets something up, and is deleted afterwards.
+- A sending-only key cannot list or add domains, read logs or make other keys. That is the point of it, and it also means **domains and keys are managed in the Resend dashboard**, not by the application.
 - Most developers never need a Resend key: daily work uses Mailpit.
 - Keys live in the password manager and in the hosting provider's secret store. Never in git, chat, screenshots or issues. A key that has been pasted anywhere is **replaced**, not trusted.
 - Rotation: create the new key, switch the secret, deploy, delete the old key. This goes into `rotate-secrets.md` ([21 §6](21-operations-and-support.md#6-runbooks-to-be-written-with-the-scaffold)).
@@ -289,12 +299,12 @@ Ways to stay smaller: send class reminders by email only to students who have no
 
 | # | Step | Who | Status |
 |---|---|---|---|
-| 1 | Resend account opened | Project lead | ✅ 16 Dec 2026 |
+| 1 | Resend account opened, with one sending-only API key | Project lead | ✅ 16 Dec 2026 |
 | 2 | Decide the sending domain | Project lead | ⏳ `TODO(lead)` |
-| 3 | Add the domain in Resend (region Tokyo, tracking off, receiving off) | Admin | ⏳ after 2 |
-| 4 | Publish the DNS records of section 5 | Whoever controls the DNS | ⏳ after 3 |
+| 3 | Add the domain in the Resend dashboard (region Tokyo, tracking off, receiving off). It cannot be done with the existing key, which may only send | Project lead | ⏳ after 2 |
+| 4 | Publish the DNS records of section 5 on Cloudflare ("Sign in to Cloudflare" in Resend, or by hand), plus the DMARC record | Whoever owns the Cloudflare account of `alathurpadidars.in` | ⏳ after 3 |
 | 5 | Resend shows the domain as **verified** | Admin | ⏳ after 4 |
-| 6 | Create the `suffa-dev` sending-only key; **delete the key made on 16 Dec**, because it was shared in a chat | Admin | ⏳ |
+| 6 | Create the `suffa-dev` sending-only key, locked to the verified domain; **delete the key made on 16 Dec**, because it was shared in a chat | Project lead | ⏳ after 5 |
 | 7 | Send one test email to a real inbox; check that SPF, DKIM and DMARC all show "pass" in the message headers | Admin | ⏳ after 5 |
 | 8 | Move the account to the ADSA-owned email, add the second admin, turn on 2FA | Project lead | ⏳ before production |
 | 9 | Staging: `suffa-staging` key, webhook, allow-list | Seat A | ⏳ ≈ 1 Jan 2027 |

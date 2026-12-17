@@ -83,3 +83,36 @@ export async function findPublishedCourses(
     batches: batchRows.filter((row) => row.courseId === course.id),
   }));
 }
+
+/**
+ * Courses by id in any status, with every plan (retired ones too) and every
+ * batch, for other modules that keep course ids (enrolments, payments).
+ */
+export async function findCoursesById(db: Db, ids: readonly string[]): Promise<CourseDetails[]> {
+  if (ids.length === 0) return [];
+  const list = [...new Set(ids)];
+  const [rows, subjectRows, planRows, batchRows] = await Promise.all([
+    db.select().from(courses).where(inArray(courses.id, list)),
+    db
+      .select({
+        courseId: courseSubjects.courseId,
+        id: subjects.id,
+        code: subjects.code,
+        titleEn: subjects.titleEn,
+        titleMl: subjects.titleMl,
+        yearNo: courseSubjects.yearNo,
+      })
+      .from(courseSubjects)
+      .innerJoin(subjects, eq(subjects.id, courseSubjects.subjectId))
+      .where(inArray(courseSubjects.courseId, list))
+      .orderBy(asc(courseSubjects.yearNo), asc(courseSubjects.sortOrder)),
+    db.select().from(plans).where(inArray(plans.courseId, list)).orderBy(asc(plans.months)),
+    db.select().from(batches).where(inArray(batches.courseId, list)).orderBy(asc(batches.startsOn)),
+  ]);
+  return rows.map((course) => ({
+    course,
+    subjects: subjectRows.filter((row) => row.courseId === course.id),
+    plans: planRows.filter((row) => row.courseId === course.id),
+    batches: batchRows.filter((row) => row.courseId === course.id),
+  }));
+}

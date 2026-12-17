@@ -24,6 +24,8 @@ Both are public and cacheable for a minute (`Cache-Control: public, max-age=60`,
 ## Rules
 
 - **Prices** come only from `plans`, in whole paise. The client never sends a price; checkout (phase 2) reads the plan by its id.
+- **Other modules** read courses only through `getCourseFacts()` (in `index.ts`): any status, every plan (retired ones too, since an enrolment keeps its plan) and every batch.
+- **Batches** in the seed are `admissions_open` for 1448, so students can enrol. Staff change the status in the super admin later; on an older dev database run `pnpm db:reset` to get it.
 - **A price change** retires the old plan (`status = 'retired'`) and adds a new one, so every payment points at the price it was made for. Retired plans are never shown.
 - **Subjects are shared:** Fiqh and Tasawwuf belong to both the Men's course and the Women's course, so their lessons are recorded and stored once. What is private to the women's track is its students, batches' chats and data, which this module never reads.
 - **Lesson titles** come only from the academic team's documents (`AGENTS.md` rules 1 and 2). The lists in `docs/academics/data` were copied from their PDFs and must be checked by them before production.

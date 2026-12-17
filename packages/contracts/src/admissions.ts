@@ -278,6 +278,8 @@ export const AdmissionsProblemCode = {
   alreadyEnrolled: 'ALREADY_ENROLLED',
   /** 409: no batch of this course is taking admissions now. */
   admissionsClosed: 'ADMISSIONS_CLOSED',
+  /** 409: a free course (Tahseen, Qasas) needs no enrolment: it opens for everyone signed in. */
+  freeCourse: 'FREE_COURSE',
   /** 409: nothing to pay for this enrolment now. */
   paymentNotDue: 'PAYMENT_NOT_DUE',
   enrolmentNotFound: 'ENROLMENT_NOT_FOUND',

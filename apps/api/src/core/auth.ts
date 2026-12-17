@@ -4,7 +4,7 @@ import { schema } from '@suffa/db';
 import { eq } from '@suffa/db/orm';
 import type { FastifyRequest } from 'fastify';
 import fp from 'fastify-plugin';
-import { ApiProblem } from './errors';
+import { ApiProblem, isUniqueViolation } from './errors';
 import { loadRequestUser, type RequestUser } from './permissions';
 import {
   assertAllowedOrigin,
@@ -188,14 +188,4 @@ export async function findOrCreateUser(db: Db, claims: VerifiedToken): Promise<R
   const created = await loadRequestUser(db, { firebaseUid: claims.uid });
   if (!created) throw new Error('The new account could not be loaded');
   return created;
-}
-
-function isUniqueViolation(err: unknown): boolean {
-  // PostgreSQL's unique_violation, on the error or on the driver error inside it.
-  let current: unknown = err;
-  for (let depth = 0; depth < 5 && typeof current === 'object' && current !== null; depth++) {
-    if ((current as { code?: unknown }).code === '23505') return true;
-    current = (current as { cause?: unknown }).cause;
-  }
-  return false;
 }

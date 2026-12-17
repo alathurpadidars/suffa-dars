@@ -2,7 +2,7 @@ import type { Course } from '@suffa/contracts/catalogue';
 import type { Db } from '@suffa/db';
 import { ApiProblem } from '../../core/errors';
 import { type Locale, localText } from '../../core/locale';
-import { type CourseDetails, findPublishedCourses } from './repository';
+import { type CourseDetails, findCoursesById, findPublishedCourses } from './repository';
 import { CourseProblemCode } from './schemas';
 
 // The public catalogue: anyone may read it, signed in or not, so there is no
@@ -61,5 +61,70 @@ function toCourse({ course, subjects, plans, batches }: CourseDetails, locale: L
 function years(count: number, locale: Locale) {
   return new Intl.NumberFormat(locale, { style: 'unit', unit: 'year', unitDisplay: 'long' }).format(
     count,
+  );
+}
+
+/** What other modules need to know about a course, in the request's language. */
+export type CourseFacts = {
+  id: string;
+  code: string;
+  title: string;
+  audience: 'men' | 'women' | 'all';
+  isFree: boolean;
+  published: boolean;
+  subjects: { id: string; code: string; title: string }[];
+  /** Every plan, retired ones too: an enrolment keeps the plan it was made with. */
+  plans: {
+    id: string;
+    months: number;
+    priceMinor: number;
+    listPriceMinor: number;
+    currency: 'INR';
+    active: boolean;
+  }[];
+  batches: { id: string; code: string; startsOn: string; status: string }[];
+};
+
+/**
+ * Courses by id, for the enrolments and payments modules, which keep course,
+ * plan and batch ids but never read the course tables themselves.
+ */
+export async function getCourseFacts(
+  db: Db,
+  ids: readonly string[],
+  locale: Locale,
+): Promise<Map<string, CourseFacts>> {
+  const rows = await findCoursesById(db, ids);
+  return new Map(
+    rows.map(({ course, subjects, plans, batches }) => [
+      course.id,
+      {
+        id: course.id,
+        code: course.code,
+        title: localText(locale, { en: course.titleEn, ml: course.titleMl }),
+        audience: course.audience as CourseFacts['audience'],
+        isFree: course.isFree,
+        published: course.status === 'published',
+        subjects: subjects.map((subject) => ({
+          id: subject.id,
+          code: subject.code,
+          title: localText(locale, { en: subject.titleEn, ml: subject.titleMl }),
+        })),
+        plans: plans.map((plan) => ({
+          id: plan.id,
+          months: plan.months,
+          priceMinor: plan.priceMinor,
+          listPriceMinor: plan.listPriceMinor,
+          currency: 'INR' as const,
+          active: plan.status === 'active',
+        })),
+        batches: batches.map((batch) => ({
+          id: batch.id,
+          code: batch.code,
+          startsOn: batch.startsOn,
+          status: batch.status,
+        })),
+      },
+    ]),
   );
 }

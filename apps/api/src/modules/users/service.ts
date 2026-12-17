@@ -156,3 +156,25 @@ export async function recordMyConsent(
   });
   return { consent: toConsent(row), created };
 }
+
+/**
+ * For the enrolments module: whether a person may enrol yet. They need the
+ * sign-up form saved (which sets the track) and the current privacy policy
+ * agreed to (the newest version in policies.ts).
+ */
+export async function getEnrolmentReadiness(
+  db: Db,
+  userId: string,
+): Promise<{ profileComplete: boolean; track: 'men' | 'women' | null; policyAccepted: boolean }> {
+  const row = await findUserById(db, userId);
+  if (!row) return { profileComplete: false, track: null, policyAccepted: false };
+  const current = POLICY_VERSIONS.privacy_policy.at(-1);
+  const agreed = await listConsents(db, userId);
+  return {
+    profileComplete: profileComplete(row),
+    track: row.track === 'men' || row.track === 'women' ? row.track : null,
+    policyAccepted: agreed.some(
+      (consent) => consent.policy === 'privacy_policy' && consent.version === current,
+    ),
+  };
+}

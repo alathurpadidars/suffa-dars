@@ -5,7 +5,7 @@ description: Convert a SUFFA module-distribution document (PDF, sheet or table f
 
 # Curriculum import
 
-The academic team publishes "Module Distribution" PDFs (see `Academic/` and `docs/academics/`). Each row = one module: number, reference (hadith range / surah number / bab), Arabic title, Malayalam title.
+The academic team publishes "Module Distribution" PDFs (kept privately outside this public repository; the extracted tables are in `docs/academics/`). Each row = one module: number, reference (hadith range / surah number / bab), Arabic title, Malayalam title.
 
 ## Important
 - **Do not invent, translate, or correct** Arabic or Malayalam titles. Copy exactly. If text is unclear, write `TODO(academic): unclear` and list it in the PR for the academic team to fix.

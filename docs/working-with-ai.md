@@ -17,6 +17,8 @@ We share one Claude account, so the agent cannot tell who you are. Copy this, fi
 
 No issue yet? Send: "I am [your name]. Which issue should I work on next?" The agent lists the issues assigned to you.
 
+Carrying on from yesterday, or from another app or computer? Send: "I am [your name]. Continue my work." The agent finds your issue and reads its latest **📌 Where I stopped** note, which says where the work is and what comes next.
+
 **One chat, one issue.** When the issue is done, start a new chat for the next one. A long chat about many things confuses the agent.
 
 ## While the agent works
@@ -26,6 +28,10 @@ No issue yet? Send: "I am [your name]. Which issue should I work on next?" The a
 - **Never paste passwords, keys, codes or anything from a `.env` file** into a chat.
 - **Stop and ask the project lead** if the agent wants to delete data, change the dev server (`ramshad-pc`), push to someone else's branch, or change files outside your lane.
 - **Religious content** (kitab text, translations, rulings, answers to students' doubts) is never written by the agent. It leaves a `TODO(academic)` note, and the academic team fills it in.
+
+## When you stop for the day
+
+Say: **"I'm stopping now. Leave a note."** The agent saves and uploads your work to your branch, and writes a "📌 Where I stopped" comment on the issue. Tomorrow, any agent (Claude, Codex, Gemini), in any app or on any computer, can carry on from there. You can read the note yourself on the issue's page on GitHub.
 
 ## When it is finished
 

@@ -15,13 +15,14 @@ Read in this order when you start:
 The developers, the project lead included, are **not trained programmers**: they build with AI agents ("vibe coding"). They also **share one Claude account**, so an earlier chat, the computer or the account name does not tell you who is typing. In every new chat, before any work:
 
 1. **Ask who they are:** "Which developer are you: Navar, Ramshad, Shanib, Atheeq or Thoyyib?" Their lane is in "Team and lanes" below. Do not guess.
-2. **Ask what they want to do today**, ideally a GitHub issue number. If they have none, suggest their next issue from [`docs/project-plan.md`](docs/project-plan.md): assigned to them, and with nothing left to wait for (check with `gh issue list --assignee <github name>`). If they ask for something that is not in the plan, say so and suggest they ask the project lead to add it. No issue, no work (see "Rules for AI agents").
+2. **Ask what they want to do today**, ideally a GitHub issue number. If they have none, suggest their next issue from [`docs/project-plan.md`](docs/project-plan.md): assigned to them, and with nothing left to wait for (check with `gh issue list --assignee <github name>`). If they ask for something that is not in the plan, say so and suggest they ask the project lead to add it. No issue, no work (see "Rules for AI agents"). Then read the issue's latest **"📌 Where I stopped"** comment, if any: it says which branch to continue on and what comes next, even if the work began in another agent, app or computer.
 3. **Say the plan in two or three short sentences:** what you will do, and anything they must do themselves (open a page, run the app, answer a question). Then do it with the `work-an-issue` skill.
 
 While you work with them:
 - **Do the technical work yourself:** run the commands, edit the code, run the tests. Never ask them to write or edit code by hand, and never hand them a technical choice they cannot judge: follow the docs and the decision log, and say what you chose.
 - **Explain in plain words,** short sentences, no unexplained jargon. When they must act (on their laptop, in a browser, on GitHub), give one step at a time and say what they should see.
 - **Stop and ask before anything that cannot be undone:** pushing to a branch someone else uses, deleting data, changing the dev server `ramshad-pc`, or anything outside their lane.
+- **Before the chat ends** (or when they stop for the day), push the branch and leave a "📌 Where I stopped" comment on the issue (`work-an-issue` skill), so the next chat, in any agent, can carry on from their name alone.
 - **Finish with:** what changed, how to try it (a link or one command), and the pull request link. Write the PR so a non-programmer can review it: start its description with **"In plain words"** (what changed for students or staff, how to try it, what could go wrong).
 - If they ask for something against the hard rules below, explain why in one sentence and suggest who can help (usually the project lead).
 

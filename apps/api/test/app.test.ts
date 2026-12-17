@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import type { App } from '../src/app';
 import { ApiProblem } from '../src/core/errors';
-import { buildTestApp } from './helpers';
+import { buildTestApp, sharedTestDatabase } from './helpers';
 
 let app: App | undefined;
 afterEach(async () => {
@@ -19,6 +19,17 @@ describe('health', () => {
     expect(res.statusCode).toBe(200);
     expect(res.json()).toEqual({ status: 'ok' });
     expect(res.headers['x-request-id']).toMatch(/^[0-9a-f-]{36}$/);
+  });
+
+  it('is ready when the database answers', async () => {
+    const database = await sharedTestDatabase();
+    app = await buildTestApp({
+      db: database.db,
+      readinessChecks: [{ name: 'database', check: database.ping }],
+    });
+    const res = await app.inject({ method: 'GET', url: '/readyz' });
+    expect(res.statusCode).toBe(200);
+    expect(res.json()).toEqual({ status: 'ready', checks: [{ name: 'database', ok: true }] });
   });
 
   it('is ready when every check answers, and 503 when one fails', async () => {

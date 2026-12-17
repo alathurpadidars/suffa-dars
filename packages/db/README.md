@@ -37,9 +37,10 @@ pnpm db:generate --name <what_changed>   # after you change src/schema (no datab
 
 | Table                                      | Module  | What                                                                                                                         |
 | ------------------------------------------ | ------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `users`                                    | users   | One person, linked to their Firebase user. `track` is computed from `gender`                                                 |
+| `users`                                    | users   | One person, linked to their Firebase user, with the sign-up details. `track` is computed from `gender`                       |
 | `roles`, `permissions`, `role_permissions` | users   | What each role may do. Code checks permissions, never role names                                                             |
 | `user_roles`                               | users   | A role given to a person, everywhere or for one course, batch or subject                                                     |
+| `consents`                                 | users   | Each agreement to a policy version, with when and from which internet address. Never changed                                 |
 | `audit_logs`                               | audit   | Staff actions and reads of women's-track personal data                                                                       |
 | `email_codes`                              | auth    | Sign-in codes sent by email: a salted hash (never the code), when it ends, wrong tries. Rows older than a day are removed    |
 | `email_codes`                              | auth    | Sign-in codes sent by email: a salted hash (never the code), when it ends, wrong tries. Rows older than a day are removed    |

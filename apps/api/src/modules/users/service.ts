@@ -1,8 +1,28 @@
 import type { Account } from '@suffa/contracts/account';
 import type { Db } from '@suffa/db';
-import { ApiProblem } from '../../core/errors';
+import { ApiProblem, CoreCode } from '../../core/errors';
 import { type RequestUser, requireSignedIn } from '../../core/permissions';
-import { findUserById } from './repository';
+import { POLICY_VERSIONS } from './policies';
+import {
+  addConsent,
+  type ConsentRow,
+  findUserById,
+  listConsents,
+  saveProfile,
+  type UserRow,
+} from './repository';
+import {
+  AdmissionsProblemCode,
+  type Consent,
+  type Profile,
+  type RecordConsentRequest,
+  type SaveProfileRequest,
+} from './schemas';
+
+/** The sign-up form is done once the name, gender and country are in (contract: Profile). */
+function profileComplete(row: UserRow): boolean {
+  return Boolean(row.displayName && row.gender && row.country);
+}
 
 /** The signed-in person's own account. Anyone signed in may read their own. */
 export async function getAccount(db: Db, user: RequestUser | null): Promise<Account> {
@@ -19,7 +39,120 @@ export async function getAccount(db: Db, user: RequestUser | null): Promise<Acco
     track: row.track as Account['track'],
     locale: row.locale as Account['locale'],
     status: active ? 'active' : 'suspended',
-    profileComplete: Boolean(row.displayName && row.gender),
+    profileComplete: profileComplete(row),
     permissions: active ? [...new Set(user.grants.map((grant) => grant.permission))].sort() : [],
   };
+}
+
+// ---- Profile and consent (#29) ------------------------------------------------
+// A person's own data: they need only to be signed in (requireSignedIn), never
+// a permission, and the user id always comes from the sign-in, never the request.
+
+const genderLocked = () =>
+  new ApiProblem({
+    status: 409,
+    code: AdmissionsProblemCode.genderLocked,
+    title: 'Gender can’t be changed',
+    detail: 'Ask the SUFFA office to correct it.',
+  });
+
+function toConsent(row: ConsentRow): Consent {
+  return {
+    policy: row.policy as Consent['policy'],
+    version: row.version,
+    acceptedAt: row.acceptedAt.toISOString(),
+  };
+}
+
+function toProfile(row: UserRow, consents: ConsentRow[]): Profile {
+  // The latest version agreed to, for each policy (rows come newest first).
+  const latest = new Map<string, ConsentRow>();
+  for (const consent of consents) {
+    const seen = latest.get(consent.policy);
+    if (!seen || consent.version > seen.version) latest.set(consent.policy, consent);
+  }
+  return {
+    fullName: row.displayName as string,
+    gender: row.gender as Profile['gender'],
+    track: row.track as Profile['track'],
+    country: row.country as string,
+    state: row.state,
+    district: row.district,
+    place: row.place,
+    whatsapp: row.whatsappE164,
+    consents: [...latest.values()].map(toConsent),
+  };
+}
+
+/** The sign-up form as saved, or 404 PROFILE_NOT_FOUND until it is. */
+export async function getMyProfile(db: Db, user: RequestUser | null): Promise<Profile> {
+  requireSignedIn(user);
+  const row = await findUserById(db, user.id);
+  if (!row || !profileComplete(row)) {
+    throw new ApiProblem({
+      status: 404,
+      code: AdmissionsProblemCode.profileNotFound,
+      title: 'Fill in your details first',
+    });
+  }
+  return toProfile(row, await listConsents(db, user.id));
+}
+
+/**
+ * Saves the sign-up form (or the profile page). The gender sets the track
+ * (men or women) and is locked once saved: a different gender answers 409
+ * GENDER_LOCKED, and only staff can correct it.
+ */
+export async function saveMyProfile(
+  db: Db,
+  user: RequestUser | null,
+  input: SaveProfileRequest,
+): Promise<Profile> {
+  requireSignedIn(user);
+  if (user.status !== 'active') throw ApiProblem.forbidden('This account is suspended.');
+  const current = await findUserById(db, user.id);
+  if (!current) throw ApiProblem.unauthenticated();
+  if (current.gender !== null && current.gender !== input.gender) throw genderLocked();
+
+  const saved = await saveProfile(db, user.id, {
+    displayName: input.fullName,
+    gender: input.gender,
+    country: input.country,
+    state: input.state,
+    district: input.district,
+    place: input.place,
+    whatsappE164: input.whatsapp,
+  });
+  if (!saved) throw ApiProblem.unauthenticated();
+  // Another request set a different gender a moment before this one.
+  if (saved.gender !== input.gender) throw genderLocked();
+  return toProfile(saved, await listConsents(db, user.id));
+}
+
+/**
+ * Records that the person agreed to a policy version we published. The same
+ * version again changes nothing (`created: false`).
+ */
+export async function recordMyConsent(
+  db: Db,
+  user: RequestUser | null,
+  input: RecordConsentRequest,
+  ip: string | null,
+): Promise<{ consent: Consent; created: boolean }> {
+  requireSignedIn(user);
+  if (!POLICY_VERSIONS[input.policy].includes(input.version)) {
+    throw new ApiProblem({
+      status: 400,
+      code: CoreCode.validationFailed,
+      title: 'Some fields are not valid',
+      errors: [{ field: 'version', code: 'invalid' }],
+    });
+  }
+  const { row, created } = await addConsent(db, {
+    userId: user.id,
+    policy: input.policy,
+    version: input.version,
+    ip,
+  });
+  return { consent: toConsent(row), created };
 }

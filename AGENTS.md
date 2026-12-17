@@ -1,12 +1,109 @@
-# AGENTS.md
+# AGENTS.md: SUFFA Online Dars
 
-This repository's agent and contributor rules live in **[CLAUDE.md](CLAUDE.md)** (single source of truth, so the two never drift). Read it fully before making changes.
+The rules for every AI agent (Claude Code, Codex, Gemini CLI and others) and every person working in this repository. This file is the single source: `CLAUDE.md` imports it, and `.gemini/settings.json` points Gemini at it. A folder can add its own `AGENTS.md` with rules for that folder (`apps/web/AGENTS.md`, for example), and those apply on top of this one.
 
-Most important:
-- Never generate religious/academic content (fiqh, hadith, Quran, tafsir, doubt answers); leave `TODO(academic)` placeholders.
-- Never touch secrets or real personal data.
-- Money in integer paise; payments confirmed only by verified webhooks.
-- Business logic in `apps/api`; one module = one folder with README, owner and tests.
-- Malayalam + English strings for all UI text; RTL-safe styles.
+## What this project is
+SUFFA Online Dars is an online dars platform run by the Alathurpadi Dars Students Association (ADSA), Kerala. Malayalis worldwide study classical dars kitabs with recorded classes taught by recognised asatid. It is built and maintained by **student developers**, who may serve for many years and continue as alumni while new students join, so clarity and docs matter more than cleverness.
 
-Project skills with step-by-step procedures are in `.claude/skills/*/SKILL.md` — read the relevant one even if your tool does not load skills automatically.
+Read in this order when you start:
+1. [`docs/decision-log.md`](docs/decision-log.md): what the project lead has decided. **Where any other doc disagrees with it, the decision log wins.**
+2. [`docs/glossary.md`](docs/glossary.md): the words we use (course, subject, lesson, plan, enrolment …).
+3. The GitHub issue you are working on, then the docs it links. Full index: [`docs/README.md`](docs/README.md). Decisions with reasons: [`docs/decisions/`](docs/decisions/).
+
+## Hard rules
+1. **Never write religious content.** Do not generate or "improve" fiqh rulings, hadith text or translations, Quran text, tafsir, Malayalam explanations of kitab content, or answers to students' doubts. Academic content comes only from approved asatid via the academic team. If a task needs such content, leave a clearly marked placeholder (`TODO(academic): …`) and say so.
+2. **Quran text** is only ever copied from a verified source file provided by the academic team, never typed or generated.
+3. **No secrets or real personal data.** Never read, print or commit `.env*` files, API keys, Razorpay/WhatsApp/Cloudflare/Firebase/Resend credentials, service-account JSON, or production data. Use seed data. (`.env.example` files with placeholder values are the only exception.)
+4. **Money is integers in paise** (`amount_minor`). Never use floats for money.
+5. **Payment and video status come from verified webhooks**, never from the browser.
+6. **Gender-track privacy:** women's-track data is visible only to permitted staff; always filter by permission and track in repositories, and add a test.
+7. **Check permissions, not role names:** `can(user, 'doubt.answer', scope)`.
+8. **Business logic lives in the API** (`apps/api`), not in Next.js or Flutter.
+9. **TypeScript only.** No `.js`/`.jsx` source files in `apps/web`, `apps/api`, `apps/worker` or `packages` (`strict` on, `allowJs` off).
+10. **Development never touches production.** Local code uses the dev server, the development Cloudflare account, the Firebase Auth emulator (later the `suffa-dev` Firebase project) and Razorpay test keys.
+
+## Rules for AI agents
+- **Work only on an issue assigned to you or your person.** No issue, no work. Use the `work-an-issue` skill.
+- **Stay inside the issue's lane** (table below). To change another lane's folder, say so in the PR and let that lane's owner review it.
+- **Small pull requests:** about 400 changed lines or fewer, not counting generated files and the lockfile. Split bigger work into several issues.
+- **Never approve or merge** a pull request, and never weaken a ruleset, CI job or `CODEOWNERS` line to get one through.
+- **Say which agent wrote the code** in the PR description (for example "Written with Claude Code, reviewed by …").
+- **Never invent a fact the project lead must supply** (a name, an amount, a date, a policy text). Leave `TODO(lead): …` and mention it in the PR.
+- **Search before building:** check the issue board, `packages/ui` and `packages/contracts` first. A shared piece is one small PR to the shared package, never a copy.
+
+## Team and lanes
+Five developers. Each lane owns folders; `CODEOWNERS` follows the lanes. Lanes 2, 3 and 5 are assigned after the phase 1 set-up (decision log D-14).
+
+| Lane | Owner | Owns |
+|---|---|---|
+| 1 Platform | Muhammed Navar (`NavarMP`, project lead) | `apps/api` set-up and `src/core`, `packages/db`, `packages/contracts`, `packages/config`, CI, environments, docs, agent instructions and skills |
+| 2 Sign-in and payments API | to be assigned | API modules `auth`, `users`, `audit`, `notifications`, `enrolments`, `plans`, `payments` |
+| 3 Learning API | to be assigned | API modules `curriculum`, `batches`, `media`, `learning`, `doubts`, `content`; `packages/hijri` |
+| 4 Web and super admin | Ramshad V (`rmshd`) | `apps/web` (website, student dashboard, super admin), `packages/ui` |
+| 5 Android | to be assigned | `apps/mobile` |
+
+Shanib (`shanibofficial`), Atheeq Rahman (`atheeqrahmanr-blip`) and Muhammed Thoyyib (`muhammed-thoyyib`) take lanes 2, 3 and 5.
+
+## Repository layout
+Built so far: `apps/web`, `packages/config`, `packages/contracts`, `packages/i18n`, `packages/ui`, `infra/dev-server`, `docs`, `design`.
+Coming in phase 1: `apps/api` (Fastify), `packages/db` (Drizzle schema, migrations, seed), `apps/worker` (pg-boss jobs). Later: `apps/mobile` (Flutter), `packages/hijri`. Full layout: `docs/04-architecture.md` §6.
+
+Agent files: this `AGENTS.md`; `CLAUDE.md` (imports it); `.gemini/settings.json`; skills in **`.agents/skills/`** (Codex and Gemini read this folder), copied to `.claude/skills/` for Claude Code by `pnpm skills:sync`. **Edit skills only in `.agents/skills/`.** CI fails if the two folders differ.
+
+## How development runs
+- **Local-first** (ADR 0010, confirmed 17 Dec): the website, API and worker run on each developer's laptop with `pnpm dev`.
+- **PostgreSQL, MinIO (S3 API) and Mailpit** run on the shared dev server **`ramshad-pc`**, reached over Tailscale. Each developer has their own database and bucket, named after them. No Redis (ADR 0013).
+- **Sign-in:** Firebase Authentication for every sign-in method, checked by our API, with roles and permissions in our own database. In development it is the Firebase Auth emulator on your laptop (decision log D-08).
+- **Email** always goes through the `EmailProvider` interface: Mailpit in development, Resend later (ADR 0014, `docs/24-email.md`).
+- **Recorded video:** Cloudflare Stream (ADR 0011). **Payments:** Razorpay on the website, Google Play billing in the Android app (decision log D-03).
+- **Staging and production hosting is not chosen yet.** It is decided with the project lead after phase 1; do not add Vercel or any other host's settings (decision log D-12).
+
+## Commands
+```bash
+pnpm install          # install
+pnpm dev              # run web (+ api + worker once they exist)
+pnpm test             # all tests (vitest)
+pnpm lint             # biome check
+pnpm typecheck
+pnpm skills:sync      # copy .agents/skills to .claude/skills after editing a skill
+pnpm db:generate      # create migration from schema change   (after phase 1 step 4)
+pnpm db:migrate       # apply migrations to YOUR dev database
+pnpm db:seed          # seed roles, courses, plans, demo data
+pnpm db:reset         # drop and rebuild YOUR dev database (migrate + seed)
+```
+Flutter: `cd apps/mobile && fvm flutter test`. Repository rules: `bash .github/scripts/check-repo-rules.sh`.
+
+## Module contract
+Each API feature module lives in `apps/api/src/modules/<module>/` with `README.md` (owner, backup owner, tables, events), `index.ts`, `routes.ts`, `service.ts`, `repository.ts`, `schemas.ts`, `events.ts` and tests. A module only queries **its own tables**; it uses other modules through their exported service functions or events. Request and response shapes go in `packages/contracts` **before** the screens are built. Use the `new-module` and `api-endpoint` skills.
+
+## Conventions
+- TypeScript strict; Zod for every request/response schema; RFC 9457 problem+json errors.
+- Times stored and sent in UTC; display local time + Hijri via `packages/hijri`.
+- UI text never hard-coded: add keys to `packages/i18n` in **ml + en** (and **ar** when shown in Arabic). Use logical CSS (`ms-*`, `me-*`, `text-start`) so RTL works. Use the `i18n-strings` skill.
+- DB: snake_case plural tables, uuid v7 ids, `created_at/updated_at timestamptz`, check-constrained text enums. Use the `db-migration` skill.
+- The UI design (Figma "SUFFA App UI V12" and `design/prototypes/`) is final (decision log D-01). Build screens to it; do not redesign.
+- Commits: Conventional Commits (`feat(payments): …`). Small PRs. Update docs in the same PR.
+- Big or hard-to-reverse choices: write an ADR (`write-adr` skill).
+
+## Git and GitHub (docs/27, CONTRIBUTING.md)
+- `main` is protected: never push to it; work on a branch (`feat/<module>-<short>`, `fix/…`, `docs/…`, `chore/…`) and open a PR.
+- PRs are squash-merged, so the **PR title must be a Conventional Commit** (`feat(payments): add refund approval`); CI job `pr-title` checks it.
+- CI job `checks` runs `.github/scripts/check-repo-rules.sh` (no `.env`/keys, no `.js` in TS folders, no files over 10 MB, skills copy in step), then lint, type-check and tests. Run them locally before pushing.
+- A person reviews and approves every PR, including an agent's. Never weaken a ruleset, CI job or `CODEOWNERS` line to get a PR through; keep the job names `checks` and `pr-title`.
+- The repository is public: commit nothing that is not fit to publish.
+
+## Which skill to use
+| When you… | Skill |
+|---|---|
+| Start work on a GitHub issue | `work-an-issue` |
+| Add or change an API endpoint | `api-endpoint` |
+| Start a new API feature area | `new-module` |
+| Change the database schema | `db-migration` |
+| Add or change any UI text | `i18n-strings` |
+| Load a syllabus from the academic team | `curriculum-import` |
+| Make a big or hard-to-reverse choice | `write-adr` |
+| Hand over a module or role | `handover-notes` |
+| Third-party skills (`frontend-design`, `webapp-testing`, `next-performance`, `pdf`, `xlsx`, `skill-creator`) | see `.agents/skills/THIRD_PARTY.md` |
+
+## When unsure
+Check `docs/decision-log.md` first, then `docs/00-open-questions.md` (its defaults were accepted on 11 Dec 2026). A row marked ⏳ still needs a fact from the project lead: never invent it; leave a clearly marked `TODO(lead): …` and mention it in the PR description.

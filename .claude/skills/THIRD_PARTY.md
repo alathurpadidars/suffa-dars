@@ -15,7 +15,7 @@ Copied on **11 Dec 2026 (2 Rajab 1448)**. The files are unchanged from the sourc
 
 ## What the vetting checked
 
-- Read each `SKILL.md` in full for instructions that would conflict with [`CLAUDE.md`](../../CLAUDE.md) (secrets, religious content, pushing or deploying on its own). None found.
+- Read each `SKILL.md` in full for instructions that would conflict with [`AGENTS.md`](../../AGENTS.md) (secrets, religious content, pushing or deploying on its own). None found.
 - Searched every script for network calls and process execution. Findings, all expected:
   - `webapp-testing/scripts/with_server.py` starts your local dev server and waits on a `localhost` port.
   - `skill-creator/scripts/` runs `claude -p` to test skill descriptions (uses your own Claude Code login), and its eval viewer HTML loads Google Fonts and SheetJS from a CDN.

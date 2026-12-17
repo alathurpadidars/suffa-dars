@@ -19,6 +19,7 @@ import { CountryCode, Email, Gender, PhoneE164, requiredText, Track } from './co
 // such a student answers 404, not 403, so the list does not leak who exists.
 // ---------------------------------------------------------------------------
 
+/** @deprecated Use `EnrolmentStatus` in ./admissions (#21). Kept until the website switches (#40). */
 export const EnrolmentStatus = z.enum([
   'pending_payment',
   'active',
@@ -28,13 +29,17 @@ export const EnrolmentStatus = z.enum([
 ]);
 export type EnrolmentStatus = z.infer<typeof EnrolmentStatus>;
 
-/** How the seat was given (docs/06 enrolments.source, plus "free" for free series). */
+/**
+ * How the seat was given (docs/06 enrolments.source, plus "free" for free series).
+ * @deprecated Use `EnrolmentSource` in ./admissions (#21); free courses need no enrolment.
+ */
 export const EnrolmentSource = z.enum(['paid', 'scholarship', 'manual', 'free']);
 export type EnrolmentSource = z.infer<typeof EnrolmentSource>;
 
 export const CourseRef = z.object({ id: z.uuid(), code: z.string(), title: z.string() });
 export type CourseRef = z.infer<typeof CourseRef>;
 
+/** @deprecated Use `Enrolment` in ./admissions (#21). Kept until the website switches (#40). */
 export const Enrolment = z.object({
   id: z.uuid(),
   course: CourseRef,

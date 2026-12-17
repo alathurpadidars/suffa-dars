@@ -10,16 +10,18 @@ import { CourseRef } from './students';
 //
 // Endpoints (proposed):
 //   GET /v1/admin/payments      -> ListAdminPaymentsResponse   payment.view
-//   GET /v1/me/receipts         -> ListReceiptsResponse        the signed-in student
+//   GET /v1/me/receipts         replaced by GET /v1/me/payments in ./admissions (#21)
 // Women's-track students' payments follow the rule in ./students.
 // ---------------------------------------------------------------------------
 
+/** @deprecated Use `PaymentStatus` in ./admissions (#21): "captured" is "paid" there. */
 export const PaymentStatus = z.enum(['captured', 'refunded']);
 export type PaymentStatus = z.infer<typeof PaymentStatus>;
 
 export const PaymentMethod = z.enum(['upi', 'card', 'netbanking', 'wallet', 'other']);
 export type PaymentMethod = z.infer<typeof PaymentMethod>;
 
+/** Staff list. #34 rebuilds it from `Payment` in ./admissions. */
 export const AdminPayment = z.object({
   id: z.uuid(),
   student: z.object({ id: z.uuid(), fullName: z.string(), track: Track }),
@@ -37,9 +39,10 @@ export type AdminPayment = z.infer<typeof AdminPayment>;
 export const ListAdminPaymentsResponse = z.object({ items: z.array(AdminPayment) });
 export type ListAdminPaymentsResponse = z.infer<typeof ListAdminPaymentsResponse>;
 
-/** A receipt as the student sees it. */
+/** A receipt as the student sees it. @deprecated Use `Payment` in ./admissions (#21). */
 export const Receipt = AdminPayment.omit({ student: true });
 export type Receipt = z.infer<typeof Receipt>;
 
+/** @deprecated Use `ListPaymentsResponse` in ./admissions (GET /v1/me/payments, #21). */
 export const ListReceiptsResponse = z.object({ items: z.array(Receipt) });
 export type ListReceiptsResponse = z.infer<typeof ListReceiptsResponse>;

@@ -33,6 +33,19 @@ export function requiredText(max: number) {
 }
 
 /**
+ * An optional text field: send the text or null. Trimmed, at most `max`
+ * characters; an empty box ("" or spaces) becomes null.
+ */
+export function optionalText(max: number) {
+  return z
+    .string({ error: FieldErrorCode.invalid })
+    .trim()
+    .max(max, { error: FieldErrorCode.tooLong })
+    .transform((value) => (value === '' ? null : value))
+    .nullable();
+}
+
+/**
  * A phone number in E.164 form, e.g. +971501234567 (docs/02 section 4). The API
  * checks it further with libphonenumber; this is the shape every client must send.
  */

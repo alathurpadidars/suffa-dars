@@ -14,10 +14,12 @@ One word per idea, taken from the final design ([decision log](decision-log.md) 
 | **Package** | The subjects a student chooses in a paid course: Fiqh, Tasawwuf or both | `Package` | `enrolment_subjects` | — |
 | **Plan** | How often the student pays: every 3 months, every 6 months or the full year | `Plan` | `plans` | "fee" |
 | **Access** | Whether a student's paid lessons are open: active, payment due or ended. Lessons already paid for stay open | `AccessStatus` | `enrolments.access_until` | — |
-| **Payment** | Money received for a plan, from Razorpay (website) or Google Play (Android app), confirmed only by the provider's verified server notification | `Payment` with `provider` | `payments` | — |
+| **Payment** | Money paid for a plan: through Razorpay (website) or Google Play (Android app), or recorded by staff when they enrol a student by hand. It is *pending* until the provider's verified server notification makes it *paid* | `Payment` with `provider` | `payments` | — |
 | **Batch** | One intake of a course, for example Men 1448 | `Batch` | `batches` | — |
 | **Lesson schedule** | When a lesson opens for one batch | `BatchLesson` | `batch_lessons` | "session" |
 | **Live class** | A subject's live class inside the app. Not in the first phase (D-05) | `LiveClass` | `live_classes` | "session" |
+| **Profile** | What the student tells us after the first sign-in: name, gender (which sets the track), country, state, district, place and WhatsApp number | `Profile` | `profiles` | — |
+| **Consent** | The student's agreement to a policy (now only the privacy policy), with the policy's version (its effective date) and when they agreed | `Consent` | `consents` | — |
 | **Track** | Men or women; follows from the student's gender and decides what they may see | `Track` | — | — |
 | **Enrolment** | A student's place in a batch, with a package and a plan | `Enrolment` | `enrolments` | — |
 | **Ustad / Ustada** | A teacher; each subject has the ustad who answers its chat | staff with the teacher role | — | — |

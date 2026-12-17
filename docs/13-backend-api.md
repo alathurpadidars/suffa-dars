@@ -24,7 +24,7 @@ apps/api/
 │   │   ├── storage/           # S3 API: Amazon S3 in production, MinIO in development
 │   │   ├── firebase/          # verify phone-OTP ID tokens (Admin SDK); FCM push
 │   │   ├── whatsapp/          # OTP + notifications
-│   │   └── email/             # SES in production, Mailpit in development
+│   │   └── email/             # EmailProvider: Resend in staging/production, Mailpit in development
 │   └── modules/               # feature modules (see docs/04 §5)
 │       ├── auth/ users/ curriculum/ batches/ enrolments/ payments/
 │       ├── media/ learning/ live/ content/ notifications/ audit/
@@ -58,7 +58,7 @@ await can(ctx.user, 'doubt.answer', { batchId: doubt.batchId }); // throws 403 p
 
 | Area | Endpoints (examples) |
 |---|---|
-| Auth | `POST /v1/auth/firebase/exchange` (Firebase ID token from SMS OTP → our session), `POST /v1/auth/whatsapp/send-otp`, `POST /v1/auth/whatsapp/verify`, `POST /v1/auth/email/send-otp`, `GET /v1/auth/google`, `POST /v1/auth/sign-out`, `GET /v1/me` |
+| Auth | `POST /v1/auth/firebase/exchange` (Firebase ID token from SMS OTP → our session), `POST /v1/auth/whatsapp/send-otp`, `POST /v1/auth/whatsapp/verify`, `POST /v1/auth/email-otp/send-verification-otp` and `POST /v1/auth/sign-in/email-otp` (Better Auth's email code, [24 §4](24-email.md#4-sign-in-with-an-email-code)), `GET /v1/auth/google`, `POST /v1/auth/sign-out`, `GET /v1/me` |
 | Profile | `GET/PATCH /v1/me/profile`, `GET /v1/me/devices`, `DELETE /v1/me/devices/{id}` |
 | Catalogue | `GET /v1/programs`, `GET /v1/programs/{code}`, `GET /v1/batches?open=true`, `GET /v1/teachers` |
 | Curriculum (staff) | `POST/PATCH /v1/subjects`, `POST /v1/subjects/{id}/modules:import` (CSV) |
@@ -111,12 +111,13 @@ flowchart TB
 | Cloudflare Stream | `/v1/webhooks/cloudflare-stream` | `Webhook-Signature` header (HMAC SHA-256 with the webhook secret, time-stamped) + read the video's status from the API to confirm | Mark media asset ready or failed |
 | LiveKit | `/v1/webhooks/livekit` | Signed JWT in `Authorization` header (LiveKit webhook receiver) | Participant join/leave → attendance; egress complete → import recording |
 | WhatsApp (Meta) | `/v1/webhooks/whatsapp` | `X-Hub-Signature-256` | Delivery status for OTP & notifications |
+| Resend | `/v1/webhooks/resend` | `svix-id`, `svix-timestamp`, `svix-signature` headers checked against the webhook's signing secret, on the raw body | Email delivered, bounced or marked as spam → `message_log`; stop emailing a bad address ([24 §9](24-email.md#9-delivery-bounces-and-complaints)) |
 
 ## 7. Background jobs (pg-boss, `apps/worker`)
 
 | Job | Trigger | Notes |
 |---|---|---|
-| `send-email`, `send-whatsapp`, `send-push` | Events | Retries with backoff |
+| `send-email`, `send-whatsapp`, `send-push` | Events | Retries with backoff. The job holds a template name and ids, never a code or a rendered email; sign-in codes are sent by the API directly ([24 §3](24-email.md#3-how-an-email-travels)) |
 | `receipt-pdf` | `payment.captured` | Store PDF in S3, email link |
 | `class-reminders` | Cron every 5 min | 24 h and 15 min before sessions |
 | `release-lessons` | Cron hourly | Publishes sessions whose `release_at` passed |
@@ -143,7 +144,7 @@ Events from modules are written to an **outbox table in the same transaction** a
 
 ## 10. Development against the dev server
 
-- `DATABASE_URL`, `S3_ENDPOINT` and `SMTP_URL` point at the dev server over Tailscale ([18](18-environment-setup.md)). Nothing in the code knows whether storage is MinIO or S3.
+- `DATABASE_URL`, `S3_ENDPOINT` and `SMTP_URL` point at the dev server over Tailscale ([18](18-environment-setup.md)). Nothing in the code knows whether storage is MinIO or S3, or whether email goes to Mailpit or Resend ([24](24-email.md)).
 - Webhooks need a public address: use Tailscale Funnel on your own machine while testing one, for those minutes only ([dev server guide](../infra/dev-server/README.md#5-webhooks-and-phones)), or the polling job for video.
 - Outside services are always the **test** side in development: Razorpay test keys, the Firebase Auth emulator (later the `suffa-dev` project), the development Cloudflare account.
 - No Redis: queue, sessions and rate limits use PostgreSQL and memory ([ADR 0013](decisions/0013-no-redis-at-launch.md)).

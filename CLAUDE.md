@@ -10,7 +10,7 @@ Full documentation: `docs/README.md`. Questions and their accepted defaults: `do
 ## Hard rules
 1. **Never write religious content.** Do not generate or "improve" fiqh rulings, hadith text or translations, Quran text, tafsir, Malayalam explanations of kitab content, or answers to students' doubts. Academic content comes only from approved asatid via the academic team. If a task needs such content, leave a clearly marked placeholder (`TODO(academic): …`) and say so.
 2. **Quran text** is only ever copied from a verified source file provided by the academic team, never typed or generated.
-3. **No secrets or real personal data.** Never read, print or commit `.env*` files, API keys, Razorpay/WhatsApp/Cloudflare/Firebase credentials, service-account JSON, or production data. Use seed data. (`.env.example` files with placeholder values are the only exception.)
+3. **No secrets or real personal data.** Never read, print or commit `.env*` files, API keys, Razorpay/WhatsApp/Cloudflare/Firebase/Resend credentials, service-account JSON, or production data. Use seed data. (`.env.example` files with placeholder values are the only exception.)
 4. **Money is integers in paise** (`amount_minor`). Never use floats for money.
 5. **Payment and video status come from verified webhooks**, never from the browser.
 6. **Gender-track privacy:** women's-track data is visible only to permitted staff; always filter by permission and track in repositories, and add a test.
@@ -25,7 +25,7 @@ Full documentation: `docs/README.md`. Questions and their accepted defaults: `do
 - `docs/` documentation · `.claude/skills/` project skills · `infra/dev-server` shared development database and storage
 
 ## How development runs (ADR 0010)
-Local-first: web, API and worker run on the developer's machine (`pnpm dev`). PostgreSQL and MinIO (S3 API) run on the shared dev server `suffa-dev`, reached over Tailscale; each developer has their own database and bucket. No Redis (ADR 0013). Recorded video is Cloudflare Stream (ADR 0011); SMS OTP is Firebase Authentication, exchanged for our own session in the API (ADR 0012). Production is cloud-only.
+Local-first: web, API and worker run on the developer's machine (`pnpm dev`). PostgreSQL and MinIO (S3 API) run on the shared dev server `suffa-dev`, reached over Tailscale; each developer has their own database and bucket. No Redis (ADR 0013). Recorded video is Cloudflare Stream (ADR 0011); SMS OTP is Firebase Authentication, exchanged for our own session in the API (ADR 0012). Email goes to Mailpit on the dev server in development and through Resend in staging and production, always through the `EmailProvider` interface (ADR 0014, `docs/24-email.md`). Production is cloud-only.
 
 ## Module contract
 Four developer seats own the modules; see `docs/22-modular-development-guide.md` before changing a module you do not own. Each API feature module lives in `apps/api/src/modules/<module>/` with `README.md` (owner, backup owner, tables, events), `index.ts`, `routes.ts`, `service.ts`, `repository.ts`, `schemas.ts`, `events.ts`, tests. A module only queries **its own tables**; it uses other modules through their exported service functions or events. Use the `new-module` skill.
@@ -51,6 +51,13 @@ Flutter: `cd apps/mobile && fvm flutter test`.
 - DB: snake_case plural tables, uuid v7 ids, `created_at/updated_at timestamptz`, check-constrained text enums. Use the `db-migration` skill.
 - Commits: Conventional Commits (`feat(payments): …`). Small PRs. Update docs in the same PR.
 - Big or hard-to-reverse choices: write an ADR (`write-adr` skill).
+
+## Git and GitHub (docs/27, CONTRIBUTING.md)
+- `main` is protected: never push to it; work on a branch (`feat/<module>-<short>`, `fix/…`, `docs/…`, `chore/…`) and open a PR.
+- PRs are squash-merged, so the **PR title must be a Conventional Commit** (`feat(payments): add refund approval`); CI job `pr-title` checks it.
+- CI job `checks` runs `.github/scripts/check-repo-rules.sh` (no `.env`/keys, no `.js` in TS folders, no files over 10 MB). Run it locally before pushing.
+- A person reviews and approves every PR, including an agent's. Never weaken a ruleset, CI job or `CODEOWNERS` line to get a PR through; keep the job names `checks` and `pr-title`.
+- The repository is public: commit nothing that is not fit to publish.
 
 ## When unsure
 Check `docs/00-open-questions.md`. The defaults there were accepted on 11 Dec 2026, so the Default column is the decision. A row marked ⏳ still needs a fact from the project lead (a name, an amount, a document): never invent it; leave a clearly marked `TODO(lead): …` and mention it in the PR description.

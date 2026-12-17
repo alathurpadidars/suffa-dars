@@ -6,6 +6,8 @@ import fiqh from '@/assets/covers/fiqh.jpg';
 import qasas from '@/assets/covers/qasas.jpg';
 import tahseen from '@/assets/covers/tahseen.jpg';
 import { StarField } from '@/components/site/pattern';
+import { firstStartsOn, splitCatalogue, subjectsPerCourse } from '@/lib/site/catalogue';
+import type { CatalogueAnswer } from './catalogue-state';
 import { Countdown, HeroActions } from './hero-client';
 import { Icon, type IconName } from './icons';
 
@@ -35,8 +37,13 @@ function HeroWave() {
   );
 }
 
-/** The home page's hero, as in the approved website prototype. */
-export async function HomeHero() {
+/**
+ * The home page's hero, as in the approved website prototype. The badge says admissions
+ * are coming, not open: applying needs sign-in, enrolment and payment (issues #27, #30,
+ * #31 and #37), and the admissions date is not announced on the site yet (decision log
+ * D-07). TODO(lead): change the badge when admissions open.
+ */
+export async function HomeHero({ catalogue }: { catalogue: CatalogueAnswer }) {
   const t = await getTranslations('site.home.hero');
 
   return (
@@ -61,16 +68,40 @@ export async function HomeHero() {
           </h1>
           <p className="max-w-[52ch] text-[clamp(17px,1.6vw,19px)] text-[#d3e2ff]">{t('sub')}</p>
           <HeroActions />
-          <div className="mt-10 flex flex-wrap gap-7 border-t border-white/15 pt-7">
-            <Countdown />
-            <Fact value="4" label={t('subjects')} />
-            <Fact value="2" label={t('freeCourses')} />
-          </div>
+          <HeroFacts catalogue={catalogue} />
         </div>
         <PhoneStage />
       </div>
       <HeroWave />
     </section>
+  );
+}
+
+const factsRow = 'mt-10 flex flex-wrap gap-7 border-t border-white/15 pt-7';
+
+/**
+ * The numbers under the hero, worked out from the catalogue API: days until the first
+ * class day (`startsOn`), the subjects in each paid course and the free courses. Each one
+ * is left out when the API does not give it; none is typed in here.
+ */
+async function HeroFacts({ catalogue }: { catalogue: CatalogueAnswer }) {
+  const t = await getTranslations('site.home.hero');
+  if (catalogue.status !== 'ok') return null;
+  const { free, paid } = splitCatalogue(catalogue.data);
+  const startsOn = firstStartsOn(paid);
+  const subjects = subjectsPerCourse(paid);
+  if (!startsOn && !subjects && free.length === 0) return null;
+
+  return (
+    <div className={factsRow}>
+      {startsOn ? <Countdown startsOn={startsOn} /> : null}
+      {subjects ? (
+        <Fact value={String(subjects)} label={t('subjects', { count: subjects })} />
+      ) : null}
+      {free.length > 0 ? (
+        <Fact value={String(free.length)} label={t('freeCourses', { count: free.length })} />
+      ) : null}
+    </div>
   );
 }
 
@@ -100,7 +131,7 @@ async function PhoneStage() {
       <span className="absolute size-[600px] rounded-full border border-white/13 opacity-60" />
       <FloatNote
         className="-end-1 top-[62px] max-[520px]:end-0 max-[520px]:top-5"
-        icon={<Icon name="user" />}
+        icon={<Icon name="play" />}
         iconClass="bg-[#0859df] text-white"
         title={t('replied')}
         note={t('openChat')}

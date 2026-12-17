@@ -101,6 +101,36 @@
   }
 }
 
+/*
+ * The home page's scroll reveal (the prototype's `.rv`): titles, text, cards and
+ * questions fade up a little as they scroll into view. CSS only, no script:
+ * - without support for scroll-driven animations, or with reduced motion asked for,
+ *   nothing moves and everything is simply there;
+ * - nothing is hidden from search engines or screen readers, and an element already
+ *   on screen is shown as it is;
+ * - only opacity and translate change, so nothing around it moves (no layout shift).
+ * The hero is left out (it is on screen when the page opens), and so is anything inside
+ * a card that already fades, so each card moves as one.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .home-reveal
+      > :not(:first-child)
+      :is(h2, p, ul > li, ol > li, details, figure):not(li *, figure *) {
+      animation: suffa-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@keyframes suffa-reveal {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
 /* The notes floating beside the phone on the home page. */
 @keyframes suffa-bob {
   50% {

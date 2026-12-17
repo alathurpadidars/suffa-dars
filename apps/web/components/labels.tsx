@@ -8,8 +8,8 @@ import type { PaymentStatus } from '@suffa/contracts/payments';
 import type { EnrolmentSource, EnrolmentStatus } from '@suffa/contracts/students';
 import { Badge } from '@suffa/ui';
 import { AudioLines, Video } from 'lucide-react';
-import { useTranslations } from 'next-intl';
-import { useMoney } from '@/lib/format';
+import { useLocale, useTranslations } from 'next-intl';
+import { cheapestPlan, formatMoney } from '@/lib/plans';
 
 // Labels shared by the website, the student area and admin. Always words, never
 // colour alone (docs/11 section 8).
@@ -63,13 +63,21 @@ export function AccessBadge({ accessLevel }: { accessLevel: AccessLevel }) {
   return <Badge tone={accessLevel === 'free' ? 'accent' : 'brand'}>{t(accessLevel)}</Badge>;
 }
 
-/** "Free" or "Fee to be announced" or the amount, from integer paise. */
-export function FeeText({ course }: { course: Course }) {
+/**
+ * "Free", "Fee to be announced" or "From ₹500": the cheapest of the course's plans, from
+ * integer paise. Uses plans, never the deprecated feeMinor.
+ */
+export function FeeText({ course }: { course: Pick<Course, 'isFree' | 'plans'> }) {
   const t = useTranslations('common.labels.fee');
-  const money = useMoney();
+  const locale = useLocale();
   if (course.isFree) return <span>{t('free')}</span>;
-  if (course.feeMinor === null) return <span>{t('toBeAnnounced')}</span>;
-  return <span>{money(course.feeMinor, course.currency)}</span>;
+  const cheapest = cheapestPlan(course.plans);
+  if (cheapest === null) return <span>{t('toBeAnnounced')}</span>;
+  return (
+    <span>
+      {t('from', { amount: formatMoney(cheapest.priceMinor, cheapest.currency, locale) })}
+    </span>
+  );
 }
 
 export function AudienceText({ audience }: { audience: CourseAudience }) {

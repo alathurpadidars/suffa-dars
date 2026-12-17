@@ -9,18 +9,15 @@ import { Icon, type IconName } from '@/components/home/icons';
 import { Link, usePathname, useRouter } from '@/i18n/navigation';
 import { useMe, useSignOut } from '@/lib/learn/queries';
 import { isPreviewAvailable } from '@/lib/preview-access';
+import {
+  DESTINATIONS,
+  isMoreCurrent,
+  MAIN_NAV,
+  MORE_NAV,
+  startsWithHero,
+} from '@/lib/site/navigation';
 import { LanguageSwitch } from './language-switch';
-
-// Until their own pages are rebuilt, Timetable, Ask a doubt, Fees, About and Help open
-// the matching section of the home page.
-const links = [
-  { key: 'courses', href: '/courses' },
-  { key: 'timetable', href: '/#schedule' },
-  { key: 'doubts', href: '/#doubts' },
-  { key: 'fees', href: '/#fees' },
-  { key: 'about', href: '/#about' },
-  { key: 'help', href: '/#faq' },
-] as const;
+import { NavItem } from './site-nav';
 
 /** The white pill with the SUFFA logo, as in the prototypes' header and footer. */
 export function LogoPill({ className }: { className?: string }) {
@@ -33,16 +30,32 @@ export function LogoPill({ className }: { className?: string }) {
 
 /**
  * The website header of the prototypes (design/prototypes/website): see-through over
- * the home page's blue hero, deep blue once the page scrolls (and on every other page).
- * On phones the links open from a menu button.
+ * the blue hero of the home page and the rebuilt pages, deep blue once the page scrolls
+ * (and on pages that do not open with a hero).
+ * Home, Courses and Ask a doubt, then a "⋯" button that opens the other pages. On phones
+ * (960 px and below) one menu button opens every link as a list, as in the prototype.
  */
 export function SiteHeader() {
   const t = useTranslations('site.nav');
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [shownPath, setShownPath] = useState(pathname);
   const menuId = useId();
+  const moreId = useId();
+  const header = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const moreBox = useRef<HTMLDivElement>(null);
+  const moreButton = useRef<HTMLButtonElement>(null);
   const preview = isPreviewAvailable();
+
+  // A new page closes both menus (also after the browser's back button).
+  if (shownPath !== pathname) {
+    setShownPath(pathname);
+    setOpen(false);
+    setMoreOpen(false);
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -51,19 +64,57 @@ export function SiteHeader() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // The phone menu is not used on wide screens: close it when the window grows.
   useEffect(() => {
-    if (!open) return;
+    const wide = window.matchMedia('(min-width: 961px)');
+    const onChange = () => {
+      if (wide.matches) setOpen(false);
+    };
+    wide.addEventListener('change', onChange);
+    return () => wide.removeEventListener('change', onChange);
+  }, []);
+
+  // Escape closes the open menu and puts the focus back on its button; a click outside,
+  // or Tab past the end of the More menu, closes it too.
+  useEffect(() => {
+    if (!open && !moreOpen) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false);
+      if (event.key !== 'Escape') return;
+      if (moreOpen) {
+        setMoreOpen(false);
+        moreButton.current?.focus();
+      } else {
+        setOpen(false);
+        menuButton.current?.focus();
+      }
+    };
+    const onPointer = (event: PointerEvent) => {
+      const target = event.target as Node;
+      if (moreOpen && !moreBox.current?.contains(target)) setMoreOpen(false);
+      if (open && !header.current?.contains(target)) setOpen(false);
+    };
+    const onFocus = (event: FocusEvent) => {
+      if (moreOpen && !moreBox.current?.contains(event.target as Node)) setMoreOpen(false);
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open]);
+    document.addEventListener('pointerdown', onPointer);
+    document.addEventListener('focusin', onFocus);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onPointer);
+      document.removeEventListener('focusin', onFocus);
+    };
+  }, [open, moreOpen]);
 
-  const solid = pathname !== '/' || scrolled || open;
+  const solid = !startsWithHero(pathname) || scrolled || open;
+  const closeMenus = () => {
+    setOpen(false);
+    setMoreOpen(false);
+  };
 
   return (
     <header
+      ref={header}
       className={cn(
         'surface-dark sticky top-0 z-50 transition-[background-color,box-shadow] duration-200',
         solid && 'bg-[#062a66]/92 shadow-[0_10px_30px_-20px_#000] backdrop-blur-[14px]',
@@ -73,51 +124,79 @@ export function SiteHeader() {
         <Link href="/" aria-label={t('logo')} className="rounded-xl">
           <LogoPill />
         </Link>
-        <nav
-          id={menuId}
-          aria-label={t('label')}
-          className={cn(
-            'ms-auto gap-1 min-[961px]:flex',
-            open
-              ? 'absolute inset-x-4 top-[72px] flex flex-col rounded-[18px] border border-white/15 bg-[#062a66] p-2 shadow-[0_20px_40px_-20px_#000]'
-              : 'hidden',
-          )}
-        >
-          {links.map(({ key, href }) => {
-            const current = href === '/courses' && pathname.startsWith('/courses');
-            return (
-              <Link
-                key={key}
-                href={href}
-                aria-current={current ? 'page' : undefined}
-                onClick={() => setOpen(false)}
-                className={cn(
-                  'rounded-[10px] px-3 py-2.5 text-[15px] font-medium max-[960px]:p-3.5',
-                  current
-                    ? 'bg-white/12 text-white'
-                    : 'text-[#dce8ff] hover:bg-white/8 hover:text-white',
-                )}
-              >
-                {t(key)}
-              </Link>
-            );
-          })}
-          {preview ? <MenuSignIn label={t('signIn')} onNavigate={() => setOpen(false)} /> : null}
-        </nav>
-        <div className="flex shrink-0 items-center gap-2.5 max-[960px]:ms-auto">
-          <LanguageSwitch />
-          <AccountActions />
-        </div>
+        {/* Before the links in the page order, so Tab reaches the open menu next; drawn at
+            the end of the bar on phones. */}
         <button
+          ref={menuButton}
           type="button"
           aria-label={t('openMenu')}
           aria-expanded={open}
           aria-controls={menuId}
           onClick={() => setOpen((value) => !value)}
-          className="grid size-11 place-items-center rounded-xl bg-white/10 text-white min-[961px]:hidden"
+          className="order-last grid size-11 shrink-0 place-items-center rounded-xl bg-white/10 text-white min-[961px]:hidden"
         >
           <Icon name="menu" strokeWidth={2} />
         </button>
+        <nav
+          id={menuId}
+          aria-label={t('label')}
+          className={cn(
+            'ms-auto items-center gap-1 min-[961px]:flex',
+            open
+              ? 'max-[960px]:absolute max-[960px]:inset-x-4 max-[960px]:top-[72px] max-[960px]:flex max-[960px]:max-h-[calc(100dvh-88px)] max-[960px]:flex-col max-[960px]:items-stretch max-[960px]:overflow-y-auto max-[960px]:rounded-[18px] max-[960px]:border max-[960px]:border-white/15 max-[960px]:bg-[#062a66] max-[960px]:p-2 max-[960px]:shadow-[0_20px_40px_-20px_#000]'
+              : 'hidden',
+          )}
+        >
+          {MAIN_NAV.map((name) => (
+            <NavItem
+              key={name}
+              name={name}
+              pathname={pathname}
+              variant="main"
+              onNavigate={closeMenus}
+            />
+          ))}
+          <div ref={moreBox} className="relative flex max-[960px]:contents">
+            <button
+              ref={moreButton}
+              type="button"
+              aria-label={t('more')}
+              aria-expanded={moreOpen}
+              aria-controls={moreId}
+              onClick={() => setMoreOpen((value) => !value)}
+              className={cn(
+                'grid size-11 place-items-center rounded-[10px] max-[960px]:hidden',
+                moreOpen || isMoreCurrent(pathname)
+                  ? 'bg-white/12 text-white'
+                  : 'text-[#dce8ff] hover:bg-white/12 hover:text-white',
+              )}
+            >
+              <Icon name="dots" strokeWidth={3} className="size-6" />
+            </button>
+            <div
+              id={moreId}
+              className={cn(
+                'max-[960px]:contents min-[961px]:absolute min-[961px]:end-0 min-[961px]:top-[calc(100%+10px)] min-[961px]:z-60 min-[961px]:min-w-[230px] min-[961px]:flex-col min-[961px]:rounded-[18px] min-[961px]:border min-[961px]:border-line min-[961px]:bg-paper min-[961px]:p-1.5 min-[961px]:shadow-[0_30px_60px_-30px_#000]',
+                moreOpen ? 'min-[961px]:flex' : 'min-[961px]:hidden',
+              )}
+            >
+              {MORE_NAV.map((name) => (
+                <NavItem
+                  key={name}
+                  name={name}
+                  pathname={pathname}
+                  variant="more"
+                  onNavigate={closeMenus}
+                />
+              ))}
+            </div>
+          </div>
+          {preview ? <MenuSignIn label={t('signIn')} onNavigate={closeMenus} /> : null}
+        </nav>
+        <div className="flex shrink-0 items-center gap-2.5 max-[960px]:ms-auto">
+          <LanguageSwitch />
+          <AccountActions />
+        </div>
       </div>
     </header>
   );
@@ -156,7 +235,7 @@ function AccountActions() {
         </Link>
       ) : null}
       <Link
-        href="/#fees"
+        href={DESTINATIONS.fees.href}
         className={pillClasses({ variant: 'white', size: 'sm', className: 'max-[520px]:hidden' })}
       >
         {t('joinNow')}

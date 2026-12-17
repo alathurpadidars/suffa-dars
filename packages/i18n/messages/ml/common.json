@@ -79,7 +79,8 @@
       },
       "fee": {
         "free": "Free",
-        "toBeAnnounced": "Fee to be announced"
+        "toBeAnnounced": "Fee to be announced",
+        "from": "From {amount}"
       }
     }
   }

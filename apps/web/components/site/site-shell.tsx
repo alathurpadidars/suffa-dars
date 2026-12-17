@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { DevNotice } from '@/components/dev-notice';
 import { Link } from '@/i18n/navigation';
 import { isPreviewAvailable } from '@/lib/preview-access';
+import { DESTINATIONS } from '@/lib/site/navigation';
 import { LogoPill, SiteHeader } from './site-header';
 
 export const MAIN_SITE_URL = 'https://alathurpadidars.in';
@@ -32,7 +33,8 @@ export async function SiteShell({ children }: { children: ReactNode }) {
   );
 }
 
-// Until their own pages are rebuilt, most footer links open a section of the home page.
+// Until their own pages are rebuilt, most footer links open a section of the home page
+// (DESTINATIONS in lib/site/navigation.ts).
 async function SiteFooter() {
   const t = await getTranslations('site.footer');
   const preview = isPreviewAvailable();
@@ -41,28 +43,30 @@ async function SiteFooter() {
       title: t('learn'),
       links: [
         { label: t('courses'), href: '/courses' },
-        { label: t('tahseen'), href: '/#free' },
-        { label: t('qasas'), href: '/#free' },
-        { label: t('timetable'), href: '/#schedule' },
+        { label: t('tahseen'), href: '/courses/tahseen' },
+        { label: t('qasas'), href: '/courses/qasas' },
+        { label: t('timetable'), href: DESTINATIONS.timetable.href },
       ],
     },
     {
       title: t('join'),
       links: [
-        { label: t('mens'), href: '/#course' },
-        { label: t('womens'), href: '/#course' },
-        { label: t('fees'), href: '/#fees' },
+        { label: t('mens'), href: '/courses/men' },
+        { label: t('womens'), href: '/courses/women' },
+        { label: t('fees'), href: DESTINATIONS.fees.href },
         ...(preview ? [{ label: t('signIn'), href: '/sign-in' }] : []),
       ],
     },
     {
       title: t('suffa'),
       links: [
-        { label: t('aboutSuffa'), href: '/#about' },
-        { label: t('help'), href: '/#faq' },
-        // TODO(lead): the policy text (design/content/privacy-policy.txt) has blanks to
-        // fill and needs a lawyer's review; its page comes in a later step.
+        { label: t('aboutSuffa'), href: '/about' },
+        { label: t('help'), href: '/help' },
+        // The page shows the policy as a draft until it is approved (lib/site/legal.ts).
         { label: t('privacy'), href: '/privacy' },
+        // Not in the prototype's footer; added so the refund page can be found (Razorpay
+        // asks for it on the site). The page says the policy is not published yet.
+        { label: t('refund'), href: '/refund' },
       ],
     },
   ];

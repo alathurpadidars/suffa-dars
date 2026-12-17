@@ -4,102 +4,15 @@ import type { Course } from '@suffa/contracts/catalogue';
 import { trackOf } from '@suffa/contracts/common';
 import { LearnerProblemCode } from '@suffa/contracts/learner';
 import type { Enrolment } from '@suffa/contracts/students';
-import { Badge, Button, buttonClasses, Notice } from '@suffa/ui';
+import { Button, buttonClasses, Notice } from '@suffa/ui';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { SubjectCover } from '@/components/brand/subject-cover';
-import { AudienceText, FeeText } from '@/components/labels';
-import { DetailList, EmptyState, LoadError, Loading } from '@/components/states';
+import { FeeText } from '@/components/labels';
+import { Loading } from '@/components/states';
 import { Link, usePathname } from '@/i18n/navigation';
-import { ApiError, toApiError } from '@/lib/api/api-error';
-import { useDate } from '@/lib/format';
+import { toApiError } from '@/lib/api/api-error';
 import { useApply, useLearning, useMe } from '@/lib/learn/queries';
 import { isPreviewAvailable } from '@/lib/preview-access';
-import { useCourse } from '@/lib/site/queries';
-import { BackOnDark } from './back-link';
-import { PageIntro } from './page-intro';
-
-export function CourseDetail({ code }: { code: string }) {
-  const t = useTranslations('site.course');
-  const date = useDate();
-  const course = useCourse(code);
-  const data = course.data;
-
-  if (!data) {
-    const notFound = course.error instanceof ApiError && course.error.status === 404;
-    return (
-      <>
-        <PageIntro title={notFound ? t('notFoundTitle') : '…'}>
-          <BackOnDark href="/courses" label={t('back')} />
-        </PageIntro>
-        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-          {notFound ? (
-            <EmptyState title={t('notFoundTitle')} body={t('notFoundBody')} />
-          ) : course.isError ? (
-            <LoadError onRetry={() => void course.refetch()} />
-          ) : (
-            <Loading label={t('loading')} />
-          )}
-        </div>
-      </>
-    );
-  }
-
-  return (
-    <>
-      <PageIntro title={data.title}>
-        <BackOnDark href="/courses" label={t('back')} />
-        <div className="flex flex-wrap gap-2">
-          <Badge tone="onDark">
-            <AudienceText audience={data.audience} />
-          </Badge>
-          {data.isFree ? (
-            <Badge tone="accent">
-              <FeeText course={data} />
-            </Badge>
-          ) : null}
-        </div>
-      </PageIntro>
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
-        <div className="flex flex-col gap-8">
-          {/* TODO(academic): the summary is written by the academic team. */}
-          <p className="max-w-3xl text-[17px] leading-relaxed text-ink">{data.summary}</p>
-          <DetailList
-            items={[
-              { term: t('audience'), value: <AudienceText audience={data.audience} /> },
-              { term: t('fee'), value: <FeeText course={data} /> },
-              { term: t('starts'), value: data.startsOn ? date(data.startsOn) : t('notDecided') },
-              { term: t('duration'), value: data.durationText ?? t('notDecided') },
-            ]}
-          />
-          {data.subjects.length > 0 ? (
-            <section aria-labelledby="subjects-heading" className="flex flex-col gap-4">
-              <h2 id="subjects-heading" className="font-display text-xl font-bold text-ink">
-                {t('subjectsTitle')}
-              </h2>
-              <ul className="grid gap-3 sm:grid-cols-2">
-                {data.subjects.map((subject) => (
-                  <li
-                    key={subject.id}
-                    className="flex items-center gap-3 rounded-2xl border border-line/70 bg-paper p-2.5 pe-4 shadow-card"
-                  >
-                    <SubjectCover
-                      code={subject.code}
-                      sizes="56px"
-                      className="size-14 shrink-0 rounded-xl"
-                    />
-                    <span className="font-semibold text-ink">{subject.title}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
-        </div>
-        <ApplyPanel course={data} />
-      </div>
-    </>
-  );
-}
 
 type Outcome =
   | { kind: 'joined' | 'applied'; enrolment: Enrolment }
@@ -108,8 +21,10 @@ type Outcome =
 /**
  * Apply for (or join, if free) a course. No payment happens here: payment needs the
  * payments module and Razorpay (docs/09), so a paid course waits as "pending payment".
+ * In production it only says that admissions open soon (lib/preview-access.ts). Shown on
+ * a free course's page (components/free-course/free-course-page.tsx).
  */
-function ApplyPanel({ course }: { course: Course }) {
+export function ApplyPanel({ course }: { course: Course }) {
   const t = useTranslations('site.course');
   const pathname = usePathname();
   const me = useMe();
@@ -141,7 +56,12 @@ function ApplyPanel({ course }: { course: Course }) {
 
   let body: React.ReactNode;
   if (!isPreviewAvailable()) {
-    body = <p className="text-[15px] text-muted">{t('admissionsSoon')}</p>;
+    // A free course has no admissions: joining it needs only sign-in (#27, #36).
+    body = (
+      <p className="text-[15px] text-muted">
+        {course.isFree ? t('freeSoon') : t('admissionsSoon')}
+      </p>
+    );
   } else if (me.isPending) {
     body = <Loading />;
   } else if (!me.data) {
@@ -151,7 +71,7 @@ function ApplyPanel({ course }: { course: Course }) {
           href={{ pathname: '/sign-in', query: { next: pathname } }}
           className={buttonClasses({ variant: 'accent' })}
         >
-          {t('signInToApply')}
+          {course.isFree ? t('signInToJoin') : t('signInToApply')}
         </Link>
         <p className="text-sm text-muted">{t('signInHint')}</p>
       </div>

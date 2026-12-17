@@ -10,6 +10,13 @@
       "fees": "Fees",
       "about": "About",
       "help": "Help",
+      "home": "Home",
+      "more": "More pages",
+      "aboutSuffa": "About SUFFA",
+      "helpSupport": "Help and support",
+      "privacy": "Privacy Policy",
+      "soon": "Soon",
+      "notYet": "not available yet",
       "signIn": "Sign in",
       "joinNow": "Join now",
       "openMenu": "Open menu",
@@ -38,15 +45,16 @@
       "aboutSuffa": "About SUFFA",
       "help": "Help and support",
       "privacy": "Privacy Policy",
+      "refund": "Refund Policy",
       "copy": "© SUFFA Online Dars · ADSA, Alathurpadi Dars",
       "mainSite": "alathurpadidars.in"
     },
     "home": {
       "hero": {
-        "admissions": "Admissions open",
+        "admissions": "Admissions soon",
         "batch": "Batch 1448 · classes begin 1 Ramadan 1448",
         "title": "Study the classical dars kitabs, wherever you live",
-        "sub": "Recorded and live classes taught by recognised asatid, from the Alathurpadi Dars Students Association in Kerala. Learn in Malayalam on your phone or computer.",
+        "sub": "Recorded classes taught by recognised asatid, from the Alathurpadi Dars Students Association in Kerala. Learn in Malayalam on your phone or computer.",
         "startFree": "Start free",
         "seeCourse": "See the course",
         "myClasses": "Go to my classes",
@@ -54,8 +62,8 @@
         "daysLeft": "{count, plural, one {day until classes begin} other {days until classes begin}}",
         "begun": "Begun",
         "begunNote": "classes have begun",
-        "subjects": "subjects in one course",
-        "freeCourses": "courses free for life"
+        "subjects": "{count, plural, one {subject in each course} other {subjects in each course}}",
+        "freeCourses": "{count, plural, one {free course} other {free courses}}"
       },
       "phone": {
         "label": "The SUFFA app on a phone",
@@ -67,107 +75,63 @@
         "tahseenMeta": "Free · video",
         "qasasMeta": "Free · audio book",
         "mens": "Men’s course",
-        "mensMeta": "1 year · 4 subjects",
+        "mensMeta": "1 year",
         "womens": "Women’s course",
         "womensMeta": "2 years · private",
-        "replied": "Ustad for Fiqh replied",
-        "openChat": "Tap to open the chat",
+        "replied": "Recorded class",
+        "openChat": "Watch on your phone",
         "done": "Lesson 06 done",
-        "progress": "Fiqh · 11 of 60 classes"
+        "progress": "Fiqh"
       },
       "subjects": {
-        "fiqh": {
-          "name": "ഫിഖ്ഹ്",
-          "alt": "Fiqh",
-          "short": "ഫിഖ്ഹ്",
-          "meta": "Video class · Monday"
-        },
-        "tasawwuf": {
-          "name": "തസവ്വുഫ്",
-          "alt": "Tasawwuf",
-          "short": "തസവ്വുഫ്",
-          "meta": "Video class · Wednesday"
-        },
         "tahseen": {
-          "name": "തഹ്സീനുൽ ഖിറാഅ",
-          "alt": "Tahseen al-Qira’ah",
-          "short": "തഹ്സീനുൽ ഖിറാഅ",
-          "meta": "Video · Saturday"
+          "name": "തഹ്സീനുൽ ഖിറാഅ"
         },
         "qasas": {
-          "name": "ഖസസുന്നബിയ്യീൻ",
-          "alt": "Qasas al-Nabiyyin",
-          "short": "ഖസസുന്നബിയ്യീൻ",
-          "meta": "Audio book · Friday"
+          "name": "ഖസസുന്നബിയ്യീൻ"
         }
       },
       "free": {
         "pill": "Free for everyone",
-        "title": "Two courses, free for life",
-        "lead": "Watch the first three minutes as a guest. Sign in with your phone number to keep learning, at no cost.",
+        "title": "Start with a free course",
+        "lead": "Open to everyone, at no cost.",
         "all": "All courses",
-        "tag": "FREE",
-        "video": "Video",
-        "audioBook": "Audio book",
-        "tahseenAbout": "Learn to read the Qur’an well, one short lesson at a time.",
-        "qasasAbout": "Listen to the stories of the prophets, part by part.",
-        "videoCount": "{count, plural, one {# video lesson} other {# video lessons}} · free for life",
-        "audioCount": "{count, plural, one {# audio part} other {# audio parts}} · free for life",
-        "start": "Start free"
+        "loadError": "The courses could not be loaded. Please try again in a moment.",
+        "empty": "No free courses are published yet."
       },
       "course": {
-        "pill": "One course · one fee",
+        "pill": "Recorded classes",
         "title": "The full dars course",
-        "lead": "Choose the Men’s or the Women’s course. Every subject is included, with weekly recorded classes, live sessions and doubts answered by your ustad.",
-        "mens": "Men’s course",
-        "mensDuration": "1 year",
-        "womens": "Women’s course",
-        "womensDuration": "2 years · private to women students and staff",
-        "batch": "Batch 1448",
-        "allSubjects": "All 4 subjects included",
-        "classes": "120 classes",
-        "oneFee": "One fee"
+        "lead": "Choose a course and the subjects you want to study. The fee is per course, and the same whichever subjects you choose.",
+        "privateNote": "private to women students and permitted staff",
+        "subjectsLabel": "Subjects in the courses",
+        "loadError": "The course details could not be loaded. Please try again in a moment.",
+        "empty": "The paid courses are not announced yet."
       },
       "steps": {
         "title": "Join in four steps",
-        "lead": "From your first free lesson to your first live class.",
+        "lead": "From your first free lesson to your first class.",
         "watch": {
           "title": "Watch free",
-          "body": "Start with Tahseen or Qasas, or a 3 minute preview of the course."
+          "body": "Start with a free course."
         },
         "signIn": {
           "title": "Sign in",
-          "body": "Get a code on WhatsApp, SMS or email. No password to remember."
+          "body": "Get a code by SMS or email, or sign in with Google. No password to remember."
         },
         "plan": {
           "title": "Choose a plan",
-          "body": "Pick the Men’s or Women’s course and pay on this website."
+          "body": "Choose a course and a fee plan, and pay on this website."
         },
         "learn": {
           "title": "Learn and ask",
-          "body": "Watch weekly classes, join live sessions and ask your ustad."
+          "body": "Watch the recorded classes and ask your doubts in each subject’s chat."
         }
       },
       "doubts": {
         "pill": "Ask a doubt",
         "title": "Chat with the ustad for each subject",
-        "lead": "Four ustads, one for each subject. Choose the one who teaches the lesson and ask in a chat. The reply comes in the same chat, with a notification if you have moved on.",
-        "type": {
-          "title": "Type your doubt",
-          "body": "Write your question and send it to the ustad for that subject."
-        },
-        "speak": {
-          "title": "Speak to type",
-          "body": "Say your question and see it written, then edit and send."
-        },
-        "voice": {
-          "title": "Voice message",
-          "body": "Record your question in your own voice."
-        },
-        "notify": {
-          "title": "Never miss a reply",
-          "body": "A notification opens the chat as soon as your ustad replies."
-        },
+        "lead": "Each subject has a chat with its ustad. Asking a doubt is not open yet.",
         "action": "Ask a doubt",
         "chatLabel": "Example doubt chat",
         "question": "When is the next class?",
@@ -176,43 +140,31 @@
         "sampleReply": "Sample reply",
         "replyTime": "8:11 pm",
         "voiceLength": "0:12",
-        "placeholder": "Type your doubt"
+        "placeholder": "Type your doubt",
+        "shared": {
+          "title": "Shared with your batch",
+          "body": "Students of the same batch and track see the same chat."
+        },
+        "women": {
+          "title": "Private for women",
+          "body": "Women’s chats are seen only by women students and permitted staff."
+        }
       },
       "fees": {
-        "title": "One fee covers the whole course",
-        "lead": "Pay every 3 or 6 months, or once for the full year. Payment is made safely on the SUFFA website.",
+        "title": "One fee, whichever subjects you choose",
+        "lead": "The fee is per course. Each plan pays for the months it names.",
         "details": "Fee details",
-        "plans": {
-          "quarter": "Every 3 months",
-          "half": "Every 6 months",
-          "year": "Full year"
-        },
-        "timesAYear": "× {count} in a year",
-        "once": "once",
-        "save": "Save {amount}",
-        "payAsYouGo": "Pay as you go",
-        "best": "Most chosen",
-        "features": {
-          "subjects": "All 4 subjects",
-          "live": "Live classes and doubts",
-          "receipts": "Receipts in your account"
-        },
-        "choose": "Choose this plan",
-        "toBeAnnounced": "Fee to be announced",
-        "sampleNote": "Sample prices for this preview. SUFFA confirms the final fees.",
-        "announcedNote": "SUFFA announces the fees before the classes begin."
+        "sameFor": "{courses}: the same plans for each.",
+        "loadError": "The fees could not be loaded. Please try again in a moment."
       },
       "schedule": {
-        "title": "A class every few days",
-        "lead": "New recorded classes each week at 9:30 PM in India, 8:00 PM in the UAE. Times follow your own time zone in the app.",
-        "full": "Full timetable",
-        "time": "9:30 PM IST",
-        "noClass": "No class",
-        "note": "Sample timetable. The real one comes from the academic team."
+        "title": "Timetable",
+        "lead": "The weekly timetable is not published yet.",
+        "full": "Full timetable"
       },
       "about": {
         "title": "About SUFFA",
-        "body": "SUFFA Online Dars is run by the Alathurpadi Dars Students Association (ADSA), Alathurpadi Dars, Kerala. Students anywhere in the world can study classical dars kitabs with recorded and live classes.",
+        "body": "SUFFA Online Dars is run by the Alathurpadi Dars Students Association (ADSA), Alathurpadi Dars, Kerala. Students anywhere in the world can study classical dars kitabs with recorded classes.",
         "asatid": {
           "title": "Recognised asatid",
           "body": "Every class is taught by an approved ustad."
@@ -234,16 +186,16 @@
         "title": "Questions",
         "help": "Help and support",
         "free": {
-          "q": "Are Tahseen and Qasas really free?",
-          "a": "Yes. Both are free for life. Guests can watch the first 3 minutes; sign in with your phone number to continue."
+          "q": "Are there free courses?",
+          "a": "Yes. Tahseen al-Qira’ah, a video course, and Qasas al-Nabiyyin, an audiobook, are free. The Courses page shows what is published."
         },
         "fee": {
-          "q": "What does the course fee include?",
-          "a": "One fee covers all four subjects in your course: Fiqh, Tasawwuf, Tahseen al-Qira’ah and Qasas al-Nabiyyin, with live classes and doubts."
+          "q": "How do the course fees work?",
+          "a": "The fee is per course, and the same whichever subjects you choose. Each plan pays for the months it names, counted from the first class day, or from the day you pay if classes have already started. The Fees page lists the plans."
         },
         "pay": {
           "q": "How do I pay?",
-          "a": "Choose a plan in the app, then pay on the SUFFA website. Your receipt appears in the app under Payments and receipts."
+          "a": "Fees are paid on this website once admissions open. Payment is not open yet."
         },
         "women": {
           "q": "Is the Women’s course private?",
@@ -251,22 +203,16 @@
         },
         "abroad": {
           "q": "I live outside India. Can I join?",
-          "a": "Yes. The app shows class times in your own time zone, and you can sign in with WhatsApp, SMS or email."
-        },
-        "doubt": {
-          "q": "How do I ask a doubt?",
-          "a": "Open Ask a doubt, choose the ustad for the subject and type, speak or record your question. The reply comes in the same chat."
+          "a": "Yes. The classes are recorded, so you can watch them online from any country."
         }
       },
       "app": {
         "title": "Learn on the SUFFA app",
-        "body": "Sign in with a code on WhatsApp, SMS or email. Your classes, progress and doubts stay in step on every device.",
-        "playSmall": "Get it on",
+        "body": "The Android app is not released yet. Its link appears here when it is.",
+        "playSmall": "Coming soon to",
         "play": "Google Play",
-        "storeSmall": "Download on the",
+        "storeSmall": "Coming later to",
         "store": "App Store",
-        "playSoon": "The Android app link is added when the app is released.",
-        "storeSoon": "The iPhone app link is added when the app is released.",
         "iconAlt": "SUFFA app icon"
       },
       "how": {
@@ -284,6 +230,65 @@
         }
       }
     },
+    "page": {
+      "home": "Home",
+      "breadcrumb": "Breadcrumb"
+    },
+    "about": {
+      "title": "About SUFFA",
+      "lead": "Online dars by the Alathurpadi Dars Students Association (ADSA), Alathurpadi Dars, Kerala.",
+      "heading": "Classical dars, for students everywhere",
+      "seeCourses": "See the courses",
+      "contact": "Contact us"
+    },
+    "help": {
+      "title": "Help and support",
+      "lead": "Answers to common questions, and how to reach the SUFFA team.",
+      "contact": {
+        "title": "Contact SUFFA",
+        "whatsApp": "We reply on WhatsApp.",
+        "whatsAppHours": "We reply on WhatsApp during office hours: {hours}.",
+        "email": "We reply by email.",
+        "emailHours": "We reply by email during office hours: {hours}.",
+        "form": "Send us a message with the form below. The SUFFA team reads every message.",
+        "formHours": "Send us a message with the form below. The SUFFA team reads every message during office hours: {hours}.",
+        "pending": "SUFFA will add its contact details here soon.",
+        "whatsAppButton": "Message on WhatsApp",
+        "newTab": "(opens in a new tab)"
+      },
+      "feedback": {
+        "title": "Send feedback",
+        "unavailable": "Sending feedback opens soon.",
+        "name": "Your name (optional)",
+        "message": "Your message",
+        "placeholder": "Tell us what helps and what does not",
+        "send": "Send"
+      }
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "description": "How SUFFA Online Dars handles your personal information. This policy is still a draft.",
+      "draftTitle": "Draft: not yet approved",
+      "draftBody": "This privacy policy is a draft. SUFFA has not approved it and a lawyer has not reviewed it yet. Parts highlighted in yellow are still to be filled in.",
+      "englishOnly": "This policy is in English only. A Malayalam version is not available yet."
+    },
+    "refund": {
+      "title": "Refund Policy",
+      "description": "SUFFA Online Dars refund policy. It has not been published yet.",
+      "pendingTitle": "Not published yet",
+      "pendingBody": "SUFFA's refund policy has not been approved yet. It will appear on this page once it is.",
+      "paymentQuestion": "Have a question about a payment?",
+      "contactLink": "Contact SUFFA through Help and support."
+    },
+    "policy": {
+      "placeholder": "To be filled in:"
+    },
+    "plans": {
+      "title": "{months, plural, other {#-month plan}}",
+      "forMonths": "for {months, plural, one {# month} other {# months}}",
+      "listPrice": "Regular price",
+      "save": "Save {amount}"
+    },
     "courses": {
       "title": "Courses",
       "description": "Choose a course for your track. Free courses are open to everyone.",
@@ -295,7 +300,55 @@
       "starts": "Starts {date}",
       "duration": "Duration: {duration}",
       "subjects": "Subjects",
-      "audience": "For"
+      "audience": "For",
+      "tag": "FREE",
+      "freeTitle": "Free for everyone",
+      "freeLead": "Open to everyone, at no cost.",
+      "paidTitle": "The full dars course",
+      "paidLead": "Choose the Men's or the Women's course.",
+      "open": "Open course",
+      "seeCourse": "See the course",
+      "formatVideo": "Video lessons",
+      "formatAudio": "Audio book",
+      "compareCaption": "Free courses and the full course compared",
+      "compareFree": "Free courses",
+      "comparePaid": "Full course",
+      "compareSubjects": "Subjects",
+      "compareFormat": "Format",
+      "compareWho": "Who can join",
+      "compareFee": "Fee",
+      "recorded": "Recorded classes",
+      "free": "Free",
+      "seeFees": "See fees",
+      "retry": "Try again"
+    },
+    "programme": {
+      "duration": "{duration}.",
+      "durationWomen": "{duration} · private to women students and permitted staff.",
+      "privateWomen": "Private to women students and permitted staff.",
+      "subjects": "Subjects: {subjects}.",
+      "subjectCount": "{count, plural, one {# subject} other {# subjects}}",
+      "begins": "Classes begin {date}",
+      "beginsUnknown": "Start date to be announced",
+      "join": "Join the {course}",
+      "seeFees": "See fees",
+      "subjectsTitle": "Subjects in this course",
+      "noSubjects": "The subjects of this course are not listed yet.",
+      "inCourse": "In the course",
+      "formatVideo": "Video class",
+      "formatAudio": "Audio book",
+      "getTitle": "What you get",
+      "recordedTitle": "Recorded classes",
+      "recordedBody": "Lessons are recorded and watched online.",
+      "feesTitle": "Fees",
+      "noPlans": "The fees for this course are not on sale yet.",
+      "choosePlan": "Choose a plan",
+      "privateTitle": "A private course.",
+      "privateBody": "Classes, students and doubts in the Women’s course are visible only to women students and permitted staff.",
+      "errorTitle": "This course could not be loaded",
+      "errorBody": "Something went wrong on our side. Please try again in a moment.",
+      "retry": "Try again",
+      "loading": "Loading course…"
     },
     "course": {
       "back": "All courses",
@@ -324,7 +377,48 @@
       "wrongTrackBody": "Men's and women's classes are separate. Choose a course for your track.",
       "failedTitle": "That did not work",
       "failedBody": "Please try again in a moment.",
-      "openLearning": "Open My learning"
+      "openLearning": "Open My learning",
+      "freeSoon": "Joining opens when sign-in is ready.",
+      "signInToJoin": "Sign in to join"
+    },
+    "freeCourse": {
+      "formatVideo": "Video lessons",
+      "formatAudio": "Audio book",
+      "free": "Free",
+      "watch": "Watch the lessons",
+      "listen": "Listen to the parts",
+      "allFree": "All free classes",
+      "lessonsTitle": "Lessons",
+      "partsTitle": "Parts",
+      "lessonsLoading": "Loading lessons…",
+      "partsLoading": "Loading parts…",
+      "lessonsError": "Lessons could not be loaded.",
+      "partsError": "Parts could not be loaded.",
+      "lessonsEmpty": "The first lesson is being prepared.",
+      "partsEmpty": "The first part is being prepared.",
+      "format": "Format",
+      "audience": "For",
+      "access": "Access"
+    },
+    "fees": {
+      "title": "Fees",
+      "lead": "The fee is per course, and the same whichever subjects you choose.",
+      "plansTitle": "Fee plans",
+      "chooseCourse": "Choose a course",
+      "length": "{course}: {duration}.",
+      "planNote": "Each plan pays for the months it names, not for the whole course.",
+      "choose": "Choose this plan",
+      "noPlans": "The fees for this course are not announced yet.",
+      "empty": "No course fees are announced yet.",
+      "loadError": "Fees could not be loaded.",
+      "retry": "Try again",
+      "sameTitle": "Same fee for any subjects",
+      "sameBody": "Choose one subject or both: the fee for the course stays the same.",
+      "monthsTitle": "Months start with the classes",
+      "monthsBody": "Paid months count from the first class day, or from the day you pay if classes have already started.",
+      "freeTitle": "Free courses",
+      "freeBody": "{courses}: free for everyone, with no plan to choose.",
+      "freeLink": "See the courses"
     },
     "freeClasses": {
       "title": "Free classes",

@@ -5,7 +5,6 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { Link } from '@/i18n/navigation';
 import { useMe } from '@/lib/learn/queries';
-import { FIRST_CLASS_DAY } from '@/lib/site/home-sample';
 import { Icon } from './icons';
 
 /** Start free / See the course, or Go to my classes once signed in. */
@@ -26,18 +25,21 @@ export function HeroActions() {
   );
 }
 
-/** Days from today (the visitor's own calendar) to the first class day. */
-export function Countdown() {
+/**
+ * Days from today (the visitor's own calendar) to the first class day, given by the
+ * catalogue API as a Gregorian date ("2027-02-08").
+ */
+export function Countdown({ startsOn }: { startsOn: string }) {
   const t = useTranslations('site.home.hero');
   // Worked out after loading, so the page can be built ahead and never shows a stale count.
   const [days, setDays] = useState<number | null>(null);
   useEffect(() => {
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const { year, monthIndex, day } = FIRST_CLASS_DAY;
-    const start = new Date(year, monthIndex, day);
+    const [year = 0, month = 1, day = 1] = startsOn.split('-').map(Number);
+    const start = new Date(year, month - 1, day);
     setDays(Math.round((start.getTime() - today.getTime()) / 86_400_000));
-  }, []);
+  }, [startsOn]);
   const begun = days !== null && days <= 0;
 
   return (

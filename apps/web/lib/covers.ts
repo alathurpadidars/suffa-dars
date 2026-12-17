@@ -11,6 +11,7 @@ const covers: Record<string, StaticImageData> = {
   FIQH: fiqh,
   TASAWWUF: tasawwuf,
   TAHSEEN: tahseen,
+  QASAS: qasas,
   FREE: qasas,
 };
 

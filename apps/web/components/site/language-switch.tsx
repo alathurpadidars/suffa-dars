@@ -2,12 +2,17 @@
 
 import { cn } from '@suffa/ui';
 import { useLocale, useTranslations } from 'next-intl';
-import { Link, usePathname } from '@/i18n/navigation';
+import type { MouseEvent } from 'react';
+import { Link, usePathname, useRouter } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 
 /**
  * The same page in the other language, as a small pill switch. Each name is written in
  * its own language. `tone="dark"` on navy or blue surfaces, `"light"` on white.
+ *
+ * The page's query, such as the open course of the Fees page ("?course=women"), is kept
+ * when the language changes. It is read on click, not while rendering, so that pages
+ * built ahead of time stay so; without JavaScript the link opens the page without it.
  */
 export function LanguageSwitch({
   className,
@@ -19,7 +24,20 @@ export function LanguageSwitch({
   const t = useTranslations('common.language');
   const locale = useLocale();
   const pathname = usePathname();
+  const router = useRouter();
   const dark = tone === 'dark';
+
+  function keepQuery(
+    event: MouseEvent<HTMLAnchorElement>,
+    target: (typeof routing.locales)[number],
+  ) {
+    const { search, hash } = window.location;
+    const plainClick =
+      event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+    if (!search || !plainClick || event.defaultPrevented) return;
+    event.preventDefault();
+    router.push(`${pathname}${search}${hash}`, { locale: target });
+  }
 
   return (
     <nav
@@ -39,6 +57,7 @@ export function LanguageSwitch({
             locale={item}
             lang={item}
             aria-current={current ? 'true' : undefined}
+            onClick={current ? undefined : (event) => keepQuery(event, item)}
             className={cn(
               'flex min-h-8 items-center rounded-full px-3 text-[13px] font-semibold',
               current

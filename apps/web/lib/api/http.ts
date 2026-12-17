@@ -7,6 +7,25 @@ export type HttpClient = {
   send<T>(method: 'POST' | 'PUT', path: string, body: unknown, schema: z.ZodType<T>): Promise<T>;
 };
 
+/** Settings for one client. The defaults suit the browser calling the API as the user. */
+export type HttpClientOptions = {
+  /**
+   * The language the API should answer in (`Accept-Language`). The API sends titles
+   * in Malayalam or English and falls back to Malayalam when this is missing.
+   */
+  locale?: string;
+  /**
+   * Whether to send the session cookie. `'include'` (the default) for the browser;
+   * `'omit'` for public requests made on the server, so nothing personal is cached.
+   */
+  credentials?: RequestCredentials;
+  /**
+   * Next.js server cache settings for GET requests (`revalidate`, `tags`). Ignored
+   * in the browser. Never use it for a request that sends the session cookie.
+   */
+  next?: NextFetchRequestConfig;
+};
+
 /**
  * Calls the Fastify API with the session cookie (docs/12-frontend.md section 5),
  * turns problem+json into ApiError, and checks every response against its contract.
@@ -14,23 +33,29 @@ export type HttpClient = {
 export function createHttpClient(
   baseUrl: string,
   fetchImpl: typeof fetch = (input, init) => fetch(input, init),
+  options: HttpClientOptions = {},
 ): HttpClient {
+  const { locale, credentials = 'include', next } = options;
+
   async function call<T>(
     method: 'GET' | 'POST' | 'PUT',
     path: string,
     schema: z.ZodType<T>,
     body?: unknown,
   ): Promise<T> {
+    const headers: Record<string, string> = { accept: 'application/json' };
+    if (body !== undefined) headers['content-type'] = 'application/json';
+    if (locale) headers['accept-language'] = locale;
+
     let response: Response;
     try {
       response = await fetchImpl(new URL(path, baseUrl), {
         method,
-        credentials: 'include',
-        headers:
-          body === undefined
-            ? { accept: 'application/json' }
-            : { accept: 'application/json', 'content-type': 'application/json' },
+        credentials,
+        headers,
         body: body === undefined ? undefined : JSON.stringify(body),
+        // Only reads may be cached; a change always goes to the API.
+        ...(next && method === 'GET' ? { next } : {}),
       });
     } catch {
       throw new ApiError({ title: 'Network error', status: 0, code: NETWORK_ERROR });

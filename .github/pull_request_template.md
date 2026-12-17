@@ -1,5 +1,8 @@
-## What and why
-<!-- What does this PR change, and why? Link the issue: Closes #123 -->
+## In plain words
+<!-- For a reviewer who does not read code: what changes for students or staff, how to try it (a link or one command), and what could go wrong. Closes #123 -->
+
+## What and why (technical)
+<!-- What the code changes, and why. -->
 
 ## Screenshots
 <!-- UI changes: mobile + desktop, Malayalam + English. Delete if not UI. -->

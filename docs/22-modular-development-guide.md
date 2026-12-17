@@ -534,7 +534,7 @@ A module is **done for a phase** when:
 
 ## 19. Working with AI coding agents
 
-The repository is set up for Claude Code and similar tools ([10](10-ai-agent-setup.md)): `CLAUDE.md` holds the hard rules, and `.claude/skills/` holds step-by-step skills.
+The repository is set up for Claude Code and similar tools ([10](10-ai-agent-setup.md)): `AGENTS.md` holds the hard rules (Claude Code reads it through `CLAUDE.md`), and `.agents/skills/` holds step-by-step skills.
 
 | Task | Skill |
 |---|---|

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Repository rules that CI checks on every pull request, even before the app
-# exists. Each rule matches a hard rule in CLAUDE.md. Run locally with:
+# exists. Each rule matches a hard rule in AGENTS.md. Run locally with:
 #   bash .github/scripts/check-repo-rules.sh
 set -uo pipefail
 
@@ -25,7 +25,7 @@ fi
 
 # Rule 9: TypeScript only in apps/web, apps/api, apps/worker and packages.
 while IFS= read -r f; do
-  problem "JavaScript source file (TypeScript only, CLAUDE.md rule 9): $f"
+  problem "JavaScript source file (TypeScript only, AGENTS.md rule 9): $f"
 done < <(git ls-files -- 'apps/web' 'apps/api' 'apps/worker' 'packages' | grep -E '\.(js|jsx)$' || true)
 
 # Large files: keep the repository small enough to clone on a hostel network.
@@ -37,8 +37,14 @@ while IFS= read -r f; do
   fi
 done < <(git ls-files)
 
+# Agent skills: .agents/skills is the source; .claude/skills must be an exact
+# copy (Claude Code reads only .claude/skills). Fix with: pnpm skills:sync
+if ! bash scripts/sync-skills.sh --check; then
+  problem "The skills in .claude/skills differ from .agents/skills. Edit .agents/skills, then run: pnpm skills:sync"
+fi
+
 if [ "$fail" -ne 0 ]; then
-  echo "Repository rules failed. See CLAUDE.md (Hard rules) and docs/27-github-repository-rules.md."
+  echo "Repository rules failed. See AGENTS.md (Hard rules) and docs/27-github-repository-rules.md."
   exit 1
 fi
 echo "Repository rules passed."

@@ -188,8 +188,8 @@ suffa-dars/
 │   ├── workflows/           ci.yml, deploy-*.yml
 │   ├── ISSUE_TEMPLATE/
 │   └── pull_request_template.md
-├── .claude/skills/          project agent skills (see docs/10)
-├── CLAUDE.md · AGENTS.md    agent and contributor conventions
+├── .agents/skills/          project agent skills (see docs/10); copied to .claude/skills/
+├── AGENTS.md · CLAUDE.md    agent and contributor rules (AGENTS.md is the source)
 └── README.md
 ```
 

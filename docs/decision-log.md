@@ -1,0 +1,40 @@
+# Decision log
+
+What the project lead has decided, newest last, in plain words. **Where any other document in this repository disagrees with this log, this log wins** until that document is updated. Bigger technical decisions also get an ADR in [`decisions/`](decisions/); this log links to it.
+
+Each entry says what was decided, where the project lead said it, and which documents are now out of date. An entry marked *reading* is how the team understood a short answer; correct it in a PR if it is wrong.
+
+| # | Date | Decision |
+|---|---|---|
+| D-01 | 17 Dec 2026 | **The UI design is final.** Figma "SUFFA App UI V12" and `design/prototypes/` (website, mobile app, super admin) win where they differ from the academic PDFs, the docs or the code |
+| D-02 | 17 Dec 2026 | **Courses.** The paid courses are the Men's course (1 year) and the Women's course (2 years), each with two subjects: Fiqh (*Kitab al-Mutafarrid*) and Tasawwuf (*al-Arba'in al-Nawawiyya*). A student chooses one or both (the *package*). **Tahseen al-Qira'ah** is a free course (video) and **Qasas al-Nabiyyin** is a free audiobook |
+| D-03 | 17 Dec 2026 | **Payments.** The website takes payments with Razorpay. The Android app sells plans with **Google Play billing**. Still open: whether the app price is the same as the website's, and whether plans renew automatically or are paid each time. ADR 0018 to follow |
+| D-04 | 17 Dec 2026 | **Fees,** per course and the same whatever subjects are chosen: ₹500 every 3 months; ₹899 every 6 months (shown against ₹1,000); ₹1,699 for the full year (shown against ₹2,000). In paise: 50000, 89900, 169900. Tax treatment is not decided (`TODO(lead)`, needs the CA) |
+| D-05 | 17 Dec 2026 | **No live classes in the first phase.** The launch has recorded lessons only; live classes (LiveKit) come in a later phase, even though V12 shows them |
+| D-06 | 17 Dec 2026 | **Doubts are public.** *Reading:* each subject's chat with its ustad is shared by the students of the same batch and track, and women's chats are seen only by women students and permitted staff. The V12 chat screens stay |
+| D-07 | 17 Dec 2026 | **Admissions open on the website on Wed 23 Dec 2026,** even if store review delays the apps. Classes start on 1 Ramadan 1448 (about 8 Feb 2027) |
+| D-08 | 17 Dec 2026 | **Firebase Authentication for all sign-in** (SMS, Google, email code; WhatsApp code later). The API checks the Firebase token; roles and permissions stay in our database. On the web the API sets a Firebase **session cookie** (`httpOnly`, `Secure`, `SameSite=Lax`) and checks a **CSRF token** and the `Origin` header on every change; the Android app sends the ID token as `Authorization: Bearer`. Development uses the Firebase Auth emulator. Replaces Better Auth (ADR 0005). ADR 0015 to follow |
+| D-09 | 17 Dec 2026 | **No second sign-in step for staff.** Staff sessions are shorter and every staff action is in the audit log |
+| D-10 | 17 Dec 2026 | **The team is five developers, including the project lead,** who has 2–3 hours a day to assign work and review. Work is split into five lanes (see `AGENTS.md`), replacing the four seats of `docs/22` |
+| D-11 | 17 Dec 2026 | **The shared dev server `ramshad-pc` stays.** PostgreSQL, MinIO and Mailpit run there, reached over Tailscale, with one database and bucket per developer, named after the developer (not Docker on each laptop) |
+| D-12 | 17 Dec 2026 | **Not Vercel.** The staging and production hosts are chosen together after the local base is ready. Until then, add no host-specific settings. ADR 0007 is reopened |
+| D-13 | 17 Dec 2026 | **Phase 1 is the base in the local environment:** backend, database and API running on each laptop against the dev server. The admissions features follow in phase 2 |
+| D-14 | 17 Dec 2026 | **The project lead does the initial set-up** (backend, API, database, storage, instructions, docs, workflow), with Claude drafting the pull requests for review. **Lanes 2, 3 and 5 are assigned after that set-up** |
+| D-15 | 17 Dec 2026 | **Agent instructions and skills are written for this project,** for Claude, GPT (Codex) and Gemini: `AGENTS.md` is the one source, and skills live in `.agents/skills/` with a copy in `.claude/skills/` |
+| D-16 | 17 Dec 2026 | **The academic PDFs are kept out of this public repository** (PR 9). The tables taken from them stay in `docs/academics/` |
+| D-17 | 17 Dec 2026 | **A demo logo** is used everywhere until the final logo and brand guide are ready, kept in one place so the final logo replaces it in one step |
+
+## Documents now out of date
+
+Fix each one in a small PR, and remove its line here when it is done.
+
+| Document | Out of date because of |
+|---|---|
+| `docs/04-architecture.md` §9 (hosting), `decisions/0007-managed-hosting.md` | D-12 |
+| `decisions/0005-better-auth.md`, `docs/13-backend-api.md` §4–5, `docs/24-email.md` §4 (Better Auth email code) | D-08 |
+| `docs/07-finance.md` (₹1,500 yearly fee) | D-04 |
+| `docs/14-mobile-app.md`, `docs/25-play-store.md` §11 (buy on the website only) | D-03 |
+| `docs/16-academics.md` (Tahseen as a paid subject) | D-01, D-02 |
+| `docs/22-modular-development-guide.md`, `docs/23-start-here.md` (four seats) | D-10 |
+| `docs/08-timeline-and-roadmap.md` (phases and dates) | D-07, D-13 |
+| `docs/10-ai-agent-setup.md` §2–5 (lists only the older skills) | D-15 |

@@ -1,0 +1,32 @@
+{
+  "name": "@suffa/api",
+  "version": "0.0.0",
+  "private": true,
+  "description": "SUFFA API: Fastify, business logic, permissions (docs/13-backend-api.md). Owner: lane 1 (Platform)",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --clear-screen=false src/server.ts",
+    "start": "tsx src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fastify/cors": "11.4.3",
+    "@fastify/helmet": "13.2.1",
+    "@fastify/swagger": "9.10.0",
+    "@fastify/swagger-ui": "6.1.5",
+    "@suffa/contracts": "workspace:*",
+    "fastify": "5.12.10",
+    "fastify-plugin": "6.0.1",
+    "fastify-type-provider-zod": "7.0.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@suffa/config": "workspace:*",
+    "@types/node": "24.19.5",
+    "pino-pretty": "13.2.0",
+    "tsx": "4.23.16",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

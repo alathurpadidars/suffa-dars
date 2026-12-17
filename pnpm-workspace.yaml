@@ -9,3 +9,6 @@ packages:
 allowBuilds:
   '@parcel/watcher': false
   '@swc/core': false
+  # tsx (apps/api) runs on esbuild. Its install script only checks the platform
+  # binary, which pnpm already installs as an optional dependency.
+  esbuild: false

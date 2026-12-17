@@ -1,0 +1,104 @@
+import { and, eq, notInArray, sql } from 'drizzle-orm';
+import type { Db } from '../client';
+import { permissions, rolePermissions, roles, userRoles, users } from '../schema';
+import { DEMO_USERS } from './demo-users';
+import { PERMISSIONS, ROLES } from './roles';
+
+export { DEMO_USERS } from './demo-users';
+export { PERMISSIONS, type PermissionCode, ROLES } from './roles';
+
+export type SeedOptions = {
+  /** Add the made-up demo users. Development and tests only. */
+  demo: boolean;
+};
+
+/**
+ * Loads the roles and permissions, and the demo users when asked. Safe to run
+ * again: it adds what is missing and brings the system roles back in line with
+ * src/seed/roles.ts.
+ */
+export async function seed(db: Db, { demo }: SeedOptions) {
+  await db.transaction(async (tx) => {
+    const codes = Object.keys(PERMISSIONS);
+    await tx
+      .insert(permissions)
+      .values(Object.entries(PERMISSIONS).map(([code, description]) => ({ code, description })))
+      .onConflictDoUpdate({
+        target: permissions.code,
+        set: { description: sql.raw('excluded.description') },
+      });
+
+    for (const role of ROLES) {
+      const [row] = await tx
+        .insert(roles)
+        .values({ code: role.code, name: role.name, description: role.description, isSystem: true })
+        .onConflictDoUpdate({
+          target: roles.code,
+          set: { name: role.name, description: role.description, isSystem: true },
+        })
+        .returning({ id: roles.id });
+      if (!row) throw new Error(`Could not save role ${role.code}`);
+
+      // A system role has exactly the permissions listed in roles.ts.
+      await tx
+        .delete(rolePermissions)
+        .where(
+          and(
+            eq(rolePermissions.roleId, row.id),
+            role.permissions.length > 0
+              ? notInArray(rolePermissions.permissionCode, [...role.permissions])
+              : undefined,
+          ),
+        );
+      if (role.permissions.length > 0) {
+        await tx
+          .insert(rolePermissions)
+          .values(role.permissions.map((permissionCode) => ({ roleId: row.id, permissionCode })))
+          .onConflictDoNothing();
+      }
+    }
+
+    // Permissions no longer in the list are removed (their role links go with them).
+    await tx.delete(permissions).where(notInArray(permissions.code, codes));
+
+    if (!demo) return;
+
+    const roleIds = new Map(
+      (await tx.select({ id: roles.id, code: roles.code }).from(roles)).map((r) => [r.code, r.id]),
+    );
+    for (const person of DEMO_USERS) {
+      const [user] = await tx
+        .insert(users)
+        .values({
+          firebaseUid: person.firebaseUid,
+          email: person.email,
+          displayName: person.displayName,
+          gender: person.gender,
+        })
+        .onConflictDoUpdate({
+          target: users.firebaseUid,
+          set: { email: person.email, displayName: person.displayName, gender: person.gender },
+        })
+        .returning({ id: users.id });
+      if (!user) throw new Error(`Could not save demo user ${person.email}`);
+      const ids = person.roles.map((code) => {
+        const roleId = roleIds.get(code);
+        if (!roleId) throw new Error(`Demo user ${person.email} has unknown role ${code}`);
+        return roleId;
+      });
+      await tx
+        .insert(userRoles)
+        .values(ids.map((roleId) => ({ userId: user.id, roleId, scopeType: 'global' })))
+        .onConflictDoNothing();
+      await tx
+        .delete(userRoles)
+        .where(
+          and(
+            eq(userRoles.userId, user.id),
+            eq(userRoles.scopeType, 'global'),
+            notInArray(userRoles.roleId, ids),
+          ),
+        );
+    }
+  });
+}

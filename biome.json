@@ -12,7 +12,8 @@
       "*.json",
       "!apps/mobile",
       "!**/.next",
-      "!**/next-env.d.ts"
+      "!**/next-env.d.ts",
+      "!packages/db/migrations"
     ]
   },
   "formatter": {

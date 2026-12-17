@@ -8,6 +8,13 @@
       "when": 1797511168424,
       "tag": "0000_identity_and_audit",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797511821719,
+      "tag": "0001_courses_and_plans",
+      "breakpoints": true
     }
   ]
 }

@@ -54,7 +54,7 @@ export function assertDevDatabase(
   const database = decodeURIComponent(parsed.pathname.replace(/^\//, ''));
   if (!DEV_HOSTS.has(host) && !isTailnetHost(host)) {
     throw new DevDatabaseGuardError(
-      `Refusing to use the database on "${host}": the db commands only work on the dev server or this computer (AGENTS.md rule 10).`,
+      `Refusing to use the database on "${host}": development only uses the dev server or this computer (AGENTS.md rule 10).`,
     );
   }
   if (destructive && database === SHARED_DATABASE) {

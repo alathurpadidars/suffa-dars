@@ -64,3 +64,6 @@ playwright-report/
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Academic source PDFs are kept privately, outside this public repository
+/Academic/

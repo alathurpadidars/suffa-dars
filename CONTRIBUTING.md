@@ -13,7 +13,7 @@ New developer? Start with [docs/23-start-here.md](docs/23-start-here.md).
 5. **CI must be green** and **one other person must approve**. A new push after the approval needs a new approval. All review comments must be resolved.
 6. **Squash and merge**, then the branch is deleted automatically.
 7. **Never commit secrets** (`.env`, keys, service-account files) or real personal data. CI and GitHub secret scanning block the common cases, but you are the first check.
-8. **Never write religious content** (fiqh, hadith, Quran, tafsir, doubt answers). Leave `TODO(academic): …`. See [CLAUDE.md](CLAUDE.md).
+8. **Never write religious content** (fiqh, hadith, Quran, tafsir, doubt answers). Leave `TODO(academic): …`. See [AGENTS.md](AGENTS.md).
 
 ## Step by step
 
@@ -41,7 +41,7 @@ Areas that need **two** reviewers (team rule; GitHub only enforces one): `auth`,
 
 ## AI coding agents
 
-Agents follow [CLAUDE.md](CLAUDE.md) (also linked from [AGENTS.md](AGENTS.md)) and the same PR rules. A person who opens an agent's PR is responsible for it, and a person reviews it.
+Agents follow [AGENTS.md](AGENTS.md) (Claude Code reads it through `CLAUDE.md`) and the same PR rules. A person who opens an agent's PR is responsible for it, and a person reviews it.
 
 ## Security problems
 

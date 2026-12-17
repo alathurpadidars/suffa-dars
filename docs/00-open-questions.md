@@ -236,7 +236,7 @@ What I found in `Academic/`:
 
 | # | Question | Default |
 |---|---|---|
-| ~~P1~~ ✅ | OK to add the proposed **CLAUDE.md / AGENTS.md** and project skills listed in [10-ai-agent-setup](10-ai-agent-setup.md) to the repo? | **Answered 11 Dec 2026:** commit vetted copies. → SUFFA skills plus Anthropic's `frontend-design`, `webapp-testing`, `skill-creator`, `pdf`, `xlsx` and Vercel's `next-performance` are in `.claude/skills/` ([THIRD_PARTY.md](../.claude/skills/THIRD_PARTY.md)). |
+| ~~P1~~ ✅ | OK to add the proposed **CLAUDE.md / AGENTS.md** and project skills listed in [10-ai-agent-setup](10-ai-agent-setup.md) to the repo? | **Answered 11 Dec 2026:** commit vetted copies. → SUFFA skills plus Anthropic's `frontend-design`, `webapp-testing`, `skill-creator`, `pdf`, `xlsx` and Vercel's `next-performance` are in `.claude/skills/` ([THIRD_PARTY.md](../.agents/skills/THIRD_PARTY.md)). |
 | P2 ☑️ | Which AI tools will students use: Claude Code, Cursor, Copilot, Gemini? (Decides whether we add `AGENTS.md` too.) | Mixed; ship both `CLAUDE.md` and `AGENTS.md`. |
 | P3 ☑️ | The repo has a committed **`.DS_Store`** (macOS file). OK to remove it and add a `.gitignore`? | Yes. |
 | P4 ☑️ | The `Academic/` folder has spaces in a file name (`COURSE STRUCTURE pdf.pdf`). OK to move PDFs to `docs/academics/source/` with kebab-case names? | Left where they are for now; I'll move them once you agree. |

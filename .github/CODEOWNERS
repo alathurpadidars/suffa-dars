@@ -16,6 +16,10 @@
 /.github/                           @NavarMP
 /CLAUDE.md                          @NavarMP
 /AGENTS.md                          @NavarMP
+/.agents/                           @NavarMP
+/.claude/                           @NavarMP
+/.gemini/                           @NavarMP
+/scripts/                           @NavarMP
 /infra/                             @NavarMP
 /docs/decisions/                    @NavarMP
 

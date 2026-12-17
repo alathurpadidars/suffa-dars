@@ -94,7 +94,7 @@ Sha'ban is the last month before each new batch (1 Ramadan). The team uses it fo
 | How the dev server is set up and moved | [`infra/dev-server/README.md`](../infra/dev-server/README.md); it must be possible to move it to another computer whenever its owner is away for long or leaves |
 | Passwords, keys, recovery codes | ADSA password manager (organisation), never personal |
 | Vendor contracts and billing | Finance module + shared drive owned by ADSA |
-| Agent rules | `CLAUDE.md`, `.claude/skills/` |
+| Agent rules | `AGENTS.md` (imported by `CLAUDE.md`), `.agents/skills/` |
 | Recorded training | Private "SUFFA Tech" course on the platform |
 
 ## 5. Maintenance calendar

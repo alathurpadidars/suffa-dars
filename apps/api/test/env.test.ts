@@ -29,6 +29,19 @@ describe('settings', () => {
     );
   });
 
+  it('takes Razorpay test keys only, all three together', () => {
+    const keys = {
+      RAZORPAY_KEY_ID: 'rzp_test_abc123',
+      RAZORPAY_KEY_SECRET: 'test-secret',
+      RAZORPAY_WEBHOOK_SECRET: 'test-webhook-secret',
+    };
+    expect(loadEnv(keys).RAZORPAY_KEY_ID).toBe('rzp_test_abc123');
+    expect(() => loadEnv({ ...keys, RAZORPAY_KEY_ID: 'rzp_live_abc123' })).toThrowError(
+      /RAZORPAY_KEY_ID: must be a Razorpay TEST key/,
+    );
+    expect(() => loadEnv({ ...keys, RAZORPAY_WEBHOOK_SECRET: '' })).toThrowError(/all three/);
+  });
+
   it('refuses environments that are not set up yet', () => {
     expect(() => loadEnv({ APP_ENV: 'production' })).toThrowError(/APP_ENV/);
   });

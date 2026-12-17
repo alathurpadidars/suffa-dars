@@ -36,6 +36,9 @@ import { CourseRef, STUDENT_NAME_MAX } from './students';
 //   GET  /v1/me/payments         -> ListPaymentsResponse (receipts)     (#31)
 //   GET  /v1/me/payments/{paymentId} -> Payment (the result page asks again
 //                                every few seconds while it is "pending")
+//   POST /v1/me/payments/{paymentId}/checkout CheckoutResultRequest -> Payment
+//                                (Checkout's answer, checked; still "pending" until
+//                                Razorpay's webhook confirms it)              (#31)
 //
 // Staff screens (enrol by hand #32, super admin lists #34) add their own
 // requests in those issues, built from these shapes.
@@ -285,6 +288,19 @@ export const StartPaymentResponse = z.object({
 });
 export type StartPaymentResponse = z.infer<typeof StartPaymentResponse>;
 
+/**
+ * What Razorpay Checkout hands the website after the student pays. The API
+ * checks the signature (400 CHECKOUT_SIGNATURE_BAD when it does not match) and
+ * answers the payment, which stays "pending" until Razorpay's own server
+ * notification confirms it (AGENTS.md rule 5). Show "Do not pay again" meanwhile.
+ */
+export const CheckoutResultRequest = z.object({
+  razorpayOrderId: z.string().min(1).max(64),
+  razorpayPaymentId: z.string().min(1).max(64),
+  razorpaySignature: z.string().min(1).max(128),
+});
+export type CheckoutResultRequest = z.infer<typeof CheckoutResultRequest>;
+
 // ---- Errors ---------------------------------------------------------------
 
 export const AdmissionsProblemCode = {
@@ -307,4 +323,12 @@ export const AdmissionsProblemCode = {
   paymentNotDue: 'PAYMENT_NOT_DUE',
   enrolmentNotFound: 'ENROLMENT_NOT_FOUND',
   paymentNotFound: 'PAYMENT_NOT_FOUND',
+  /** 409: the enrolment's plan is no longer offered (its price changed): choose a plan again. */
+  planRetired: 'PLAN_RETIRED',
+  /** 400: Checkout's signature does not match this payment. */
+  checkoutSignatureBad: 'CHECKOUT_SIGNATURE_BAD',
+  /** 503: online payment is not set up on this server (no Razorpay keys). */
+  paymentsNotSetUp: 'PAYMENTS_NOT_SET_UP',
+  /** 502: Razorpay did not answer; nothing was charged. Try again. */
+  paymentProviderFailed: 'PAYMENT_PROVIDER_FAILED',
 } as const;

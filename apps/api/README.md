@@ -67,6 +67,7 @@ In code, modules use `app.storage` (signed upload and download links: the browse
 | `src/core/providers.ts`     | `app.storage` and `app.email` for every module                                                |
 | `src/providers/storage/`    | Signed upload (form POST with a size limit) and download links, through the S3 API            |
 | `src/providers/email/`      | `EmailProvider`: SMTP (Mailpit) now, a memory one for tests; Resend comes with staging        |
+| `src/providers/razorpay/`   | Razorpay orders and signature checks (test keys only); `null` without keys                    |
 | `src/core/rate-limit.ts`    | Requests per minute per internet address, checked before sign-in                              |
 | `src/core/permissions.ts`   | `loadRequestUser()`, `can()` and `hasPermission()`                                            |
 | `src/core/track.ts`         | The women's-track rule: `trackFilter()`, `assertTrackVisible()`                               |

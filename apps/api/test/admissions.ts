@@ -1,7 +1,9 @@
+import { createHmac } from 'node:crypto';
 import { Enrolment } from '@suffa/contracts/admissions';
 import { type Course, ListCoursesResponse } from '@suffa/contracts/catalogue';
 import { expect } from 'vitest';
 import type { App } from '../src/app';
+import { createRazorpay } from '../src/providers/razorpay';
 import { signedInAs } from './helpers';
 
 // Helpers for the admissions tests (profile, enrolment, payments, staff views).
@@ -70,4 +72,34 @@ export async function enrol(
   });
   expect(res.statusCode).toBe(201);
   return Enrolment.parse(res.json());
+}
+
+// ---- Razorpay, without Razorpay -------------------------------------------------
+
+/** Made-up test keys: nothing in the tests reaches Razorpay. */
+export const RAZORPAY_TEST = {
+  keyId: 'rzp_test_suffa',
+  keySecret: 'test-key-secret',
+  webhookSecret: 'test-webhook-secret',
+} as const;
+
+/** Signs like Razorpay: HMAC-SHA256 of the text with the secret, in hex. */
+export const sign = (secret: string, text: string) =>
+  createHmac('sha256', secret).update(text).digest('hex');
+
+/**
+ * The real Razorpay code with a stand-in for Razorpay's HTTPS API. Orders are
+ * named order_test_1, order_test_2 …; `requests` keeps what was sent.
+ */
+export function testRazorpay() {
+  const requests: { url: string; authorization: string; body: Record<string, unknown> }[] = [];
+  const state = { failing: false };
+  const http = (async (url: string | URL | Request, init?: RequestInit) => {
+    if (state.failing) return Response.json({ error: 'down' }, { status: 500 });
+    const body = JSON.parse(String(init?.body)) as Record<string, unknown>;
+    const authorization = new Headers(init?.headers).get('authorization') ?? '';
+    requests.push({ url: String(url), authorization, body });
+    return Response.json({ id: `order_test_${requests.length}`, ...body });
+  }) as typeof fetch;
+  return { razorpay: createRazorpay(RAZORPAY_TEST, http), requests, state };
 }

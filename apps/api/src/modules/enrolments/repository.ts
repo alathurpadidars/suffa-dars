@@ -31,6 +31,20 @@ export async function findLiveEnrolment(
   return row;
 }
 
+/** One enrolment by id; with `userId`, only if it is that person's. */
+export async function findEnrolment(
+  db: Db,
+  id: string,
+  userId?: string,
+): Promise<EnrolmentRow | undefined> {
+  const [row] = await db
+    .select()
+    .from(enrolments)
+    .where(and(eq(enrolments.id, id), userId ? eq(enrolments.userId, userId) : undefined))
+    .for('update');
+  return row;
+}
+
 async function withSubjects(db: Db, rows: EnrolmentRow[]): Promise<EnrolmentWithSubjects[]> {
   if (rows.length === 0) return [];
   const links = await db

@@ -8,3 +8,4 @@ export const enrolmentsModule: FastifyPluginAsync = async (app) => {
 
 // What other modules may use. They never query the enrolment tables themselves.
 export { accessUntilAfterPayment } from './access';
+export { type EnrolmentToPay, getEnrolmentToPay } from './service';

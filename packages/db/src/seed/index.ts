@@ -1,9 +1,12 @@
 import { and, eq, notInArray, sql } from 'drizzle-orm';
 import type { Db } from '../client';
 import { permissions, rolePermissions, roles, userRoles, users } from '../schema';
+import { seedCatalogue } from './catalogue';
 import { DEMO_USERS } from './demo-users';
 import { PERMISSIONS, ROLES } from './roles';
 
+export { COURSES, STANDARD_PLANS, SUBJECTS } from './courses';
+export { readLessons } from './curriculum';
 export { DEMO_USERS } from './demo-users';
 export { PERMISSIONS, type PermissionCode, ROLES } from './roles';
 
@@ -13,9 +16,10 @@ export type SeedOptions = {
 };
 
 /**
- * Loads the roles and permissions, and the demo users when asked. Safe to run
- * again: it adds what is missing and brings the system roles back in line with
- * src/seed/roles.ts.
+ * Loads the roles and permissions, the courses (src/seed/courses.ts) and, when
+ * asked, the demo users. Safe to run again: it adds what is missing, brings the
+ * system roles back in line with src/seed/roles.ts, and leaves courses that are
+ * already there as they are.
  */
 export async function seed(db: Db, { demo }: SeedOptions) {
   await db.transaction(async (tx) => {
@@ -60,6 +64,8 @@ export async function seed(db: Db, { demo }: SeedOptions) {
 
     // Permissions no longer in the list are removed (their role links go with them).
     await tx.delete(permissions).where(notInArray(permissions.code, codes));
+
+    await seedCatalogue(tx);
 
     if (!demo) return;
 

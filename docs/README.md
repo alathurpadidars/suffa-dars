@@ -56,7 +56,9 @@ On 11 Dec 2026 the project lead accepted all the defaults, so these are working 
 | 25 | [Google Play](25-play-store.md) | Opening the Play Console account and publishing the first Android release: account type, closed test, store listing, data safety, signing, dates |
 | 26 | [Apple App Store](26-app-store.md) | Apple developer account for ADSA (D-U-N-S, domain email, fee waiver) and App Store rules for the later iOS app |
 | 27 | [GitHub repository rules](27-github-repository-rules.md) | `main` branch protection, merge settings, CI checks, CODEOWNERS, access and security settings |
-| — | [Glossary](glossary.md) | Dars, technical and project terms |
+| — | [Working with AI](working-with-ai.md) | **Start here as a developer:** how to start a chat with the agent and what to check |
+| — | [Decision log](decision-log.md) | What the project lead has decided; wins over any older doc |
+| — | [Glossary](glossary.md) | Product words (course, subject, lesson, plan …), dars and technical terms |
 | — | [Decisions (ADRs)](decisions/) | Architecture Decision Records |
 | — | [Academics data](academics/) | Course structure and module distribution (from the PDFs) |
 | — | [Dev server](../infra/dev-server/README.md) | Compose file and scripts for the shared development database and storage |

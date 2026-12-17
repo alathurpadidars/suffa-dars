@@ -4,7 +4,7 @@
 
 **Modules:** 28 + 2 revision · **Classes:** 30 · **Duration:** 20–30 min · **Day (from hidden PDF text):** Monday 🟡 ([C3](../00-open-questions.md#c-academics-and-curriculum-from-your-pdfs))
 
-Reference column = **الباب** (chapter). Source: [`Academic/SUFFA_Fiqh_Module_Distribution_Revision.pdf`](../../Academic/SUFFA_Fiqh_Module_Distribution_Revision.pdf) · Data: [`data/year1-fiqh-al-mutafarrid.csv`](data/year1-fiqh-al-mutafarrid.csv)
+Reference column = **الباب** (chapter). Source: the academic team's `SUFFA_Fiqh_Module_Distribution_Revision.pdf` (kept privately outside this repository) · Data: [`data/year1-fiqh-al-mutafarrid.csv`](data/year1-fiqh-al-mutafarrid.csv)
 
 | Module | الباب | الموضوع | പഠനവിഷയം | Kind |
 |---|---|---|---|---|

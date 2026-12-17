@@ -36,6 +36,7 @@ Every request becomes a **ticket** (SYS-05) with category, priority, and owner. 
 | Errors | Sentry (web, API, worker, Flutter) | Module owner |
 | Payments | Daily reconciliation job | Treasurer + payments owner |
 | OTP spend / failure rate | Firebase usage and billing alert, WhatsApp dashboard + our metrics | Auth owner |
+| Email delivery | Resend dashboard and webhooks: bounce rate (keep under 4%), spam complaints (under 0.08%), quota used ([24 §9](24-email.md#9-delivery-bounces-and-complaints)) | Auth owner + notifications owner |
 | Video/live usage and cost | Cloudflare Stream (minutes delivered, **storage minutes left**) + LiveKit dashboards | Tech lead and media editor (monthly) |
 | Dev server (during build blocks) | `docker compose ps`, last backup date, free disk | Dev server admin (weekly) |
 | DB size, slow queries | Neon/host dashboard | Tech lead |
@@ -66,10 +67,10 @@ Steps: **detect → assign incident lead → stabilise (rollback/flag off) → c
 |---|---|
 | `deploy.md` | Tagging, approving, verifying a release; rollback |
 | `restore-database.md` | Restore from PITR / dump to staging, verify, promote |
-| `rotate-secrets.md` | Razorpay, WhatsApp, Firebase service account, Cloudflare Stream token and signing key, LiveKit, AWS, auth secret |
+| `rotate-secrets.md` | Razorpay, WhatsApp, Firebase service account, Cloudflare Stream token and signing key, LiveKit, AWS, Resend API key and webhook secret, auth secret |
 | `dev-server.md` | Already written: [`infra/dev-server/README.md`](../infra/dev-server/README.md) (set up, add a developer, back up, move to another computer) |
 | `razorpay-mismatch.md` | Reconciliation differences |
-| `otp-outage.md` | SMS (Firebase) down: steer students to WhatsApp, email or Google sign-in; WhatsApp down: SMS; notify students |
+| `otp-outage.md` | SMS (Firebase) down: steer students to WhatsApp, email or Google sign-in; WhatsApp down: SMS; email (Resend) down or domain unverified: WhatsApp, SMS or Google ([24 §15](24-email.md#15-when-email-breaks)); notify students |
 | `live-class-failure.md` | Teacher can't go live: backup laptop/hotspot, reschedule, notify |
 | `new-batch.md` | Create batch, generate schedule, open admissions, Hijri override |
 | `handover.md` | A seat or module changing hands, and the yearly Sha'ban review ([20](20-handover-and-maintenance.md#3-handover-and-the-yearly-review)) |

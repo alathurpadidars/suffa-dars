@@ -102,7 +102,9 @@ All variables are validated at start-up (`env.ts`). `.env.example` lists every o
 | `APP_URL`, `API_URL` | web, api | `http://localhost:3000`, `http://localhost:4000` | Public URLs |
 | `S3_ENDPOINT`, `S3_FORCE_PATH_STYLE` | api, worker | `http://suffa-dev:9000`, `true` (MinIO) | Unset (Amazon S3) |
 | `S3_REGION`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | api, worker | `us-east-1`, `suffa-<name>`, shared dev key | `ap-south-1`, least-privilege IAM user |
-| `SMTP_URL` / `SES_FROM_EMAIL` | worker | `smtp://suffa-dev:1025` (Mailpit) | Amazon SES, verified sender |
+| `EMAIL_PROVIDER`, `SMTP_URL` | api, worker | `smtp`, `smtp://suffa-dev:1025` (Mailpit) | `resend`, `SMTP_URL` unset |
+| `RESEND_API_KEY`, `RESEND_WEBHOOK_SECRET` | api, worker | Empty (Mailpit needs no key) | Sending-only key and webhook signing secret of that environment ([24 §6](24-email.md#6-environments-and-keys)) |
+| `EMAIL_FROM`, `EMAIL_REPLY_TO`, `EMAIL_ALLOWED_RECIPIENTS` | api, worker | `SUFFA Dev <dev@suffa.test>`, empty, your own address for a delivery test | Sender on the verified domain, the support mailbox; the allow-list **must be unset** in production |
 | `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_STREAM_API_TOKEN` | api, worker | Dev account | Production account |
 | `CLOUDFLARE_STREAM_SIGNING_KEY_ID`, `CLOUDFLARE_STREAM_SIGNING_KEY_PEM` | api | Dev signing key | Production signing key |
 | `CLOUDFLARE_STREAM_CUSTOMER_CODE`, `CLOUDFLARE_STREAM_WEBHOOK_SECRET` | api | Dev account | Production account |
@@ -134,6 +136,7 @@ The Firebase web config (`NEXT_PUBLIC_FIREBASE_*`) is public by design; the **se
 | **Firebase / Google Cloud**: projects `suffa-dev` and `suffa-prod`, Blaze plan with a budget alert | same | 2 | ✅ | **Later**: `suffa-dev` before the first real SMS test (≈ 26 Dec), production before admissions |
 | Razorpay | entity | Treasurer + Tech lead | ✅ | KYC starts today (takes weeks) |
 | Meta Business (WhatsApp) | entity | 2 | ✅ | Verification starts today (takes weeks) |
+| **Resend** (email, [24](24-email.md)) | same | 2 | ✅ | Opened 16 Dec 2026; sending domain verified before the first real email |
 | Google Play (and later Apple Developer) | entity (D-U-N-S) | 2 | ✅ | This week |
 | Domain registrar | same | 2 | ✅ | This month |
 | AWS (root locked away; IAM users/roles only) | same | 2 | ✅ | Before production |
@@ -141,7 +144,7 @@ The Firebase web config (`NEXT_PUBLIC_FIREBASE_*`) is public by design; the **se
 | LiveKit Cloud | same | 2 | ✅ | Phase 2 |
 | Sentry, Plausible/Umami, UptimeRobot | same | 2 | ✅ | Before production |
 
-**Rules:** no personal email as owner; recovery codes printed and kept in a sealed envelope with the ADSA office; access reviewed every Sha'ban ([20](20-handover-and-maintenance.md)). Accounts already opened under a personal email (Cloudflare, Tailscale) should be moved to the ADSA email before production.
+**Rules:** no personal email as owner; recovery codes printed and kept in a sealed envelope with the ADSA office; access reviewed every Sha'ban ([20](20-handover-and-maintenance.md)). Accounts already opened under a personal email (Cloudflare, Tailscale, and Resend if it was) should be moved to the ADSA email before production.
 
 ## 7. Branches and environments
 

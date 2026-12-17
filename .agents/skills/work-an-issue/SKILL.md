@@ -11,7 +11,8 @@ One issue, one owner, one small pull request. This keeps five developers and the
 The team shares one Claude account and most are not trained programmers (`AGENTS.md`, "Start of every chat"). If you have not asked yet in this chat, ask which developer you are working with and which issue. Do the technical work yourself and explain each step in plain words.
 
 ## 1. Check the issue is ready
-- It is **assigned** to you (or to the person you are working for). If not, stop: no issue, no work.
+- It is in [`docs/project-plan.md`](../../../docs/project-plan.md) and **assigned** to you (or to the person you are working for). If not, stop: no issue, no work. Only the project lead adds work to the plan.
+- Every issue it **waits for** (the plan's "Waits for" column, or the issue's Needs line) is merged. If not, pick another issue, or say what it waits for.
 - It is in **your lane** (`AGENTS.md`, "Team and lanes"). If it needs files in another lane, say so in the issue first.
 - It has **acceptance criteria**, and for a screen a design reference (Figma V12 frame or a page in `design/prototypes/`), and for an endpoint a contract or a description of one. If something is missing, ask in the issue. Do not guess a fact the project lead must supply: leave `TODO(lead): …`.
 

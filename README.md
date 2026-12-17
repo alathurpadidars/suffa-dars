@@ -20,6 +20,7 @@ Malayalis anywhere in the world can study the classical dars kitabs with recogni
 | 🙋 New developer? Start here | [docs/working-with-ai.md](docs/working-with-ai.md) |
 | 💻 Set up your laptop | [docs/run-on-your-laptop.md](docs/run-on-your-laptop.md) |
 | 🤖 Rules for AI agents and contributors | [AGENTS.md](AGENTS.md) |
+| 🗺️ The project plan: dates, who does what, next issues | [docs/project-plan.md](docs/project-plan.md) |
 | 📌 What the project lead has decided | [docs/decision-log.md](docs/decision-log.md) |
 
 ## Tech stack

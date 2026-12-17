@@ -6,15 +6,16 @@ The rules for every AI agent (Claude Code, Codex, Gemini CLI and others) and eve
 SUFFA Online Dars is an online dars platform run by the Alathurpadi Dars Students Association (ADSA), Kerala. Malayalis worldwide study classical dars kitabs with recorded classes taught by recognised asatid. It is built and maintained by **student developers**, who may serve for many years and continue as alumni while new students join, so clarity and docs matter more than cleverness.
 
 Read in this order when you start:
-1. [`docs/decision-log.md`](docs/decision-log.md): what the project lead has decided. **Where any other doc disagrees with it, the decision log wins.**
-2. [`docs/glossary.md`](docs/glossary.md): the words we use (course, subject, lesson, plan, enrolment …).
-3. The GitHub issue you are working on, then the docs it links. Full index: [`docs/README.md`](docs/README.md). Decisions with reasons: [`docs/decisions/`](docs/decisions/).
+1. [`docs/project-plan.md`](docs/project-plan.md): **the one plan every chat follows**: what we build now, by which date, who owns which lane, and which issues are open and what each waits for. Work that is not in it is not started; the project lead adds it first.
+2. [`docs/decision-log.md`](docs/decision-log.md): what the project lead has decided. **Where any other doc disagrees with it, the decision log wins.**
+3. [`docs/glossary.md`](docs/glossary.md): the words we use (course, subject, lesson, plan, enrolment …).
+4. The GitHub issue you are working on, then the docs it links. Full index: [`docs/README.md`](docs/README.md). Decisions with reasons: [`docs/decisions/`](docs/decisions/).
 
 ## Start of every chat: who you are working with
 The developers, the project lead included, are **not trained programmers**: they build with AI agents ("vibe coding"). They also **share one Claude account**, so an earlier chat, the computer or the account name does not tell you who is typing. In every new chat, before any work:
 
 1. **Ask who they are:** "Which developer are you: Navar, Ramshad, Shanib, Atheeq or Thoyyib?" Their lane is in "Team and lanes" below. Do not guess.
-2. **Ask what they want to do today**, ideally a GitHub issue number. If they have none, list the open issues assigned to them (`gh issue list --assignee <github name>`) and suggest the next one. No issue, no work (see "Rules for AI agents").
+2. **Ask what they want to do today**, ideally a GitHub issue number. If they have none, suggest their next issue from [`docs/project-plan.md`](docs/project-plan.md): assigned to them, and with nothing left to wait for (check with `gh issue list --assignee <github name>`). If they ask for something that is not in the plan, say so and suggest they ask the project lead to add it. No issue, no work (see "Rules for AI agents").
 3. **Say the plan in two or three short sentences:** what you will do, and anything they must do themselves (open a page, run the app, answer a question). Then do it with the `work-an-issue` skill.
 
 While you work with them:
@@ -39,7 +40,7 @@ A plain-language guide for the developers themselves: [`docs/working-with-ai.md`
 10. **Development never touches production.** Local code uses the dev server, the development Cloudflare account, the Firebase Auth emulator (later the `suffa-dev` Firebase project) and Razorpay test keys.
 
 ## Rules for AI agents
-- **Work only on an issue assigned to you or your person.** No issue, no work. Use the `work-an-issue` skill.
+- **Work only on an issue in [`docs/project-plan.md`](docs/project-plan.md) that is assigned to your person.** No issue, no work. Only the project lead changes the plan. Use the `work-an-issue` skill.
 - **Stay inside the issue's lane** (table below). To change another lane's folder, say so in the PR and let that lane's owner review it.
 - **Small pull requests:** about 400 changed lines or fewer, not counting generated files and the lockfile. Split bigger work into several issues.
 - **Never approve or merge** a pull request, and never weaken a ruleset, CI job or `CODEOWNERS` line to get one through.
@@ -48,17 +49,17 @@ A plain-language guide for the developers themselves: [`docs/working-with-ai.md`
 - **Search before building:** check the issue board, `packages/ui` and `packages/contracts` first. A shared piece is one small PR to the shared package, never a copy.
 
 ## Team and lanes
-Five developers. Each lane owns folders; `CODEOWNERS` follows the lanes. Lanes 2, 3 and 5 are assigned after the phase 1 set-up (decision log D-14).
+Five developers. Each lane owns folders; `CODEOWNERS` follows the lanes. Owners set by the project lead on 17 Dec 2026 (decision log D-18).
 
 | Lane | Owner | Owns |
 |---|---|---|
 | 1 Platform | Muhammed Navar (`NavarMP`, project lead) | `apps/api` set-up and `src/core` (sign-in check, permissions, women's-track filter), `packages/db`, `packages/contracts`, `packages/config`, CI, environments, docs, agent instructions and skills |
-| 2 Sign-in and payments API | to be assigned | API modules `auth` (session cookies, WhatsApp and email codes), `users`, `audit`, `notifications`, `enrolments`, `payments` |
-| 3 Learning API | to be assigned | API modules `courses` (courses, subjects, lessons, plans, batches), `media`, `learning`, `doubts`, `content`; `packages/hijri` |
+| 2 Sign-in and payments API | Muhammed Navar (`NavarMP`) | API modules `auth` (session cookies, WhatsApp and email codes), `users`, `audit`, `notifications`, `enrolments`, `payments` |
+| 3 Learning API | Muhammed Navar (`NavarMP`) | API modules `courses` (courses, subjects, lessons, plans, batches), `media`, `learning`, `doubts`, `content`; `packages/hijri` |
 | 4 Web and super admin | Ramshad V (`rmshd`) | `apps/web` (website, student dashboard, super admin), `packages/ui` |
-| 5 Android | to be assigned | `apps/mobile` |
+| 5 Android | Ramshad V (`rmshd`) | `apps/mobile` |
 
-Shanib (`shanibofficial`), Atheeq Rahman (`atheeqrahmanr-blip`) and Muhammed Thoyyib (`muhammed-thoyyib`) take lanes 2, 3 and 5.
+Shanib (`shanibofficial`), Atheeq Rahman (`atheeqrahmanr-blip`) and Muhammed Thoyyib (`muhammed-thoyyib`) have no lane yet (TODO(lead)). Until they do, they review pull requests and work only on issues the project lead assigns to them.
 
 ## Repository layout
 Built so far: `apps/web`, `packages/config`, `packages/contracts`, `packages/i18n`, `packages/ui`, `infra/dev-server`, `docs`, `design`.

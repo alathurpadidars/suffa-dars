@@ -60,7 +60,7 @@ await can(ctx.user, 'doubt.answer', { batchId: doubt.batchId }); // throws 403 p
 |---|---|
 | Auth | `POST /v1/auth/firebase/exchange` (Firebase ID token from SMS OTP → our session), `POST /v1/auth/whatsapp/send-otp`, `POST /v1/auth/whatsapp/verify`, `POST /v1/auth/email-otp/send-verification-otp` and `POST /v1/auth/sign-in/email-otp` (Better Auth's email code, [24 §4](24-email.md#4-sign-in-with-an-email-code)), `GET /v1/auth/google`, `POST /v1/auth/sign-out`, `GET /v1/me` |
 | Profile | `GET/PATCH /v1/me/profile`, `GET /v1/me/devices`, `DELETE /v1/me/devices/{id}` |
-| Catalogue | `GET /v1/programs`, `GET /v1/programs/{code}`, `GET /v1/batches?open=true`, `GET /v1/teachers` |
+| Catalogue | `GET /v1/courses`, `GET /v1/courses/{code}` (built: courses with subjects, plans and the next start day), `GET /v1/teachers` |
 | Curriculum (staff) | `POST/PATCH /v1/subjects`, `POST /v1/subjects/{id}/modules:import` (CSV) |
 | Batches (staff) | `POST /v1/batches`, `POST /v1/batches/{id}/schedule:generate`, `PATCH /v1/sessions/{id}` |
 | Enrolment | `POST /v1/batches/{id}/applications`, `POST /v1/enrolments/{id}/checkout`, `GET /v1/me/enrolments` |

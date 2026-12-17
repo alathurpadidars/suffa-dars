@@ -1,6 +1,12 @@
 # API feature modules
 
-One folder per feature area, each owned by one lane (`AGENTS.md`, "Team and lanes"). None exist yet: the first ones (users and roles, courses and plans) come in phase 1 steps 5 and 6.
+One folder per feature area, each owned by one lane (`AGENTS.md`, "Team and lanes").
+
+| Module                         | What                                                       | Endpoints                                   |
+| ------------------------------ | ---------------------------------------------------------- | ------------------------------------------- |
+| [`courses`](courses/README.md) | The public catalogue: courses, subjects, plans and batches | `GET /v1/courses`, `GET /v1/courses/{code}` |
+
+Permission checks and the women's-track rule are in `src/core/` (`permissions.ts`, `track.ts`), not in a module, so every module uses the same ones.
 
 A module folder holds `README.md` (owner, backup owner, tables, events, permissions), `index.ts`, `routes.ts`, `service.ts`, `repository.ts`, `schemas.ts`, `events.ts` and its tests. The rules:
 

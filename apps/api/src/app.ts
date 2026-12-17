@@ -15,6 +15,7 @@ import { dbPlugin } from './core/db';
 import { registerErrorHandling } from './core/errors';
 import { healthRoutes, type ReadinessCheck } from './core/health';
 import type { Env } from './env';
+import { coursesModule } from './modules/courses';
 
 export type BuildAppOptions = {
   env: Env;
@@ -99,8 +100,8 @@ export async function buildApp({ env, db, readinessChecks = [] }: BuildAppOption
   await app.register(dbPlugin, { db });
   await app.register(healthRoutes, { checks: readinessChecks });
 
-  // Feature modules are registered here, one line each, under /v1
-  // (see apps/api/src/modules/README.md).
+  // Feature modules, one line each, under /v1 (see apps/api/src/modules/README.md).
+  await app.register(coursesModule);
 
   return app;
 }

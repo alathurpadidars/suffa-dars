@@ -17,6 +17,7 @@ The API refuses to start without `DATABASE_URL`, and refuses any database that i
 - <http://127.0.0.1:4000/healthz>: the API is up.
 - <http://127.0.0.1:4000/readyz>: everything it needs answers (today: the database).
 - <http://127.0.0.1:4000/docs>: the OpenAPI page, built from the Zod schemas (development only).
+- <http://127.0.0.1:4000/v1/courses>: the courses, with their subjects and plans (after `pnpm db:seed`).
 
 To point the website at it, set `NEXT_PUBLIC_API_MODE=http` in `apps/web/.env.local`.
 
@@ -33,6 +34,7 @@ To point the website at it, set `NEXT_PUBLIC_API_MODE=http` in `apps/web/.env.lo
 | `src/core/permissions.ts` | `loadRequestUser()`, `can()` and `hasPermission()`                                      |
 | `src/core/track.ts`       | The women's-track rule: `trackFilter()`, `assertTrackVisible()`                         |
 | `src/core/audit.ts`       | `recordAudit()` for every staff action that changes data                                |
+| `src/core/locale.ts`      | The language a request asks for (`Accept-Language`: ml or en)                           |
 | `src/modules/`            | Feature modules, one folder each ([README](src/modules/README.md))                      |
 | `test/`                   | `buildTestApp()` and the core tests                                                     |
 

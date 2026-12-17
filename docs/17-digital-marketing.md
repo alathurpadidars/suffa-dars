@@ -14,7 +14,7 @@
 
 ## 2. Audience segments
 
-> 🟡 **Assumption** ([M2](00-open-questions.md#m-digital-marketing-and-community)).
+> 🟡 **Assumption** (M2).
 
 | Segment | Where they are | Message | Channel |
 |---|---|---|---|
@@ -36,7 +36,7 @@ flowchart LR
   AD --> A
 ```
 
-All links in posts point to **suffaonline… course pages** (free sign-up to watch Module 1 inside SUFFA). Promo clips on social media are short highlights only ([D7](00-open-questions.md#d-classes-recorded-live-schedule)).
+All links in posts point to **suffaonline… course pages** (free sign-up to watch Module 1 inside SUFFA). Promo clips on social media are short highlights only (D7).
 
 ## 4. Channels
 
@@ -49,8 +49,8 @@ All links in posts point to **suffaonline… course pages** (free sign-up to wat
 | **Website / SEO** | Course pages in Malayalam + English; blog articles about the kitabs (written by asatid) | 2/month |
 | **Email** | Interested-list updates, alumni | 2/month |
 | **Offline** | Posters at masjids, mahallus, Gulf Islamic centres; Friday announcements | Admission season |
-| **Partners** | Samastha-affiliated organisations' Gulf committees, alumni networks (🟡 [M4](00-open-questions.md#m-digital-marketing-and-community)) | Campaigns |
-| **Paid ads** | Meta ads targeting Malayalam speakers in GCC (🟡 [M3](00-open-questions.md#m-digital-marketing-and-community)) | Admission season |
+| **Partners** | Samastha-affiliated organisations' Gulf committees, alumni networks (🟡 M4) | Campaigns |
+| **Paid ads** | Meta ads targeting Malayalam speakers in GCC (🟡 M3) | Admission season |
 
 ## 5. Launch campaign (batch 1448)
 

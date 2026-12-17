@@ -127,4 +127,4 @@ Each API feature module lives in `apps/api/src/modules/<module>/` with `README.m
 | Third-party skills (`frontend-design`, `webapp-testing`, `next-performance`, `pdf`, `xlsx`, `skill-creator`) | see `.agents/skills/THIRD_PARTY.md` |
 
 ## When unsure
-Check `docs/decision-log.md` first, then `docs/00-open-questions.md` (its defaults were accepted on 11 Dec 2026). A row marked ⏳ still needs a fact from the project lead: never invent it; leave a clearly marked `TODO(lead): …` and mention it in the PR description.
+Check `docs/decision-log.md` first. Its "Still needed from the project lead" list holds the facts that are still missing: never invent it; leave a clearly marked `TODO(lead): …` and mention it in the PR description.

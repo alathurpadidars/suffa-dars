@@ -27,6 +27,26 @@ Each entry says what was decided, where the project lead said it, and which docu
 | D-19 | 17 Dec 2026 | **One project plan, [`docs/project-plan.md`](project-plan.md), and every chat about this project follows it.** Work starts only from an issue in it; only the project lead changes it. The GitHub milestones and issues are its working copy |
 | D-20 | 17 Dec 2026 | **Paid months count from the first class day.** A plan's months start on the batch's first class day (1 Ramadan), or on the day of payment for a student who pays after classes have started. So 3 months paid on 23 Dec 2026 cover lessons from about 8 Feb to about 8 May 2027. Chosen by the project lead in the admissions contracts work (#21) |
 
+## Still needed from the project lead
+
+Facts only ADSA knows, and actions only ADSA can take. No default can supply them: until each arrives, leave a `TODO(lead): …` and carry on. Listed in the order they start to block work. Moved here from the old open-questions doc on 17 Dec 2026; the question IDs (Q3, H3 …) point into that list, which the [archived copy](https://github.com/alathurpadidars/suffa-dars/blob/78ee9d4676a6db91210afa1dccd055e1e7f326f0/docs/00-open-questions.md) keeps, with the defaults accepted on 11 Dec 2026.
+
+| # | What is needed | Why a default cannot supply it | Needed by | Questions |
+|---|---|---|---|---|
+| 1 | ~~Names of the developers and their GitHub usernames~~ **Done:** five developers and their lanes (D-10, D-18; names in [`AGENTS.md`](../AGENTS.md#team-and-lanes)). Still open: lanes for Shanib, Atheeq Rahman and Muhammed Thoyyib, and the alumni mentor, if there is one | Reviews, `CODEOWNERS`, Tailscale invitations and personal databases are per person | This week | R1, Q8 |
+| 2 | **Google Play Console account**: decided 16 Dec 2026 as an **organisation account in ADSA's name**. Still needed: ADSA's registration certificate and PAN, and the **D-U-N-S number** request | Only ADSA can apply for its D-U-N-S number (free through Apple's D-U-N-S tool, up to 5 business days) | D-U-N-S requested by 18 Dec 2026; checkpoint 2 Jan 2027. Step-by-step: [25](25-play-store.md) | H3 |
+| 3 | **The registered body that collects the fees**: its name, PAN and bank account | Razorpay will not activate without them, and its checks take weeks. Meta's business verification for WhatsApp needs the same documents | Start now; active before admissions open (23 Dec 2026, D-07) | Q3 |
+| 4 | **A Chartered Accountant's advice**: fees or donations, GST (including the tax on the fees, D-04), and payments from students abroad | These are legal questions. Until the advice arrives the plan is Indian payments first, international after approval | Before admissions open | K4, K5, K8 |
+| 5 | **A password manager organisation and an ADSA-owned email** for every account, with two people holding recovery | Only the association can create and own these. Development secrets already exist on the dev server and need a safe home | Password manager this week; the rest before launch | I2, I3 |
+| 6 | **From the academic team:** check the module tables in [`academics/`](academics/README.md) against the source files, or share the sources; later the kitabs for the women's second year | Academic content is never guessed or re-typed without checking ([`AGENTS.md`](../AGENTS.md#hard-rules) hard rule 1) | Module tables by ≈ 20 Dec, before the curriculum seed data is final; year 2 well before Ramadan 1449 | C13, C4 |
+| 7 | ~~The fee amount~~ **Done:** D-04. Still open: its tax treatment (row 4) | | | Q2, K1 |
+| 8 | **The domain**: the exact name, bought, and under ADSA's control. With it: the **subdomain that sends email**, the support email address and a mailbox for DMARC reports ([24 §5](24-email.md#5-the-sending-domain-and-its-dns-records)) | Needed for production, for sending email, and for the business verifications. Email sign-in can be built against Mailpit meanwhile, but no real email can be sent until a sending domain is verified in Resend | This month | Q9 |
+| 9 | **Confirmation of the money** | The plan as it now stands costs about **₹5.24 lakh in year 1** and **₹14,000–25,000 a month** in production ([07](07-finance.md)) | Before the production accounts are opened | Q7, O2 |
+| 10 | **Policies reviewed by an advocate**, the **grievance officer's** name and contact, and each teacher's signed **content licence** | Razorpay requires the three policies on the site; the others need real people and signatures | Before admissions open | L1, L2, L3 |
+| 11 | Later: committee members' names, the list of existing social channels, the logo (a demo logo is used until then, D-17) | Real-world facts and artwork | Before the module that uses each | A4, M1, G6 |
+
+**Last chance to change:** the Android application ID is `in.alathurpadidars.suffa` (R5). It becomes **permanent** at the first upload to Google Play. If another ID is wanted, say so before then.
+
 ## Documents now out of date
 
 Fix each one in a small PR, and remove its line here when it is done.
@@ -38,6 +58,4 @@ Fix each one in a small PR, and remove its line here when it is done.
 | `docs/07-finance.md` (₹1,500 yearly fee) | D-04 |
 | `docs/14-mobile-app.md`, `docs/25-play-store.md` §11 (buy on the website only) | D-03 |
 | `docs/16-academics.md` (Tahseen as a paid subject) | D-01, D-02 |
-| `docs/22-modular-development-guide.md`, `docs/23-start-here.md` (four seats) | D-10 |
-| `docs/08-timeline-and-roadmap.md` (phases and dates) | D-07, D-13, D-19 |
-| `docs/10-ai-agent-setup.md` §2–5 (lists only the older skills) | D-15 |
+| `docs/22-modular-development-guide.md` (seat names left in its sections) | D-10 |

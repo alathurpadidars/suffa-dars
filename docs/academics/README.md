@@ -30,7 +30,7 @@ Human-readable curriculum pages and machine-readable CSVs, built from the academ
 | 2 | الأحاديث المختارات — Selected Hadiths | Wed 🟡 | 3 | 30 | 10 | **100 classes** |
 | 3 | مسائل النساء — Masa'il al-Nisa | Sat 🟡 | 3 | 30 | | |
 
-🟡 The DAY column is empty on the printed PDF; Mon/Wed/Sat come from a hidden text layer ([C3](../00-open-questions.md#c-academics-and-curriculum-from-your-pdfs)). "Per month = 3" and "Special = 10" meanings are assumptions ([C1](../00-open-questions.md#c-academics-and-curriculum-from-your-pdfs), [C2](../00-open-questions.md#c-academics-and-curriculum-from-your-pdfs)).
+🟡 The DAY column is empty on the printed PDF; Mon/Wed/Sat come from a hidden text layer (C3). "Per month = 3" and "Special = 10" meanings are assumptions (C1, C2).
 
 ## Module distributions
 
@@ -39,7 +39,7 @@ Human-readable curriculum pages and machine-readable CSVs, built from the academ
 | Y1 · 01 Fiqh | كتاب المتفرد | [fiqh-kitab-al-mutafarrid.md](fiqh-kitab-al-mutafarrid.md) | [csv](data/year1-fiqh-al-mutafarrid.csv) |
 | Y1 · 02 Tasawwuf | الأربعون النووية | [tasawwuf-arbaeen-nawawi.md](tasawwuf-arbaeen-nawawi.md) | [csv](data/year1-tasawwuf-arbaeen-nawawi.csv) |
 | Y1 · 03 Tahseen al-Qira'ah | سورة الفاتحة وقصار السور | [tahseen-al-qiraah.md](tahseen-al-qiraah.md) | [csv](data/year1-tahseen-al-qiraah.csv) |
-| Women Y2 · Selected Surahs | — | *pending from academic team* ([C4](../00-open-questions.md#c-academics-and-curriculum-from-your-pdfs)) | — |
+| Women Y2 · Selected Surahs | — | *pending from academic team* (C4) | — |
 | Women Y2 · Selected Hadiths | — | *pending* | — |
 | Women Y2 · Masa'il al-Nisa | — | *pending* | — |
 

@@ -53,6 +53,17 @@ Say: **"I'm stopping now. Leave a note."** The agent saves and uploads your work
 | Lane | The part of the project you own (for example, Android or the website) |
 | Dev server | Ramshad's computer `ramshad-pc`, which holds everyone's development database and files, reached over Tailscale |
 
+## Extra tools for your agent (optional)
+
+An agent can connect to outside tools through "MCP servers". None is needed. If you add one, keep to these limits:
+
+| Server | Use | Caution |
+|---|---|---|
+| GitHub | Issues, PRs from the agent | Use a fine-grained token limited to this repo |
+| Playwright | Agent can click through the local app | Local only |
+| Postgres (read-only) | Agent can inspect the **local** dev DB | Never connect to production |
+| Sentry | Read production errors to fix bugs | Read-only token |
+
 ## Getting help
 
 Ask the project lead, Muhammed Navar. When the agent and the docs disagree, the [decision log](decision-log.md) wins.

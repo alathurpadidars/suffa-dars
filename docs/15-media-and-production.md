@@ -12,14 +12,14 @@
 
 ## 2. Studio corner (one-time setup)
 
-> 🟡 **Assumption** ([D1](00-open-questions.md#d-classes-recorded-live-schedule)): a quiet room at the dars.
+> 🟡 **Assumption** (D1): a quiet room at the dars.
 
 | Item | Suggestion | Notes |
 |---|---|---|
 | Camera | Recent smartphone (1080p) on a tripod, or a mirrorless camera with clean HDMI | Phone is enough for 720p delivery |
 | Audio | **2 wireless lapel mics** (teacher + backup) | Audio quality matters more than video for dars |
 | Light | 2 LED panels with diffusers (key + fill) | Avoid window backlight |
-| Background | Plain wall or bookshelf with kitabs; small SUFFA logo | No human/animal images (🟡 [F3](00-open-questions.md#f-language-culture-and-religious-guidelines)) |
+| Background | Plain wall or bookshelf with kitabs; small SUFFA logo | No human/animal images (🟡 F3) |
 | Kitab view | Second phone/document camera over the kitab, or slides with the Arabic text | Students follow the text |
 | Laptop | For in-app live (P2): laptop + USB mic/lapel receiver + wired internet | Teacher clicks "Go live" in the teacher portal |
 | Storage | 2 external SSDs (raw backup) | Raw files kept until the master is in S3 |
@@ -34,9 +34,9 @@ Budget ≈ ₹60,000 ([07-finance](07-finance.md#7-year-1-budget-draft)).
 | Resolution | 1080p record → delivered at 360p/480p/720p |
 | Frame rate | 25 or 30 fps |
 | Audio | 48 kHz, mono voice, peak −6 dB, loudness normalised to **−16 LUFS** |
-| Length | One module per video, 20–30 min ([C14](00-open-questions.md#c-academics-and-curriculum-from-your-pdfs)) |
+| Length | One module per video, 20–30 min (C14) |
 | Intro | 5-second card: SUFFA logo + subject (Arabic + Malayalam) + module number |
-| Outro | 5-second card: "Next: Module X" — no music ([F4](00-open-questions.md#f-language-culture-and-religious-guidelines)) |
+| Outro | 5-second card: "Next: Module X" — no music (F4) |
 | On-screen text | Kitab text / key terms as overlays where helpful (prepared by academic team) |
 
 ## 4. Production pipeline
@@ -97,7 +97,7 @@ s3://suffa-<env>-media/
 
 - Notes are prepared by the academic team in Malayalam (Arabic quotes inline), exported to **PDF/A** with embedded fonts (Anek Malayalam, Noto Naskh Arabic).
 - File naming: `<SUBJECT>-M<module>-notes-ml-v<n>.pdf`.
-- Kitab PDFs only if we have the right to share them ([E2](00-open-questions.md#e-documents-notes-doubt-clearing-assessments)).
+- Kitab PDFs only if we have the right to share them (E2).
 
 ## 8. QA checklist (per video)
 

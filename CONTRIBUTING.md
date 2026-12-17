@@ -1,8 +1,8 @@
 # Contributing to SUFFA Online Dars
 
-Thank you for helping. This page is the short version; the full workflow is in [docs/09 §4–5](docs/09-sdlc-and-workflow.md#4-git-workflow), module ownership is in [docs/22](docs/22-modular-development-guide.md), and what GitHub enforces is in [docs/27](docs/27-github-repository-rules.md).
+Thank you for helping. This page is the short version; lanes and owners are in [AGENTS.md](AGENTS.md#team-and-lanes), how a module is built is in [docs/22](docs/22-modular-development-guide.md), and what GitHub enforces is in [docs/27](docs/27-github-repository-rules.md).
 
-New developer? Start with [docs/23-start-here.md](docs/23-start-here.md).
+New developer? Start with [docs/working-with-ai.md](docs/working-with-ai.md) and [docs/run-on-your-laptop.md](docs/run-on-your-laptop.md).
 
 ## The rules in one minute
 
@@ -27,7 +27,7 @@ git push -u origin feat/payments-refund-approval # push every evening, even unfi
 Then on GitHub:
 
 1. Open a PR (use **Draft** while unfinished). Fill in the template and link the issue: `Closes #123`.
-2. GitHub asks the right reviewer automatically from [`.github/CODEOWNERS`](.github/CODEOWNERS). Add your review partner if not ([docs/22 §14](docs/22-modular-development-guide.md#14-reviews-and-pull-requests)).
+2. GitHub asks the right reviewer automatically from [`.github/CODEOWNERS`](.github/CODEOWNERS). Add the lane owner if not ([AGENTS.md](AGENTS.md#team-and-lanes)).
 3. Fix what CI and the reviewer find. Push to the same branch.
 4. When approved and green: **Squash and merge**.
 
@@ -37,7 +37,7 @@ If `main` moved on and your PR has conflicts: `git switch main && git pull && gi
 
 Check in this order: correct → safe (permissions, women's-track privacy, money in paise) → migrations → readable → tested → documented. Be kind and specific; suggest, don't rewrite. Review within 48 hours, or say you can't.
 
-Areas that need **two** reviewers (team rule; GitHub only enforces one): `auth`, `payments`, permissions, women's-track visibility, database migrations, security. See [docs/22 §14](docs/22-modular-development-guide.md#14-reviews-and-pull-requests).
+Areas that need **two** reviewers (team rule; GitHub only enforces one): `auth`, `payments`, permissions, women's-track visibility, database migrations, security. See [docs/27 §2](docs/27-github-repository-rules.md#2-the-main-ruleset).
 
 ## AI coding agents
 

@@ -17,6 +17,7 @@ Malayalis anywhere in the world can study the classical dars kitabs with recogni
 | 🗺️ Timeline | [docs/08-timeline-and-roadmap.md](docs/08-timeline-and-roadmap.md) |
 | 🧭 Decisions | [docs/decisions/](docs/decisions/) |
 | 🎓 Curriculum data | [docs/academics/](docs/academics/) |
+| 🙋 New developer? Start here | [docs/working-with-ai.md](docs/working-with-ai.md) |
 | 🤖 Rules for AI agents and contributors | [AGENTS.md](AGENTS.md) |
 | 📌 What the project lead has decided | [docs/decision-log.md](docs/decision-log.md) |
 

@@ -7,6 +7,9 @@ description: Take one SUFFA GitHub issue to one small, reviewed pull request. Us
 
 One issue, one owner, one small pull request. This keeps five developers and their agents from colliding (`AGENTS.md`, "Rules for AI agents").
 
+## 0. Know who you are working with
+The team shares one Claude account and most are not trained programmers (`AGENTS.md`, "Start of every chat"). If you have not asked yet in this chat, ask which developer you are working with and which issue. Do the technical work yourself and explain each step in plain words.
+
 ## 1. Check the issue is ready
 - It is **assigned** to you (or to the person you are working for). If not, stop: no issue, no work.
 - It is in **your lane** (`AGENTS.md`, "Team and lanes"). If it needs files in another lane, say so in the issue first.
@@ -40,7 +43,7 @@ Changed a skill? Edit it in `.agents/skills/`, then `pnpm skills:sync`.
 
 ## 7. Open the pull request
 - **Title:** a Conventional Commit, for example `feat(enrolments): add plan choice`. It becomes the commit on `main`.
-- **Description:** fill in `.github/pull_request_template.md`. Start with `Closes #<issue>`. Add screenshots for UI (phone and desktop, Malayalam and English). List every `TODO(lead)` and `TODO(academic)` you left.
+- **Description:** fill in `.github/pull_request_template.md`. Start with `Closes #<issue>`, then **In plain words**: what changes for students or staff, how to try it, what could go wrong. The reviewer may not read code. Add screenshots for UI (phone and desktop, Malayalam and English). List every `TODO(lead)` and `TODO(academic)` you left.
 - **Say who wrote it:** for example "Written with Claude Code; checked by <name>".
 - Review is requested from the folder's owner automatically (`CODEOWNERS`).
 

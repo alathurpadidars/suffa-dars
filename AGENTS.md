@@ -10,6 +10,22 @@ Read in this order when you start:
 2. [`docs/glossary.md`](docs/glossary.md): the words we use (course, subject, lesson, plan, enrolment …).
 3. The GitHub issue you are working on, then the docs it links. Full index: [`docs/README.md`](docs/README.md). Decisions with reasons: [`docs/decisions/`](docs/decisions/).
 
+## Start of every chat: who you are working with
+The developers, the project lead included, are **not trained programmers**: they build with AI agents ("vibe coding"). They also **share one Claude account**, so an earlier chat, the computer or the account name does not tell you who is typing. In every new chat, before any work:
+
+1. **Ask who they are:** "Which developer are you: Navar, Ramshad, Shanib, Atheeq or Thoyyib?" Their lane is in "Team and lanes" below. Do not guess.
+2. **Ask what they want to do today**, ideally a GitHub issue number. If they have none, list the open issues assigned to them (`gh issue list --assignee <github name>`) and suggest the next one. No issue, no work (see "Rules for AI agents").
+3. **Say the plan in two or three short sentences:** what you will do, and anything they must do themselves (open a page, run the app, answer a question). Then do it with the `work-an-issue` skill.
+
+While you work with them:
+- **Do the technical work yourself:** run the commands, edit the code, run the tests. Never ask them to write or edit code by hand, and never hand them a technical choice they cannot judge: follow the docs and the decision log, and say what you chose.
+- **Explain in plain words,** short sentences, no unexplained jargon. When they must act (on their laptop, in a browser, on GitHub), give one step at a time and say what they should see.
+- **Stop and ask before anything that cannot be undone:** pushing to a branch someone else uses, deleting data, changing the dev server `ramshad-pc`, or anything outside their lane.
+- **Finish with:** what changed, how to try it (a link or one command), and the pull request link. Write the PR so a non-programmer can review it: start its description with **"In plain words"** (what changed for students or staff, how to try it, what could go wrong).
+- If they ask for something against the hard rules below, explain why in one sentence and suggest who can help (usually the project lead).
+
+A plain-language guide for the developers themselves: [`docs/working-with-ai.md`](docs/working-with-ai.md).
+
 ## Hard rules
 1. **Never write religious content.** Do not generate or "improve" fiqh rulings, hadith text or translations, Quran text, tafsir, Malayalam explanations of kitab content, or answers to students' doubts. Academic content comes only from approved asatid via the academic team. If a task needs such content, leave a clearly marked placeholder (`TODO(academic): …`) and say so.
 2. **Quran text** is only ever copied from a verified source file provided by the academic team, never typed or generated.
@@ -36,9 +52,9 @@ Five developers. Each lane owns folders; `CODEOWNERS` follows the lanes. Lanes 2
 
 | Lane | Owner | Owns |
 |---|---|---|
-| 1 Platform | Muhammed Navar (`NavarMP`, project lead) | `apps/api` set-up and `src/core`, `packages/db`, `packages/contracts`, `packages/config`, CI, environments, docs, agent instructions and skills |
-| 2 Sign-in and payments API | to be assigned | API modules `auth`, `users`, `audit`, `notifications`, `enrolments`, `plans`, `payments` |
-| 3 Learning API | to be assigned | API modules `curriculum`, `batches`, `media`, `learning`, `doubts`, `content`; `packages/hijri` |
+| 1 Platform | Muhammed Navar (`NavarMP`, project lead) | `apps/api` set-up and `src/core` (sign-in check, permissions, women's-track filter), `packages/db`, `packages/contracts`, `packages/config`, CI, environments, docs, agent instructions and skills |
+| 2 Sign-in and payments API | to be assigned | API modules `auth` (session cookies, WhatsApp and email codes), `users`, `audit`, `notifications`, `enrolments`, `payments` |
+| 3 Learning API | to be assigned | API modules `courses` (courses, subjects, lessons, plans, batches), `media`, `learning`, `doubts`, `content`; `packages/hijri` |
 | 4 Web and super admin | Ramshad V (`rmshd`) | `apps/web` (website, student dashboard, super admin), `packages/ui` |
 | 5 Android | to be assigned | `apps/mobile` |
 

@@ -64,9 +64,9 @@ apps/mobile/
 
 | Step | Android | iOS |
 |---|---|---|
-| Account | Google Play Console — **open this week** ([H3](00-open-questions.md#h-mobile-app-flutter)). Organisation account needs a D-U-N-S number; a new personal account must run a **closed test with ≥ 12 testers for 14 days** before production | Apple Developer Program (organisation, $99/yr, D-U-N-S) |
+| Account | Google Play Console **organisation account in ADSA's name** (decided 16 Dec 2026, [H3](00-open-questions.md#h-mobile-app-flutter)); needs a **D-U-N-S number** (requested free via Apple's D-U-N-S tool by 18 Dec; up to 5 business days). Step-by-step guide: [25](25-play-store.md) | Apple Developer Program (organisation, US$99/yr or fee waiver for a registered nonprofit, same D-U-N-S, ADSA domain email); guide: [26](26-app-store.md) |
 | Build | GitHub Actions → signed AAB | GitHub Actions macOS runner or a Mac → IPA |
-| Testing | Internal testing → closed testing (teachers + ≥ 20 students) from ≈ 20 Jan 2027 → production review submitted ≈ 25 Jan | TestFlight |
+| Testing | Debug builds to testers from ≈ 5 Jan → internal and closed testing (teachers + 15–20 testers) as soon as the account is verified → production review **by 1 Feb** with managed publishing ([25 §12](25-play-store.md#12-dates-organisation-path)) | TestFlight |
 | Store listing | Malayalam + English, screenshots, privacy labels (data safety form) | App Privacy details |
 | Signing keys | Stored in password manager + GitHub secrets; **Play App Signing** on | Certificates in password manager |
 | Versioning | `YYYY.MM.N+build` | same |

@@ -28,6 +28,7 @@ pnpm db:generate --name <what_changed>   # after you change src/schema (no datab
 | `src/seed/courses.ts`    | The four courses, their subjects, plans (fees in paise) and the first batches ([decision log](../../docs/decision-log.md) D-02, D-04) |
 | `src/seed/curriculum.ts` | Reads the lesson lists in [`docs/academics/data`](../../docs/academics/data) and checks them                                          |
 | `src/client.ts`          | `createDatabase(url)`: the connection pool and the `Db` type every module uses                                                        |
+| `src/orm.ts`             | Drizzle's query helpers (`eq`, `and`, `sql` …), exported as `@suffa/db/orm` so every app uses this package's one copy of drizzle-orm  |
 | `src/testing.ts`         | `createTestDatabase()`: an in-memory PostgreSQL (PGlite) with every migration, for tests                                              |
 | `src/guard.ts`           | The development-only check                                                                                                            |
 | `src/cli/`               | The `db:*` commands                                                                                                                   |

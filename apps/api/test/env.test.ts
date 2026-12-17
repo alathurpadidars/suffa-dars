@@ -9,6 +9,8 @@ describe('settings', () => {
       PORT: 4000,
       LOG_LEVEL: 'info',
       CORS_ORIGINS: ['http://localhost:3000'],
+      FIREBASE_PROJECT_ID: 'demo-suffa',
+      RATE_LIMIT_PER_MINUTE: 600,
     });
   });
 

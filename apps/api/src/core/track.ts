@@ -1,6 +1,6 @@
 import type { Track } from '@suffa/contracts/common';
-import { inArray, type SQL } from 'drizzle-orm';
-import type { PgColumn } from 'drizzle-orm/pg-core';
+import type { PgColumn } from '@suffa/db/orm';
+import { inArray, type SQL } from '@suffa/db/orm';
 import { ApiProblem } from './errors';
 import { hasPermission, type RequestUser } from './permissions';
 

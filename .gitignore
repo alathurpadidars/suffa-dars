@@ -65,5 +65,9 @@ playwright-report/
 # Claude Code local settings
 .claude/settings.local.json
 
+# Firebase emulator logs (pnpm dev:auth)
+firebase-debug.log*
+ui-debug.log*
+
 # Academic source PDFs are kept privately, outside this public repository
 /Academic/

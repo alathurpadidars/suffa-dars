@@ -1,7 +1,7 @@
 import type { Track } from '@suffa/contracts/common';
 import type { Db, PermissionCode } from '@suffa/db';
 import { schema } from '@suffa/db';
-import { and, eq, gt, isNull, or } from 'drizzle-orm';
+import { and, eq, gt, isNull, or } from '@suffa/db/orm';
 import { ApiProblem } from './errors';
 
 const { users, userRoles, rolePermissions } = schema;
@@ -116,4 +116,12 @@ export function can(
 ): asserts user is RequestUser {
   if (!user) throw ApiProblem.unauthenticated();
   if (!hasPermission(user, permission, scope)) throw ApiProblem.forbidden();
+}
+
+/**
+ * For the few actions any signed-in person may take on their own account, such
+ * as reading it. Throws 401 when nobody is signed in. Everything else uses can().
+ */
+export function requireSignedIn(user: RequestUser | null): asserts user is RequestUser {
+  if (!user) throw ApiProblem.unauthenticated();
 }

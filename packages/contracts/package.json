@@ -5,6 +5,7 @@
   "description": "Zod request and response schemas shared by apps/api, apps/web and (via OpenAPI) apps/mobile",
   "type": "module",
   "exports": {
+    "./account": "./src/account.ts",
     "./admin": "./src/admin.ts",
     "./catalogue": "./src/catalogue.ts",
     "./common": "./src/common.ts",

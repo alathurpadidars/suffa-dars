@@ -23,6 +23,7 @@ Carrying on from yesterday, or from another app or computer? Send: "I am [your n
 
 ## While the agent works
 
+- **You never need to remember to pull.** At the start of every chat, and before every upload, the agent runs `pnpm sync`. It brings in the newest code from GitHub, including work you uploaded from another computer. Working without an agent? Run `pnpm sync` yourself before you start.
 - **Let it run commands and edit files.** When it asks to run the checks (`pnpm test`, `pnpm lint`), say yes.
 - **A question you cannot answer?** Say "I don't know. What do the docs and the decision log say?" If they do not say, ask the project lead and tell the agent the answer.
 - **Never paste passwords, keys, codes or anything from a `.env` file** into a chat.

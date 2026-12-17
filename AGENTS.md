@@ -77,15 +77,18 @@ Agent files: this `AGENTS.md`; `CLAUDE.md` (imports it); `.gemini/settings.json`
 ## Commands
 ```bash
 pnpm install          # install
-pnpm dev              # run web (+ api + worker once they exist)
+pnpm dev              # run the website and the API (the worker comes later)
 pnpm test             # all tests (vitest)
 pnpm lint             # biome check
 pnpm typecheck
 pnpm skills:sync      # copy .agents/skills to .claude/skills after editing a skill
-pnpm db:generate      # create migration from schema change   (after phase 1 step 4)
+pnpm db:generate      # create migration from schema change
 pnpm db:migrate       # apply migrations to YOUR dev database
 pnpm db:seed          # seed roles, courses, plans, demo data
 pnpm db:reset         # drop and rebuild YOUR dev database (migrate + seed)
+pnpm services:check   # is the database, storage, email and sign-in reachable? (plain ✓/✗ advice)
+pnpm dev:auth         # start the Firebase Auth emulator (sign-in on your laptop; leave it running)
+pnpm auth:token +919999000001   # sign in a made-up phone number on the emulator, print a token
 ```
 Flutter: `cd apps/mobile && fvm flutter test`. Repository rules: `bash .github/scripts/check-repo-rules.sh`.
 

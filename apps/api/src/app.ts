@@ -15,10 +15,13 @@ import { authPlugin, type TokenVerifier } from './core/auth';
 import { dbPlugin } from './core/db';
 import { registerErrorHandling } from './core/errors';
 import { healthRoutes, type ReadinessCheck } from './core/health';
+import { providersPlugin } from './core/providers';
 import { rateLimitPlugin } from './core/rate-limit';
 import type { Env } from './env';
 import { coursesModule } from './modules/courses';
 import { usersModule } from './modules/users';
+import type { EmailProvider } from './providers/email';
+import type { Storage } from './providers/storage';
 
 export type BuildAppOptions = {
   env: Env;
@@ -26,6 +29,10 @@ export type BuildAppOptions = {
   db: Db;
   /** Checks sign-in tokens: Firebase in the server, a stand-in in tests (test/helpers.ts). */
   verifyIdToken: TokenVerifier;
+  /** File storage (MinIO in development; a stand-in in tests). */
+  storage: Storage;
+  /** Email (Mailpit in development; kept in memory in tests). */
+  email: EmailProvider;
   /** Things that must answer before the API is ready (GET /readyz). */
   readinessChecks?: ReadinessCheck[];
 };
@@ -57,7 +64,14 @@ function loggerOptions(env: Env): FastifyServerOptions['logger'] {
  * Builds the API: core plugins first, then health, then the feature modules
  * (apps/api/src/modules). Tests build it the same way and call it with inject().
  */
-export async function buildApp({ env, db, verifyIdToken, readinessChecks = [] }: BuildAppOptions) {
+export async function buildApp({
+  env,
+  db,
+  verifyIdToken,
+  storage,
+  email,
+  readinessChecks = [],
+}: BuildAppOptions) {
   const app = Fastify({
     logger: loggerOptions(env),
     genReqId: (request) => {
@@ -117,6 +131,7 @@ export async function buildApp({ env, db, verifyIdToken, readinessChecks = [] }:
   await app.register(rateLimitPlugin, { perMinute: env.RATE_LIMIT_PER_MINUTE });
   await app.register(dbPlugin, { db });
   await app.register(authPlugin, { verifyIdToken });
+  await app.register(providersPlugin, { storage, email });
   await app.register(healthRoutes, { checks: readinessChecks });
 
   // Feature modules, one line each, under /v1 (see apps/api/src/modules/README.md).

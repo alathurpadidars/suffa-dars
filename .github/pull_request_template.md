@@ -11,6 +11,7 @@
 <!-- None, or: what changes, is it backwards compatible, how to roll back -->
 
 ## Checklist
+- [ ] PR title is a Conventional Commit, e.g. `feat(payments): add refund approval` (it becomes the commit on `main`)
 - [ ] Small and focused (one feature/fix)
 - [ ] Tests added/updated, including forbidden cases (other role / other track / other batch)
 - [ ] UI strings added in `ml` and `en` (and `ar` where needed); RTL checked

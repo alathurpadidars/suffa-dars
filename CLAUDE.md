@@ -52,5 +52,12 @@ Flutter: `cd apps/mobile && fvm flutter test`.
 - Commits: Conventional Commits (`feat(payments): …`). Small PRs. Update docs in the same PR.
 - Big or hard-to-reverse choices: write an ADR (`write-adr` skill).
 
+## Git and GitHub (docs/27, CONTRIBUTING.md)
+- `main` is protected: never push to it; work on a branch (`feat/<module>-<short>`, `fix/…`, `docs/…`, `chore/…`) and open a PR.
+- PRs are squash-merged, so the **PR title must be a Conventional Commit** (`feat(payments): add refund approval`); CI job `pr-title` checks it.
+- CI job `checks` runs `.github/scripts/check-repo-rules.sh` (no `.env`/keys, no `.js` in TS folders, no files over 10 MB). Run it locally before pushing.
+- A person reviews and approves every PR, including an agent's. Never weaken a ruleset, CI job or `CODEOWNERS` line to get a PR through; keep the job names `checks` and `pr-title`.
+- The repository is public: commit nothing that is not fit to publish.
+
 ## When unsure
 Check `docs/00-open-questions.md`. The defaults there were accepted on 11 Dec 2026, so the Default column is the decision. A row marked ⏳ still needs a fact from the project lead (a name, an amount, a document): never invent it; leave a clearly marked `TODO(lead): …` and mention it in the PR description.

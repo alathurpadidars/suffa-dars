@@ -83,7 +83,7 @@ Tool options change between versions: run each generator with `--help` first, an
 - [ ] Web shows one page that calls the API through the typed client
 - [ ] `.env.example` lists every variable with placeholder values ([18 §5](18-environment-setup.md#5-environment-variables))
 - [ ] CI on every pull request: install, Biome, type-check, tests with a PostgreSQL service, build, TypeScript-only check, boundaries check
-- [ ] `.github/CODEOWNERS` with the four usernames
+- [ ] `.github/CODEOWNERS` seat lines switched on with the four usernames (the file and the `main` protection already exist: [27](27-github-repository-rules.md)); keep the CI job names `checks` and `pr-title` when extending `ci.yml`
 - [ ] The commands in `CLAUDE.md` and [18](18-environment-setup.md) are true
 
 ### Seat B · Learning: tables and the curriculum

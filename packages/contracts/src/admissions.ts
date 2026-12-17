@@ -172,8 +172,8 @@ export const Enrolment = z.object({
   access: AccessStatus,
   /**
    * End of the paid months (UTC); null until the first payment is confirmed.
-   * TODO(lead): do the paid months count from the batch's first class day or
-   * from the day of payment? Needed for #30.
+   * The months count from the batch's first class day, or from the day of
+   * payment for a student who pays after classes have started (decision log D-20).
    */
   accessUntil: z.iso.datetime().nullable(),
   createdAt: z.iso.datetime(),

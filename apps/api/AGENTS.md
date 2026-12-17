@@ -7,5 +7,9 @@ Read the root `AGENTS.md` first. This folder adds:
 - **Schemas:** every route gives Fastify Zod schemas for its params, query, body and responses, imported from `packages/contracts`. A route without a response schema can leak fields.
 - **Settings:** a new setting goes in `src/env.ts` (with a safe default or a clear error) and in the root `.env.example` with a placeholder. Never read `process.env` anywhere else.
 - **Imports:** relative imports without a file extension, as in the rest of the repo.
-- **Tests:** `buildTestApp()` from `test/helpers.ts` with `app.inject()`. Cover signed out, forbidden, other gender track and invalid input, not only the happy path.
+- **Permissions:** call `can(user, '<permission>', scope)` from `src/core/permissions.ts` in the service, before any read or write. Never compare role codes. A new permission goes in `packages/db/src/seed/roles.ts` and needs the lead's review.
+- **Women's track:** every query that returns students or their data adds `trackFilter(<table>.track, user)`; a request for one record calls `assertTrackVisible(user, row.track)` (404, not 403). Add a test with `asDemoUser('demo-support')` (cannot see women) and `asDemoUser('demo-support-women')` (can).
+- **Audit:** staff actions that change data call `recordAudit()` in the same transaction.
+- **Database:** use `app.db` (from `src/core/db.ts`); a module queries only its own tables (root `AGENTS.md`, module contract).
+- **Tests:** `buildTestApp()` and `asDemoUser()` from `test/helpers.ts` with `app.inject()`. The database is PGlite in memory, seeded with the demo users; a test that changes data makes its own with `createTestDatabase()`. Cover signed out, forbidden, other gender track and invalid input, not only the happy path.
 - **Commands:** `pnpm --filter @suffa/api dev | test | typecheck`.

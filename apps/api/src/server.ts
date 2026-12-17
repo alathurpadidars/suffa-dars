@@ -1,7 +1,8 @@
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { assertDevDatabase, createDatabase, type DevDatabase } from '@suffa/db';
 import { buildApp } from './app';
-import { loadEnv } from './env';
+import { type Env, loadEnv } from './env';
 
 // Settings come from the .env file at the root of your checkout: copy
 // .env.example, then add the lines the dev server made for you
@@ -12,8 +13,28 @@ if (existsSync(envFile)) {
   process.loadEnvFile(envFile);
 }
 
-const env = loadEnv();
-const app = await buildApp({ env });
+let env: Env;
+let target: DevDatabase;
+try {
+  env = loadEnv();
+  // Development never touches production (AGENTS.md rule 10). Staging and
+  // production get their own rule when the hosting is chosen.
+  target = assertDevDatabase(env.DATABASE_URL);
+} catch (err) {
+  console.error(err instanceof Error ? err.message : err);
+  process.exit(1);
+}
+const database = createDatabase(env.DATABASE_URL as string, { applicationName: 'suffa-api' });
+
+const app = await buildApp({
+  env,
+  db: database.db,
+  readinessChecks: [{ name: 'database', check: database.ping }],
+});
+app.addHook('onClose', async () => {
+  await database.close();
+});
+app.log.info({ database: target.database, host: target.host }, 'Using the development database');
 
 const shutdown = async (signal: string) => {
   app.log.info({ signal }, 'Shutting down');

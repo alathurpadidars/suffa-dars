@@ -3,6 +3,7 @@ import cors from '@fastify/cors';
 import helmet from '@fastify/helmet';
 import swagger from '@fastify/swagger';
 import swaggerUi from '@fastify/swagger-ui';
+import type { Db } from '@suffa/db';
 import Fastify, { type FastifyServerOptions, LogController } from 'fastify';
 import {
   jsonSchemaTransform,
@@ -10,12 +11,15 @@ import {
   validatorCompiler,
   type ZodTypeProvider,
 } from 'fastify-type-provider-zod';
+import { dbPlugin } from './core/db';
 import { registerErrorHandling } from './core/errors';
 import { healthRoutes, type ReadinessCheck } from './core/health';
 import type { Env } from './env';
 
 export type BuildAppOptions = {
   env: Env;
+  /** The database every module uses (createDatabase(), or createTestDatabase() in tests). */
+  db: Db;
   /** Things that must answer before the API is ready (GET /readyz). */
   readinessChecks?: ReadinessCheck[];
 };
@@ -47,7 +51,7 @@ function loggerOptions(env: Env): FastifyServerOptions['logger'] {
  * Builds the API: core plugins first, then health, then the feature modules
  * (apps/api/src/modules). Tests build it the same way and call it with inject().
  */
-export async function buildApp({ env, readinessChecks = [] }: BuildAppOptions) {
+export async function buildApp({ env, db, readinessChecks = [] }: BuildAppOptions) {
   const app = Fastify({
     logger: loggerOptions(env),
     genReqId: (request) => {
@@ -92,6 +96,7 @@ export async function buildApp({ env, readinessChecks = [] }: BuildAppOptions) {
     await app.register(swaggerUi, { routePrefix: '/docs' });
   }
 
+  await app.register(dbPlugin, { db });
   await app.register(healthRoutes, { checks: readinessChecks });
 
   // Feature modules are registered here, one line each, under /v1

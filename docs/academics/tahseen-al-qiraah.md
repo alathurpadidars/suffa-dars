@@ -4,7 +4,7 @@
 
 **Surahs:** 11 (Al-Fatiha + 105–114) · **Modules:** 28 + 2 revision · **Classes:** 30 · **Duration:** 20 min · **Day (from hidden PDF text):** Saturday 🟡 ([C3](../00-open-questions.md#c-academics-and-curriculum-from-your-pdfs))
 
-Reference column = **surah number**. Source: [`Academic/SUFFA_Tahseen_Al_Qiraah_Module_Distribution.pdf`](../../Academic/SUFFA_Tahseen_Al_Qiraah_Module_Distribution.pdf) · Data: [`data/year1-tahseen-al-qiraah.csv`](data/year1-tahseen-al-qiraah.csv)
+Reference column = **surah number**. Source: the academic team's `SUFFA_Tahseen_Al_Qiraah_Module_Distribution.pdf` (kept privately outside this repository) · Data: [`data/year1-tahseen-al-qiraah.csv`](data/year1-tahseen-al-qiraah.csv)
 
 | Module | Surah | الموضوع | പഠനവിഷയം | Kind |
 |---|---|---|---|---|

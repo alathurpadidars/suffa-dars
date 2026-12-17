@@ -1,11 +1,14 @@
 import type { Db } from '@suffa/db';
+import { recordAudit } from '../../core/audit';
 import { ApiProblem, CoreCode, isUniqueViolation } from '../../core/errors';
 import type { Locale } from '../../core/locale';
-import { type RequestUser, requireSignedIn } from '../../core/permissions';
+import { can, type RequestUser, requireSignedIn } from '../../core/permissions';
+import { assertTrackVisible } from '../../core/track';
 import { type CourseFacts, getCourseFacts } from '../courses';
 import { getEnrolmentReadiness } from '../users';
-import { accessOf } from './access';
+import { accessOf, accessUntilAfterPayment } from './access';
 import {
+  activateEnrolment,
   type EnrolmentWithSubjects,
   findLiveEnrolment,
   insertEnrolment,
@@ -15,6 +18,7 @@ import {
 import {
   AdmissionsProblemCode,
   type CreateEnrolmentRequest,
+  type EnrolByHandRequest,
   type Enrolment,
   type EnrolmentSource,
   type EnrolmentStatus,
@@ -30,6 +34,53 @@ const fieldProblem = (field: string, code = 'invalid') =>
 
 const conflict = (code: string, title: string, detail?: string) =>
   new ApiProblem({ status: 409, code, title, detail });
+
+type Choice = Pick<CreateEnrolmentRequest, 'courseId' | 'planId' | 'subjectIds'>;
+type Offer = { plan: CourseFacts['plans'][number]; batch: CourseFacts['batches'][number] };
+
+/**
+ * Checks a choice of course, plan and subjects for a student of `track`, and
+ * finds the batch to join: the first one in one of `batchStatuses`.
+ */
+function checkChoice(
+  course: CourseFacts | undefined,
+  track: 'men' | 'women',
+  input: Choice,
+  batchStatuses: readonly string[],
+): asserts course is CourseFacts {
+  if (!course?.published) throw fieldProblem('courseId');
+  if (course.isFree) {
+    throw conflict(
+      AdmissionsProblemCode.freeCourse,
+      'This course is free',
+      'Free courses need no enrolment: they open for everyone who is signed in.',
+    );
+  }
+  if (course.audience !== track) {
+    throw new ApiProblem({
+      status: 400,
+      code: AdmissionsProblemCode.wrongTrack,
+      title: 'This course is for the other track',
+      errors: [{ field: 'courseId', code: 'wrong_track' }],
+    });
+  }
+  if (!course.plans.find((p) => p.id === input.planId)?.active) throw fieldProblem('planId');
+  const offered = new Set(course.subjects.map((subject) => subject.id));
+  if (!input.subjectIds.every((id) => offered.has(id))) throw fieldProblem('subjectIds');
+  if (!batchStatuses.some((status) => course.batches.some((b) => b.status === status))) {
+    throw conflict(AdmissionsProblemCode.admissionsClosed, 'Admissions are closed for this course');
+  }
+}
+
+/** The plan and batch of a checked choice. */
+function offerOf(course: CourseFacts, input: Choice, batchStatuses: readonly string[]): Offer {
+  const plan = course.plans.find((p) => p.id === input.planId);
+  const batch = batchStatuses
+    .map((status) => course.batches.find((b) => b.status === status))
+    .find((found) => found !== undefined);
+  if (!plan || !batch) throw new Error('offerOf() needs a choice checked by checkChoice()');
+  return { plan, batch };
+}
 
 /** Maps a row to the contract, with the course facts in the request's language. */
 export function toEnrolment(
@@ -90,30 +141,8 @@ export async function createMyEnrolment(
   }
 
   const course = (await getCourseFacts(db, [input.courseId], locale)).get(input.courseId);
-  if (!course?.published) throw fieldProblem('courseId');
-  if (course.isFree) {
-    throw conflict(
-      AdmissionsProblemCode.freeCourse,
-      'This course is free',
-      'Free courses need no enrolment: they open for everyone who is signed in.',
-    );
-  }
-  if (course.audience !== ready.track) {
-    throw new ApiProblem({
-      status: 400,
-      code: AdmissionsProblemCode.wrongTrack,
-      title: 'This course is for the other track',
-      errors: [{ field: 'courseId', code: 'wrong_track' }],
-    });
-  }
-  const plan = course.plans.find((p) => p.id === input.planId);
-  if (!plan?.active) throw fieldProblem('planId');
-  const offered = new Set(course.subjects.map((subject) => subject.id));
-  if (!input.subjectIds.every((id) => offered.has(id))) throw fieldProblem('subjectIds');
-  const batch = course.batches.find((b) => b.status === 'admissions_open');
-  if (!batch) {
-    throw conflict(AdmissionsProblemCode.admissionsClosed, 'Admissions are closed for this course');
-  }
+  checkChoice(course, ready.track, input, ['admissions_open']);
+  const { plan, batch } = offerOf(course, input, ['admissions_open']);
 
   const alreadyEnrolled = () =>
     conflict(AdmissionsProblemCode.alreadyEnrolled, 'You already have a place in this course');
@@ -168,4 +197,92 @@ export async function listMyEnrolments(
     if (!course) throw new Error(`Enrolment ${row.id} points at a missing course`);
     return toEnrolment(row, course);
   });
+}
+
+// ---- Staff: enrol by hand (#32) ------------------------------------------------
+
+/** Staff may also enrol late joiners, once classes have started. */
+const STAFF_BATCH_STATUSES = ['admissions_open', 'running'] as const;
+
+/**
+ * Staff enrol a student who paid ADSA directly (bank transfer, UPI), or give a
+ * free place, when Razorpay is not an option. The place is active at once,
+ * with its paid months counted as for a payment made now (D-20). A pending
+ * enrolment of the student in the course is activated instead of a new one.
+ * The reason goes to the audit log in the same transaction.
+ */
+export async function enrolByHand(
+  db: Db,
+  staff: RequestUser | null,
+  input: EnrolByHandRequest,
+  context: { ip: string | null; locale: Locale },
+  now: Date = new Date(),
+): Promise<{ enrolment: Enrolment; created: boolean }> {
+  can(staff, 'enrolment.manage', { courseId: input.courseId });
+  const ready = await getEnrolmentReadiness(db, input.userId);
+  if (!ready.exists) throw ApiProblem.notFound('No such student.');
+  // A women's-track student is invisible to staff without women_track.view: 404.
+  assertTrackVisible(staff, ready.track);
+  if (!ready.profileComplete || ready.track === null) {
+    throw conflict(
+      AdmissionsProblemCode.profileRequired,
+      'The student has not filled in their details',
+      'Ask the student to sign in and fill in the form first.',
+    );
+  }
+
+  const course = (await getCourseFacts(db, [input.courseId], context.locale)).get(input.courseId);
+  checkChoice(course, ready.track, input, STAFF_BATCH_STATUSES);
+  const { plan, batch } = offerOf(course, input, STAFF_BATCH_STATUSES);
+  const alreadyEnrolled = () =>
+    conflict(AdmissionsProblemCode.alreadyEnrolled, 'The student already has a place');
+  const existing = await findLiveEnrolment(db, input.userId, course.id);
+  if (existing && existing.status !== 'pending_payment') throw alreadyEnrolled();
+
+  const accessUntil = accessUntilAfterPayment({
+    batchStartsOn: batch.startsOn,
+    paidAt: now,
+    months: plan.months,
+    currentAccessUntil: null,
+  });
+  let result: EnrolmentWithSubjects;
+  try {
+    result = await db.transaction(async (tx) => {
+      const choice = { batchId: batch.id, planId: plan.id };
+      const pending = existing
+        ? await updatePendingEnrolment(tx, existing.id, choice, input.subjectIds)
+        : await insertEnrolment(
+            tx,
+            { ...choice, userId: input.userId, courseId: course.id, track: ready.track as string },
+            input.subjectIds,
+          );
+      if (!pending) throw alreadyEnrolled();
+      const active = await activateEnrolment(tx, pending.id, {
+        source: input.source,
+        accessUntil,
+        activatedAt: now,
+      });
+      if (!active) throw alreadyEnrolled();
+      await recordAudit(tx, {
+        actorUserId: staff.id,
+        action: 'enrolment.created_by_hand',
+        entityType: 'enrolment',
+        entityId: active.id,
+        ip: context.ip,
+        meta: {
+          reason: input.reason,
+          source: input.source,
+          studentId: input.userId,
+          course: course.code,
+          months: plan.months,
+          priceMinor: plan.priceMinor,
+        },
+      });
+      return { ...active, subjectIds: pending.subjectIds };
+    });
+  } catch (err) {
+    if (isUniqueViolation(err)) throw alreadyEnrolled();
+    throw err;
+  }
+  return { enrolment: toEnrolment(result, course, now), created: !existing };
 }

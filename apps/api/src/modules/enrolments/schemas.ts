@@ -3,6 +3,7 @@ export {
   type AccessStatus,
   AdmissionsProblemCode,
   CreateEnrolmentRequest,
+  EnrolByHandRequest,
   Enrolment,
   type EnrolmentSource,
   type EnrolmentStatus,

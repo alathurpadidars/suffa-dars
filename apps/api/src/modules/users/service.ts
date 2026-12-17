@@ -165,12 +165,20 @@ export async function recordMyConsent(
 export async function getEnrolmentReadiness(
   db: Db,
   userId: string,
-): Promise<{ profileComplete: boolean; track: 'men' | 'women' | null; policyAccepted: boolean }> {
+): Promise<{
+  exists: boolean;
+  profileComplete: boolean;
+  track: 'men' | 'women' | null;
+  policyAccepted: boolean;
+}> {
   const row = await findUserById(db, userId);
-  if (!row) return { profileComplete: false, track: null, policyAccepted: false };
+  if (!row || row.status === 'deleted') {
+    return { exists: false, profileComplete: false, track: null, policyAccepted: false };
+  }
   const current = POLICY_VERSIONS.privacy_policy.at(-1);
   const agreed = await listConsents(db, userId);
   return {
+    exists: true,
     profileComplete: profileComplete(row),
     track: row.track === 'men' || row.track === 'women' ? row.track : null,
     policyAccepted: agreed.some(

@@ -1,8 +1,13 @@
 import { Problem } from '@suffa/contracts/problem';
 import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod';
 import { requestLocale } from '../../core/locale';
-import { CreateEnrolmentRequest, Enrolment, ListEnrolmentsResponse } from './schemas';
-import { createMyEnrolment, listMyEnrolments } from './service';
+import {
+  CreateEnrolmentRequest,
+  EnrolByHandRequest,
+  Enrolment,
+  ListEnrolmentsResponse,
+} from './schemas';
+import { createMyEnrolment, enrolByHand, listMyEnrolments } from './service';
 
 export const enrolmentRoutes: FastifyPluginAsyncZod = async (app) => {
   // A student's own data: never kept by a browser cache or a proxy.
@@ -53,5 +58,34 @@ export const enrolmentRoutes: FastifyPluginAsyncZod = async (app) => {
     async (request) => ({
       items: await listMyEnrolments(app.db, request.user, requestLocale(request)),
     }),
+  );
+
+  app.post(
+    '/v1/admin/enrolments',
+    {
+      schema: {
+        tags: ['enrolments', 'admin'],
+        summary:
+          'Staff: enrol a student by hand (paid ADSA directly, or a free place), with a reason',
+        security: [{ firebaseIdToken: [] }, { sessionCookie: [] }],
+        body: EnrolByHandRequest,
+        response: {
+          200: Enrolment,
+          201: Enrolment,
+          400: Problem,
+          401: Problem,
+          403: Problem,
+          404: Problem,
+          409: Problem,
+        },
+      },
+    },
+    async (request, reply) => {
+      const { enrolment, created } = await enrolByHand(app.db, request.user, request.body, {
+        ip: request.ip,
+        locale: requestLocale(request),
+      });
+      return reply.status(created ? 201 : 200).send(enrolment);
+    },
   );
 };

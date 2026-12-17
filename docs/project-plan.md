@@ -33,7 +33,7 @@ Decided by the project lead on 17 Dec 2026 (decision log D-18). Each lane owns f
 | 4 Web and super admin | Ramshad V (`rmshd`) | `apps/web`, `packages/ui` |
 | 5 Android | Ramshad V (`rmshd`) | `apps/mobile` |
 
-Shanib, Atheeq Rahman and Muhammed Thoyyib: TODO(lead): no lane yet. Until then they review pull requests and take issues the project lead assigns to them.
+Shanib, Atheeq Rahman and Muhammed Thoyyib: TODO(lead): no lane yet. Until then they review pull requests and take issues the project lead assigns to them, starting with the docs clean-up below.
 
 ## Work for 23 Dec (milestone "Admissions live")
 
@@ -72,6 +72,18 @@ Shanib, Atheeq Rahman and Muhammed Thoyyib: TODO(lead): no lane yet. Until then 
 | SMS codes are not ready | Google and email codes only on 23 Dec |
 | The email domain is not verified | SMS and Google only; receipts show on "My course" and are emailed later |
 | A pull request is not reviewed in time | It waits. Nothing reaches production without review |
+
+## Docs clean-up (milestone "Admissions live")
+
+Several docs still describe decisions that have since changed (Better Auth, Vercel, the ₹1,500 fee, four seats), and agents read them. These three issues make the docs match the [decision log](decision-log.md). They only change wording, so each review is quick. Nothing waits for them, and they wait for nothing except where shown.
+
+| Issue | What | Owner | Waits for |
+|---|---|---|---|
+| [#47](https://github.com/alathurpadidars/suffa-dars/issues/47) | Delete the 4 replaced docs (`00`, `08`, `10`, `23`) and shrink `09`, `18` and `22` | Atheeq | Nothing |
+| [#48](https://github.com/alathurpadidars/suffa-dars/issues/48) | Sign-in, hosting and money docs match the decision log; ADR 0015 (Firebase for all sign-in) | Thoyyib | Nothing |
+| [#49](https://github.com/alathurpadidars/suffa-dars/issues/49) | Remove seats, Bunny, buy-on-web and paid Tahseen from the remaining docs | Shanib | #47 |
+
+Not now: moving the docs into new folders. It would break every link and isn't worth it before 23 Dec.
 
 ## Work for 23 Jan (milestone "Core complete")
 

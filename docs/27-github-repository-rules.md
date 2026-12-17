@@ -47,7 +47,7 @@ Settings → [General](https://github.com/alathurpadidars/suffa-dars/settings):
 
 | File | What it does |
 |---|---|
-| [`workflows/ci.yml`](../.github/workflows/ci.yml) | Job `checks`: runs [`scripts/check-repo-rules.sh`](../.github/scripts/check-repo-rules.sh) (no `.env`/key files, no `.js`/`.jsx` in TypeScript folders, no file over 10 MB); once `pnpm-lock.yaml` exists, also install, lint, type-check and tests. Job `pr-title`: PR title is a Conventional Commit |
+| [`workflows/ci.yml`](../.github/workflows/ci.yml) | Job `checks`: runs [`scripts/check-repo-rules.sh`](../.github/scripts/check-repo-rules.sh) (no `.env`/key files, no `.js`/`.jsx` in TypeScript folders, no file over 10 MB); once `pnpm-lock.yaml` exists, also install, lint, type-check and tests; once `packages/db` exists, also that every database schema change has its migration (`pnpm db:generate`). Job `pr-title`: PR title is a Conventional Commit |
 | [`CODEOWNERS`](../.github/CODEOWNERS) | Who is asked to review which paths. Seat lines wait for usernames (`TODO(lead)`) |
 | [`dependabot.yml`](../.github/dependabot.yml) | Weekly updates for GitHub Actions, monthly for dev-server images; npm to enable after scaffolding |
 | [`pull_request_template.md`](../.github/pull_request_template.md), [`ISSUE_TEMPLATE/`](../.github/ISSUE_TEMPLATE/) | What a PR or issue must say; blank issues are off and security reports go to private advisories |

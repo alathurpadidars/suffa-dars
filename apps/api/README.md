@@ -7,7 +7,7 @@ Fastify in strict TypeScript. All business logic, permissions and the gender-tra
 ## Run it on your laptop
 
 ```bash
-cp apps/api/.env.example apps/api/.env   # once; change nothing for now
+cp .env.example .env                     # once, at the root of the checkout
 pnpm --filter @suffa/api dev             # or `pnpm dev` at the root for the API and the website
 ```
 
@@ -21,7 +21,7 @@ To point the website at it, set `NEXT_PUBLIC_API_MODE=http` in `apps/web/.env.lo
 
 | Path                 | What                                                                                  |
 | -------------------- | ------------------------------------------------------------------------------------- |
-| `src/server.ts`      | Starts the API: reads `.env`, checks the settings, listens, shuts down cleanly        |
+| `src/server.ts`      | Starts the API: reads the root `.env`, checks the settings, listens, shuts down cleanly        |
 | `src/app.ts`         | `buildApp()`: core plugins, health routes, then the feature modules. Tests use it too |
 | `src/env.ts`         | Every setting, checked with Zod at start-up                                           |
 | `src/core/errors.ts` | `ApiProblem` and the problem+json error handler                                       |

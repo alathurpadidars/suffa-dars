@@ -1,11 +1,15 @@
 import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { buildApp } from './app';
 import { loadEnv } from './env';
 
-// Settings come from apps/api/.env on your laptop (copy .env.example). It is
-// never committed (AGENTS.md rule 3).
-if (existsSync('.env')) {
-  process.loadEnvFile('.env');
+// Settings come from the .env file at the root of your checkout: copy
+// .env.example, then add the lines the dev server made for you
+// (infra/dev-server/scripts/add-developer.sh). It is never committed
+// (AGENTS.md rule 3). Settings already in the environment win.
+const envFile = fileURLToPath(new URL('../../../.env', import.meta.url));
+if (existsSync(envFile)) {
+  process.loadEnvFile(envFile);
 }
 
 const env = loadEnv();

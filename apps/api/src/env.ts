@@ -3,7 +3,7 @@ import { z } from 'zod';
 /**
  * Every setting the API reads, checked once at start-up. A missing or wrong value
  * stops the API with a clear message instead of failing later on a request.
- * The names and placeholder values are in apps/api/.env.example.
+ * The names and placeholder values are in the root .env.example.
  */
 const EnvSchema = z.object({
   /**
@@ -39,7 +39,7 @@ export function loadEnv(source: NodeJS.ProcessEnv = process.env): Env {
       (issue) => `  ${issue.path.join('.') || '(settings)'}: ${issue.message}`,
     );
     throw new Error(
-      `The API settings are not valid. Check apps/api/.env against apps/api/.env.example:\n${lines.join('\n')}`,
+      `The API settings are not valid. Check .env against .env.example (repository root):\n${lines.join('\n')}`,
     );
   }
   return parsed.data;

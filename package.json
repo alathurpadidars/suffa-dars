@@ -16,7 +16,8 @@
     "db:generate": "pnpm --filter @suffa/db db:generate",
     "db:migrate": "pnpm --filter @suffa/db db:migrate",
     "db:seed": "pnpm --filter @suffa/db db:seed",
-    "db:reset": "pnpm --filter @suffa/db db:reset"
+    "db:reset": "pnpm --filter @suffa/db db:reset",
+    "skills:sync": "bash scripts/sync-skills.sh"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",

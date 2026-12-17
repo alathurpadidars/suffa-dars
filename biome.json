@@ -51,5 +51,25 @@
         "organizeImports": "on"
       }
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["apps/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "drizzle-orm": "Import Drizzle helpers from '@suffa/db/orm', so the app uses the one copy of drizzle-orm that packages/db is built with.",
+                  "drizzle-orm/pg-core": "Import Drizzle helpers from '@suffa/db/orm', so the app uses the one copy of drizzle-orm that packages/db is built with."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

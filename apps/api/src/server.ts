@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { assertDevDatabase, createDatabase, type DevDatabase } from '@suffa/db';
 import { buildApp } from './app';
+import { firebaseTokenVerifier } from './core/firebase';
 import { type Env, loadEnv } from './env';
 
 // Settings come from the .env file at the root of your checkout: copy
@@ -29,12 +30,23 @@ const database = createDatabase(env.DATABASE_URL as string, { applicationName: '
 const app = await buildApp({
   env,
   db: database.db,
+  verifyIdToken: firebaseTokenVerifier(env.FIREBASE_PROJECT_ID),
   readinessChecks: [{ name: 'database', check: database.ping }],
 });
 app.addHook('onClose', async () => {
   await database.close();
 });
 app.log.info({ database: target.database, host: target.host }, 'Using the development database');
+if (env.FIREBASE_AUTH_EMULATOR_HOST) {
+  app.log.info(
+    { project: env.FIREBASE_PROJECT_ID, emulator: env.FIREBASE_AUTH_EMULATOR_HOST },
+    'Sign-in uses the Firebase Auth emulator',
+  );
+} else if (env.FIREBASE_PROJECT_ID.startsWith('demo-')) {
+  app.log.warn(
+    'Sign-in is off: set FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 in .env and run `pnpm dev:auth`',
+  );
+}
 
 const shutdown = async (signal: string) => {
   app.log.info({ signal }, 'Shutting down');

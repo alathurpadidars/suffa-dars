@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "turbo run dev",
+    "dev:auth": "pnpm dlx firebase-tools@16.0.0 emulators:start --only auth --project demo-suffa",
     "build": "turbo run build",
     "lint": "biome check .",
     "format": "biome check --write .",
@@ -16,7 +17,8 @@
     "db:generate": "pnpm --filter @suffa/db db:generate",
     "db:migrate": "pnpm --filter @suffa/db db:migrate",
     "db:seed": "pnpm --filter @suffa/db db:seed",
-    "db:reset": "pnpm --filter @suffa/db db:reset"
+    "db:reset": "pnpm --filter @suffa/db db:reset",
+    "auth:token": "pnpm --filter @suffa/api auth:token"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",

@@ -12,3 +12,8 @@ allowBuilds:
   # tsx (apps/api) runs on esbuild. Its install script only checks the platform
   # binary, which pnpm already installs as an optional dependency.
   esbuild: false
+  # firebase-admin (apps/api). @firebase/util's script only bakes in
+  # FIREBASE_WEBAPP_CONFIG for Firebase App Hosting; protobufjs's only prints
+  # version warnings. Neither is needed to verify sign-in tokens.
+  '@firebase/util': false
+  protobufjs: false

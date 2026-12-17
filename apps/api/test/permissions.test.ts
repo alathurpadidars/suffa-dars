@@ -1,6 +1,6 @@
 import { schema } from '@suffa/db';
+import { and, eq } from '@suffa/db/orm';
 import { createTestDatabase } from '@suffa/db/testing';
-import { and, eq } from 'drizzle-orm';
 import { describe, expect, it } from 'vitest';
 import { recordAudit } from '../src/core/audit';
 import { ApiProblem } from '../src/core/errors';

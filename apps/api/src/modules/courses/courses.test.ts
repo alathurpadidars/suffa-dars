@@ -1,8 +1,8 @@
 import { Course, ListCoursesResponse } from '@suffa/contracts/catalogue';
 import { Problem } from '@suffa/contracts/problem';
 import { schema } from '@suffa/db';
+import { eq } from '@suffa/db/orm';
 import { createTestDatabase } from '@suffa/db/testing';
-import { eq } from 'drizzle-orm';
 import { afterEach, describe, expect, it } from 'vitest';
 import { buildTestApp } from '../../../test/helpers';
 import type { App } from '../../app';

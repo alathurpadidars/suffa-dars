@@ -1,6 +1,6 @@
 import type { Db } from '@suffa/db';
 import { schema } from '@suffa/db';
-import { and, asc, eq, inArray } from 'drizzle-orm';
+import { and, asc, eq, inArray } from '@suffa/db/orm';
 
 // Queries only the courses module's own tables (README.md). The catalogue is
 // public, so no track filter applies here: the women's course is listed for

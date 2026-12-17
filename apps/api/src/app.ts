@@ -11,16 +11,20 @@ import {
   validatorCompiler,
   type ZodTypeProvider,
 } from 'fastify-type-provider-zod';
+import { authPlugin, type TokenVerifier } from './core/auth';
 import { dbPlugin } from './core/db';
 import { registerErrorHandling } from './core/errors';
 import { healthRoutes, type ReadinessCheck } from './core/health';
 import type { Env } from './env';
 import { coursesModule } from './modules/courses';
+import { usersModule } from './modules/users';
 
 export type BuildAppOptions = {
   env: Env;
   /** The database every module uses (createDatabase(), or createTestDatabase() in tests). */
   db: Db;
+  /** Checks sign-in tokens: Firebase in the server, a stand-in in tests (test/helpers.ts). */
+  verifyIdToken: TokenVerifier;
   /** Things that must answer before the API is ready (GET /readyz). */
   readinessChecks?: ReadinessCheck[];
 };
@@ -52,7 +56,7 @@ function loggerOptions(env: Env): FastifyServerOptions['logger'] {
  * Builds the API: core plugins first, then health, then the feature modules
  * (apps/api/src/modules). Tests build it the same way and call it with inject().
  */
-export async function buildApp({ env, db, readinessChecks = [] }: BuildAppOptions) {
+export async function buildApp({ env, db, verifyIdToken, readinessChecks = [] }: BuildAppOptions) {
   const app = Fastify({
     logger: loggerOptions(env),
     genReqId: (request) => {
@@ -90,6 +94,17 @@ export async function buildApp({ env, db, readinessChecks = [] }: BuildAppOption
         version: '0.1.0',
         description: 'SUFFA Online Dars API (docs/13-backend-api.md)',
       },
+      components: {
+        securitySchemes: {
+          firebaseIdToken: {
+            type: 'http',
+            scheme: 'bearer',
+            bearerFormat: 'Firebase ID token',
+            description:
+              'Sign in with Firebase (the Auth emulator in development), then send the ID token.',
+          },
+        },
+      },
     },
     transform: jsonSchemaTransform,
   });
@@ -98,10 +113,12 @@ export async function buildApp({ env, db, readinessChecks = [] }: BuildAppOption
   }
 
   await app.register(dbPlugin, { db });
+  await app.register(authPlugin, { verifyIdToken });
   await app.register(healthRoutes, { checks: readinessChecks });
 
   // Feature modules, one line each, under /v1 (see apps/api/src/modules/README.md).
   await app.register(coursesModule);
+  await app.register(usersModule);
 
   return app;
 }

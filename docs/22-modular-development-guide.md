@@ -442,7 +442,7 @@ Three habits that keep four people fast:
 | A contract used by the app | Seat D is one of the reviewers |
 | `core`, CI, shared config | Seat A; if A is the author, any other seat plus the mentor |
 
-The repository's `.github/CODEOWNERS` file encodes this so GitHub asks the right people automatically:
+The repository's [`.github/CODEOWNERS`](../.github/CODEOWNERS) file encodes this so GitHub asks the right people automatically. Today it lists only the project lead; the seat lines below are in it as comments, to switch on in the PR that fills the seat table in §2 (then also turn on "require code owner review", [27 §2](27-github-repository-rules.md#2-the-main-ruleset)):
 
 ```
 /apps/api/src/modules/auth/         @seat-a-username @seat-c-username

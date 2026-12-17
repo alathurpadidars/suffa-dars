@@ -1,0 +1,40 @@
+# Dependabot keeps dependencies up to date with small weekly pull requests.
+# Its PR titles start with "chore(deps)" so they pass the pr-title check.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: thursday
+      timezone: Asia/Kolkata
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: docker-compose
+    directory: /infra/dev-server
+    schedule:
+      interval: monthly
+      timezone: Asia/Kolkata
+    commit-message:
+      prefix: chore
+      include: scope
+
+  # TODO: enable when the monorepo is scaffolded (pnpm-lock.yaml at the root).
+  # - package-ecosystem: npm
+  #   directory: /
+  #   schedule:
+  #     interval: weekly
+  #     day: thursday
+  #     timezone: Asia/Kolkata
+  #   open-pull-requests-limit: 5
+  #   commit-message:
+  #     prefix: chore
+  #     include: scope
+  #   groups:
+  #     minor-and-patch:
+  #       update-types: ["minor", "patch"]

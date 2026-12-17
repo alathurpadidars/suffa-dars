@@ -72,10 +72,10 @@ A **good issue** has: user story ("As a student abroad, I want … so that …")
 - Branch names: `feat/<module>-<short>`, `fix/<module>-<short>`, `docs/<short>`, `chore/<short>` — e.g. `feat/payments-refund-approval`.
 - Keep PRs **small** (< 400 lines changed when possible). Unfinished features hide behind a **feature flag**.
 - **Conventional Commits**: `feat(payments): add refund approval`, `fix(auth): retry WhatsApp OTP via SMS`.
-- Rebase or squash-merge; delete branch after merge.
+- **Squash-merge only**; the PR title becomes the commit on `main`, so it must be a Conventional Commit (CI checks it). The branch is deleted automatically after merge.
 - Never commit secrets, `.env`, `.DS_Store`, build output.
 
-**Branch protection on `main`:** PR required, 1 approving review (2 for `db-migration`, `mod:payments`, `mod:auth`, `type:security`), CI must pass, no force-push.
+**Protection on `main`** (a GitHub ruleset, set up 16 Dec 2026, details in [27](27-github-repository-rules.md)): no direct pushes, no force-push or deletion, PR with 1 approving review (re-approval after new pushes, comments resolved), CI checks `checks` and `pr-title` must pass, linear history. Two reviewers for `db-migration`, `mod:payments`, `mod:auth`, `type:security` is a team rule that GitHub cannot enforce on our plan. The short version for developers is [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## 5. Pull requests
 
@@ -92,7 +92,7 @@ PR template (`.github/pull_request_template.md`) asks for:
 
 ## 6. Code quality gates (CI)
 
-`.github/workflows/ci.yml` runs on every PR, with Turborepo caching and path filters:
+`.github/workflows/ci.yml` runs on every PR. Today (before the monorepo exists) it runs the repository-rules script and the PR-title check ([27 §4](27-github-repository-rules.md#4-ci-and-other-files-in-github)); the install, lint, type-check and test steps switch on by themselves once `pnpm-lock.yaml` exists. The full target, with Turborepo caching and path filters:
 
 | Step | Tool | Blocks merge |
 |---|---|---|

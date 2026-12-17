@@ -59,6 +59,20 @@ jobs:
         if: hashFiles('pnpm-lock.yaml') != ''
         run: pnpm test
 
+      # A change to packages/db/src/schema must come with its migration
+      # (pnpm db:generate, see the db-migration skill). drizzle-kit needs no
+      # database for this. If generating writes anything, a migration is missing.
+      - name: Migrations match the schema
+        if: hashFiles('packages/db/drizzle.config.ts') != ''
+        run: |
+          timeout 120 pnpm --filter @suffa/db exec drizzle-kit check
+          timeout 120 pnpm --filter @suffa/db db:generate < /dev/null
+          if [ -n "$(git status --porcelain -- packages/db/migrations)" ]; then
+            git status --short -- packages/db/migrations
+            echo "::error::The database schema changed but its migration is missing. Run 'pnpm db:generate --name <what changed>' and commit the new files in packages/db/migrations."
+            exit 1
+          fi
+
   pr-title:
     name: pr-title
     if: github.event_name == 'pull_request'

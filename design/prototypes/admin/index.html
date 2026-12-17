@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUFFA super admin panel</title>
+<meta name="claude:search" content="Super admin panel prototype for SUFFA Online Dars in the same deep blue and green theme as the app and website. A sidebar console with a dashboard of students, enrolments, revenue and doubts, plus users and roles, a permission matrix, courses and batches, media uploads, enrolments and payments, doubts queue, finance, announcements, feature flags, audit log and system health. Admin dashboard, back office, control panel.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#F5F9FF,#061532);--bg2:light-dark(#EAF2FF,#081C42);--surf:light-dark(#fff,#0C2552);--line:light-dark(#DFE9F8,#1B3B75);
+  --ink:light-dark(#0B1F4B,#EEF4FF);--muted:light-dark(#5A6B85,#A3B6D9);--blue:#0859DF;--blue-t:light-dark(#0859DF,#7FB0FF);
+  --green:#48C099;--green-t:light-dark(#178A63,#6FE3BB);--warn:light-dark(#A86A00,#F4BC55);--err:light-dark(#C23B3B,#FF8C8C);
+  --shadow:light-dark(0 14px 34px -26px #0B1F4B66,0 14px 34px -22px #000);--tb:light-dark(#EEF5FF,#0E2A5E);--side:252px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,Inter,sans-serif;margin:0;line-height:1.2}
+h1{font-size:clamp(26px,3vw,34px)}h2{font-size:19px}h3{font-size:16px}
+p{margin:0}button,a,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}a{text-decoration:none}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid #7FB0FF;outline-offset:2px;border-radius:8px}
+.ico{width:20px;height:20px;flex:none}
+.app{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:100%}
+
+/* sidebar */
+.side{position:sticky;top:0;height:100vh;overflow:auto;color:#fff;padding:18px 14px;display:flex;flex-direction:column;gap:4px;isolation:isolate;background:linear-gradient(170deg,#0D63EA,#0A43AE 45%,#062A66)}
+.side .pat{position:fixed;inset:0 auto 0 0;width:var(--side);height:100vh;z-index:-1}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 6px 16px}
+.brand .lg{background:#fff;border-radius:12px;padding:6px 9px}.brand img{height:26px}
+.brand small{display:block;font-size:12px;color:#BCD2FA;line-height:1.2}
+.brand b{font:600 14px Poppins,sans-serif}
+.nl{font-size:12px;font-weight:600;color:#9DB8EA;padding:14px 10px 4px}
+.side a{display:flex;align-items:center;gap:12px;min-height:42px;padding:0 12px;border-radius:12px;color:#DCE8FF;font-weight:500}
+.side a:hover{background:#ffffff14;color:#fff}
+.side a.on{background:#fff;color:#0A3A9A;font-weight:600;box-shadow:0 10px 20px -12px #000}
+.side a .n{margin-inline-start:auto;font-size:12px;font-weight:700;min-width:22px;height:22px;border-radius:11px;background:var(--green);color:#03231a;display:grid;place-items:center;padding:0 6px}
+.side .who{margin-top:auto;padding:12px;border-radius:16px;background:#ffffff14;border:1px solid #ffffff26;font-size:13px}
+.side .who label{display:block;color:#BCD2FA;margin-bottom:6px}
+.side .who select{width:100%;min-height:40px;border-radius:10px;border:1px solid #ffffff40;background:#062A66;color:#fff;padding:0 8px}
+
+/* top */
+.main{display:flex;flex-direction:column;min-height:100vh}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;height:66px;padding:0 max(3vw,16px);background:color-mix(in srgb,var(--bg) 90%,#0000);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.menu{display:none;width:44px;height:44px;border-radius:12px;place-items:center;background:var(--surf);border:1px solid var(--line)}
+.search{flex:1;max-width:460px;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:14px;background:var(--surf);border:1px solid var(--line);color:var(--muted)}
+.search input{flex:1;border:0;background:none;color:var(--ink);font-size:15px;min-height:42px}.search input:focus{outline:none}
+.tr{margin-inline-start:auto;display:flex;align-items:center;gap:10px}
+.date{font-size:13px;color:var(--muted);text-align:end;line-height:1.3}
+.ib{position:relative;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--surf);border:1px solid var(--line);color:var(--blue-t)}
+.ib .bd{position:absolute;top:5px;right:5px;min-width:17px;height:17px;border-radius:9px;background:var(--green);color:#03231a;font:700 10.5px/17px Inter;text-align:center;padding:0 4px}
+.me{display:flex;align-items:center;gap:10px;padding:4px 12px 4px 4px;border-radius:999px;background:var(--surf);border:1px solid var(--line)}
+.me .av{width:36px;height:36px;border-radius:50%;background:linear-gradient(140deg,#48C099,#0859DF);color:#fff;display:grid;place-items:center;font-weight:700}
+.me b{display:block;font-size:14px;line-height:1.2}.me small{font-size:12px;color:var(--green-t);font-weight:600}
+@media(max-width:1000px){.app{grid-template-columns:minmax(0,1fr)}.side{position:fixed;left:0;top:0;bottom:0;width:var(--side);z-index:50;transform:translateX(-105%);transition:transform .25s}.side.open{transform:none;box-shadow:0 0 0 100vmax #020a1c99}.menu{display:grid}.date{display:none}}
+@media(max-width:600px){.me div{display:none}.search{display:none}}
+
+/* page */
+.band{position:relative;overflow:hidden;isolation:isolate;color:#fff;margin:16px max(3vw,16px) 0;border-radius:24px;padding:24px 28px 30px;background:radial-gradient(60% 90% at 95% 0,#7FB2FF55,#0000 70%),linear-gradient(140deg,#0D63EA,#0A43AE 55%,#062A66)}
+.band .pat{position:absolute;inset:0;z-index:-1}
+.band p{color:#D3E2FF;margin-top:6px;max-width:70ch}
+.band .acts{position:absolute;right:24px;top:24px;display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:760px){.band .acts{position:static;margin-top:16px}}
+.wv{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:22px;opacity:.5}
+.page{padding:20px max(3vw,16px) 48px;display:grid;gap:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;font-size:14.5px;white-space:nowrap}
+.btn.p{background:linear-gradient(160deg,#2F7BFF,#0859DF);color:#fff;box-shadow:0 10px 22px -14px #0859DF}
+.btn.w{background:#fff;color:#0A3A9A}.btn.g{background:#ffffff1f;color:#fff;border:1px solid #ffffff40}
+.btn.o{background:var(--surf);border:1px solid var(--line);color:var(--blue-t)}
+.btn.r{background:#c23b3b1a;color:var(--err)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:13.5px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:20px}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.ch small{color:var(--muted)}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
+.g2e{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.g2e{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.g4{grid-template-columns:minmax(0,1fr)}}
+.kpi{display:flex;flex-direction:column;gap:4px}
+.kpi .ki{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;margin-bottom:8px}
+.kpi small{color:var(--muted);font-size:13.5px}
+.kpi b{font:700 30px/1.1 Poppins,sans-serif}
+.kpi em{font-style:normal;font-size:13px;font-weight:600;color:var(--green-t)}
+.kpi em.dn{color:var(--err)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:#5b95ff1f;color:var(--blue-t);white-space:nowrap}
+.pill.ok{background:#48c09926;color:var(--green-t)}.pill.wa{background:#f4bc5530;color:var(--warn)}.pill.er{background:#c23b3b1f;color:var(--err)}.pill.mu{background:var(--bg2);color:var(--muted)}
+.pill.wm{background:#178a631f;color:var(--green-t)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{font-weight:600;font-size:13px;color:var(--muted);text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td .nm{display:flex;align-items:center;gap:10px}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex:none;font-size:13px}
+.hid{color:var(--muted);font-style:italic;display:flex;align-items:center;gap:6px}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:120px minmax(0,1fr) 70px;gap:12px;align-items:center;font-size:14px}
+.bar .t{height:12px;border-radius:6px;background:var(--bg2);overflow:hidden}.bar .t i{display:block;height:100%;border-radius:6px}
+.bar b{text-align:end}
+.cols{display:flex;align-items:flex-end;gap:10px;height:190px;padding-top:10px}
+.cols div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.cols span{width:100%;max-width:42px;border-radius:10px 10px 4px 4px;background:linear-gradient(#3D86FF,#0859DF);position:relative}
+.cols span.g{background:linear-gradient(#7EF0C8,#48C099)}
+.cols small{font-size:12.5px;color:var(--muted)}
+.cols b{font-size:12px}
+.lg{display:flex;gap:14px;font-size:13px;color:var(--muted);flex-wrap:wrap}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px}
+.list{display:grid}
+.li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.li:last-child{border-bottom:0}
+.li .t{flex:1}.li small{display:block;color:var(--muted);font-size:13px}
+.li .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--tb);color:var(--blue-t)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surf);font-weight:600;font-size:13.5px;color:var(--muted)}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.inp{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surf);color:var(--ink);padding:0 12px;font-size:15px}
+.inp:focus{outline:none;border-color:#5B95FF;box-shadow:0 0 0 4px #5b95ff2e}
+.field{display:grid;gap:6px;font-size:13.5px;font-weight:600}
+.tg{position:relative;width:46px;height:28px;border-radius:14px;background:var(--line);flex:none;transition:background .2s}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0003;transition:transform .2s}
+.tg.on{background:var(--green)}.tg.on::after{transform:translateX(18px)}
+.mx td,.mx th{text-align:center;padding:8px}.mx td:first-child,.mx th:first-child{text-align:start}
+.mx input{width:20px;height:20px;accent-color:#0859DF}
+.drop{border:2px dashed var(--line);border-radius:20px;padding:28px;text-align:center;color:var(--muted);background:var(--bg)}
+.drop .ic{width:56px;height:56px;border-radius:18px;margin:0 auto 10px;display:grid;place-items:center;background:var(--tb);color:var(--blue-t)}
+.prog{height:8px;border-radius:4px;background:var(--bg2);overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:linear-gradient(90deg,#48C099,#3D86FF)}
+.cv{width:64px;height:40px;border-radius:8px;object-fit:cover}
+.health{display:flex;align-items:center;gap:10px;padding:14px;border-radius:16px;border:1px solid var(--line)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #48c09933;flex:none}
+.dot.wa{background:#F4BC55;box-shadow:0 0 0 4px #f4bc5533}
+.note{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:13.5px}
+.note .ico{width:17px;height:17px}
+.lock{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:16px;background:#f4bc5522;border:1px solid #f4bc5555;font-size:14px}
+.modal{position:fixed;inset:0;z-index:90;background:#020a1ccc;display:grid;place-items:center;padding:16px}
+.modal .card{width:min(480px,100%)}
+.toast{position:fixed;right:24px;bottom:24px;z-index:95;background:#0B1F4B;color:#fff;padding:14px 18px;border-radius:14px;box-shadow:0 20px 40px -16px #000;opacity:0;transition:opacity .25s;pointer-events:none;max-width:calc(100% - 48px)}
+.toast.on{opacity:1}
+.sla{display:flex;gap:6px;align-items:center;font-weight:600;font-size:13.5px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="star" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M28 6 34 22 50 28 34 34 28 50 22 34 6 28 22 22Z" fill="none" stroke="#CFE0FF" stroke-opacity=".1" stroke-width="1"/></pattern></defs></svg>
+<div class="app">
+  <aside class="side" id="side" aria-label="Admin navigation">
+    <svg class="pat" aria-hidden="true"><rect width="100%" height="100%" fill="url(#star)"/></svg>
+    <div class="brand"><span class="lg"><img src="img/logo-t.png" alt="SUFFA Online Dars"></span><span><b>Admin</b><small>Control panel</small></span></div>
+    <nav id="nav"></nav>
+    <div class="who"><label for="as">Preview as</label><select id="as"></select></div>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <button class="menu" id="menu" aria-label="Open menu"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <label class="search"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg><input id="q" placeholder="Search students, payments, lessons" aria-label="Search"></label>
+      <div class="tr"><span class="date" id="date"></span><button class="ib" data-t="3 new: 2 refund requests and 1 doubt past its reply time." aria-label="Notifications"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg><span class="bd">3</span></button>
+      <span class="me"><span class="av" id="meAv">S</span><div><b id="meName">Super admin</b><small>2-step sign-in on</small></div></span></div>
+    </header>
+    <main id="view"></main>
+  </div>
+</div>
+<div id="modal"></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const ic=(d,w=1.8)=>`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const P={home:'M4 11 12 4l8 7v9h-5v-6H9v6H4z',users:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 7.5M18 14.5a7 7 0 0 1 4 6.5',key:'M15 3a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM10.5 13.5 3 21M6 18l2 2M8 16l2 2',
+  cap:'M2 9.5 12 5l10 4.5-10 4.5zM6 11.3V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.7M22 9.5v5',video:'M3 6h12v12H3zM15 10l6-3v10l-6-3',card:'M3 6h18v12H3zM3 10h18M7 15h4',chat:'M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 20.5l1.4-5A8.5 8.5 0 1 1 21 11.5zM9 10h6M9 13.5h4',
+  chart:'M4 20V10m6 10V4m6 16v-7m4 7H3',mega:'M3 10v4h3l6 4V6L6 10zM16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14',flag:'M5 21V4h11l-2 4 2 4H5',log:'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5',server:'M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01',
+  check:'m5 12.5 4.5 4.5L19 7',info:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 8h.01',plus:'M12 5v14M5 12h14',up:'M12 19V5M6 11l6-6 6 6',lock:'M6 11h12v10H6zM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11',
+  clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 4v5l3 2',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',eye:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
+  shield:'M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z',ret:'M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3',x:'M6 6l12 12M18 6 6 18',dl:'M12 4v12M6 10l6 6 6-6M4 20h16'};
+const pad=n=>String(n).padStart(2,'0');
+const esc=x=>String(x??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const inr=p=>'₹'+(p/100).toLocaleString('en-IN'); /* money is integer paise */
+const pat='<svg class="pat" aria-hidden="true"><rect width="100%" height="100%" fill="url(#star)"/></svg>';
+const COL={fiqh:'#0859DF',tasawwuf:'#178A63',tahseen:'#0E7490',qasas:'#6D4AE0'};
+const SUBJ={fiqh:'Fiqh',tasawwuf:'Tasawwuf',tahseen:'Tahseen al-Qira’ah',qasas:'Qasas al-Nabiyyin'};
+
+/* ---------- who is looking: permissions, never role names ---------- */
+const ROLES={
+  super_admin:{t:'Super admin',p:['*']},
+  admin:{t:'Admin (no women’s track access)',p:['dash.view','user.view','user.manage','role.manage','course.manage','media.manage','payment.view','refund.approve','doubt.view','content.manage','audit.view']},
+  admin_w:{t:'Admin with women’s track access',p:['dash.view','user.view','user.manage','role.manage','course.manage','media.manage','payment.view','refund.approve','doubt.view','content.manage','audit.view','track.women.view']},
+  finance:{t:'Finance officer',p:['dash.view','payment.view','refund.approve','finance.manage']},
+  support:{t:'Support agent',p:['dash.view','user.view','payment.status']}};
+let who='super_admin';
+const can=p=>ROLES[who].p.includes('*')||p.split('|').some(x=>ROLES[who].p.includes(x));
+
+/* ---------- sample data (frontend only) ---------- */
+const NAMES=[['Muhammed Ajmal','men','Malappuram','+91 ••• ••21'],['Fathima Nasrin','women','Kozhikode','+91 ••• ••48'],['Abdul Basith','men','Dubai','+971 ••• ••07'],['Ayisha Rahma','women','Kannur','+91 ••• ••93'],['Shamil Hudawi','men','Thrissur','+91 ••• ••15'],['Hiba Sherin','women','Doha','+974 ••• ••62'],['Mubashir K','men','Palakkad','+91 ••• ••30'],['Safa Mariyam','women','Malappuram','+91 ••• ••84'],['Irfan Ali','men','Riyadh','+966 ••• ••11'],['Najiya P','women','Ernakulam','+91 ••• ••56']];
+const STU=NAMES.map(([n,tr,pl,ph],i)=>({id:'U-'+(1041+i),n,tr,pl,ph,plan:['6','12','3','6','6','12','3','6','12','6'][i],st:['active','active','due','active','expired','active','active','due','active','active'][i],done:[22,31,9,27,4,40,15,18,35,12][i],joined:pad(1+i)+' Feb 2027'}));
+const STAFF=[['Ustad for Fiqh','teacher','fiqh'],['Ustad for Tasawwuf','teacher','tasawwuf'],['Ustad for Tahseen','teacher','tahseen'],['Ustad for Qasas','teacher','qasas'],['Media editor','media_editor'],['Finance officer','finance'],['Support agent','support']];
+const PLANS={'3':['Every 3 months',50000],'6':['Every 6 months',89900],'12':['Full year',169900]};
+const PAY=STU.map((s,i)=>({ref:'pay_'+(83620+i*17),s,amt:PLANS[s.plan][1],m:['UPI','Card','UPI','Net banking','UPI','Card','UPI','UPI','Card','UPI'][i],st:['captured','captured','pending','captured','failed','captured','captured','refund_requested','captured','captured'][i],d:pad(8+(i%3))+' Feb 2027'}));
+const MEDIA=[['fiqh','Lesson 08','ready','Mon 15 Feb'],['tasawwuf','Lesson 07','encoding',''],['tahseen','Lesson 09','scheduled','Sat 13 Feb'],['qasas','Part 04','ready','Fri 12 Feb'],['fiqh','Lesson 09','uploading','']];
+const DOUBTS=[['fiqh','men',1,'2 h','ok'],['tasawwuf','women',0,'7 h','wa'],['fiqh','women',2,'26 h','er'],['tahseen','men',0,'1 h','ok'],['qasas','men',1,'5 h','ok'],['tasawwuf','men',3,'30 h','er']];
+const FLAGS=[['live_classes','Live classes','Students can join live sessions',true],['doubt_voice','Voice messages in doubts','Students can send voice notes to ustads',true],['doubt_hours','Doubt hours','Limit doubts to the set daily window (hours not decided yet)',false],['quizzes','Quizzes','Phase 2 module',false],['offline_dl','Offline downloads','Phase 3 module',false],['ios_app','iPhone app','Phase 4',false]];
+const AUDIT=[['10:42','Super admin','Changed feature flag','doubt_voice → on'],['10:15','Admin','Viewed women’s track profile','U-1042 · reason: payment query'],['09:58','Finance officer','Approved refund','pay_83739 · ₹899'],['09:30','Media editor','Published lesson','Fiqh · Lesson 08'],['Yesterday','Super admin','Signed in as a student (debug)','U-1047 · reason: player bug · 6 min'],['Yesterday','Admin','Added role','Ustad for Qasas → teacher']];
+const flags=Object.fromEntries(FLAGS.map(f=>[f[0],f[3]]));
+let uf='all',pf='all';
+const AVC=['#0859DF','#178A63','#0E7490','#6D4AE0','#C2410C'];
+const nameCell=(s,i)=>s.tr==='women'&&!can('track.women.view')?`<span class="hid">${ic(P.lock)}Women’s track student</span>`:`<span class="nm"><span class="av" style="background:${AVC[i%5]}">${esc(s.n[0])}</span><span><b>${esc(s.n)}</b><br><small class="muted" style="color:var(--muted)">${s.id} · ${esc(s.pl)}</small></span></span>`;
+const trackPill=t=>t==='women'?'<span class="pill wm">Women’s</span>':'<span class="pill">Men’s</span>';
+const stPill=s=>({active:'<span class="pill ok">Active</span>',due:'<span class="pill wa">Due soon</span>',expired:'<span class="pill er">Ended</span>'})[s];
+const payPill=s=>({captured:'<span class="pill ok">Paid</span>',pending:'<span class="pill wa">Pending</span>',failed:'<span class="pill er">Failed</span>',refund_requested:'<span class="pill">Refund requested</span>',refunded:'<span class="pill mu">Refunded</span>'})[s];
+const band=(t,s,a='')=>`<section class="band">${pat}<h1>${t}</h1><p>${s}</p>${a?`<div class="acts">${a}</div>`:''}</section>`;
+const note=t=>`<p class="note">${ic(P.info)}${t}</p>`;
+const denied=t=>band(t,'You do not have permission to open this page.')+`<div class="page"><div class="lock">${ic(P.lock)}<span>Ask a super admin for access. Pages follow permissions, not job titles.</span></div></div>`;
+
+/* ---------- pages ---------- */
+const PAGES=[
+ ['dashboard','Dashboard',P.home,'dash.view','Overview'],
+ ['users','Users',P.users,'user.view','People'],
+ ['roles','Roles and permissions',P.key,'role.manage','People'],
+ ['courses','Courses and batches',P.cap,'course.manage','Academics'],
+ ['media','Media',P.video,'media.manage','Academics'],
+ ['doubts','Doubts',P.chat,'doubt.view','Academics'],
+ ['payments','Enrolments and payments',P.card,'payment.view|payment.status','Money'],
+ ['finance','Finance',P.chart,'finance.manage','Money'],
+ ['content','Announcements',P.mega,'content.manage','Site'],
+ ['flags','Feature flags',P.flag,'system.manage','System'],
+ ['audit','Audit log',P.log,'audit.view','System'],
+ ['system','System health',P.server,'system.manage','System']];
+const V={
+dashboard(){const act=STU.filter(s=>s.st!=='expired').length,rev=PAY.filter(p=>p.st==='captured').reduce((a,p)=>a+p.amt,0);
+  return band(`Assalamu alaikum`,'Batch 1448 at a glance. Numbers update from the API; these are samples.',`<button class="btn w" data-go="payments">${ic(P.card)} Payments</button><button class="btn g" data-t="Demo: a PDF report would download.">${ic(P.dl)} Report</button>`)+`<div class="page">
+  <div class="g4">${[['#0859DF',P.users,'Active students',act*124,'+38 this week'],['#178A63',P.cap,'Enrolments, Batch 1448',STU.length*131,'+12 today'],['#0E7490',P.card,'Collected this month',inr(rev*118),'+9% on January'],['#6D4AE0',P.chat,'Doubts waiting',DOUBTS.reduce((a,d)=>a+(d[4]!=='ok'?1:0),0)*7,'2 past reply time','dn']].map(([c,i,l,v,e,dn])=>`<div class="card kpi"><span class="ki" style="background:${c}">${ic(i)}</span><small>${l}</small><b>${v}</b><em class="${dn||''}">${e}</em></div>`).join('')}</div>
+  <div class="g2"><div class="card"><div class="ch"><h2>Enrolments by week</h2><span class="lg"><span><i style="background:#0859DF"></i>Men’s</span><span><i style="background:#48C099"></i>Women’s</span></span></div>
+    <div class="cols">${[[42,30],[58,41],[71,52],[64,49],[88,63],[96,70],[110,81],[124,90]].map(([m,w],i)=>`<div><span style="height:${m/1.4}%"></span><span class="g" style="height:${w/1.4}%;margin-top:-4px"></span><small>W${i+1}</small></div>`).join('')}</div>${note('Sample numbers.')}</div>
+    <div class="card"><div class="ch"><h2>Classes completed</h2><small>Average per subject</small></div><div class="bars">${[['fiqh',64],['tasawwuf',58],['tahseen',71],['qasas',47]].map(([k,v])=>`<div class="bar"><span>${SUBJ[k].split(' ')[0]}</span><span class="t"><i style="width:${v}%;background:${COL[k]}"></i></span><b>${v}%</b></div>`).join('')}</div>
+    <h2 style="margin:24px 0 10px">Needs attention</h2><div class="list">${[[P.chat,'2 doubts past 24 hours','Fiqh, Tasawwuf','doubts'],[P.card,'2 refund requests','Waiting for approval','payments'],[P.video,'1 lesson still encoding','Tasawwuf · Lesson 07','media']].map(([i,t,s,g])=>`<button class="li" data-go="${g}" style="text-align:start;width:100%"><span class="ic">${ic(i)}</span><span class="t"><b>${t}</b><small>${s}</small></span>${ic('m9 6 6 6-6 6')}</button>`).join('')}</div></div></div>
+  <div class="g2e"><div class="card"><div class="ch"><h2>Latest payments</h2><button class="btn o sm" data-go="payments">See all</button></div><div class="scroll"><table><thead><tr><th>Student</th><th>Amount</th><th>Status</th></tr></thead><tbody>${PAY.slice(0,5).map((p,i)=>`<tr><td>${nameCell(p.s,i)}</td><td><b>${inr(p.amt)}</b></td><td>${payPill(p.st)}</td></tr>`).join('')}</tbody></table></div></div>
+  <div class="card"><div class="ch"><h2>This week’s classes</h2><button class="btn o sm" data-go="courses">Timetable</button></div><div class="list">${[['fiqh','Mon 21','9:30 PM IST'],['tasawwuf','Wed 23','9:30 PM IST'],['qasas','Fri 25','9:30 PM IST'],['tahseen','Sat 26','9:30 PM IST']].map(([k,d,t])=>`<div class="li"><span class="ic" style="background:${COL[k]};color:#fff">${ic(P.cal)}</span><span class="t"><b>${SUBJ[k]}</b><small>${d} · ${t}</small></span><span class="pill ok">Ready</span></div>`).join('')}</div></div></div>
+</div>`},
+
+users(){const L=STU.filter(s=>uf==='all'||s.tr===uf||s.st===uf);
+  return band('Users','Students and staff. Women’s track names show only to staff with permission; each view is logged.',can('user.manage')?`<button class="btn w" data-modal="invite">${ic(P.plus)} Invite staff</button><button class="btn g" data-modal="enrol">Manual enrolment</button>`:'')+`<div class="page">
+  ${can('track.women.view')?'':`<div class="lock">${ic(P.shield)}<span>You are previewing as <b>${ROLES[who].t}</b>. Women’s track names, phones and places are hidden.</span></div>`}
+  <div class="card"><div class="ch"><div class="filters">${[['all','All'],['men','Men’s'],['women','Women’s'],['due','Due soon'],['expired','Ended']].map(([k,t])=>`<button class="chip ${uf===k?'on':''}" data-uf="${k}">${t}</button>`).join('')}</div><small>${L.length} of ${STU.length} shown · sample students</small></div>
+  <div class="scroll"><table><thead><tr><th>Student</th><th>Track</th><th>Phone</th><th>Plan</th><th>Progress</th><th>Access</th><th></th></tr></thead><tbody>
+  ${L.map(s=>{const i=STU.indexOf(s),hid=s.tr==='women'&&!can('track.women.view');return `<tr><td>${nameCell(s,i)}</td><td>${trackPill(s.tr)}</td><td>${hid?'<span class="hid">Hidden</span>':s.ph}</td><td>${PLANS[s.plan][0]}</td><td style="min-width:120px">${s.done} of 120<div class="prog"><i style="width:${s.done/1.2}%"></i></div></td><td>${stPill(s.st)}</td><td>${hid?'':`<button class="btn o sm" data-t="Demo: ${esc(s.n)}’s profile would open.${s.tr==='women'?' This view is written to the audit log.':''}">Open</button>`}</td></tr>`}).join('')}</tbody></table></div></div>
+  <div class="card"><div class="ch"><h2>Staff</h2><small>Staff sign in with a second step (authenticator app)</small></div><div class="scroll"><table><thead><tr><th>Name</th><th>Role</th><th>Scope</th><th>2-step</th></tr></thead><tbody>${STAFF.map(([n,r,sc],i)=>`<tr><td><span class="nm"><span class="av" style="background:${AVC[i%5]}">${n[0]}</span><b>${n}</b></span></td><td><span class="pill">${r}</span></td><td>${sc?SUBJ[sc]:'All'}</td><td><span class="pill ok">On</span></td></tr>`).join('')}</tbody></table></div>${note('Sample staff. Names come from SUFFA.')}</div></div>`},
+
+roles(){const caps=[['lesson.watch','Watch lessons'],['doubt.answer','Answer doubts'],['media.publish','Publish media'],['class.schedule','Schedule classes'],['user.manage','Manage users'],['payment.view','View payments'],['payment.refund','Refund payments'],['track.women.view','See women’s track data'],['system.manage','System settings'],['audit.view','Read audit log']];
+  const R=['teacher','ta','academic_manager','media_editor','support','finance','admin','super_admin'];
+  const on={teacher:'lesson.watch doubt.answer',ta:'lesson.watch doubt.answer',academic_manager:'lesson.watch doubt.answer media.publish class.schedule',media_editor:'lesson.watch media.publish',support:'',finance:'payment.view payment.refund',admin:'lesson.watch media.publish class.schedule user.manage payment.view audit.view',super_admin:caps.map(c=>c[0]).join(' ')};
+  return band('Roles and permissions','Code checks permissions, never role names. A new role is a new column here, with no code change.',`<button class="btn w" data-t="Demo: a new role would be added.">${ic(P.plus)} New role</button>`)+`<div class="page"><div class="card"><div class="scroll"><table class="mx"><thead><tr><th>Permission</th>${R.map(r=>`<th>${r.replace('_',' ')}</th>`).join('')}</tr></thead><tbody>
+  ${caps.map(([k,t])=>`<tr><td><b>${t}</b><br><small style="color:var(--muted)">${k}</small></td>${R.map(r=>`<td><input type="checkbox" id="m-${r}-${k}" aria-label="${t} for ${r}" ${on[r].split(' ').includes(k)?'checked':''} ${r==='super_admin'?'disabled':''}></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  ${note('Teacher and TA permissions apply only to their assigned subjects and batches. Women’s track access is given to named staff, and every view is logged.')}</div></div>`},
+
+courses(){return band('Courses and batches','Batch 1448 begins on 1 Ramadan 1448, about 8 Feb 2027.',`<button class="btn w" data-t="Demo: a new batch would be created.">${ic(P.plus)} New batch</button><button class="btn g" data-t="Demo: Hijri date override after moon sighting.">${ic(P.cal)} Hijri override</button>`)+`<div class="page">
+  <div class="g2e">${[['men','Men’s course','1 year',STU.filter(s=>s.tr==='men').length*131],['women','Women’s course','2 years · private',STU.filter(s=>s.tr==='women').length*131]].map(([k,t,d,n])=>`<div class="card" style="background:linear-gradient(140deg,${k==='men'?'#0859DF,#06285A':'#178A63,#0B3442'});color:#fff;border:0;position:relative;overflow:hidden;isolation:isolate">${pat}<span class="pill" style="background:#ffffff26;color:#fff">Batch 1448</span><h2 style="font-size:24px;margin-top:10px">${t}</h2><p style="color:#D3E2FF">${d}</p><div style="display:flex;gap:28px;margin-top:18px"><span><b style="font:700 28px Poppins">${n}</b><br><small style="color:#D3E2FF">students</small></span><span><b style="font:700 28px Poppins">4</b><br><small style="color:#D3E2FF">subjects</small></span><span><b style="font:700 28px Poppins">120</b><br><small style="color:#D3E2FF">classes</small></span></div></div>`).join('')}</div>
+  <div class="card"><div class="ch"><h2>Subjects</h2><small>Lesson titles and kitab references come from the academic team</small></div><div class="scroll"><table><thead><tr><th>Subject</th><th>Format</th><th>Day</th><th>Published</th><th>Ustad</th><th>Fee</th></tr></thead><tbody>
+  ${[['fiqh','Video','Monday',8],['tasawwuf','Video','Wednesday',7],['tahseen','Video','Saturday',9],['qasas','Audio book','Friday',4]].map(([k,f,d,p])=>`<tr><td><span class="nm"><img class="cv" src="img/cov-${k}.jpg" alt=""><b>${SUBJ[k]}</b></span></td><td>${f}</td><td>${d} · 9:30 PM IST</td><td style="min-width:120px">${p} of 30<div class="prog"><i style="width:${p/.3}%"></i></div></td><td>Ustad for ${SUBJ[k].split(' ')[0]}</td><td>${k==='tahseen'||k==='qasas'?'<span class="pill ok">Free for all</span>':'<span class="pill">In the course</span>'}</td></tr>`).join('')}</tbody></table></div></div>
+  <div class="card"><div class="ch"><h2>Fees</h2><small>Stored in paise; sample prices until SUFFA confirms</small></div><div class="g3">${Object.values(PLANS).map(([t,p])=>`<div style="padding:16px;border:1px solid var(--line);border-radius:16px"><small style="color:var(--muted)">${t}</small><br><b style="font:700 26px Poppins">${inr(p)}</b></div>`).join('')}</div></div></div>`},
+
+media(){return band('Media','Upload lessons straight to the video service. Status changes when the service confirms it.',`<button class="btn w" data-up>${ic(P.up)} Upload lesson</button>`)+`<div class="page"><div class="g2"><div class="card"><div class="ch"><h2>Lessons</h2><small>Sample</small></div><div class="scroll"><table><thead><tr><th>Lesson</th><th>Status</th><th>Publish</th><th></th></tr></thead><tbody>
+  ${MEDIA.map(([k,l,s,d])=>`<tr><td><span class="nm"><img class="cv" src="img/cov-${k}.jpg" alt=""><span><b>${l}</b><br><small style="color:var(--muted)">${SUBJ[k]}</small></span></span></td><td>${({ready:'<span class="pill ok">Ready</span>',encoding:'<span class="pill wa">Encoding</span>',scheduled:'<span class="pill">Scheduled</span>',uploading:'<span class="pill mu">Uploading 64%</span>'})[s]}</td><td>${d||'—'}</td><td><button class="btn o sm" data-t="Demo: lesson details would open.">Edit</button></td></tr>`).join('')}</tbody></table></div></div>
+  <div class="card"><h2 style="margin-bottom:14px">Upload a lesson</h2><div class="drop" data-up><span class="ic">${ic(P.up)}</span><b>Drop a video or audio file</b><p style="margin-top:4px">Large files resume if the connection drops</p></div>
+  <div style="display:grid;gap:12px;margin-top:16px"><label class="field">Subject<select class="inp" id="msub">${Object.entries(SUBJ).map(([k,t])=>`<option value="${k}">${t}</option>`).join('')}</select></label><label class="field">Lesson number<input class="inp" id="mnum" type="number" min="1" max="30" value="10"></label><label class="field">Publish on<input class="inp" id="mdate" type="date" value="2027-02-22"></label></div>
+  ${note('Ready, encoding and failed come from the video service’s confirmed status.')}</div></div></div>`},
+
+doubts(){return band('Doubts','Every student doubt goes to the ustad for that subject. Track replies here; answers come only from the ustads.')+`<div class="page"><div class="g4">${[['Waiting',14,'#0859DF'],['Past 24 hours',2,'#C23B3B'],['Answered today',37,'#178A63'],['Average reply time','5 h','#6D4AE0']].map(([l,v,c])=>`<div class="card kpi"><small>${l}</small><b style="color:${c}">${v}</b></div>`).join('')}</div>
+  <div class="card"><div class="ch"><h2>Queue</h2><small>Sample. Question text is shown only to the assigned ustad and permitted staff.</small></div><div class="scroll"><table><thead><tr><th>Subject</th><th>Track</th><th>Ustad</th><th>Voice notes</th><th>Waiting</th><th></th></tr></thead><tbody>
+  ${DOUBTS.filter(d=>d[1]!=='women'||can('track.women.view')).map(([k,tr,v,w,s],i)=>`<tr><td><span class="nm"><span class="av" style="background:${COL[k]}">${ic(P.chat)}</span><b>${SUBJ[k]}</b></span></td><td>${trackPill(tr)}</td><td>Ustad for ${SUBJ[k].split(' ')[0]}</td><td>${v}</td><td><span class="sla" style="color:var(--${s==='ok'?'green-t':s==='wa'?'warn':'err'})">${ic(P.clock)}${w}</span></td><td><button class="btn o sm" data-t="Demo: the doubt would be reassigned to another ustad.">Reassign</button></td></tr>`).join('')}</tbody></table></div>
+  ${can('track.women.view')?'':note('Women’s track doubts are hidden for your access level.')}</div></div>`},
+
+payments(){const L=PAY.filter(p=>pf==='all'||p.st===pf),full=can('payment.view');
+  return band('Enrolments and payments','Payment status comes from the payment provider’s verified confirmation. Nobody marks a payment paid by hand.',full?`<button class="btn w" data-t="Demo: a CSV export would download.">${ic(P.dl)} Export</button>`:'')+`<div class="page">
+  ${full?`<div class="g4">${[['Collected',inr(PAY.filter(p=>p.st==='captured').reduce((a,p)=>a+p.amt,0))],['Pending',PAY.filter(p=>p.st==='pending').length],['Failed',PAY.filter(p=>p.st==='failed').length],['Refund requests',PAY.filter(p=>p.st==='refund_requested').length]].map(([l,v])=>`<div class="card kpi"><small>${l}</small><b>${v}</b></div>`).join('')}</div>`:''}
+  <div class="card"><div class="ch"><div class="filters">${[['all','All'],['captured','Paid'],['pending','Pending'],['failed','Failed'],['refund_requested','Refunds']].map(([k,t])=>`<button class="chip ${pf===k?'on':''}" data-pf="${k}">${t}</button>`).join('')}</div><small>Sample payments</small></div>
+  <div class="scroll"><table><thead><tr><th>Reference</th><th>Student</th>${full?'<th>Plan</th><th>Amount</th><th>Method</th>':''}<th>Date</th><th>Status</th><th></th></tr></thead><tbody>
+  ${L.map(p=>{const i=STU.indexOf(p.s);return `<tr><td><small>${p.ref}</small></td><td>${nameCell(p.s,i)}</td>${full?`<td>${PLANS[p.s.plan][0]}</td><td><b>${inr(p.amt)}</b></td><td>${p.m}</td>`:''}<td>${p.d}</td><td>${payPill(p.st)}</td><td>${p.st==='refund_requested'&&can('refund.approve')?`<button class="btn p sm" data-refund="${p.ref}">Approve refund</button>`:p.st==='captured'&&full?`<button class="btn o sm" data-t="Demo: the receipt PDF would open.">Receipt</button>`:''}</td></tr>`}).join('')}</tbody></table></div>
+  ${full?'':note('Support sees payment status only, not amounts or methods.')}</div></div>`},
+
+finance(){const M=[['Sep',0,120],['Oct',0,180],['Nov',40,210],['Dec',260,240],['Jan',820,310],['Feb',1180,360]];
+  return band('Finance','Income and expenses for the committee. Amounts in rupees, sample.',`<button class="btn w" data-t="Demo: add an expense with a bill photo.">${ic(P.plus)} Add expense</button>`)+`<div class="page"><div class="g4">${[['Income this year','₹23,04,100'],['Expenses this year','₹14,20,000'],['Teacher payouts','₹6,40,000'],['Sponsored seats','18']].map(([l,v])=>`<div class="card kpi"><small>${l}</small><b>${v}</b></div>`).join('')}</div>
+  <div class="card"><div class="ch"><h2>Income and expenses by month</h2><span class="lg"><span><i style="background:#48C099"></i>Income</span><span><i style="background:#0859DF"></i>Expenses</span></span></div>
+  <div class="cols" style="gap:16px">${M.map(([m,inc,ex])=>`<div style="flex-direction:row;align-items:flex-end;gap:4px;position:relative"><span class="g" style="height:${inc/12}%"></span><span style="height:${ex/12}%"></span><small style="position:absolute;bottom:-22px;left:0;right:0;text-align:center">${m}</small></div>`).join('')}</div><div style="height:22px"></div>${note('Sample figures in thousands of rupees. Real figures come from the finance module.')}</div></div>`},
+
+content(){return band('Announcements','Messages to students in the app, on the website and by notification.',`<button class="btn w" data-modal="announce">${ic(P.plus)} New announcement</button>`)+`<div class="page"><div class="card"><div class="list">${[['Admissions open for Batch 1448','All students and visitors','Published · 1 Dec','ok'],['Live class time changes on Monday','Men’s course','Scheduled · 20 Feb','in'],['Women’s course orientation','Women’s course only','Draft','mu']].map(([t,a,s,c])=>`<div class="li"><span class="ic">${ic(P.mega)}</span><span class="t"><b>${t}</b><small>${a}</small></span><span class="pill ${c==='ok'?'ok':c==='mu'?'mu':''}">${s}</span><button class="btn o sm" data-t="Demo: the editor would open.">Edit</button></div>`).join('')}</div>${note('Text is written in Malayalam and English by the content team.')}</div></div>`},
+
+flags(){return band('Feature flags','Turn modules on or off without a new release. Every change is logged.')+`<div class="page"><div class="card"><div class="list">${FLAGS.map(([k,t,s])=>`<div class="li"><span class="t"><b>${t}</b><small>${s} · <code>${k}</code></small></span><button class="tg ${flags[k]?'on':''}" role="switch" aria-checked="${flags[k]}" aria-label="${t}" data-flag="${k}"></button></div>`).join('')}</div></div></div>`},
+
+audit(){return band('Audit log','Who did what, and when. Includes every view of women’s track data and every sign-in as another user.',`<button class="btn w" data-t="Demo: a CSV export would download.">${ic(P.dl)} Export</button>`)+`<div class="page"><div class="card"><div class="scroll"><table><thead><tr><th>Time</th><th>Who</th><th>Action</th><th>Detail</th></tr></thead><tbody>${AUDIT.map(([t,w,a,d])=>`<tr><td style="white-space:nowrap">${t}</td><td>${w}</td><td><b>${a}</b></td><td style="color:var(--muted)">${d}</td></tr>`).join('')}</tbody></table></div>${note('Sample entries.')}</div></div>`},
+
+system(){return band('System health','Services, backups and debug tools for the super admin.',`<button class="btn w" data-modal="imp">${ic(P.eye)} Sign in as a student</button>`)+`<div class="page"><div class="g3">${[['API','Up · 99.98% this month',''],['Database','Up · last backup 03:00',''],['Video service','Up · 1 lesson encoding',''],['Payment confirmations','Up · last one 2 min ago',''],['WhatsApp and SMS codes','Slow · 4 s average','wa'],['Email','Up','']].map(([t,s,w])=>`<div class="health"><span class="dot ${w}"></span><span><b>${t}</b><br><small style="color:var(--muted)">${s}</small></span></div>`).join('')}</div>
+  <div class="g2e"><div class="card"><h2>Backups</h2><div class="list" style="margin-top:8px">${[['Daily database backup','Today 03:00 · 1.2 GB','ok'],['Restore drill','Last on 1 Dec · passed','ok'],['Media archive','Synced 02:00','ok']].map(([t,s])=>`<div class="li"><span class="ic">${ic(P.check)}</span><span class="t"><b>${t}</b><small>${s}</small></span></div>`).join('')}</div></div>
+  <div class="card"><h2>Environment</h2><div class="list" style="margin-top:8px">${[['Environment','Production'],['App version','web 1.0.0 · app 1.0.0'],['Region','Mumbai']].map(([a,b])=>`<div class="li"><span class="t">${a}</span><b>${b}</b></div>`).join('')}</div>${note('Sample values. Secrets are never shown here.')}</div></div></div>`}
+};
+
+/* ---------- shell ---------- */
+function nav(cur){let g='',h='';PAGES.forEach(([k,t,i,p,gr])=>{if(!can(p))return;if(gr!==g){h+=`<div class="nl">${gr}</div>`;g=gr}h+=`<a href="#${k}" class="${k===cur?'on':''}">${ic(i)}${t}${k==='doubts'?'<span class="n">2</span>':k==='payments'&&can('refund.approve')?'<span class="n">1</span>':''}</a>`});$('#nav').innerHTML=h}
+function render(){let k=location.hash.slice(1)||'dashboard';const pg=PAGES.find(x=>x[0]===k);if(!pg)k='dashboard';
+  const p=PAGES.find(x=>x[0]===k);nav(k);$('#view').innerHTML=can(p[3])?V[k]():denied(p[1]);document.title=`${p[1]} · SUFFA admin`;$('#side').classList.remove('open');scrollTo(0,0)}
+addEventListener('hashchange',render);
+$('#as').innerHTML=Object.entries(ROLES).map(([k,r])=>`<option value="${k}">${r.t}</option>`).join('');
+$('#as').addEventListener('change',e=>{who=e.target.value;$('#meName').textContent=ROLES[who].t.split(' (')[0];$('#meAv').textContent=ROLES[who].t[0];render()});
+$('#menu').addEventListener('click',()=>$('#side').classList.toggle('open'));
+const d=new Date();$('#date').innerHTML=`${d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'})}<br>Hijri date from packages/hijri`;
+let tt;const toast=m=>{const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),3200)};
+const MODAL={
+  invite:['Invite staff',`<label class="field">Name<input class="inp" id="iname" placeholder="Full name"></label><label class="field">Phone or email<input class="inp" id="icontact" placeholder="+91 or email"></label><label class="field">Role<select class="inp" id="irole"><option>teacher</option><option>ta</option><option>academic_coordinator</option><option>media_editor</option><option>support</option><option>finance</option><option>admin</option></select></label><label class="field">Subject scope<select class="inp" id="iscope"><option>All</option>${Object.values(SUBJ).map(s=>`<option>${s}</option>`).join('')}</select></label>`,'Send invite','They set up a second sign-in step on first sign in.'],
+  enrol:['Manual enrolment',`<label class="field">Student phone<input class="inp" id="ephone" placeholder="+91"></label><label class="field">Reason<select class="inp" id="ereason"><option>Offline payment (with receipt number)</option><option>Sponsored seat</option></select></label><label class="field">Receipt or sponsor reference<input class="inp" id="eref"></label>`,'Enrol student','Recorded in the audit log with your name.'],
+  announce:['New announcement',`<label class="field">Title<input class="inp" id="atitle"></label><label class="field">Send to<select class="inp" id="aaud"><option>Everyone</option><option>Men’s course</option><option>Women’s course</option></select></label><label class="field">Message<textarea class="inp" id="amsg" style="min-height:110px;padding:10px 12px"></textarea></label>`,'Save as draft','Add the text in Malayalam and English.'],
+  imp:['Sign in as a student',`<label class="field">Student ID<input class="inp" id="iid" placeholder="U-1041"></label><label class="field">Reason (required)<input class="inp" id="ireason" placeholder="For example: player bug report"></label>`,'Start, logged','Read-only, ends after 15 minutes, written to the audit log.']};
+document.addEventListener('click',e=>{const b=e.target.closest('button,[data-up]');if(!b)return;const D=b.dataset;
+  if(D.t){toast(D.t);return}
+  if(D.go){location.hash=D.go;return}
+  if(D.uf){uf=D.uf;render();return}
+  if(D.pf){pf=D.pf;render();return}
+  if(D.flag){flags[D.flag]=!flags[D.flag];b.classList.toggle('on',flags[D.flag]);b.setAttribute('aria-checked',flags[D.flag]);toast(`${D.flag} turned ${flags[D.flag]?'on':'off'}. Logged.`);return}
+  if(D.refund){const p=PAY.find(x=>x.ref===D.refund);p.st='refunded';render();toast('Refund sent to the payment provider. Status updates when it confirms.');return}
+  if('up' in D){toast('Demo: the file picker would open and upload with resume.');return}
+  if(D.modal){const [t,body,ok,n]=MODAL[D.modal];$('#modal').innerHTML=`<div class="modal" id="mbg"><form class="card" id="mform" role="dialog" aria-modal="true" aria-label="${t}"><div class="ch"><h2>${t}</h2><button type="button" class="ib" data-close aria-label="Close">${ic(P.x)}</button></div><div style="display:grid;gap:12px">${body}</div><p class="note" style="margin-top:14px">${ic(P.info)}${n}</p><div style="display:flex;gap:10px;margin-top:18px"><button class="btn p" type="submit">${ok}</button><button class="btn o" type="button" data-close>Cancel</button></div></form></div>`;const f=$('#mform input,#mform select');if(f)f.focus();return}
+  if('close' in D){$('#modal').innerHTML='';return}
+});
+document.addEventListener('submit',e=>{e.preventDefault();$('#modal').innerHTML='';toast('Demo: saved. Nothing is sent from this prototype.')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').innerHTML=''});
+$('#modal').addEventListener('click',e=>{if(e.target.id==='mbg')$('#modal').innerHTML=''});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){toast(`Demo: search for “${e.target.value}” across students, payments and lessons.`)}});
+render();
+}
+</script>
+</body>
+</html>

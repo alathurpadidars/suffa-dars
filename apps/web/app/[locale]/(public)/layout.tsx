@@ -11,8 +11,10 @@ export default async function SiteLayout(props: {
 }) {
   await prepareLocale(props.params);
   const { common, site } = await getMessages();
+  // The home page renders on the server; its client parts need only these texts.
+  const { hero, app } = site.home;
   return (
-    <NextIntlClientProvider messages={{ common, site }}>
+    <NextIntlClientProvider messages={{ common, site: { ...site, home: { hero, app } } }}>
       <SiteShell>{props.children}</SiteShell>
     </NextIntlClientProvider>
   );

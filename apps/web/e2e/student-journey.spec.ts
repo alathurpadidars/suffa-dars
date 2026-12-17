@@ -19,15 +19,23 @@ async function register(page: Page, name: string, phone: string) {
   await page.getByRole('button', { name: 'Create my account' }).click();
 }
 
-test('the home page introduces SUFFA and lists free classes and courses', async ({ page }) => {
+test('the home page introduces SUFFA, the free courses and the full course', async ({ page }) => {
   await page.goto('/en');
   await expect(
-    page.getByRole('heading', { level: 1, name: /Learn the dars kitabs/ }),
+    page.getByRole('heading', { level: 1, name: /Study the classical dars kitabs/ }),
   ).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Who runs SUFFA' })).toBeVisible();
-  await expect(page.getByRole('link', { name: FREE_CLASS })).toBeVisible();
-  await expect(page.getByText("Dars course: men's track, year 1")).toBeVisible();
-  await expect(page.getByText('Fee to be announced').first()).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Two courses, free for life' })).toBeVisible();
+  await expect(
+    page.locator('#free').getByRole('link', { name: 'Tahseen al-Qira’ah' }),
+  ).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'The full dars course' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'About SUFFA' })).toBeVisible();
+  // Sample prices show only on the development mock; the real fee comes from SUFFA.
+  await expect(page.getByText('Sample prices for this preview.', { exact: false })).toBeVisible();
+
+  // A question opens its answer.
+  await page.getByText('Is the Women’s course private?').click();
+  await expect(page.getByText(/visible only to women students and permitted staff/)).toBeVisible();
 });
 
 test('a visitor registers, watches a free class, and gets an answer to a doubt', async ({

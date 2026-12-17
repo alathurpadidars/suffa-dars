@@ -11,8 +11,11 @@ export default async function AuthLayout(props: {
 }) {
   await prepareLocale(props.params);
   const { common, site, auth } = await getMessages();
+  // The sign-in side panel uses the home page's "how it works" text; the rest of the
+  // home text renders on the server only.
+  const { how } = site.home;
   return (
-    <NextIntlClientProvider messages={{ common, site, auth }}>
+    <NextIntlClientProvider messages={{ common, site: { ...site, home: { how } }, auth }}>
       <SiteShell>{props.children}</SiteShell>
     </NextIntlClientProvider>
   );

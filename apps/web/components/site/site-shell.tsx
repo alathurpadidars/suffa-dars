@@ -1,20 +1,15 @@
-import { ExternalLink } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
-import { FlowWaves } from '@/components/brand/flow-waves';
 import { DevNotice } from '@/components/dev-notice';
-import { Wordmark } from '@/components/wordmark';
 import { Link } from '@/i18n/navigation';
 import { isPreviewAvailable } from '@/lib/preview-access';
-import { LanguageSwitch } from './language-switch';
-import { AccountLinks, SiteNav } from './site-nav';
+import { LogoPill, SiteHeader } from './site-header';
 
 export const MAIN_SITE_URL = 'https://alathurpadidars.in';
 
 /**
- * The public website's frame, in the SUFFA app's V12 look (docs/11-ui-ux.md section 2):
- * a slim navy strip, a frosted white header with pill links, and a navy footer with the
- * app's flowing waves. Admin has its own, separate layout.
+ * The public website's frame, as in the approved prototype (design/prototypes/website):
+ * the blue header and the deep navy footer. Admin has its own, separate layout.
  */
 export async function SiteShell({ children }: { children: ReactNode }) {
   const t = await getTranslations('site');
@@ -23,35 +18,12 @@ export async function SiteShell({ children }: { children: ReactNode }) {
     <div className="flex min-h-dvh flex-col bg-paper-alt">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-paper focus:px-4 focus:py-2"
+        className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-paper focus:px-4 focus:py-2"
       >
         {t('skipToContent')}
       </a>
-      <div className="surface-dark bg-navy-deep text-[13px] text-on-dark-muted">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-1.5 sm:px-6">
-          <p className="max-sm:hidden">{t('topBar.runBy')}</p>
-          <a
-            href={MAIN_SITE_URL}
-            className="inline-flex items-center gap-1.5 font-medium text-brand-light hover:text-white hover:underline"
-          >
-            {t('topBar.mainSite')}
-            <ExternalLink aria-hidden="true" className="size-3.5" />
-          </a>
-          <LanguageSwitch />
-        </div>
-      </div>
-      <header className="sticky top-0 z-30 border-b border-line/80 bg-paper/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-2.5 sm:px-6">
-          <Link href="/" className="rounded-lg">
-            <Wordmark />
-          </Link>
-          <div className="order-last w-full md:order-none md:w-auto">
-            <SiteNav />
-          </div>
-          <AccountLinks />
-        </div>
-      </header>
       <DevNotice />
+      <SiteHeader />
       <main id="main" className="flex-1">
         {children}
       </main>
@@ -60,63 +32,75 @@ export async function SiteShell({ children }: { children: ReactNode }) {
   );
 }
 
+// Until their own pages are rebuilt, most footer links open a section of the home page.
 async function SiteFooter() {
-  const t = await getTranslations('site');
+  const t = await getTranslations('site.footer');
   const preview = isPreviewAvailable();
-  const linkClass = 'text-on-dark hover:text-white hover:underline';
-  const headingClass =
-    'font-display text-xs font-semibold tracking-[0.14em] text-brand-light uppercase';
+  const columns: { title: string; links: { label: string; href: string }[] }[] = [
+    {
+      title: t('learn'),
+      links: [
+        { label: t('courses'), href: '/courses' },
+        { label: t('tahseen'), href: '/#free' },
+        { label: t('qasas'), href: '/#free' },
+        { label: t('timetable'), href: '/#schedule' },
+      ],
+    },
+    {
+      title: t('join'),
+      links: [
+        { label: t('mens'), href: '/#course' },
+        { label: t('womens'), href: '/#course' },
+        { label: t('fees'), href: '/#fees' },
+        ...(preview ? [{ label: t('signIn'), href: '/sign-in' }] : []),
+      ],
+    },
+    {
+      title: t('suffa'),
+      links: [
+        { label: t('aboutSuffa'), href: '/#about' },
+        { label: t('help'), href: '/#faq' },
+        // TODO(lead): the policy text (design/content/privacy-policy.txt) has blanks to
+        // fill and needs a lawyer's review; its page comes in a later step.
+        { label: t('privacy'), href: '/privacy' },
+      ],
+    },
+  ];
 
   return (
-    <footer className="surface-dark relative isolate overflow-hidden bg-navy-deep text-on-dark">
-      <FlowWaves className="opacity-60" />
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.5fr_1fr_1fr]">
-        <div className="flex flex-col gap-4">
-          <Wordmark tone="dark" />
-          <p className="max-w-sm text-[15px] leading-relaxed text-on-dark-muted">
-            {t('footer.about')}
-          </p>
+    <footer className="surface-dark bg-[#061532] pt-14 pb-8 text-[#a3b6d9]">
+      <div className="mx-auto max-w-[1240px] px-[max(5vw,16px)]">
+        <div className="grid grid-cols-2 gap-8 min-[801px]:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))]">
+          <div className="col-span-full min-[801px]:col-span-1">
+            <LogoPill className="mb-3.5 inline-flex" />
+            <p className="max-w-[36ch]">{t('about')}</p>
+          </div>
+          {columns.map((column) => (
+            <div key={column.title}>
+              <h2 className="mb-3 font-display text-[15px] font-semibold text-white">
+                {column.title}
+              </h2>
+              <ul className="grid gap-1">
+                {column.links.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      className="inline-block py-1.5 text-[15px] text-[#a3b6d9] hover:text-white"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
-        <div className="flex flex-col gap-3">
-          <h2 className={headingClass}>{t('footer.explore')}</h2>
-          <ul className="flex flex-col gap-2 text-[15px]">
-            <li>
-              <Link href="/courses" className={linkClass}>
-                {t('nav.courses')}
-              </Link>
-            </li>
-            <li>
-              <Link href="/free-classes" className={linkClass}>
-                {t('nav.freeClasses')}
-              </Link>
-            </li>
-            {preview ? (
-              <li>
-                <Link href="/sign-in" className={linkClass}>
-                  {t('nav.signIn')}
-                </Link>
-              </li>
-            ) : null}
-          </ul>
+        <div className="mt-10 flex flex-wrap justify-between gap-3 border-t border-[#1b3b75] pt-5 text-sm">
+          <span>{t('copy')}</span>
+          <a href={MAIN_SITE_URL} className="hover:text-white">
+            {t('mainSite')}
+          </a>
         </div>
-        <div className="flex flex-col gap-3">
-          <h2 className={headingClass}>{t('footer.runBy')}</h2>
-          <ul className="flex flex-col gap-2 text-[15px] text-on-dark">
-            <li>{t('footer.adsa')}</li>
-            <li>{t('footer.dars')}</li>
-            <li>
-              <a href={MAIN_SITE_URL} className={`${linkClass} inline-flex items-center gap-1.5`}>
-                {t('footer.mainSite')}
-                <ExternalLink aria-hidden="true" className="size-3.5" />
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-      <div className="border-t border-white/10">
-        <p className="mx-auto max-w-6xl px-4 py-4 text-sm text-on-dark-muted sm:px-6">
-          {t('footer.rights', { year: new Date().getUTCFullYear() })}
-        </p>
       </div>
     </footer>
   );

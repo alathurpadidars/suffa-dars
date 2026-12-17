@@ -35,6 +35,8 @@
   --color-dim: var(--suffa-dim);
   --color-paper: var(--suffa-paper);
   --color-paper-alt: var(--suffa-paper-alt);
+  --color-band: var(--suffa-band);
+  --color-brand-ink: var(--suffa-blue-ink);
   --color-line: var(--suffa-line);
   --color-line-strong: var(--suffa-line-strong);
   --color-on-dark: var(--suffa-on-dark);

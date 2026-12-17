@@ -69,4 +69,37 @@
 
   /* Soft shadow under cards, as in V12 */
   --suffa-card-shadow: 0 8px 24px -18px rgb(11 31 75 / 0.25);
+
+  /* From the approved prototypes (design/README.md, "Theme used in the prototypes"). */
+  /* bg2: tinted bands such as the fees section */
+  --suffa-band: #eaf2ff;
+  /* Blue for text and icons on page surfaces (lighter in dark mode) */
+  --suffa-blue-ink: #0859df;
+}
+
+/*
+ * Dark mode (G7), following the device setting as the prototypes do. It applies inside
+ * an element with class "theme-auto". Pages get the class as they are rebuilt to the
+ * prototypes; when all are done it moves to <html>. Values: design/README.md.
+ */
+.theme-auto {
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  .theme-auto {
+    --suffa-paper: #0c2552;
+    --suffa-paper-alt: #061532;
+    --suffa-band: #081c42;
+    --suffa-line: #1b3b75;
+    --suffa-ink: #eef4ff;
+    --suffa-muted: #a3b6d9;
+    --suffa-blue-ink: #7fb0ff;
+    --suffa-green-ink: #6fe3bb;
+    --suffa-blue-soft: #0e2a5e;
+    --suffa-blue-tint: #0e2a5e;
+    --suffa-green-soft: #0b3442;
+    --suffa-violet-soft: #1a2560;
+    --suffa-teal-soft: #0b3442;
+  }
 }

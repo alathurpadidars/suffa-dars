@@ -7,6 +7,14 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+    /* Links to a section of a page land below the sticky header. */
+    scroll-padding-top: 80px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
@@ -90,6 +98,13 @@
 @media (prefers-reduced-motion: no-preference) {
   .live-dot {
     animation: suffa-live 2s infinite;
+  }
+}
+
+/* The notes floating beside the phone on the home page. */
+@keyframes suffa-bob {
+  50% {
+    transform: translateY(-10px);
   }
 }
 

@@ -38,3 +38,33 @@ export function Sparkle({ className }: { className?: string }) {
     </svg>
   );
 }
+
+/**
+ * The star lattice of the approved prototypes: 56 px tiles, very faint. Put it in a
+ * `relative isolate` box; it sits behind the content. Decoration only.
+ *
+ * The prototypes show it as a 300 x 150 px patch in the starting corner (the default
+ * size of an SVG that has no width or height), so that is the default here too.
+ */
+export function StarField({ className }: { className?: string }) {
+  const id = useId();
+  return (
+    <svg
+      aria-hidden="true"
+      className={className ?? 'absolute start-0 top-0 -z-10 h-[150px] w-[300px]'}
+    >
+      <defs>
+        <pattern id={id} width="56" height="56" patternUnits="userSpaceOnUse">
+          <path
+            d="M28 6 34 22 50 28 34 34 28 50 22 34 6 28 22 22Z"
+            fill="none"
+            stroke="#cfe0ff"
+            strokeOpacity=".1"
+            strokeWidth="1"
+          />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill={`url(#${id})`} />
+    </svg>
+  );
+}

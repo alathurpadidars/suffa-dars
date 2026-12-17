@@ -1,0 +1,31 @@
+{
+  "name": "@suffa/contracts",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Zod request and response schemas shared by apps/api, apps/web and (via OpenAPI) apps/mobile",
+  "type": "module",
+  "exports": {
+    "./admin": "./src/admin.ts",
+    "./catalogue": "./src/catalogue.ts",
+    "./common": "./src/common.ts",
+    "./curriculum": "./src/curriculum.ts",
+    "./doubts": "./src/doubts.ts",
+    "./learner": "./src/learner.ts",
+    "./media": "./src/media.ts",
+    "./payments": "./src/payments.ts",
+    "./problem": "./src/problem.ts",
+    "./students": "./src/students.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@suffa/config": "workspace:*",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

@@ -155,7 +155,7 @@ What I found in `Academic/`:
 | G3 ☑️ | **Notifications**: which reminders and announcements should go by **WhatsApp** (sent automatically by the platform), and which only as app push/email? | All class reminders and payment receipts by WhatsApp + push + email at launch (WhatsApp API is set up for OTP anyway). |
 | G4 ☑️ | **Community** features: batch discussion forum, study groups, or none (to avoid mixing)? | Moderated batch forum per gender track; no DMs between students. |
 | G5 ☑️ | **Accessibility** for older learners: large text mode, slow playback, Malayalam voice guidance? | Large-text toggle, 0.75×–2× speed, simple navigation. |
-| G6 ⏳ | **Brand**: is the blue/pink style and "SUFFA ONLINE DARS" wordmark in your PDFs the official brand? Is there a logo? | Yes; blue `#2F6FC0`-ish for men/general, pink for women's track. Logo to be designed. |
+| G6 ⏳ | **Brand**: is the blue/pink style and "SUFFA ONLINE DARS" wordmark in your PDFs the official brand? Is there a logo? | **Theme decided 17 Dec 2026** by the project lead: the team's app design "SUFFA app UI V12" for the whole project: blue `#0859df`, green `#48c099`, navy `#06285a`, Inter and Poppins ([11 §2](11-ui-ux.md#2-brand-the-suffa-app-design-v12)). This replaces the alathurpadidars.in navy and gold chosen earlier that day. The "SUFFA ONLINE DARS" wordmark stays, with the leaf icon from V12. ⏳ Official logo file (SVG), and where the V12 design file is kept. |
 | G7 ☑️ | **Dark mode**? | Yes (low effort with design tokens). |
 
 ## H. Mobile app (Flutter)

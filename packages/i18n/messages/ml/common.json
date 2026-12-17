@@ -1,0 +1,86 @@
+{
+  "common": {
+    "brand": {
+      "suffa": "SUFFA",
+      "onlineDars": "ONLINE DARS"
+    },
+    "meta": {
+      "title": "SUFFA Online Dars",
+      "description": "Study the classical dars kitabs online with recognised asatid of Alathurpadi Dars, wherever you live."
+    },
+    "notFound": {
+      "title": "Page not found",
+      "body": "The link may be wrong, or the page has moved.",
+      "home": "Go to the home page"
+    },
+    "devNotice": {
+      "title": "Development preview",
+      "body": "Sample data, saved in this browser only. Sign-in accepts any 6-digit code, and nothing is sent to the SUFFA API."
+    },
+    "states": {
+      "loading": "Loading…",
+      "loadError": "This could not be loaded.",
+      "retry": "Try again"
+    },
+    "language": {
+      "label": "Language",
+      "ml": "മലയാളം",
+      "en": "English"
+    },
+    "labels": {
+      "track": {
+        "men": "Men's track",
+        "women": "Women's track"
+      },
+      "audience": {
+        "men": "Men",
+        "women": "Women",
+        "all": "Everyone"
+      },
+      "gender": {
+        "male": "Male",
+        "female": "Female"
+      },
+      "enrolmentStatus": {
+        "pending_payment": "Waiting for payment",
+        "active": "Active",
+        "completed": "Completed",
+        "dropped": "Left the course",
+        "suspended": "Suspended"
+      },
+      "enrolmentSource": {
+        "paid": "Paid",
+        "scholarship": "Scholarship",
+        "manual": "Added by admin",
+        "free": "Free course"
+      },
+      "mediaType": {
+        "video": "Video",
+        "audio": "Audio"
+      },
+      "access": {
+        "free": "Free",
+        "enrolled": "For enrolled students"
+      },
+      "doubtStatus": {
+        "open": "Waiting for answer",
+        "answered": "Answered"
+      },
+      "paymentMethod": {
+        "upi": "UPI",
+        "card": "Card",
+        "netbanking": "Net banking",
+        "wallet": "Wallet",
+        "other": "Other"
+      },
+      "paymentStatus": {
+        "captured": "Paid",
+        "refunded": "Refunded"
+      },
+      "fee": {
+        "free": "Free",
+        "toBeAnnounced": "Fee to be announced"
+      }
+    }
+  }
+}

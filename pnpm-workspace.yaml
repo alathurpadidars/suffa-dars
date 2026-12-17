@@ -1,0 +1,11 @@
+# apps/mobile is Flutter (FVM) and has no package.json, so pnpm skips it.
+packages:
+  - apps/*
+  - packages/*
+
+# Install scripts are off unless listed here as true (pnpm supply-chain protection).
+# These two come from next-intl's optional message-extraction tooling, which we do
+# not use; both ship prebuilt binaries, so their scripts are not needed.
+allowBuilds:
+  '@parcel/watcher': false
+  '@swc/core': false

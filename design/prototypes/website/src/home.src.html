@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUFFA Online Dars website</title>
+<meta name="claude:search" content="Website home page prototype for SUFFA Online Dars, an online dars platform for classical kitabs. A deep blue hero with a layered wave and a phone showing the app, free Tahseen and Qasas courses, the Men's and Women's courses with four subjects, how joining works, chat with the ustad for each subject, sample fee plans, a weekly timetable, questions and a privacy policy. Landing page in the same blue and green theme as the SUFFA app, light and dark.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#F5F9FF,#061532);--bg2:light-dark(#EAF2FF,#081C42);--surf:light-dark(#fff,#0C2552);--line:light-dark(#DFE9F8,#1B3B75);
+  --ink:light-dark(#0B1F4B,#EEF4FF);--muted:light-dark(#5A6B85,#A3B6D9);--blue:#0859DF;--blue-t:light-dark(#0859DF,#7FB0FF);
+  --green:#48C099;--green-t:light-dark(#178A63,#6FE3BB);--gold:#F4BC55;--shadow:light-dark(0 18px 40px -28px #0B1F4B66,0 18px 40px -24px #000);
+  --tb:light-dark(#EEF5FF,#0E2A5E);--tm:light-dark(#E7FAF8,#0B3442);--tv:light-dark(#F2EFFF,#1A2560);--tt:light-dark(#E3F4F8,#0B3442)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,Inter,sans-serif;margin:0;line-height:1.15}
+h2{font-size:clamp(28px,3.6vw,42px);line-height:1.1}
+h3{font-size:18px}
+p{margin:0}
+img{max-width:100%;display:block}
+button,a{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{text-decoration:none}
+:focus-visible{outline:3px solid #7FB0FF;outline-offset:3px;border-radius:8px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(56px,7vw,104px)}
+.lead{color:var(--muted);font-size:17px;max-width:60ch;margin-top:12px}
+.sh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:600;font-size:16px;transition:transform .18s,box-shadow .2s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn.p{background:linear-gradient(160deg,#2F7BFF,#0859DF);color:#fff;box-shadow:0 14px 28px -14px #0859DF}
+.btn.w{background:#fff;color:#0A3A9A}
+.btn.g{background:#ffffff1f;color:#fff;border:1px solid #ffffff40;backdrop-filter:blur(8px)}
+.btn.o{border:1px solid var(--line);background:var(--surf);color:var(--blue-t)}
+.ico{width:20px;height:20px;flex:none}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:#48c09926;color:var(--green-t)}
+
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .25s,box-shadow .25s}
+header.on{background:color-mix(in srgb,#062A66 92%,#0000);backdrop-filter:blur(14px);box-shadow:0 10px 30px -20px #000}
+.nav{display:flex;align-items:center;gap:20px;height:72px}
+.logo{display:flex;align-items:center;padding:6px 10px;border-radius:12px;background:#fff;flex:none}
+.logo img{height:28px;width:auto}
+.links{display:flex;gap:4px;margin-inline-start:auto}
+.links a{color:#DCE8FF;font-weight:500;font-size:15px;padding:10px 12px;border-radius:10px}
+.links a:hover{background:#ffffff14;color:#fff}
+.nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+.menu{display:none;width:44px;height:44px;border-radius:12px;color:#fff;background:#ffffff1a;place-items:center;margin-inline-start:auto}
+@media(max-width:960px){.links{display:none;position:absolute;top:72px;left:16px;right:16px;flex-direction:column;background:#062A66;border:1px solid #ffffff26;border-radius:18px;padding:8px;box-shadow:0 20px 40px -20px #000}.links.open{display:flex}.links a{padding:14px}.menu{display:grid}.nav .signin{display:none}}
+
+/* hero */
+.hero{position:relative;color:#fff;padding:120px 0 150px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(60% 70% at 85% 10%,#7FB2FF55,#0000 70%),linear-gradient(150deg,#0D63EA,#0A43AE 50%,#062A66)}
+.hero .pat{position:absolute;inset:0;z-index:-1;opacity:.9}
+.hero .wv{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(70px,9vw,130px);z-index:1}
+.hg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center}
+.adm{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;background:#ffffff1a;border:1px solid #ffffff2e;font-size:14px;font-weight:600}
+.adm b{white-space:nowrap;background:var(--green);color:#03231a;border-radius:999px;padding:3px 10px;font-size:13px}
+.hero h1{font-size:clamp(36px,5.4vw,64px);line-height:1.05;margin:22px 0 18px;letter-spacing:-.01em}
+.hero .sub{font-size:clamp(17px,1.6vw,19px);color:#D3E2FF;max-width:52ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:40px;padding-top:28px;border-top:1px solid #ffffff26}
+.facts div{display:flex;flex-direction:column}
+.facts b{font:700 30px/1 Poppins,sans-serif}
+.facts small{color:#BCD2FA;font-size:14px;margin-top:6px}
+.facts .cd b{color:#7EF0C8}
+
+/* phone */
+.stage{position:relative;display:grid;place-items:center;min-height:560px}
+.glow{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(#48C09966,#0000 65%);filter:blur(10px)}
+.ring{position:absolute;border-radius:50%;border:1px solid #ffffff22}
+.phone{position:relative;width:290px;height:590px;border-radius:44px;padding:9px;background:#02060f;box-shadow:inset 0 0 0 1.5px #2a3a5c,0 50px 80px -30px #000c;transform:rotate(-4deg)}
+.scr{height:100%;border-radius:36px;overflow:hidden;background:#F5F9FF;color:#0B1F4B;position:relative;font-size:12px}
+.notch{position:absolute;top:9px;left:50%;translate:-50%;width:92px;height:26px;border-radius:14px;background:#000;z-index:3}
+.ph-h{background:linear-gradient(150deg,#0D63EA,#062A66);color:#fff;padding:44px 16px 46px;position:relative}
+.ph-h svg.w2{position:absolute;left:0;bottom:-1px;width:100%;height:30px}
+.ph-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.ph-top .lg{background:#fff;border-radius:8px;padding:3px 6px}.ph-top .lg img{height:16px}
+.ph-top .av{width:28px;height:28px;border-radius:50%;background:#48C099;display:grid;place-items:center;font-weight:700;color:#03231a}
+.ph-h small{color:#BCD2FA;font-size:10px}
+.ph-h h4{font:600 18px/1.2 Poppins,sans-serif;margin:3px 0 10px}
+.ph-h h4 em{font-style:normal;color:#7EF0C8}
+.pbar{height:6px;border-radius:4px;background:#ffffff30;overflow:hidden}.pbar i{display:block;height:100%;width:18%;background:linear-gradient(90deg,#48C099,#7FB0FF);border-radius:4px}
+.ph-b{padding:10px 12px;display:grid;gap:9px}
+.cont{display:flex;gap:10px;align-items:center;background:#06285A;color:#fff;border-radius:16px;padding:8px}
+.cont img{width:74px;height:50px;object-fit:cover;border-radius:10px}
+.cont b{display:block;font-size:12px}.cont span{font-size:10px;color:#BCD2FA}
+.cont .go{margin-top:5px;display:inline-block;background:#48C099;color:#03231a;font-weight:700;font-size:9.5px;padding:3px 8px;border-radius:99px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mini div{background:#fff;border:1px solid #DFE9F8;border-radius:14px;overflow:hidden}
+.mini img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.mini b{display:block;font-size:10.5px;padding:5px 8px 0}.mini span{display:block;font-size:9px;color:#5A6B85;padding:0 8px 7px}
+.cbar{display:flex;align-items:center;gap:9px;border-radius:14px;padding:9px 10px;color:#fff;background:linear-gradient(135deg,#0859DF,#06285A)}
+.cbar.wm{background:linear-gradient(135deg,#178A63,#0B3442)}
+.cbar i{width:28px;height:28px;border-radius:9px;background:#ffffff26;display:grid;place-items:center}.cbar i .ico{width:16px;height:16px}
+.cbar b{font-size:11.5px;display:block}.cbar span{font-size:9px;color:#D3E2FF}
+.tabs{position:absolute;left:10px;right:10px;bottom:10px;height:44px;border-radius:18px;background:#ffffffee;border:1px solid #DFE9F8;display:flex;justify-content:space-around;align-items:center;color:#5A6B85}
+.tabs .ico{width:17px;height:17px}.tabs .on{background:#0859DF;color:#fff;border-radius:12px;padding:5px 9px}
+.float{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;background:#fff;color:#0B1F4B;box-shadow:0 24px 40px -20px #000a;font-size:13px;z-index:2;animation:bob 6s ease-in-out infinite}
+.float b{display:block;font-size:13.5px}.float small{color:#5A6B85;font-size:12px}
+.float .ua{width:34px;height:34px;border-radius:50%;background:#0859DF;color:#fff;display:grid;place-items:center;flex:none}
+.f1{top:62px;right:-4px}.f2{bottom:84px;left:-6px;animation-delay:-3s}
+.f2 .ua{background:#48C099;color:#03231a}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@media(max-width:960px){.hg{grid-template-columns:minmax(0,1fr)}.stage{min-height:520px}.hero{padding-top:110px}}
+@media(max-width:520px){.f1{right:0;top:20px}.f2{left:0;bottom:40px}.phone{transform:rotate(-2deg) scale(.92)}}
+
+/* courses */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.fc{position:relative;border-radius:26px;overflow:hidden;background:var(--surf);border:1px solid var(--line);box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .2s}
+.fc:hover{transform:translateY(-4px)}
+.fc .cv{position:relative;aspect-ratio:16/8;overflow:hidden}.fc .cv img{width:100%;height:100%;object-fit:cover}
+.fc .tag{position:absolute;top:14px;left:14px;background:var(--green);color:#03231a;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px}
+.fc .kd{position:absolute;bottom:14px;right:14px;display:flex;align-items:center;gap:6px;background:#06285Acc;color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;backdrop-filter:blur(6px)}
+.fc .bd{padding:20px 22px 24px;display:flex;flex-direction:column;gap:6px;flex:1}
+.fc .ml{color:var(--muted);font-size:15px}
+.fc .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:14px}
+.fc .row span{color:var(--muted);font-size:14px}
+@media(max-width:720px){.grid2{grid-template-columns:minmax(0,1fr)}}
+
+/* main course */
+.course{background:linear-gradient(160deg,#06285A,#0A43AE);color:#fff;border-radius:32px;padding:clamp(24px,4vw,48px);position:relative;overflow:hidden;isolation:isolate}
+.course .pat{position:absolute;inset:0;z-index:-1}
+.course .lead{color:#C9DBFF}
+.cg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px;align-items:start}
+.tracks{display:grid;gap:12px;margin-top:26px}
+.tr{display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;background:#ffffff14;border:1px solid #ffffff26}
+.tr i{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#ffffff26;flex:none}
+.tr b{font:600 17px Poppins,sans-serif;display:block}.tr small{color:#C9DBFF;font-size:14px}
+.tr .pill{white-space:nowrap;margin-inline-start:auto;background:#48c09933;color:#9AF2D2}
+.inc{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.inc span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#ffffff1a;font-weight:600;font-size:14px}
+.inc .ico{color:#7EF0C8;width:18px;height:18px}
+.sg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.st{border-radius:22px;overflow:hidden;background:#ffffff12;border:1px solid #ffffff26}
+.st img{aspect-ratio:16/10;width:100%;object-fit:cover}
+.st div{padding:12px 14px 14px}.st b{font:600 16px Poppins,sans-serif;display:block}.st small{color:#C9DBFF;font-size:13.5px}
+@media(max-width:520px){.tr .pill{display:none}}
+@media(max-width:900px){.cg{grid-template-columns:minmax(0,1fr)}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.step{position:relative;padding:24px;border-radius:24px;background:var(--surf);border:1px solid var(--line);box-shadow:var(--shadow)}
+.step .si{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;margin-bottom:18px}
+.step .si .ico{width:24px;height:24px}
+.step h3{margin-bottom:6px}.step p{color:var(--muted);font-size:15px}
+.step:not(:last-child)::after{content:"";position:absolute;top:50px;right:-14px;width:12px;height:2px;background:var(--line)}
+@media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step::after{display:none}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* doubts */
+.dg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.feat{display:grid;gap:14px;margin-top:28px}
+.feat div{display:flex;gap:14px;align-items:flex-start}
+.feat i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--tb);color:var(--blue-t);flex:none}
+.feat b{display:block;font-weight:600}.feat span{color:var(--muted);font-size:15px}
+.chat{border-radius:28px;background:var(--surf);border:1px solid var(--line);box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;gap:10px}
+.us{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:6px}
+.us span{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:12.5px;font-weight:600;padding:10px 4px;border-radius:16px;border:1px solid var(--line)}
+.us span.on{border-color:var(--blue);background:var(--tb)}
+.us i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;position:relative}
+.us i::after{content:"";position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 2px var(--surf)}
+.us .ico{width:18px;height:18px}
+.bub{max-width:80%;padding:10px 14px;border-radius:18px;font-size:15px}
+.bub.me{align-self:flex-end;background:linear-gradient(160deg,#2F7BFF,#0859DF);color:#fff;border-end-end-radius:6px}
+.bub.th{align-self:flex-start;background:var(--bg2);border-end-start-radius:6px}
+.bub small{display:block;font-size:12px;opacity:.75;margin-top:2px}.bub .smp{color:#A86A00;font-weight:700}
+.bub.vo{display:flex;align-items:center;gap:10px}
+.wvs{display:flex;align-items:center;gap:3px;height:22px}.wvs i{width:3px;border-radius:3px;background:#ffffffc0}
+.cmp{display:flex;gap:8px;margin-top:6px}
+.cmp span{flex:1;height:48px;border-radius:24px;border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 16px;color:var(--muted);font-size:15px}
+.cmp span i{width:36px;height:36px;border-radius:50%;background:var(--tb);color:var(--blue-t);display:grid;place-items:center}
+.cmp b{width:48px;height:48px;border-radius:50%;background:linear-gradient(160deg,#2F7BFF,#0859DF);color:#fff;display:grid;place-items:center}
+@media(max-width:900px){.dg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.us{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* fees */
+.fees{background:var(--bg2)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.plan{position:relative;padding:28px 24px;border-radius:26px;background:var(--surf);border:1px solid var(--line);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
+.plan.best{border:2px solid var(--blue);background:linear-gradient(var(--surf),var(--surf)) padding-box}
+.plan .bdg{position:absolute;top:-13px;left:24px;background:var(--blue);color:#fff;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px}
+.plan .pr{font:700 40px/1 Poppins,sans-serif;margin-top:10px}
+.plan .pr small{font:500 15px Inter,sans-serif;color:var(--muted)}
+.plan s{color:var(--muted);font-size:15px}
+.plan .sv{color:var(--green-t);font-weight:600;font-size:15px}
+.plan ul{list-style:none;padding:0;margin:14px 0 20px;display:grid;gap:8px;font-size:15px}
+.plan li{display:flex;gap:8px;align-items:flex-start}.plan li .ico{color:var(--green-t);width:18px;height:18px;margin-top:3px}
+.plan .btn{margin-top:auto}
+.note{color:var(--muted);font-size:14px;margin-top:20px;display:flex;gap:8px;align-items:center}
+.note .ico{width:18px;height:18px}
+@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
+
+/* schedule */
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.day{border-radius:20px;padding:16px 12px;min-height:150px;background:var(--surf);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.day em{font-style:normal;font-weight:700;font-size:13px;color:var(--muted)}
+.day.has{color:#fff;border:0}
+.day.has em{color:#ffffffcc}
+.day b{font:600 15px/1.25 Poppins,sans-serif}
+.day small{font-size:13px;margin-top:auto;opacity:.9}
+.day.off{background:transparent;border-style:dashed;color:var(--muted)}
+@media(max-width:900px){.week{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){.week{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* about */
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.abp{font-size:18px;line-height:1.7;margin-top:16px}
+.vals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.vals div{padding:20px;border-radius:22px;background:var(--surf);border:1px solid var(--line)}
+.vals i{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;margin-bottom:12px;color:#fff}
+.vals b{display:block;font-family:Poppins,sans-serif;font-weight:600}.vals span{color:var(--muted);font-size:14.5px}
+@media(max-width:900px){.ab{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.vals{grid-template-columns:minmax(0,1fr)}}
+
+/* faq */
+.faq{max-width:860px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 4px;font:600 17px Poppins,sans-serif}
+summary::-webkit-details-marker{display:none}
+summary .ico{transition:transform .2s;color:var(--blue-t)}
+details[open] summary .ico{transform:rotate(45deg)}
+details p{padding:0 4px 20px;color:var(--muted);max-width:70ch}
+
+/* app band + footer */
+.app{position:relative;overflow:hidden;isolation:isolate;color:#fff;background:linear-gradient(150deg,#0D63EA,#062A66);border-radius:32px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
+.app .pat{position:absolute;inset:0;z-index:-1}
+.app p{color:#C9DBFF;margin-top:10px;font-size:17px}
+.app .ic{width:120px;height:120px;border-radius:30px;box-shadow:0 20px 40px -20px #000}
+.stores{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.store{display:flex;align-items:center;gap:10px;min-height:54px;padding:0 18px;border-radius:14px;background:#000;color:#fff;border:1px solid #ffffff33}
+.store small{display:block;font-size:11px;opacity:.8;line-height:1.1}.store b{display:block;font-size:16px;line-height:1.2}
+@media(max-width:700px){.app{grid-template-columns:minmax(0,1fr)}.app .ic{display:none}}
+footer{background:#061532;color:#A3B6D9;padding:56px 0 32px;margin-top:clamp(56px,7vw,104px)}
+.fg{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+footer h4{color:#fff;font:600 15px Poppins,sans-serif;margin:0 0 12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+footer li a,footer li button{display:inline-block;padding:6px 0;color:#A3B6D9;font-size:15px}
+footer li a:hover,footer li button:hover{color:#fff}
+footer .logo{display:inline-flex;margin-bottom:14px}
+.copy{border-top:1px solid #1B3B75;margin-top:40px;padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px}
+@media(max-width:800px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.fg>div:first-child{grid-column:1/-1}}
+
+/* policy + toast */
+.ov{position:fixed;inset:0;z-index:90;background:#020a1ccc;display:none;place-items:center;padding:16px}
+.ov.open{display:grid}
+.pol{width:min(820px,100%);max-height:88vh;overflow:auto;background:var(--surf);color:var(--ink);border-radius:26px;padding:clamp(20px,4vw,40px);position:relative}
+.pol h2{font-size:28px}.pol h3{font-size:18px;margin:24px 0 8px}.pol p,.pol li{color:var(--muted);font-size:15.5px;margin-bottom:8px}
+.pol mark{background:#F4BC5540;color:inherit;border-radius:4px;padding:0 3px}
+.pol .kv{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.pol .kv b{text-align:end}
+.pol .x{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:50%;background:var(--bg2);display:grid;place-items:center}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:95;background:#0B1F4B;color:#fff;padding:14px 18px;border-radius:14px;box-shadow:0 20px 40px -16px #000;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:calc(100% - 32px)}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="star" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M28 6 34 22 50 28 34 34 28 50 22 34 6 28 22 22Z" fill="none" stroke="#CFE0FF" stroke-opacity=".1" stroke-width="1"/></pattern>
+<linearGradient id="wg" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#48C099"/><stop offset="1" stop-color="#3D86FF"/></linearGradient>
+</defs></svg>
+
+<header id="hd"><div class="wrap nav">
+  <a class="logo" href="#top" aria-label="SUFFA Online Dars home"><img src="img/logo-t.png" alt="SUFFA Online Dars"></a>
+  <nav class="links" id="links" aria-label="Main">
+    <a href="#free">Free courses</a><a href="#course">The course</a><a href="#how">How it works</a><a href="#doubts">Ask a doubt</a><a href="#fees">Fees</a><a href="#faq">Questions</a>
+  </nav>
+  <a class="btn g signin" href="#app">Sign in</a>
+  <a class="btn w" href="#fees">Join now</a>
+  <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <svg class="pat" aria-hidden="true"><rect width="100%" height="100%" fill="url(#star)"/></svg>
+  <div class="wrap hg">
+    <div>
+      <span class="adm"><b>Admissions open</b>Batch 1448 · classes begin 1 Ramadan 1448</span>
+      <h1>Study the classical dars kitabs, wherever you live</h1>
+      <p class="sub">Recorded and live classes taught by recognised asatid, from the Alathurpadi Dars Students Association in Kerala. Learn in Malayalam on your phone or computer.</p>
+      <div class="ctas">
+        <a class="btn w" href="#free">Start free<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn g" href="#course">See the course</a>
+      </div>
+      <div class="facts">
+        <div class="cd"><b id="days">—</b><small>days until classes begin</small></div>
+        <div><b>4</b><small>subjects in one course</small></div>
+        <div><b>2</b><small>courses free for life</small></div>
+      </div>
+    </div>
+    <div class="stage" aria-label="The SUFFA app on a phone">
+      <span class="glow"></span><span class="ring" style="width:470px;height:470px"></span><span class="ring" style="width:600px;height:600px;opacity:.6"></span>
+      <div class="float f1"><span class="ua"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM5 20a7 7 0 0 1 14 0"/></svg></span><span><b>Ustad for Fiqh replied</b><small>Tap to open the chat</small></span></div>
+      <div class="float f2"><span class="ua"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span><span><b>Lesson 06 done</b><small>Fiqh · 11 of 60 classes</small></span></div>
+      <div class="phone"><div class="scr">
+        <span class="notch"></span>
+        <div class="ph-h">
+          <div class="ph-top"><span class="lg"><img src="img/logo-t.png" alt=""></span><span class="av">A</span></div>
+          <small>5 Rajab 1448 · Wed 16 Dec</small>
+          <h4>Assalamu alaikum, <em>Ahmed</em></h4>
+          <div class="pbar"><i></i></div>
+          <svg class="w2" viewBox="0 0 300 30" preserveAspectRatio="none"><path d="M0 14C60 30 120 4 190 14S270 26 300 10V30H0Z" fill="url(#wg)" opacity=".45"/><path d="M0 22C70 34 130 10 200 20S270 30 300 18V30H0Z" fill="#F5F9FF"/></svg>
+        </div>
+        <div class="ph-b">
+          <div class="cont"><img src="img/cov-fiqh.jpg" alt=""><div><b>Fiqh · Lesson 07</b><span>14 min left</span><br><span class="go">Continue the class</span></div></div>
+          <div class="mini"><div><img src="img/cov-tahseen.jpg" alt=""><b>Tahseen al-Qira’ah</b><span>Free · video</span></div><div><img src="img/cov-qasas.jpg" alt=""><b>Qasas al-Nabiyyin</b><span>Free · audio book</span></div></div>
+          <div class="cbar"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5 12 5l10 4.5-10 4.5zM6 11.3V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.7M22 9.5v5"/></svg></i><span><b>Men’s course</b><span>1 year · 4 subjects</span></span></div>
+          <div class="cbar wm"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5 12 5l10 4.5-10 4.5zM6 11.3V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.7M22 9.5v5"/></svg></i><span><b>Women’s course</b><span>2 years · private</span></span></div>
+        </div>
+        <div class="tabs"><span class="on" id="tabs"></span></div>
+      </div></div>
+    </div>
+  </div>
+  <svg class="wv" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C240 110 480 0 760 50S1200 110 1440 30V130H0Z" fill="url(#wg)" opacity=".35"/><path d="M0 76C260 130 520 30 800 76S1220 120 1440 64V130H0Z" style="fill:var(--bg)"/></svg>
+</section>
+
+<section class="band" id="free"><div class="wrap">
+  <div class="sh"><div><span class="pill">Free for everyone</span><h2 style="margin-top:12px">Two courses, free for life</h2><p class="lead">Watch the first three minutes as a guest. Sign in with your phone number to keep learning, at no cost.</p></div><a class="btn o" href="#app">Get the app</a></div>
+  <div class="grid2" id="freeList"></div>
+</div></section>
+
+<section class="band" id="course" style="padding-top:0"><div class="wrap">
+  <div class="course">
+    <svg class="pat" aria-hidden="true"><rect width="100%" height="100%" fill="url(#star)"/></svg>
+    <div class="cg">
+      <div>
+        <span class="pill" style="background:#48c09933;color:#9AF2D2">One course · one fee</span>
+        <h2 style="margin-top:12px">The full dars course</h2>
+        <p class="lead">Choose the Men’s or the Women’s course. Every subject is included, with weekly recorded classes, live sessions and doubts answered by your ustad.</p>
+        <div class="tracks">
+          <div class="tr"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5 12 5l10 4.5-10 4.5zM6 11.3V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.7M22 9.5v5"/></svg></i><span><b>Men’s course</b><small>1 year</small></span><span class="pill">Batch 1448</span></div>
+          <div class="tr"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5 12 5l10 4.5-10 4.5zM6 11.3V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.7M22 9.5v5"/></svg></i><span><b>Women’s course</b><small>2 years · private to women students and staff</small></span><span class="pill">Batch 1448</span></div>
+        </div>
+        <div class="inc" id="inc"></div>
+      </div>
+      <div class="sg" id="subj"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="how" style="padding-top:0"><div class="wrap">
+  <div class="sh"><div><h2>Join in four steps</h2><p class="lead">From your first free lesson to your first live class.</p></div></div>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band" id="doubts" style="padding-top:0"><div class="wrap dg">
+  <div>
+    <span class="pill">Ask a doubt</span>
+    <h2 style="margin-top:12px">Chat with the ustad for each subject</h2>
+    <p class="lead">Four ustads, one for each subject. Choose the one who teaches the lesson and ask in a chat. The reply comes in the same chat, with a notification if you have moved on.</p>
+    <div class="feat" id="feat"></div>
+  </div>
+  <div class="chat" aria-label="Example doubt chat">
+    <div class="us" id="us"></div>
+    <div class="bub me">When is the next class?<small>8:10 pm ✓</small></div>
+    <div class="bub th">Sample reply. Your ustad’s real answer appears here.<small><span class="smp">Sample reply</span> · 8:11 pm</small></div>
+    <div class="bub me vo"><svg class="ico" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span class="wvs" id="wvs"></span><span>0:12</span></div>
+    <div class="cmp"><span>Type your doubt<i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg></i></span><b><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></b></div>
+  </div>
+</div></section>
+
+<section class="band fees" id="fees"><div class="wrap">
+  <div class="sh"><div><h2>One fee covers the whole course</h2><p class="lead">Pay every 3 or 6 months, or once for the full year. Payment is made safely on the SUFFA website.</p></div></div>
+  <div class="plans" id="plans"></div>
+  <p class="note"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 8h.01"/></svg>Sample prices for this prototype. SUFFA confirms the final fees.</p>
+</div></section>
+
+<section class="band" id="schedule"><div class="wrap">
+  <div class="sh"><div><h2>A class every few days</h2><p class="lead">New recorded classes each week at 9:30 PM in India, 8:00 PM in the UAE. Times follow your own time zone in the app.</p></div></div>
+  <div class="week" id="week"></div>
+  <p class="note"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 8h.01"/></svg>Sample timetable. The real one comes from the academic team.</p>
+</div></section>
+
+<section class="band" id="about" style="padding-top:0"><div class="wrap ab">
+  <div>
+    <h2>About SUFFA</h2>
+    <p class="abp">SUFFA Online Dars is run by the Alathurpadi Dars Students Association (ADSA), Alathurpadi Dars, Kerala. Students anywhere in the world can study classical dars kitabs with recorded and live classes.</p>
+  </div>
+  <div class="vals" id="vals"></div>
+</div></section>
+
+<section class="band" id="faq" style="padding-top:0"><div class="wrap faq">
+  <h2 style="margin-bottom:12px">Questions</h2>
+  <div id="faqs"></div>
+</div></section>
+
+<section id="app"><div class="wrap"><div class="app">
+  <svg class="pat" aria-hidden="true"><rect width="100%" height="100%" fill="url(#star)"/></svg>
+  <div>
+    <h2>Learn on the SUFFA app</h2>
+    <p>Sign in with a code on WhatsApp, SMS or email. Your classes, progress and doubts stay in step on every device.</p>
+    <div class="stores">
+      <button class="store" data-t="The Android app link is added when the app is released."><svg class="ico" viewBox="0 0 24 24"><path d="M4 3.5 14 12 4 20.5zM14 12l3-2.5 3.5 2a.6.6 0 0 1 0 1L17 14.5zM4 3.5l13 6-3 2.5M4 20.5l13-6-3-2.5" fill="currentColor"/></svg><span><small>Get it on</small><b>Google Play</b></span></button>
+      <button class="store" data-t="The iPhone app link is added when the app is released."><svg class="ico" viewBox="0 0 24 24"><path d="M16.5 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8s-1.8-.8-3-.8C7 7.2 5.5 8.1 4.7 9.6c-1.7 2.9-.4 7.2 1.2 9.6.8 1.2 1.7 2.4 2.9 2.4 1.2-.1 1.6-.8 3-.8s1.8.8 3 .8c1.3 0 2.1-1.2 2.8-2.3.9-1.3 1.3-2.6 1.3-2.7 0 0-2.4-.9-2.4-4zM14.3 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z" fill="currentColor"/></svg><span><small>Download on the</small><b>App Store</b></span></button>
+    </div>
+  </div>
+  <img class="ic" src="img/icon.png" alt="SUFFA app icon">
+</div></div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fg">
+    <div><span class="logo"><img src="img/logo-t.png" alt="SUFFA Online Dars"></span><p style="max-width:36ch">Online dars by the Alathurpadi Dars Students Association (ADSA), Kerala.</p></div>
+    <div><h4>Learn</h4><ul><li><a href="#free">Free courses</a></li><li><a href="#course">The course</a></li><li><a href="#schedule">Timetable</a></li><li><a href="#doubts">Ask a doubt</a></li></ul></div>
+    <div><h4>Join</h4><ul><li><a href="#how">How it works</a></li><li><a href="#fees">Fees</a></li><li><a href="#app">Get the app</a></li><li><a href="#faq">Questions</a></li></ul></div>
+    <div><h4>SUFFA</h4><ul><li><a href="#about">About SUFFA</a></li><li><button id="polBtn">Privacy Policy</button></li><li><button data-t="Support details come from SUFFA.">Help & support</button></li></ul></div>
+  </div>
+  <div class="copy"><span>© SUFFA Online Dars · ADSA, Alathurpadi Dars</span><span>Prototype with sample data</span></div>
+</div></footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Privacy Policy"><article class="pol" id="pol"></article></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const ic=(d,w=1.8)=>`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const P={check:'m5 12.5 4.5 4.5L19 7',book:'M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z',
+  play:'M8 5v14l11-7z',audio:'M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H4zM17 14h3v6h-3z',phone:'M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2',
+  cap:'M2 9.5 12 5l10 4.5-10 4.5zM6 11.3V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.7M22 9.5v5',card:'M3 6h18v12H3zM3 10h18M7 15h4',chat:'M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 20.5l1.4-5A8.5 8.5 0 1 1 21 11.5zM9 10h6M9 13.5h4',
+  user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM5 20a7 7 0 0 1 14 0',wv:'M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2',mic:'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',
+  bell:'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0',globe:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z',
+  shield:'M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z',star:'M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z',plus:'M12 5v14M5 12h14',clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 4v5l3 2'};
+const COL={fiqh:'#0859DF',tasawwuf:'#178A63',tahseen:'#0E7490',qasas:'#6D4AE0'};
+const C={fiqh:['Fiqh','ഫിഖ്ഹ്','Weekly class · Monday'],tasawwuf:['Tasawwuf','തസവ്വുഫ്','Weekly class · Wednesday'],tahseen:['Tahseen al-Qira’ah','തഹ്സീനുൽ ഖിറാഅ','Video lessons · Saturday'],qasas:['Qasas al-Nabiyyin','ഖസസുന്നബിയ്യീൻ','Audio book · Friday']};
+
+/* countdown to 1 Ramadan 1448, about 8 Feb 2027 */
+const t=new Date(),today=new Date(t.getFullYear(),t.getMonth(),t.getDate()),d=Math.round((new Date(2027,1,8)-today)/864e5);
+$('#days').textContent=d>0?d:'Begun';if(d<=0)$('#days').nextElementSibling.textContent='classes have begun';
+
+$('#tabs').innerHTML=ic(P.user);$('#tabs').parentNode.innerHTML=[P.book,P.clock,P.chat,P.user].map((p,i)=>i===0?`<span class="on">${ic('M4 11 12 4l8 7v9h-5v-6H9v6H4z')}</span>`+ic(p):ic(p)).join('');
+
+$('#freeList').innerHTML=[['tahseen','cov-tahseen.jpg','Video',P.play,'Learn to read the Qur’an well, one short lesson at a time.','30 video lessons'],['qasas','cov-qasas.jpg','Audio book',P.audio,'Listen to the stories of the prophets, part by part.','30 audio parts']].map(([k,img,kd,p,txt,n])=>`<article class="fc"><div class="cv"><img src="img/${img}" alt=""><span class="tag">FREE</span><span class="kd">${ic(p)}${kd}</span></div><div class="bd"><h3 style="font-size:22px">${C[k][0]}</h3><span class="ml" lang="ml">${C[k][1]}</span><p style="color:var(--muted)">${txt}</p><div class="row"><span>${n} · free for life</span><a class="btn p" href="#app">Start free</a></div></div></article>`).join('');
+
+$('#inc').innerHTML=['All 4 subjects included','120 classes','One fee'].map(x=>`<span>${ic(P.check,2)}${x}</span>`).join('');
+$('#subj').innerHTML=[['fiqh','cov-fiqh.jpg'],['tasawwuf','cov-tasawwuf.jpg'],['tahseen','cov-tahseen.jpg'],['qasas','cov-qasas.jpg']].map(([k,img])=>`<div class="st"><img src="img/${img}" alt=""><div><b>${C[k][0]}</b><small>${C[k][2]}</small></div></div>`).join('');
+
+$('#steps').innerHTML=[['#0859DF',P.play,'Watch free','Start with Tahseen or Qasas, or a 3 minute preview of the course.'],['#178A63',P.phone,'Sign in','Get a code on WhatsApp, SMS or email. No password to remember.'],['#0E7490',P.card,'Choose a plan','Pick the Men’s or Women’s course and pay on the SUFFA website.'],['#6D4AE0',P.cap,'Learn and ask','Watch weekly classes, join live sessions and ask your ustad.']].map(([c,p,h,x])=>`<div class="step"><span class="si" style="background:${c}">${ic(p)}</span><h3>${h}</h3><p>${x}</p></div>`).join('');
+
+$('#feat').innerHTML=[[P.chat,'Type your doubt','Write your question and send it to the ustad for that subject.'],[P.wv,'Speak to type','Say your question and see it written, then edit and send.'],[P.mic,'Voice message','Record your question in your own voice.'],[P.bell,'Never miss a reply','A notification opens the chat as soon as your ustad replies.']].map(([p,b,s])=>`<div><i>${ic(p)}</i><span><b>${b}</b><span>${s}</span></span></div>`).join('');
+$('#us').innerHTML=Object.keys(C).map((k,i)=>`<span class="${i?'':'on'}"><i style="background:${COL[k]}">${ic(P.user)}</i>${C[k][0].split(' ')[0]}</span>`).join('');
+$('#wvs').innerHTML=[8,14,20,11,18,22,9,16,12,19,8,15].map(h=>`<i style="height:${h}px"></i>`).join('');
+
+/* prices in paise (sample) */
+const inr=p=>'₹'+(p/100).toLocaleString('en-IN');
+$('#plans').innerHTML=[['Every 3 months',50000,50000,4,0],['Every 6 months',89900,100000,2,1],['Full year',169900,200000,1,0]].map(([n,pr,reg,k,best])=>`<div class="plan${best?' best':''}">${best?'<span class="bdg">Most chosen</span>':''}<h3>${n}</h3><div class="pr">${inr(pr)} <small>${k>1?`× ${k} in a year`:'once'}</small></div>${reg>pr?`<span><s>${inr(reg)}</s> <span class="sv">Save ${inr(reg-pr)}</span></span>`:'<span style="color:var(--muted);font-size:15px">Pay as you go</span>'}<ul>${['All 4 subjects','Live classes and doubts','Receipts in the app'].map(x=>`<li>${ic(P.check,2)}${x}</li>`).join('')}</ul><a class="btn ${best?'p':'o'}" href="#app">Choose this plan</a></div>`).join('');
+
+$('#week').innerHTML=[['Mon','fiqh'],['Tue'],['Wed','tasawwuf'],['Thu'],['Fri','qasas'],['Sat','tahseen'],['Sun']].map(([dd,k])=>k?`<div class="day has" style="background:${COL[k]}"><em>${dd}</em><b>${C[k][0]}</b><small>9:30 PM IST</small></div>`:`<div class="day off"><em>${dd}</em><small>No class</small></div>`).join('');
+
+$('#vals').innerHTML=[['#0859DF',P.star,'Recognised asatid','Every class is taught by an approved ustad.'],['#178A63',P.globe,'From anywhere','Study from Kerala, the Gulf or any country.'],['#0E7490',P.shield,'Private women’s course','Seen only by women students and permitted staff.'],['#6D4AE0',P.book,'Classical kitabs','Fiqh, Tasawwuf, Tahseen and Qasas.']].map(([c,p,b,s])=>`<div><i style="background:${c}">${ic(p)}</i><b>${b}</b><span>${s}</span></div>`).join('');
+
+$('#faqs').innerHTML=[['Are Tahseen and Qasas really free?','Yes. Both are free for life. Guests can watch the first 3 minutes; sign in with your phone number to continue.'],['What does the course fee include?','One fee covers all four subjects in your course: Fiqh, Tasawwuf, Tahseen al-Qira’ah and Qasas al-Nabiyyin, with live classes and doubts.'],['How do I pay?','Choose a plan in the app, then pay on the SUFFA website. Your receipt appears in the app under Payments and receipts.'],['Is the Women’s course private?','Yes. Women’s course classes and doubts are visible only to women students and permitted staff.'],['I live outside India. Can I join?','Yes. The app shows class times in your own time zone, and you can sign in with WhatsApp, SMS or email.'],['How do I ask a doubt?','Open Ask a doubt, choose the ustad for the subject and type, speak or record your question. The reply comes in the same chat.']].map(([q,a])=>`<details><summary>${q}${ic(P.plus,2)}</summary><p>${a}</p></details>`).join('');
+
+/* nav */
+const hd=$('#hd'),onS=()=>hd.classList.toggle('on',scrollY>20);addEventListener('scroll',onS,{passive:true});onS();
+const mn=$('#menu'),ln=$('#links');mn.addEventListener('click',()=>{const o=ln.classList.toggle('open');mn.setAttribute('aria-expanded',o)});
+ln.addEventListener('click',e=>{if(e.target.closest('a')){ln.classList.remove('open');mn.setAttribute('aria-expanded','false')}});
+
+/* toast */
+let tt;const toast=m=>{const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),3000)};
+document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>toast(b.dataset.t)));
+
+/* privacy policy (text from the SUFFA team) */
+const POLICY="__POLICY__";
+const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\[([^\]]+)\]/g,'<mark>[$1]</mark>');
+const L=POLICY.trim().split('\n');let h=`<button class="x" id="polX" aria-label="Close">${ic('M6 6l12 12M18 6 6 18',2)}</button><h2>Privacy Policy</h2><p>SUFFA Online Dars · ${esc(L[1])}</p>`,list=false;
+L.slice(2).forEach(l=>{if(list&&!l.startsWith('- ')){h+='</ul>';list=false}
+  if(l.startsWith('## '))h+=`<h3>${esc(l.slice(3))}</h3>`;else if(l.startsWith('- ')){if(!list){h+='<ul>';list=true}h+=`<li>${esc(l.slice(2))}</li>`}
+  else if(l.startsWith('| ')){const [a,b]=l.slice(2).split(' | ');h+=`<div class="kv"><span>${esc(a)}</span><b>${esc(b||'')}</b></div>`}
+  else if(l.startsWith('> '))h+=`<p>${esc(l.slice(2))}</p>`;else if(l.trim())h+=`<p>${esc(l)}</p>`});if(list)h+='</ul>';
+const ov=$('#ov');$('#pol').innerHTML=h;
+const openP=()=>{ov.classList.add('open');$('#polX').focus()},closeP=()=>ov.classList.remove('open');
+$('#polBtn').addEventListener('click',openP);$('#polX').addEventListener('click',closeP);
+ov.addEventListener('click',e=>{if(e.target===ov)closeP()});addEventListener('keydown',e=>{if(e.key==='Escape')closeP()});
+}
+</script>
+</body>
+</html>

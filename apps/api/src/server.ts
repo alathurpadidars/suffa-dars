@@ -4,6 +4,8 @@ import { assertDevDatabase, createDatabase, type DevDatabase } from '@suffa/db';
 import { buildApp } from './app';
 import { firebaseTokenVerifier } from './core/firebase';
 import { type Env, loadEnv } from './env';
+import { createEmailProvider } from './providers/email';
+import { createStorage } from './providers/storage';
 
 // Settings come from the .env file at the root of your checkout: copy
 // .env.example, then add the lines the dev server made for you
@@ -25,13 +27,21 @@ try {
   console.error(err instanceof Error ? err.message : err);
   process.exit(1);
 }
+const storage = createStorage(env);
+const email = createEmailProvider(env);
 const database = createDatabase(env.DATABASE_URL as string, { applicationName: 'suffa-api' });
 
 const app = await buildApp({
   env,
   db: database.db,
   verifyIdToken: firebaseTokenVerifier(env.FIREBASE_PROJECT_ID),
-  readinessChecks: [{ name: 'database', check: database.ping }],
+  storage,
+  email,
+  readinessChecks: [
+    { name: 'database', check: database.ping },
+    { name: 'storage', check: storage.ping },
+    { name: 'email', check: email.ping },
+  ],
 });
 app.addHook('onClose', async () => {
   await database.close();

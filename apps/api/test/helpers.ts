@@ -4,6 +4,8 @@ import { type BuildAppOptions, buildApp } from '../src/app';
 import type { TokenVerifier, VerifiedToken } from '../src/core/auth';
 import { loadRequestUser, type RequestUser } from '../src/core/permissions';
 import { loadEnv } from '../src/env';
+import { createMemoryEmailProvider } from '../src/providers/email';
+import { createStorage } from '../src/providers/storage';
 
 /** Settings for tests: no logs, the website's local address allowed. */
 export const testEnv = () => loadEnv({ APP_ENV: 'test' });
@@ -48,7 +50,15 @@ export const signedInAs = (uid: string) => ({ authorization: `Bearer test-token.
 /** Builds the API as the server does, for app.inject() tests. */
 export async function buildTestApp(options: Partial<BuildAppOptions> = {}) {
   const db = options.db ?? (await sharedTestDatabase()).db;
-  return buildApp({ env: testEnv(), verifyIdToken: fakeTokenVerifier(), ...options, db });
+  const env = testEnv();
+  return buildApp({
+    env,
+    verifyIdToken: fakeTokenVerifier(),
+    storage: createStorage(env),
+    email: createMemoryEmailProvider(),
+    ...options,
+    db,
+  });
 }
 
 /** A demo user from the seed, with their permissions, e.g. asDemoUser('demo-support'). */

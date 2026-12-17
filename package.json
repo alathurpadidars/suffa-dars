@@ -18,7 +18,8 @@
     "db:migrate": "pnpm --filter @suffa/db db:migrate",
     "db:seed": "pnpm --filter @suffa/db db:seed",
     "db:reset": "pnpm --filter @suffa/db db:reset",
-    "auth:token": "pnpm --filter @suffa/api auth:token"
+    "auth:token": "pnpm --filter @suffa/api auth:token",
+    "services:check": "pnpm --filter @suffa/api services:check"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",

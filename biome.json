@@ -70,6 +70,30 @@
           }
         }
       }
+    },
+    {
+      "includes": ["apps/api/src/modules/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "drizzle-orm": "Import Drizzle helpers from '@suffa/db/orm', so the app uses the one copy of drizzle-orm that packages/db is built with.",
+                  "drizzle-orm/pg-core": "Import Drizzle helpers from '@suffa/db/orm', so the app uses the one copy of drizzle-orm that packages/db is built with.",
+                  "nodemailer": "Modules send files and email only through app.storage and app.email (apps/api/src/providers), never a provider's SDK.",
+                  "@aws-sdk/client-s3": "Modules send files and email only through app.storage and app.email (apps/api/src/providers), never a provider's SDK.",
+                  "@aws-sdk/s3-presigned-post": "Modules send files and email only through app.storage and app.email (apps/api/src/providers), never a provider's SDK.",
+                  "@aws-sdk/s3-request-presigner": "Modules send files and email only through app.storage and app.email (apps/api/src/providers), never a provider's SDK.",
+                  "firebase-admin": "Modules send files and email only through app.storage and app.email (apps/api/src/providers), never a provider's SDK.",
+                  "firebase-admin/auth": "Modules send files and email only through app.storage and app.email (apps/api/src/providers), never a provider's SDK."
+                }
+              }
+            }
+          }
+        }
+      }
     }
   ]
 }

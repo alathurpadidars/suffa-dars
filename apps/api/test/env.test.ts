@@ -10,6 +10,10 @@ describe('settings', () => {
       LOG_LEVEL: 'info',
       CORS_ORIGINS: ['http://localhost:3000'],
       FIREBASE_PROJECT_ID: 'demo-suffa',
+      S3_REGION: 'us-east-1',
+      S3_FORCE_PATH_STYLE: true,
+      EMAIL_PROVIDER: 'smtp',
+      EMAIL_FROM: 'SUFFA Dev <dev@suffa.test>',
     });
   });
 
@@ -26,5 +30,19 @@ describe('settings', () => {
 
   it('refuses environments that are not set up yet', () => {
     expect(() => loadEnv({ APP_ENV: 'production' })).toThrowError(/APP_ENV/);
+  });
+});
+
+describe('empty lines in .env', () => {
+  it('count as not set, so an empty placeholder never stops the API', () => {
+    const env = loadEnv({
+      S3_ACCESS_KEY_ID: '',
+      S3_SECRET_ACCESS_KEY: '',
+      SMTP_URL: '',
+      DATABASE_URL: '',
+    });
+    expect(env.S3_ACCESS_KEY_ID).toBeUndefined();
+    expect(env.SMTP_URL).toBeUndefined();
+    expect(env.DATABASE_URL).toBeUndefined();
   });
 });

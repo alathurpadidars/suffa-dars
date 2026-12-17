@@ -15,7 +15,7 @@ pnpm --filter @suffa/api dev             # or `pnpm dev` at the root for the API
 The API refuses to start without `DATABASE_URL`, and refuses any database that is not on the dev server (`ramshad-pc`) or this computer.
 
 - <http://127.0.0.1:4000/healthz>: the API is up.
-- <http://127.0.0.1:4000/readyz>: everything it needs answers (today: the database).
+- <http://127.0.0.1:4000/readyz>: everything it needs answers: the database, storage and email.
 - <http://127.0.0.1:4000/docs>: the OpenAPI page, built from the Zod schemas (development only).
 - <http://127.0.0.1:4000/v1/courses>: the courses, with their subjects and plans (after `pnpm db:seed`).
 
@@ -32,6 +32,25 @@ Sign-in is Firebase Authentication ([decision log](../../docs/decision-log.md) D
 
 The website and the Android app will sign in with Firebase themselves and send the token as `Authorization: Bearer <token>`. Every request with that header is checked; a bad or expired token answers 401. The first request of a new person creates their account (`src/core/auth.ts`). Session cookies for the website, WhatsApp codes and revoked-token checks come in phase 2.
 
+## Storage and email
+
+Files (lesson notes, images, audio) go to **your own bucket** on the dev server's MinIO; email goes to **Mailpit** on the dev server, which keeps every message and sends nothing to a real inbox. Recorded video goes to Cloudflare Stream instead (ADR 0011).
+
+1. Put your lines from the dev server in the root `.env`: `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` and `SMTP_URL` (see `.env.example`).
+2. Run **`pnpm services:check`**. It checks your database, your bucket (it uploads, reads back and deletes one small file), email (one test email) and the sign-in emulator, and says in plain words what to fix:
+
+   | It says                         | Fix                                                                               |
+   | ------------------------------- | --------------------------------------------------------------------------------- |
+   | Cannot reach … Is Tailscale on? | Turn on Tailscale on your laptop; ask Ramshad whether the dev server is on        |
+   | The bucket … does not exist     | Check `S3_BUCKET` against the file the dev server made for you                    |
+   | The storage keys were refused   | Check `S3_ACCESS_KEY_ID` and `S3_SECRET_ACCESS_KEY` (from `minio-shared-key.env`) |
+   | Email is not set up             | Add `SMTP_URL`                                                                    |
+   | Sign-in emulator not running    | Start it with `pnpm dev:auth`                                                     |
+
+3. Open Mailpit at `http://ramshad-pc:8025` to read the test email.
+
+In code, modules use `app.storage` (signed upload and download links: the browser and the app send files straight to storage, never through the API) and `app.email` (`send({ to, subject, html, text, category })`). From and Reply-To come from the settings. Without these settings the API still starts, and `/readyz` shows storage and email as not ready.
+
 ## Folders
 
 | Path                        | What                                                                                          |
@@ -44,12 +63,16 @@ The website and the Android app will sign in with Firebase themselves and send t
 | `src/core/db.ts`            | `app.db`, the Drizzle database from `packages/db`                                             |
 | `src/core/auth.ts`          | Sign-in: checks the `Bearer` token, sets `request.user`, creates the account on first sign-in |
 | `src/core/firebase.ts`      | The Firebase token check (the emulator in development)                                        |
+| `src/core/providers.ts`     | `app.storage` and `app.email` for every module                                                |
+| `src/providers/storage/`    | Signed upload (form POST with a size limit) and download links, through the S3 API            |
+| `src/providers/email/`      | `EmailProvider`: SMTP (Mailpit) now, a memory one for tests; Resend comes with staging        |
 | `src/core/permissions.ts`   | `loadRequestUser()`, `can()` and `hasPermission()`                                            |
 | `src/core/track.ts`         | The women's-track rule: `trackFilter()`, `assertTrackVisible()`                               |
 | `src/core/audit.ts`         | `recordAudit()` for every staff action that changes data                                      |
 | `src/core/locale.ts`        | The language a request asks for (`Accept-Language`: ml or en)                                 |
 | `src/modules/`              | Feature modules, one folder each ([README](src/modules/README.md))                            |
 | `src/cli/emulator-token.ts` | `pnpm auth:token`: a sign-in token from the emulator, for trying the API                      |
+| `src/cli/check-services.ts` | `pnpm services:check`: is the database, storage, email and sign-in working?                   |
 | `test/`                     | `buildTestApp()` and the core tests                                                           |
 
 ## What every response does

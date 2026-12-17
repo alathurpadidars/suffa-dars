@@ -5,6 +5,10 @@ import { z } from 'zod';
  * stops the API with a clear message instead of failing later on a request.
  * The names and placeholder values are in the root .env.example.
  */
+/** An optional setting: a line left empty in .env (`KEY=`) counts as not set. */
+const optional = <T extends z.ZodType>(schema: T) =>
+  z.preprocess((value) => (value === '' ? undefined : value), schema.optional());
+
 const EnvSchema = z.object({
   /**
    * Where this API runs. "development" is a developer's laptop against the dev
@@ -20,7 +24,7 @@ const EnvSchema = z.object({
    * Your own database on the dev server (the line add-developer.sh made for you).
    * Checked by packages/db's guard: development never touches production.
    */
-  DATABASE_URL: z.string().optional(),
+  DATABASE_URL: optional(z.string()),
   /**
    * The Firebase project whose sign-in tokens the API accepts. `demo-suffa`
    * works only with the Auth emulator (no Google project needed); the
@@ -35,10 +39,30 @@ const EnvSchema = z.object({
    * firebase-admin reads it itself. Never set outside development: emulator
    * tokens are not signed.
    */
-  FIREBASE_AUTH_EMULATOR_HOST: z
-    .string()
-    .regex(/^[A-Za-z0-9.-]+:[0-9]{2,5}$/)
-    .optional(),
+  FIREBASE_AUTH_EMULATOR_HOST: optional(z.string().regex(/^[A-Za-z0-9.-]+:[0-9]{2,5}$/)),
+  /**
+   * Your storage bucket on the dev server's MinIO (the S3_* lines add-developer.sh
+   * and add-storage-key.sh made for you). Optional: without them the API starts,
+   * and /readyz reports storage as not set up.
+   */
+  S3_ENDPOINT: optional(z.url({ protocol: /^https?$/ })),
+  S3_REGION: z.string().min(1).default('us-east-1'),
+  S3_BUCKET: optional(z.string().regex(/^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$/)),
+  S3_FORCE_PATH_STYLE: z
+    .enum(['true', 'false'])
+    .default('true')
+    .transform((value) => value === 'true'),
+  S3_ACCESS_KEY_ID: optional(z.string()),
+  S3_SECRET_ACCESS_KEY: optional(z.string()),
+  /**
+   * How email leaves (docs/24-email.md). Only `smtp` for now: Mailpit on the dev
+   * server, where every email stays (http://ramshad-pc:8025). Resend comes with
+   * staging and production (decision log D-12).
+   */
+  EMAIL_PROVIDER: z.enum(['smtp']).default('smtp'),
+  SMTP_URL: optional(z.url({ protocol: /^smtps?$/ })),
+  EMAIL_FROM: z.string().min(3).default('SUFFA Dev <dev@suffa.test>'),
+  EMAIL_REPLY_TO: optional(z.string()),
   /** Comma-separated origins allowed to call the API with cookies, e.g. the website. */
   CORS_ORIGINS: z
     .string()

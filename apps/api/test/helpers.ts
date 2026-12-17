@@ -69,6 +69,7 @@ export function fakeSignIn(claims: Record<string, Partial<VerifiedToken>> = {}):
     revokeSessions: async (uid) => {
       revoked.add(uid);
     },
+    customTokenForEmail: async (email) => `test-custom-token.${email}`,
   };
 }
 

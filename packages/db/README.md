@@ -41,6 +41,8 @@ pnpm db:generate --name <what_changed>   # after you change src/schema (no datab
 | `roles`, `permissions`, `role_permissions` | users   | What each role may do. Code checks permissions, never role names                                                             |
 | `user_roles`                               | users   | A role given to a person, everywhere or for one course, batch or subject                                                     |
 | `audit_logs`                               | audit   | Staff actions and reads of women's-track personal data                                                                       |
+| `email_codes`                              | auth    | Sign-in codes sent by email: a salted hash (never the code), when it ends, wrong tries. Rows older than a day are removed    |
+| `email_codes`                              | auth    | Sign-in codes sent by email: a salted hash (never the code), when it ends, wrong tries. Rows older than a day are removed    |
 | `courses`                                  | courses | What a student joins: the Men's and Women's courses (paid) and Tahseen al-Qira'ah and Qasas al-Nabiyyin (free)               |
 | `subjects`, `course_subjects`              | courses | One kitab taught as a series of lessons, and which course teaches it in which year. A subject is shared by both paid courses |
 | `lessons`                                  | courses | The numbered lessons of a subject, with titles copied from the academic team's lists                                         |

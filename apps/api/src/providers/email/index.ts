@@ -2,6 +2,7 @@ import type { Env } from '../../env';
 import { createSmtpEmailProvider } from './smtp';
 import { EmailNotConfiguredError, type EmailProvider } from './types';
 
+export { type EmailContent, renderEmail } from './layout';
 export { createMemoryEmailProvider } from './memory';
 export { createSmtpEmailProvider } from './smtp';
 export * from './types';

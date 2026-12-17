@@ -37,3 +37,14 @@ export function localText(
 export function localText(locale: Locale, text: { en: string | null; ml: string | null }) {
   return locale === 'ml' ? (text.ml ?? text.en) : text.en;
 }
+
+/**
+ * Fills the `{name}` placeholders of a message from packages/i18n:
+ *   formatMessage('It works for {minutes} minutes.', { minutes: 10 })
+ * Only plain placeholders; plurals are left to the website and the app.
+ */
+export function formatMessage(template: string, values: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (whole, name: string) =>
+    name in values ? String(values[name]) : whole,
+  );
+}

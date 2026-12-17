@@ -11,9 +11,10 @@ const APP_NAME = 'suffa-api';
  * emulator tokens are not signed: never set it in production
  * (docs/decisions/0012-firebase-phone-otp.md).
  *
- * Checking tokens needs only the project id. Session cookies need Google
- * credentials outside the emulator: TODO(lead): give the staging and
- * production hosts a service account for Firebase Auth (#22, #23).
+ * Checking tokens needs only the project id. Session cookies, custom tokens
+ * and user lookups need Google credentials outside the emulator:
+ * TODO(lead): give the staging and production hosts a service account for
+ * Firebase Auth (#22, #23).
  */
 export function firebaseSignIn(projectId: string): SignInProvider {
   const app =
@@ -29,6 +30,14 @@ export function firebaseSignIn(projectId: string): SignInProvider {
     verifySessionCookie: async (cookie) =>
       toVerified(await auth.verifySessionCookie(cookie, checkRevoked)),
     revokeSessions: (uid) => auth.revokeRefreshTokens(uid),
+    customTokenForEmail: async (email) => {
+      const user = await auth.getUserByEmail(email).catch(async (err: unknown) => {
+        if ((err as { code?: unknown }).code !== 'auth/user-not-found') throw err;
+        return auth.createUser({ email, emailVerified: true });
+      });
+      if (!user.emailVerified) await auth.updateUser(user.uid, { emailVerified: true });
+      return auth.createCustomToken(user.uid);
+    },
   };
 }
 

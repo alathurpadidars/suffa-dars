@@ -254,6 +254,7 @@ export async function handleRazorpayWebhook(
         action: 'payment.amount_mismatch',
         entityType: 'payment',
         entityId: payment.id,
+        track: payment.track as 'men' | 'women',
         meta: {
           expectedMinor: payment.amountMinor,
           receivedMinor: entity.amount,
@@ -282,6 +283,7 @@ export async function handleRazorpayWebhook(
         action: 'payment.paid_without_place',
         entityType: 'payment',
         entityId: payment.id,
+        track: payment.track as 'men' | 'women',
         meta: { enrolmentId: payment.enrolmentId },
       });
     }

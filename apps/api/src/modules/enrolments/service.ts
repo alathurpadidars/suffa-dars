@@ -271,6 +271,7 @@ export async function enrolByHand(
         entityType: 'enrolment',
         entityId: active.id,
         ip: context.ip,
+        track: ready.track,
         meta: {
           reason: input.reason,
           source: input.source,

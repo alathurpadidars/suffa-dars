@@ -19,6 +19,7 @@ import { healthRoutes, type ReadinessCheck } from './core/health';
 import { providersPlugin } from './core/providers';
 import { rateLimitPlugin } from './core/rate-limit';
 import type { Env } from './env';
+import { auditModule } from './modules/audit';
 import { authModule } from './modules/auth';
 import { coursesModule } from './modules/courses';
 import { enrolmentsModule } from './modules/enrolments';
@@ -151,6 +152,7 @@ export async function buildApp({
   await app.register(healthRoutes, { checks: readinessChecks });
 
   // Feature modules, one line each, under /v1 (see apps/api/src/modules/README.md).
+  await app.register(auditModule);
   await app.register(authModule);
   await app.register(coursesModule);
   await app.register(enrolmentsModule);

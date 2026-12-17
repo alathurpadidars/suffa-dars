@@ -17,6 +17,7 @@
     "./media": "./src/media.ts",
     "./payments": "./src/payments.ts",
     "./problem": "./src/problem.ts",
+    "./staff": "./src/staff.ts",
     "./students": "./src/students.ts"
   },
   "scripts": {

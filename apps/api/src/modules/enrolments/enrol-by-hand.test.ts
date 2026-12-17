@@ -80,6 +80,7 @@ describe('POST /v1/admin/enrolments (enrol by hand)', () => {
       meta: { reason: REASON, source: 'manual', studentId: userId, course: 'men', months: 3 },
     });
     expect(audit?.actorUserId).toBe(await accountId(signedInAs('demo-finance')));
+    expect(audit?.track).toBe('men');
 
     // The student sees it as their own.
     const mine = await app.inject({ method: 'GET', url: '/v1/me/enrolments', headers: student });

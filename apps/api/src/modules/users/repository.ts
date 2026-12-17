@@ -1,6 +1,6 @@
 import type { Db } from '@suffa/db';
 import { schema } from '@suffa/db';
-import { and, desc, eq } from '@suffa/db/orm';
+import { and, desc, eq, inArray } from '@suffa/db/orm';
 
 // The users module's own tables: users, roles, permissions, role_permissions,
 // user_roles, consents (packages/db/src/schema/identity.ts).
@@ -13,6 +13,15 @@ export type ConsentRow = typeof consents.$inferSelect;
 export async function findUserById(db: Db, id: string): Promise<UserRow | undefined> {
   const [row] = await db.select().from(users).where(eq(users.id, id));
   return row;
+}
+
+/** Names and tracks of people by id, for staff lists of other modules. */
+export async function findPeople(db: Db, ids: readonly string[]) {
+  if (ids.length === 0) return [];
+  return db
+    .select({ id: users.id, fullName: users.displayName, track: users.track })
+    .from(users)
+    .where(inArray(users.id, [...new Set(ids)]));
 }
 
 export type ProfileFields = Pick<

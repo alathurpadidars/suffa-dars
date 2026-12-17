@@ -19,15 +19,15 @@ To point the website at it, set `NEXT_PUBLIC_API_MODE=http` in `apps/web/.env.lo
 
 ## Folders
 
-| Path                 | What                                                                                  |
-| -------------------- | ------------------------------------------------------------------------------------- |
-| `src/server.ts`      | Starts the API: reads the root `.env`, checks the settings, listens, shuts down cleanly        |
-| `src/app.ts`         | `buildApp()`: core plugins, health routes, then the feature modules. Tests use it too |
-| `src/env.ts`         | Every setting, checked with Zod at start-up                                           |
-| `src/core/errors.ts` | `ApiProblem` and the problem+json error handler                                       |
-| `src/core/health.ts` | `GET /healthz` and `GET /readyz`                                                      |
-| `src/modules/`       | Feature modules, one folder each ([README](src/modules/README.md))                    |
-| `test/`              | `buildTestApp()` and the core tests                                                   |
+| Path                 | What                                                                                    |
+| -------------------- | --------------------------------------------------------------------------------------- |
+| `src/server.ts`      | Starts the API: reads the root `.env`, checks the settings, listens, shuts down cleanly |
+| `src/app.ts`         | `buildApp()`: core plugins, health routes, then the feature modules. Tests use it too   |
+| `src/env.ts`         | Every setting, checked with Zod at start-up                                             |
+| `src/core/errors.ts` | `ApiProblem` and the problem+json error handler                                         |
+| `src/core/health.ts` | `GET /healthz` and `GET /readyz`                                                        |
+| `src/modules/`       | Feature modules, one folder each ([README](src/modules/README.md))                      |
+| `test/`              | `buildTestApp()` and the core tests                                                     |
 
 ## What every response does
 

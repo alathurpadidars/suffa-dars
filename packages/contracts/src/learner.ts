@@ -16,7 +16,7 @@ import { Enrolment, STUDENT_NAME_MAX } from './students';
 //        WhatsApp and email codes come from our API; for SMS the web runs Firebase's
 //        phone flow and exchanges the ID token (POST /v1/auth/firebase/exchange).
 //   POST /v1/auth/code/verify   VerifyCodeRequest -> VerifyCodeResponse (sets the session cookie)
-//   PUT  /v1/me/profile         CompleteProfileRequest -> Me (first sign-in)
+//   PUT  /v1/me/profile         replaced by ./admissions (#21)
 //   GET  /v1/me                 -> Me (401 when signed out)
 //   POST /v1/auth/sign-out
 //
@@ -24,6 +24,7 @@ import { Enrolment, STUDENT_NAME_MAX } from './students';
 //   GET  /v1/me/learning                    -> LearningResponse
 //   GET  /v1/me/classes/{classId}           -> Lesson (403 CLASS_LOCKED, 404)
 //   POST /v1/courses/{courseId}/applications -> Enrolment
+//        (replaced by POST /v1/me/enrolments in ./admissions, #21)
 //        free course: active at once; paid course: pending_payment until Razorpay's
 //        verified webhook (CLAUDE.md rule 5). 409 ALREADY_ENROLLED, 400 WRONG_TRACK.
 // ---------------------------------------------------------------------------
@@ -59,6 +60,7 @@ export const VerifyCodeResponse = z.object({
 });
 export type VerifyCodeResponse = z.infer<typeof VerifyCodeResponse>;
 
+/** @deprecated Use `SaveProfileRequest` in ./admissions (#21). */
 export const CompleteProfileRequest = z.object({
   fullName: requiredText(STUDENT_NAME_MAX),
   gender: Gender,
@@ -67,6 +69,7 @@ export const CompleteProfileRequest = z.object({
 });
 export type CompleteProfileRequest = z.infer<typeof CompleteProfileRequest>;
 
+/** @deprecated Use `Account` in ./account and `Profile` in ./admissions (#21). */
 export const Me = z.object({
   id: z.uuid(),
   fullName: z.string(),

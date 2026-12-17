@@ -67,7 +67,7 @@ Coming in phase 1: `apps/api` (Fastify), `packages/db` (Drizzle schema, migratio
 Agent files: this `AGENTS.md`; `CLAUDE.md` (imports it); `.gemini/settings.json`; skills in **`.agents/skills/`** (Codex and Gemini read this folder), copied to `.claude/skills/` for Claude Code by `pnpm skills:sync`. **Edit skills only in `.agents/skills/`.** CI fails if the two folders differ.
 
 ## How development runs
-- **Local-first** (ADR 0010, confirmed 17 Dec): the website, API and worker run on each developer's laptop with `pnpm dev`.
+- **Local-first** (ADR 0010, confirmed 17 Dec): the website, API and worker run on each developer's laptop with `pnpm dev`. Setting up a laptop: follow [`docs/run-on-your-laptop.md`](docs/run-on-your-laptop.md); the developer fills in `.env` themselves (hard rule 3).
 - **PostgreSQL, MinIO (S3 API) and Mailpit** run on the shared dev server **`ramshad-pc`**, reached over Tailscale. Each developer has their own database and bucket, named after them. No Redis (ADR 0013).
 - **Sign-in:** Firebase Authentication for every sign-in method, checked by our API, with roles and permissions in our own database. In development it is the Firebase Auth emulator on your laptop (decision log D-08).
 - **Email** always goes through the `EmailProvider` interface: Mailpit in development, Resend later (ADR 0014, `docs/24-email.md`).

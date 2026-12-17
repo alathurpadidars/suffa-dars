@@ -57,6 +57,7 @@ On 11 Dec 2026 the project lead accepted all the defaults, so these are working 
 | 26 | [Apple App Store](26-app-store.md) | Apple developer account for ADSA (D-U-N-S, domain email, fee waiver) and App Store rules for the later iOS app |
 | 27 | [GitHub repository rules](27-github-repository-rules.md) | `main` branch protection, merge settings, CI checks, CODEOWNERS, access and security settings |
 | — | [Working with AI](working-with-ai.md) | **Start here as a developer:** how to start a chat with the agent and what to check |
+| — | [Run SUFFA on your laptop](run-on-your-laptop.md) | Set up your laptop once, step by step: programs, Tailscale, settings, database, start everything |
 | — | [Decision log](decision-log.md) | What the project lead has decided; wins over any older doc |
 | — | [Glossary](glossary.md) | Product words (course, subject, lesson, plan …), dars and technical terms |
 | — | [Decisions (ADRs)](decisions/) | Architecture Decision Records |

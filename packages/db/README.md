@@ -10,7 +10,7 @@ Each developer has their own database on the dev server `ramshad-pc`, reached ov
 
 ```bash
 pnpm db:migrate    # apply new migrations to your database
-pnpm db:seed       # roles, permissions and the made-up demo users
+pnpm db:seed       # roles, permissions, courses and plans, and the made-up demo users
 pnpm db:reset      # empty your database, then migrate and seed it
 pnpm db:generate --name <what_changed>   # after you change src/schema (no database needed)
 ```
@@ -19,25 +19,34 @@ pnpm db:generate --name <what_changed>   # after you change src/schema (no datab
 
 ## Folders
 
-| Path                     | What                                                                                                     |
-| ------------------------ | -------------------------------------------------------------------------------------------------------- |
-| `src/schema/`            | The tables, one file per module. Personal-data columns are marked `// PII`                               |
-| `migrations/`            | SQL written by `drizzle-kit generate`. Read it in review; never edit one after merge                     |
-| `src/seed/roles.ts`      | Every permission and the system roles, from the matrix in [docs/02](../../docs/02-users-and-roles.md) §3 |
-| `src/seed/demo-users.ts` | Made-up people for development and tests (`.test` addresses), never production                           |
-| `src/client.ts`          | `createDatabase(url)`: the connection pool and the `Db` type every module uses                           |
-| `src/testing.ts`         | `createTestDatabase()`: an in-memory PostgreSQL (PGlite) with every migration, for tests                 |
-| `src/guard.ts`           | The development-only check                                                                               |
-| `src/cli/`               | The `db:*` commands                                                                                      |
+| Path                     | What                                                                                                                                  |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/schema/`            | The tables, one file per module. Personal-data columns are marked `// PII`                                                            |
+| `migrations/`            | SQL written by `drizzle-kit generate`. Read it in review; never edit one after merge                                                  |
+| `src/seed/roles.ts`      | Every permission and the system roles, from the matrix in [docs/02](../../docs/02-users-and-roles.md) §3                              |
+| `src/seed/demo-users.ts` | Made-up people for development and tests (`.test` addresses), never production                                                        |
+| `src/seed/courses.ts`    | The four courses, their subjects, plans (fees in paise) and the first batches ([decision log](../../docs/decision-log.md) D-02, D-04) |
+| `src/seed/curriculum.ts` | Reads the lesson lists in [`docs/academics/data`](../../docs/academics/data) and checks them                                          |
+| `src/client.ts`          | `createDatabase(url)`: the connection pool and the `Db` type every module uses                                                        |
+| `src/testing.ts`         | `createTestDatabase()`: an in-memory PostgreSQL (PGlite) with every migration, for tests                                              |
+| `src/guard.ts`           | The development-only check                                                                                                            |
+| `src/cli/`               | The `db:*` commands                                                                                                                   |
 
 ## Tables so far
 
-| Table                                      | Module | What                                                                         |
-| ------------------------------------------ | ------ | ---------------------------------------------------------------------------- |
-| `users`                                    | users  | One person, linked to their Firebase user. `track` is computed from `gender` |
-| `roles`, `permissions`, `role_permissions` | users  | What each role may do. Code checks permissions, never role names             |
-| `user_roles`                               | users  | A role given to a person, everywhere or for one course, batch or subject     |
-| `audit_logs`                               | audit  | Staff actions and reads of women's-track personal data                       |
+| Table                                      | Module  | What                                                                                                                         |
+| ------------------------------------------ | ------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `users`                                    | users   | One person, linked to their Firebase user. `track` is computed from `gender`                                                 |
+| `roles`, `permissions`, `role_permissions` | users   | What each role may do. Code checks permissions, never role names                                                             |
+| `user_roles`                               | users   | A role given to a person, everywhere or for one course, batch or subject                                                     |
+| `audit_logs`                               | audit   | Staff actions and reads of women's-track personal data                                                                       |
+| `courses`                                  | courses | What a student joins: the Men's and Women's courses (paid) and Tahseen al-Qira'ah and Qasas al-Nabiyyin (free)               |
+| `subjects`, `course_subjects`              | courses | One kitab taught as a series of lessons, and which course teaches it in which year. A subject is shared by both paid courses |
+| `lessons`                                  | courses | The numbered lessons of a subject, with titles copied from the academic team's lists                                         |
+| `plans`                                    | courses | How often a student pays: 3, 6 or 12 months, in paise. A price change retires the old plan and adds a new one                |
+| `batches`                                  | courses | One intake of a paid course, e.g. `men-1448`, with its first class day                                                       |
+
+**The seed and staff edits:** the seed adds courses, plans and lessons that are missing and never changes ones already there, because staff will edit them in the super admin dashboard. `pnpm db:reset` starts your database again from the seed.
 
 **Roles to check:** the permissions of each role follow docs/02 §3. Nobody but the super admin can see women's-track data by default; give the extra role `women_track_access` to the few staff who need it.
 

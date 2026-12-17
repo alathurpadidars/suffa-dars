@@ -1,0 +1,65 @@
+import type { Course } from '@suffa/contracts/catalogue';
+import type { Db } from '@suffa/db';
+import { ApiProblem } from '../../core/errors';
+import { type Locale, localText } from '../../core/locale';
+import { type CourseDetails, findPublishedCourses } from './repository';
+import { CourseProblemCode } from './schemas';
+
+// The public catalogue: anyone may read it, signed in or not, so there is no
+// can() check (AGENTS.md rule 7 applies to everything that is not public).
+
+/** Published courses, in the order staff set. */
+export async function listCourses(db: Db, locale: Locale): Promise<Course[]> {
+  const rows = await findPublishedCourses(db);
+  return rows.map((row) => toCourse(row, locale));
+}
+
+/** One published course by its code, or 404 COURSE_NOT_FOUND. */
+export async function getCourse(db: Db, code: string, locale: Locale): Promise<Course> {
+  const [row] = await findPublishedCourses(db, { code });
+  if (!row) {
+    throw new ApiProblem({
+      status: 404,
+      code: CourseProblemCode.courseNotFound,
+      title: 'Course not found',
+    });
+  }
+  return toCourse(row, locale);
+}
+
+function toCourse({ course, subjects, plans, batches }: CourseDetails, locale: Locale): Course {
+  const fullYear = plans.find((plan) => plan.months === 12);
+  return {
+    id: course.id,
+    code: course.code,
+    title: localText(locale, { en: course.titleEn, ml: course.titleMl }),
+    summary: localText(locale, { en: course.summaryEn, ml: course.summaryMl }),
+    audience: course.audience as Course['audience'],
+    isFree: course.isFree,
+    format: course.format as Course['format'],
+    feeMinor: course.isFree ? 0 : (fullYear?.priceMinor ?? null),
+    currency: 'INR',
+    plans: plans.map((plan) => ({
+      id: plan.id,
+      months: plan.months,
+      priceMinor: plan.priceMinor,
+      listPriceMinor: plan.listPriceMinor,
+      currency: 'INR',
+    })),
+    startsOn: batches[0]?.startsOn ?? null,
+    durationYears: course.durationYears,
+    durationText: course.durationYears === null ? null : years(course.durationYears, locale),
+    subjects: subjects.map((subject) => ({
+      id: subject.id,
+      code: subject.code,
+      title: localText(locale, { en: subject.titleEn, ml: subject.titleMl }),
+    })),
+  };
+}
+
+/** "1 year", "2 വർഷം": formatted by the runtime's own locale data, not hand-written text. */
+function years(count: number, locale: Locale) {
+  return new Intl.NumberFormat(locale, { style: 'unit', unit: 'year', unitDisplay: 'long' }).format(
+    count,
+  );
+}

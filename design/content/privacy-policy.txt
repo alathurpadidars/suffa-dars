@@ -1,0 +1,104 @@
+SUFFA Online Dars — Privacy Policy
+Effective Date: [Date of Publication]
+## 1. Introduction
+SUFFA Online Dars is an educational platform by the Alathurpadi Dars Students Association (ADSA), Alathurpadi Dars, Melmuri, Malappuram, Kerala, India.
+We respect your privacy and are committed to protecting your personal information. This Privacy Policy explains how we collect, use, store, process and share your information when you access our website, mobile application and educational services.
+## 2. Information We Collect
+We may collect the following information when you register, browse our platform, apply for admission, purchase a course or use our services:
+- Full name, email address, mobile number and WhatsApp number.
+- Date of birth, gender, country and other relevant profile information.
+- Educational background and enrolment details.
+- Course interests, applications, subscription status and purchase history.
+- Payment and transaction information.
+- Learning activity, video watch history, attendance, assessment results and course progress.
+- Questions, feedback, academic submissions and communications.
+- Device information, IP address, login activity and technical usage information.
+- Communication preferences and consent records.
+## 3. How We Use Your Information
+We use your personal information to:
+- Create, authenticate and manage your account.
+- Provide access to free and paid educational content.
+- Process admissions, course purchases, subscriptions and payments.
+- Monitor academic progress, attendance and course completion.
+- Personalise your learning experience.
+- Provide academic guidance and customer support.
+- Send important class notifications, payment reminders and account updates.
+- Improve our platform, services and educational content.
+- Prevent fraud, unauthorised access and misuse of our services.
+- Comply with applicable legal and regulatory obligations.
+## 4. User Activity and Analytics
+We may record your interactions within the SUFFA platform, including course views, free lesson access, enrolment activity, incomplete registrations, unfinished purchases and learning progress.
+This information helps us understand user requirements, improve our services and provide relevant recommendations.
+Where you have provided the necessary consent, we may also use your course interests and enrolment status to provide personalised admission assistance and follow-up communications.
+We do not use precise GPS location tracking or access your personal contacts for these purposes.
+## 5. Communication and Promotional Updates
+We may contact you through email, SMS, WhatsApp, phone calls, push notifications and in-app messages.
+These communications may include:
+- Account verification and security alerts.
+- Class schedules and academic announcements.
+- Admission and enrolment assistance.
+- Payment confirmations and subscription reminders.
+- Follow-ups regarding incomplete enrolments or purchases.
+- New course announcements, offers and educational opportunities.
+Promotional communications, including automated follow-up messages and calls, will be sent based on your communication preferences, applicable consent requirements and relevant regulations.
+You may withdraw your marketing consent or unsubscribe from promotional communications at any time without losing access to your purchased courses.
+Essential account, security and transaction-related communications may continue where necessary.
+## 6. Information Sharing and Third-Party Services
+We may share limited personal information with authorised staff, academic coordinators, admissions teams, technical service providers and other partners where necessary to deliver our services.
+These providers may include:
+| Service Provider | Purpose
+| Google Firebase | Authentication and OTP verification
+| Razorpay | Payment processing
+| Meta / WhatsApp | Notifications and communications
+| Cloudflare Stream | Video delivery
+| Amazon Web Services (AWS) | Media storage and infrastructure
+| Hosting and database providers | Platform operations
+| Analytics and monitoring providers | Performance, security and service improvements
+| Authorised communication providers | SMS, email, admission assistance and telephone support
+Information shared with service providers is limited to what is reasonably necessary for their respective purposes.
+We do not sell or rent personal information to third parties. We do not share individual learning histories or religious study interests with unrelated advertisers.
+We may disclose information to competent authorities where required by law.
+## 7. Payment Information
+Payments are processed through authorised third-party payment gateways.
+SUFFA may retain transaction references, payment amounts, subscription details, invoices and payment status for administrative and accounting purposes.
+We do not directly store full credit or debit card numbers, CVV codes or UPI PINs.
+## 8. Cookies and Similar Technologies
+Our website and mobile application may use cookies, local storage and similar technologies to maintain login sessions, remember preferences, improve performance and understand platform usage.
+Non-essential analytics and tracking technologies will be subject to appropriate user controls and consent where required.
+## 9. Data Security
+We use appropriate technical and organisational safeguards to protect personal information against unauthorised access, disclosure, alteration, misuse and loss.
+These safeguards include secure connections, access restrictions, authentication mechanisms, security monitoring and protected data storage.
+Access to personal information is restricted to authorised individuals who require it to perform their responsibilities.
+However, no digital system can guarantee absolute security.
+## 10. Data Retention
+We retain personal information only for as long as reasonably necessary to provide our services, maintain academic records, fulfil legal obligations, resolve disputes and prevent fraud.
+Information that is no longer required will be securely deleted or anonymised.
+Certain financial, academic and security records may be retained for longer periods where legally required or otherwise lawfully justified.
+## 11. Children's Privacy
+Users under the age of 18 must have verifiable consent from a parent or lawful guardian before their personal information is processed for registration and enrolment.
+We do not use children's personal information for targeted advertising or promotional behavioural profiling. Academic information relating to minors is processed only as necessary and permitted by applicable law.
+## 12. Your Privacy Rights
+Subject to applicable law, you may:
+- Access your personal information.
+- Request corrections to inaccurate information.
+- Request deletion of your personal information or account.
+- Withdraw previously provided consent.
+- Manage your communication preferences.
+- Raise privacy-related complaints.
+Requests may be submitted through your account settings or by contacting our designated privacy representative.
+Deleting your account may result in the loss of access to enrolled courses and associated learning records.
+## 13. International Data Processing
+As SUFFA serves learners across different countries, personal information may be stored or processed in locations outside your country of residence through our authorised service providers.
+Such processing will be subject to applicable data protection requirements and appropriate safeguards.
+## 14. Changes to This Policy
+We may update this Privacy Policy periodically to reflect changes in our services, technology or legal obligations.
+Material changes will be communicated through our website, application or other appropriate channels. Where required, we will obtain renewed consent.
+## 15. Contact Information
+For privacy-related enquiries, complaints, consent withdrawal or account deletion requests, please contact:
+SUFFA Online Dars
+> Alathurpadi Dars Students Association (ADSA)
+> Alathurpadi Dars, Melmuri,
+> Malappuram, Kerala, India.
+Privacy Representative: [Name]
+Email: [Official Privacy Email]
+Contact Number: [Official Support Number]

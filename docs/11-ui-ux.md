@@ -27,6 +27,8 @@ The way to get **simple and powerful at the same time** is: a **very simple surf
 | `success` / `warning` / `danger` | green / amber / red (accessible shades) | States |
 | Wordmark | **SUFFA** (blue) **ONLINE DARS** (black), geometric sans | Header, certificates |
 
+> **Prototypes:** clickable prototypes of the mobile app, website and super admin panel are in [`design/`](../design/README.md). Their colours come from the team's Figma design and differ from this table until G6 is confirmed.
+
 Design tokens live in `packages/ui/tokens.css` (CSS variables) and are mirrored to Flutter `ThemeData`. **Dark mode** is a token swap ([G7](00-open-questions.md#g-features-and-ux)).
 
 ## 3. Typography

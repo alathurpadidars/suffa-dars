@@ -23,6 +23,7 @@ Full documentation: `docs/README.md`. Questions and their accepted defaults: `do
 - `apps/web` Next.js (App Router) · `apps/api` Fastify · `apps/worker` jobs · `apps/mobile` Flutter
 - `packages/db` Drizzle schema + migrations + seed · `packages/contracts` Zod schemas/OpenAPI · `packages/ui` · `packages/i18n` · `packages/hijri`
 - `docs/` documentation · `.claude/skills/` project skills · `infra/dev-server` shared development database and storage
+- `design/` clickable UI prototypes (mobile app, website, super admin) with sample data: the visual reference, not production code. See `design/README.md`.
 
 ## How development runs (ADR 0010)
 Local-first: web, API and worker run on the developer's machine (`pnpm dev`). PostgreSQL and MinIO (S3 API) run on the shared dev server `suffa-dev`, reached over Tailscale; each developer has their own database and bucket. No Redis (ADR 0013). Recorded video is Cloudflare Stream (ADR 0011); SMS OTP is Firebase Authentication, exchanged for our own session in the API (ADR 0012). Production is cloud-only.

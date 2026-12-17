@@ -68,3 +68,6 @@ playwright-report/
 # Firebase emulator logs (pnpm dev:auth)
 firebase-debug.log*
 ui-debug.log*
+
+# Academic source PDFs are kept privately, outside this public repository
+/Academic/

@@ -8,3 +8,9 @@ export {
   RecordConsentRequest,
   SaveProfileRequest,
 } from '@suffa/contracts/admissions';
+export {
+  ListUsersQuery,
+  UserDetail,
+  UserPage,
+  type UserSummary,
+} from '@suffa/contracts/staff';

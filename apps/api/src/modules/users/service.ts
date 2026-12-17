@@ -1,7 +1,11 @@
 import type { Account } from '@suffa/contracts/account';
 import type { Db } from '@suffa/db';
+import { schema } from '@suffa/db';
+import { recordAudit } from '../../core/audit';
 import { ApiProblem, CoreCode } from '../../core/errors';
-import { type RequestUser, requireSignedIn } from '../../core/permissions';
+import { toPage } from '../../core/paging';
+import { can, type RequestUser, requireSignedIn } from '../../core/permissions';
+import { assertTrackVisible, trackFilter } from '../../core/track';
 import { POLICY_VERSIONS } from './policies';
 import {
   addConsent,
@@ -9,15 +13,21 @@ import {
   findPeople,
   findUserById,
   listConsents,
+  listRoleCodes,
+  listUsersForStaff,
   saveProfile,
   type UserRow,
 } from './repository';
 import {
   AdmissionsProblemCode,
   type Consent,
+  type ListUsersQuery,
   type Profile,
   type RecordConsentRequest,
   type SaveProfileRequest,
+  type UserDetail,
+  type UserPage,
+  type UserSummary,
 } from './schemas';
 
 /** The sign-up form is done once the name, gender and country are in (contract: Profile). */
@@ -201,4 +211,82 @@ export async function getPeople(
   return new Map(
     rows.map((row) => [row.id, { ...row, track: row.track as 'men' | 'women' | null }]),
   );
+}
+
+// ---- Staff: the users list (#34) ------------------------------------------------
+
+function toUserSummary(row: UserRow): UserSummary {
+  return {
+    id: row.id,
+    fullName: row.displayName,
+    gender: row.gender as UserSummary['gender'],
+    track: row.track as UserSummary['track'],
+    phone: row.phoneE164,
+    email: row.email,
+    whatsapp: row.whatsappE164,
+    country: row.country,
+    status: row.status as UserSummary['status'],
+    profileComplete: profileComplete(row),
+    createdAt: row.createdAt.toISOString(),
+  };
+}
+
+/**
+ * Staff with `student.view` find people by name, email or phone number. People
+ * on the women's track (or with no track yet) appear only for staff with
+ * `women_track.view`, and showing them writes an audit line (docs/02 §2).
+ */
+export async function listUsers(
+  db: Db,
+  staff: RequestUser | null,
+  query: ListUsersQuery,
+  ip: string | null,
+): Promise<UserPage> {
+  can(staff, 'student.view');
+  const found = await listUsersForStaff(db, query, trackFilter(schema.users.track, staff));
+  const { rows, nextCursor } = toPage(found, query.limit);
+  const women = rows.filter((row) => row.track !== 'men').map((row) => row.id);
+  if (women.length > 0) {
+    await recordAudit(db, {
+      actorUserId: staff.id,
+      action: 'user.list_viewed',
+      entityType: 'user',
+      ip,
+      track: 'women',
+      meta: { userIds: women },
+    });
+  }
+  return { items: rows.map(toUserSummary), nextCursor };
+}
+
+/** One person, for staff with `student.view`; 404 when hidden by the women's-track rule. */
+export async function getUserForStaff(
+  db: Db,
+  staff: RequestUser | null,
+  userId: string,
+  ip: string | null,
+): Promise<UserDetail> {
+  can(staff, 'student.view');
+  const row = await findUserById(db, userId);
+  if (!row) throw ApiProblem.notFound();
+  assertTrackVisible(staff, row.track as UserSummary['track']);
+  if (row.track !== 'men') {
+    await recordAudit(db, {
+      actorUserId: staff.id,
+      action: 'user.viewed',
+      entityType: 'user',
+      entityId: row.id,
+      ip,
+      track: 'women',
+    });
+  }
+  const profile = toProfile(row, await listConsents(db, row.id));
+  return {
+    ...toUserSummary(row),
+    state: row.state,
+    district: row.district,
+    place: row.place,
+    consents: profile.consents,
+    roles: await listRoleCodes(db, row.id),
+  };
 }

@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { Track } from './common';
+import { Consent } from './admissions';
+import { Gender, Track } from './common';
 
 // ---------------------------------------------------------------------------
 // Staff lists for the super admin (#34; screens in #39). Status: DRAFT, for
@@ -11,9 +12,12 @@ import { Track } from './common';
 // staff member may see: women's-track rows only with `women_track.view`
 // (AGENTS.md rule 6); a hidden record by id answers 404.
 //
-//   GET /v1/admin/audit   ListAuditQuery -> AuditPage   (audit.view)
+//   GET /v1/admin/audit            ListAuditQuery -> AuditPage   (audit.view)
+//   GET /v1/admin/users            ListUsersQuery -> UserPage    (student.view)
+//   GET /v1/admin/users/{userId}   -> UserDetail                 (student.view)
 //
-// Students, enrolments and payments follow in the next pull requests of #34.
+// Reading a women's-track person's data writes an audit line (docs/02 §2).
+// Enrolments and payments follow in the next pull request of #34.
 // ---------------------------------------------------------------------------
 
 export const PAGE_LIMIT_MAX = 100;
@@ -68,3 +72,49 @@ export type ListAuditQuery = z.infer<typeof ListAuditQuery>;
 
 export const AuditPage = pageOf(AuditEntry);
 export type AuditPage = z.infer<typeof AuditPage>;
+
+// ---- Users (students and staff) --------------------------------------------
+
+export const UserStatus = z.enum(['active', 'suspended', 'deleted']);
+export type UserStatus = z.infer<typeof UserStatus>;
+
+/** A person as staff see them in the users list. Null fields are not filled in yet. */
+export const UserSummary = z.object({
+  id: z.uuid(),
+  fullName: z.string().nullable(),
+  gender: Gender.nullable(),
+  track: Track.nullable(),
+  /** From sign-in: the phone number (E.164) or the email address. */
+  phone: z.string().nullable(),
+  email: z.string().nullable(),
+  whatsapp: z.string().nullable(),
+  /** ISO 3166-1 alpha-2, e.g. IN or AE. */
+  country: z.string().nullable(),
+  status: UserStatus,
+  /** True once the sign-up form (name, gender, country) is filled in. */
+  profileComplete: z.boolean(),
+  createdAt: z.iso.datetime(),
+});
+export type UserSummary = z.infer<typeof UserSummary>;
+
+/** One person: the summary, where they live, their consents and roles. */
+export const UserDetail = UserSummary.extend({
+  state: z.string().nullable(),
+  district: z.string().nullable(),
+  place: z.string().nullable(),
+  /** The latest version agreed to, for each policy. */
+  consents: z.array(Consent),
+  /** Role codes, e.g. student, finance (for display only: code checks permissions). */
+  roles: z.array(z.string()),
+});
+export type UserDetail = z.infer<typeof UserDetail>;
+
+export const ListUsersQuery = PageQuery.extend({
+  /** Part of a name, email address or phone number. */
+  q: z.string().trim().min(2).max(80).optional(),
+  track: Track.optional(),
+});
+export type ListUsersQuery = z.infer<typeof ListUsersQuery>;
+
+export const UserPage = pageOf(UserSummary);
+export type UserPage = z.infer<typeof UserPage>;

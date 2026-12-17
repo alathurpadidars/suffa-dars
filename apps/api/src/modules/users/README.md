@@ -2,23 +2,26 @@
 
 Accounts, roles and permissions, and the student's sign-up details and consents. Words: [glossary](../../../../../docs/glossary.md). Sign-in decision: [decision log](../../../../../docs/decision-log.md) D-08.
 
-|                 |                                                                                                                                              |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Owner**       | Lane 1 (Muhammed Navar) for the phase 1 set-up; then lane 2, sign-in and payments. TODO(lead): name the backup owner when lanes are assigned |
-| **Tables**      | `users`, `roles`, `permissions`, `role_permissions`, `user_roles`, `consents` (`packages/db/src/schema/identity.ts`)                         |
-| **Events sent** | None yet. Phase 2: `user.profile_completed`                                                                                                  |
-| **Permissions** | None to read your own account. Phase 2: `user.manage`, `role.assign` for staff                                                               |
+|                 |                                                                                                                                                  |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Owner**       | Lane 1 (Muhammed Navar) for the phase 1 set-up; then lane 2, sign-in and payments. TODO(lead): name the backup owner when lanes are assigned     |
+| **Tables**      | `users`, `roles`, `permissions`, `role_permissions`, `user_roles`, `consents` (`packages/db/src/schema/identity.ts`)                             |
+| **Used by**     | enrolments (`getEnrolmentReadiness()`), audit (`getPeople()`)                                                                                    |
+| **Events sent** | None yet. Phase 2: `user.profile_completed`                                                                                                      |
+| **Permissions** | None to read your own account. Staff lists: `student.view`, and `women_track.view` for women's-track people. Later: `user.manage`, `role.assign` |
 
 The sign-in check itself is in `src/core/auth.ts` (lane 1), because every module needs it: it checks the Firebase token, creates the account on its first request, and loads the permissions into `request.user`.
 
 ## Endpoints
 
-| Method and path        | Answer                                                                                                                                                                                                                                                                                           |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `GET /v1/me/account`   | `Account` (`packages/contracts/src/account.ts`): the signed-in person, whether the sign-up form is still to fill in (`profileComplete`), and their permission codes. 401 when signed out; 409 `ACCOUNT_CONFLICT` when the token's phone number or email belongs to another account. Never cached |
-| `GET /v1/me/profile`   | `Profile` (`packages/contracts/src/admissions.ts`): the sign-up details and the latest consent to each policy. 404 `PROFILE_NOT_FOUND` until the form is saved                                                                                                                                   |
-| `PUT /v1/me/profile`   | Saves the sign-up form (`SaveProfileRequest`): full name, gender, country, state, district, place, WhatsApp. The gender sets the track and is locked once saved: another gender answers 409 `GENDER_LOCKED`. 403 for a suspended account                                                         |
-| `POST /v1/me/consents` | Agrees to a policy version (`RecordConsentRequest`). 201 the first time, 200 when it was already given. A version we never published answers 400 with `version: invalid`                                                                                                                         |
+| Method and path                | Answer                                                                                                                                                                                                                                                                                                                                                        |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /v1/me/account`           | `Account` (`packages/contracts/src/account.ts`): the signed-in person, whether the sign-up form is still to fill in (`profileComplete`), and their permission codes. 401 when signed out; 409 `ACCOUNT_CONFLICT` when the token's phone number or email belongs to another account. Never cached                                                              |
+| `GET /v1/me/profile`           | `Profile` (`packages/contracts/src/admissions.ts`): the sign-up details and the latest consent to each policy. 404 `PROFILE_NOT_FOUND` until the form is saved                                                                                                                                                                                                |
+| `PUT /v1/me/profile`           | Saves the sign-up form (`SaveProfileRequest`): full name, gender, country, state, district, place, WhatsApp. The gender sets the track and is locked once saved: another gender answers 409 `GENDER_LOCKED`. 403 for a suspended account                                                                                                                      |
+| `POST /v1/me/consents`         | Agrees to a policy version (`RecordConsentRequest`). 201 the first time, 200 when it was already given. A version we never published answers 400 with `version: invalid`                                                                                                                                                                                      |
+| `GET /v1/admin/users`          | Staff with `student.view`: `UserPage` (`packages/contracts/src/staff.ts`), newest first. `ListUsersQuery`: `q` (part of a name, email or phone number, 2 or more characters), `track`, `limit`, `cursor`. People on the women's track, or with no track yet, appear only with `women_track.view`, and showing them writes `user.list_viewed` to the audit log |
+| `GET /v1/admin/users/{userId}` | Staff with `student.view`: `UserDetail` (the summary, where they live, consents, role codes). 404 for an unknown person or one hidden by the women's-track rule; reading a women's-track person writes `user.viewed`                                                                                                                                          |
 
 ## Rules
 

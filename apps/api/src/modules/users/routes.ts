@@ -1,7 +1,24 @@
 import { Problem } from '@suffa/contracts/problem';
 import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod';
-import { Account, Consent, Profile, RecordConsentRequest, SaveProfileRequest } from './schemas';
-import { getAccount, getMyProfile, recordMyConsent, saveMyProfile } from './service';
+import { z } from 'zod';
+import {
+  Account,
+  Consent,
+  ListUsersQuery,
+  Profile,
+  RecordConsentRequest,
+  SaveProfileRequest,
+  UserDetail,
+  UserPage,
+} from './schemas';
+import {
+  getAccount,
+  getMyProfile,
+  getUserForStaff,
+  listUsers,
+  recordMyConsent,
+  saveMyProfile,
+} from './service';
 
 export const userRoutes: FastifyPluginAsyncZod = async (app) => {
   // Personal data: never kept by a browser cache or a proxy.
@@ -69,5 +86,33 @@ export const userRoutes: FastifyPluginAsyncZod = async (app) => {
       );
       return reply.status(created ? 201 : 200).send(consent);
     },
+  );
+
+  app.get(
+    '/v1/admin/users',
+    {
+      schema: {
+        tags: ['users', 'admin'],
+        summary: 'Staff: find people by name, email or phone number (cursor paging)',
+        security: [{ firebaseIdToken: [] }, { sessionCookie: [] }],
+        querystring: ListUsersQuery,
+        response: { 200: UserPage, 400: Problem, 401: Problem, 403: Problem },
+      },
+    },
+    async (request) => listUsers(app.db, request.user, request.query, request.ip),
+  );
+
+  app.get(
+    '/v1/admin/users/:userId',
+    {
+      schema: {
+        tags: ['users', 'admin'],
+        summary: 'Staff: one person, with where they live, their consents and roles',
+        security: [{ firebaseIdToken: [] }, { sessionCookie: [] }],
+        params: z.object({ userId: z.uuid() }),
+        response: { 200: UserDetail, 400: Problem, 401: Problem, 403: Problem, 404: Problem },
+      },
+    },
+    async (request) => getUserForStaff(app.db, request.user, request.params.userId, request.ip),
   );
 };

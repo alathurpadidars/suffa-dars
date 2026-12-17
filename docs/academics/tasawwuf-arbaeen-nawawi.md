@@ -4,7 +4,7 @@
 
 **Hadiths:** 42 · **Modules:** 28 + 2 revision · **Classes:** 30 · **Duration:** 20 min · **Day (from hidden PDF text):** Wednesday 🟡 ([C3](../00-open-questions.md#c-academics-and-curriculum-from-your-pdfs))
 
-Reference column = **hadith number(s)**. Source: [`Academic/SUFFA_Arbaeen_Module_Distribution_Revision.pdf`](../../Academic/SUFFA_Arbaeen_Module_Distribution_Revision.pdf) · Data: [`data/year1-tasawwuf-arbaeen-nawawi.csv`](data/year1-tasawwuf-arbaeen-nawawi.csv)
+Reference column = **hadith number(s)**. Source: the academic team's `SUFFA_Arbaeen_Module_Distribution_Revision.pdf` (kept privately outside this repository) · Data: [`data/year1-tasawwuf-arbaeen-nawawi.csv`](data/year1-tasawwuf-arbaeen-nawawi.csv)
 
 | Module | Hadith | الموضوع | പഠനവിഷയം | Kind |
 |---|---|---|---|---|

@@ -1,0 +1,72 @@
+/*
+ * SUFFA design tokens (docs/11-ui-ux.md section 2). Mirrored to Flutter ThemeData.
+ *
+ * The palette is the team's app design, "SUFFA app UI V12" (decided 17 Dec 2026):
+ * a bright blue for actions, a green for free / done / good news, deep navy surfaces
+ * with a wave, on a pale blue page. When the design changes, change the values here and
+ * in docs/11 together.
+ * Contrast (WCAG 2.2 AA, checked against white unless named):
+ *   ink #0b1f4b 15.9:1 · muted #5a6b85 5.4:1 (5.1:1 on page #f5f9ff)
+ *   blue #0859df 6.0:1 (white text on blue 6.0:1) · green-ink #157a58 5.3:1
+ *   on-dark #eef4ff on navy #06285a 13:1 · green-light #6fe3bb on navy 9.3:1
+ * Green #48c099 on white is only 2.2:1: use it for fills and dots, never for text on
+ * light surfaces (use --suffa-green-ink there). The same goes for --suffa-dim.
+ * Dark mode (G7) will be a second set of these variables, not new class names.
+ */
+:root {
+  /* Primary: blue, for actions and links */
+  --suffa-blue: #0859df;
+  --suffa-blue-strong: #064bd6;
+  --suffa-blue-bright: #2c7bff;
+  --suffa-blue-light: #9cc4ff;
+  --suffa-blue-soft: #eef5ff;
+  --suffa-blue-tint: #e8f1ff;
+  /* The blue of the logo */
+  --suffa-logo: #1b5fa4;
+
+  /* Deep navy surfaces: hero end, footer, admin sidebar, dark cards */
+  --suffa-navy: #06285a;
+  --suffa-navy-deep: #081c42;
+
+  /* Accent: green, for free / done / good news */
+  --suffa-green: #48c099;
+  --suffa-green-light: #6fe3bb;
+  --suffa-green-ink: #157a58;
+  --suffa-green-soft: #e7faf8;
+  --suffa-on-green: #03231a;
+
+  /* Two more tints for tiles and subjects */
+  --suffa-violet: #6d4ae0;
+  --suffa-violet-soft: #f2efff;
+  --suffa-teal: #0e7490;
+  --suffa-teal-soft: #e3f4f8;
+  /* The small gold sparkle on the hero. Decoration only. */
+  --suffa-sparkle: #f2c96b;
+
+  /* Women's track label (always shown with text, never colour alone) */
+  --suffa-track-women: #9d174d;
+  --suffa-track-women-soft: #fce7f3;
+
+  /* Text and surfaces */
+  --suffa-ink: #0b1f4b;
+  --suffa-muted: #5a6b85;
+  --suffa-dim: #8a97ad;
+  --suffa-paper: #ffffff;
+  --suffa-paper-alt: #f5f9ff;
+  --suffa-line: #dfe9f8;
+  --suffa-line-strong: #c3d3ea;
+  /* Text on navy and blue surfaces */
+  --suffa-on-dark: #eef4ff;
+  --suffa-on-dark-muted: #c3d2ee;
+
+  /* States */
+  --suffa-success: #157a58;
+  --suffa-success-soft: #e7faf8;
+  --suffa-warning: #92400e;
+  --suffa-warning-soft: #fdf3e3;
+  --suffa-danger: #b91c1c;
+  --suffa-danger-soft: #fdecec;
+
+  /* Soft shadow under cards, as in V12 */
+  --suffa-card-shadow: 0 8px 24px -18px rgb(11 31 75 / 0.25);
+}

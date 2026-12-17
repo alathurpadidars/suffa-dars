@@ -1,0 +1,108 @@
+{
+  "learn": {
+    "meta": {
+      "title": "My learning"
+    },
+    "nav": {
+      "label": "Student sections",
+      "learning": "My learning",
+      "doubts": "My doubts",
+      "profile": "Profile",
+      "courses": "Courses",
+      "signOut": "Sign out",
+      "signingOut": "Signing out…"
+    },
+    "gate": {
+      "checking": "Checking your sign-in…",
+      "redirecting": "Taking you to sign in…"
+    },
+    "home": {
+      "greeting": "Welcome, {name}",
+      "lead": "Your courses and the free classes open to you.",
+      "myCourses": "My courses",
+      "noCoursesTitle": "You have not joined a course yet",
+      "noCoursesBody": "Start with the free classes below, or choose a course for your track.",
+      "browseCourses": "Browse courses",
+      "freeClasses": "Free classes",
+      "noFreeClasses": "No free classes are published yet.",
+      "openCourse": "Open course",
+      "openCourseLabel": "Open {title}",
+      "classCount": "{count, plural, =0 {No classes published yet} one {# class} other {# classes}}",
+      "pendingTitle": "Waiting for payment",
+      "pendingBody": "Payment opens when the fee is announced. The classes open once it is paid."
+    },
+    "course": {
+      "back": "My learning",
+      "notFoundTitle": "Course not found",
+      "notFoundBody": "You are not in this course, or the link is wrong.",
+      "classes": "Classes",
+      "noClasses": "No classes are published in this course yet.",
+      "since": "Joined {date}"
+    },
+    "classItem": {
+      "locked": "Locked",
+      "watch": "Watch",
+      "watchLabel": "Watch {title}"
+    },
+    "lesson": {
+      "back": "My learning",
+      "loading": "Loading class…",
+      "notFoundTitle": "Class not found",
+      "notFoundBody": "It may have been removed, or the link is wrong.",
+      "lockedTitle": "This class is locked",
+      "lockedBody": "It is for students enrolled in its course.",
+      "seeCourses": "See courses",
+      "playerSoon": "Playback is not connected in this preview. The real player streams the class from the video service.",
+      "published": "Published {date}",
+      "subject": "Subject",
+      "doubtsTitle": "Doubts on this class",
+      "doubtsEmpty": "You have not asked anything on this class yet."
+    },
+    "ask": {
+      "title": "Ask a doubt",
+      "label": "Your doubt",
+      "hint": "Ask about something in this class. Up to {max} characters.",
+      "anonymous": "Ask without showing my name",
+      "anonymousHint": "Your name is hidden from the teacher answering.",
+      "submit": "Send doubt",
+      "sending": "Sending…",
+      "sentTitle": "Doubt sent",
+      "sentBody": "You will see the answer here and in My doubts.",
+      "failedTitle": "Your doubt was not sent",
+      "failedBody": "Please try again in a moment.",
+      "required": "Write your doubt first.",
+      "tooLong": "Your doubt is too long. Shorten it a little."
+    },
+    "doubts": {
+      "title": "My doubts",
+      "description": "Everything you have asked, with the answers.",
+      "loading": "Loading your doubts…",
+      "loadError": "Your doubts could not be loaded.",
+      "empty": "You have not asked any doubts yet. Open a class to ask one.",
+      "asked": "Asked {when}",
+      "anonymous": "Asked without your name",
+      "answerBy": "Answered by {name}, {when}",
+      "waiting": "Waiting for an answer from the asatid.",
+      "openClass": "Open class"
+    },
+    "profile": {
+      "title": "Profile",
+      "description": "Your details, courses and receipts.",
+      "details": "Your details",
+      "fullName": "Name",
+      "track": "Track",
+      "phone": "Phone",
+      "whatsapp": "WhatsApp",
+      "email": "Email",
+      "country": "Country",
+      "notGiven": "Not given",
+      "changeHint": "To change your name or track, contact the SUFFA office.",
+      "courses": "My courses",
+      "noCourses": "You have not joined a course yet.",
+      "receipts": "Receipts",
+      "noReceipts": "No payments yet.",
+      "receiptNo": "Receipt {number}",
+      "paidOn": "Paid {date}"
+    }
+  }
+}

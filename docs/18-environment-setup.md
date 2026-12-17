@@ -56,7 +56,7 @@ flowchart LR
 |---|---|---|
 | Git | latest | git-scm.com |
 | Node.js | **26 LTS** (pinned in `.nvmrc`) | `fnm` or `nvm` |
-| pnpm | pinned in `package.json` `packageManager` | `corepack enable` |
+| pnpm | pinned in `package.json` `packageManager` | `npm install -g corepack@latest`, then `corepack enable` (Node 25 and later no longer include Corepack) |
 | Tailscale | latest | tailscale.com/download, sign in with **your own** account after the admin invites you |
 | VS Code | latest | + extensions: Biome, Tailwind CSS IntelliSense, Mermaid preview, Flutter, Dart, GitHub PRs |
 | Docker (option B only) | Desktop, OrbStack or Podman | for a private PostgreSQL, MinIO and Mailpit |
@@ -71,6 +71,7 @@ ping suffa-dev                  # must answer before you continue
 # 1. Code
 git clone https://github.com/NavarMP/suffa-dars.git
 cd suffa-dars
+npm install -g corepack@latest   # once per machine: Node 26 does not include Corepack
 corepack enable && pnpm install
 
 # 2. Settings
@@ -100,6 +101,8 @@ All variables are validated at start-up (`env.ts`). `.env.example` lists every o
 | `DATABASE_URL` | api, worker | Your database on `suffa-dev` | Neon |
 | `BETTER_AUTH_SECRET` | api | Any random 32+ bytes | Secret store |
 | `APP_URL`, `API_URL` | web, api | `http://localhost:3000`, `http://localhost:4000` | Public URLs |
+| `NEXT_PUBLIC_API_URL` | web (browser) | `http://localhost:4000` | Public API URL |
+| `NEXT_PUBLIC_API_MODE` | web | `mock` (website, student area and admin on sample data in the browser) or `http` | Ignored: production always uses the API |
 | `S3_ENDPOINT`, `S3_FORCE_PATH_STYLE` | api, worker | `http://suffa-dev:9000`, `true` (MinIO) | Unset (Amazon S3) |
 | `S3_REGION`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | api, worker | `us-east-1`, `suffa-<name>`, shared dev key | `ap-south-1`, least-privilege IAM user |
 | `SMTP_URL` / `SES_FROM_EMAIL` | worker | `smtp://suffa-dev:1025` (Mailpit) | Amazon SES, verified sender |
@@ -159,7 +162,7 @@ See [09-sdlc-and-workflow](09-sdlc-and-workflow.md#8-environments-and-releases).
 | Problem | Fix |
 |---|---|
 | `ping suffa-dev` fails | Tailscale not connected, or the dev server is asleep or off. Ask in the team channel |
-| `pnpm` version mismatch | `corepack enable` then reinstall |
+| `pnpm` version mismatch, or `corepack` not found | `npm install -g corepack@latest`, `corepack enable`, then reinstall |
 | `password authentication failed` for the database | Ask the dev server admin for a new settings file |
 | Migrations fail after pulling `main` | `pnpm db:reset` (rebuilds **your** database) |
 | Upload fails with `SignatureDoesNotMatch` | For MinIO, `S3_FORCE_PATH_STYLE=true` and `S3_REGION=us-east-1` |

@@ -1,0 +1,19 @@
+{
+  "name": "@suffa/i18n",
+  "version": "0.0.0",
+  "private": true,
+  "description": "UI message catalogues (ml, en; ar later), one file per module per language (owner: seat B)",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@suffa/config": "workspace:*",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

@@ -70,9 +70,10 @@ apps/web/
 - **SMS OTP:** the sign-in page runs the Firebase phone flow, then posts the Firebase ID token to `/v1/auth/firebase/exchange`. After that the page signs out of Firebase; only our session is used ([ADR 0012](decisions/0012-firebase-phone-otp.md)).
 - Middleware (`proxy.ts` in Next.js 16) redirects unauthenticated users from `(student)`, `(teacher)`, `(admin)` to sign-in, and users without profile completion to the profile step.
 - Admin area also requires 2FA verified in the session.
+- **Until sign-in exists**, the admin area (`/admin`), the student area (`/learn`) and `/sign-in` are a development-only preview: `next dev` shows them, and every production build answers 404 for those paths (checked in `proxy.ts` and the layouts, no password). The public pages work everywhere. Every area runs on a browser-only mock of the API, behind the same interfaces as the real HTTP clients, switched by `NEXT_PUBLIC_API_MODE`. See [`apps/web/README.md`](../apps/web/README.md) for the switch and the endpoints the API needs to provide.
 
 ## 6. Testing
 
 - Component tests with Vitest + Testing Library for complex components (player controls, OTP input, checkout).
-- Playwright E2E for critical journeys ([09 §7](09-sdlc-and-workflow.md#7-testing-strategy)), run locally and in CI.
+- Playwright E2E for critical journeys ([09 §7](09-sdlc-and-workflow.md#7-testing-strategy)), run locally and in CI: `apps/web/e2e/`, `pnpm --filter @suffa/web test:e2e`.
 - Visual check in **ml** and **en**, on 360 px width and desktop.

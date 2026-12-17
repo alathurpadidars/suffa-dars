@@ -1,0 +1,124 @@
+{
+  "media": {
+    "classes": {
+      "addClass": "Add class",
+      "edit": "Edit",
+      "editLabel": "Edit {title}",
+      "edited": "Edited {when}",
+      "noMedia": "No media yet",
+      "loading": "Loading classes…",
+      "loadError": "Classes could not be loaded.",
+      "retry": "Try again",
+      "status": {
+        "draft": "Draft",
+        "published": "Published"
+      },
+      "mediaType": {
+        "video": "Video",
+        "audio": "Audio"
+      },
+      "access": {
+        "free": "Free",
+        "enrolled": "Enrolled students",
+        "notSet": "Not set"
+      },
+      "empty": {
+        "title": "No classes yet",
+        "body": "Add a recorded video or audio class. You can save it as a draft and publish it when the media is ready."
+      },
+      "list": {
+        "title": "Classes",
+        "description": "Every recorded class, published or still a draft.",
+        "search": "Search by title",
+        "statusFilter": "Status",
+        "filterAll": "All",
+        "filterDraft": "Drafts",
+        "filterPublished": "Published",
+        "showing": "Showing {shown} of {total}",
+        "columnTitle": "Title",
+        "columnMedia": "Media",
+        "columnAccess": "Access",
+        "columnStatus": "Status",
+        "columnActions": "Actions",
+        "noMatchesTitle": "No classes match",
+        "noMatchesBody": "Try another title, or show every status.",
+        "clearFilters": "Clear search and filter",
+        "columnSubject": "Subject"
+      },
+      "form": {
+        "titleNew": "Add class",
+        "titleEdit": "Edit class",
+        "back": "Classes",
+        "descriptionNew": "Fill in what you have now. Save a draft at any time, and publish when the class is complete.",
+        "lastSaved": "Last saved {when}",
+        "unsaved": "Unsaved changes",
+        "loading": "Loading class…",
+        "loadError": "This class could not be loaded.",
+        "notFoundTitle": "Class not found",
+        "notFoundBody": "It may have been removed, or the link is wrong.",
+        "titleLabel": "Title",
+        "titleHint": "Required, also for a draft.",
+        "mediaTypeLabel": "Media type",
+        "mediaRefLabel": "Media reference",
+        "mediaRefHintVideo": "The Cloudflare Stream video ID: 32 letters (a to f) and numbers. Needed to publish.",
+        "mediaRefHintAudio": "The path of the audio file in SUFFA storage, for example audio/fiqh/module-01.m4a. Needed to publish.",
+        "thumbnailLabel": "Thumbnail (optional)",
+        "thumbnailHint": "The path of a JPG, PNG or WebP image in SUFFA storage, for example images/classes/fiqh-01.webp.",
+        "accessLabel": "Access",
+        "accessHint": "Who can watch the class once it is published. Needed to publish.",
+        "accessFreeHint": "Anyone with a SUFFA account.",
+        "accessEnrolledHint": "Only students enrolled in this course.",
+        "fieldNames": {
+          "title": "Title",
+          "mediaType": "Media type",
+          "mediaRef": "Media reference",
+          "thumbnailRef": "Thumbnail",
+          "accessLevel": "Access",
+          "subjectId": "Subject"
+        },
+        "errors": {
+          "titleRequired": "Enter a title.",
+          "mediaRefRequired": "Enter the media reference.",
+          "accessLevelRequired": "Choose who can watch this class.",
+          "tooLong": "This is too long. Use at most {max} characters.",
+          "invalid": "This value is not valid.",
+          "invalidVideoRef": "This is not a Cloudflare Stream video ID. An ID has 32 letters (a to f) and numbers.",
+          "invalidAudioRef": "Use a storage path that ends in .mp3, .m4a, .aac, .ogg or .opus, with no spaces.",
+          "invalidImageRef": "Use a storage path that ends in .jpg, .png or .webp, with no spaces.",
+          "subjectIdRequired": "Choose a subject."
+        },
+        "actions": {
+          "saveDraft": "Save draft",
+          "publish": "Publish class",
+          "saveChanges": "Save changes",
+          "moveToDraft": "Move to draft",
+          "saving": "Saving…",
+          "publishing": "Publishing…"
+        },
+        "result": {
+          "draftSaved": "Draft saved.",
+          "published": "Class published.",
+          "changesSaved": "Changes saved.",
+          "movedToDraft": "Moved to draft. The class is no longer published.",
+          "backToClasses": "Back to classes",
+          "addAnother": "Add another class"
+        },
+        "invalid": {
+          "publish": "To publish this class, fix: {fields}.",
+          "draft": "To save this draft, fix: {fields}."
+        },
+        "saveFailed": {
+          "title": "The class was not saved.",
+          "body": "Your changes are still in the form. Check your connection and try again.",
+          "code": "Error code: {code}"
+        },
+        "subjectLabel": "Subject",
+        "subjectPlaceholder": "Choose a subject",
+        "subjectLoading": "Loading subjects…",
+        "subjectLoadError": "Subjects could not be loaded. Save a draft now, and choose the subject later.",
+        "subjectHint": "Needed to publish."
+      },
+      "noSubject": "No subject yet"
+    }
+  }
+}

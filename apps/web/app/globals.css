@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@import "@suffa/ui/theme.css";
+
+/* Shared components live outside this app; let Tailwind see their class names. */
+@source "../../../packages/ui/src";
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :where(a, button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid var(--suffa-blue);
+    outline-offset: 2px;
+  }
+
+  /* On blue and navy surfaces (hero, footer, admin sidebar) the focus ring is light blue. */
+  :where(.surface-dark) :where(a, button, input, select, textarea, summary):focus-visible {
+    outline-color: var(--suffa-blue-light);
+  }
+}
+
+@layer components {
+  /* The pale page of the V12 app: a teal glow at the top end, a blue one at the bottom start. */
+  .page-glow {
+    background:
+      radial-gradient(70% 30rem at 100% 0, rgb(179 243 239 / 0.55), transparent 72%),
+      radial-gradient(70% 30rem at 0 100%, rgb(220 233 255 / 0.9), transparent 72%),
+      var(--suffa-paper-alt);
+  }
+
+  /* Blue-to-green text, for one highlighted phrase in a heading on a dark surface. */
+  .text-gradient-light {
+    background-image: linear-gradient(90deg, #9cc4ff, #7ff0cc);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient {
+    background-image: linear-gradient(90deg, var(--suffa-blue), #2fa57e);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  /* The short underline under a page title: green fading out. */
+  .title-rule {
+    display: block;
+    width: 4rem;
+    height: 3px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--suffa-green-light), rgb(255 255 255 / 0));
+  }
+
+  .title-rule-light {
+    display: block;
+    width: 4rem;
+    height: 3px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--suffa-blue-bright), var(--suffa-green));
+  }
+
+  /* The deep blue card of V12 ("sig"): blue to navy, for dark panels and call-outs. */
+  .surface-sig {
+    background: linear-gradient(150deg, #0e5298, var(--suffa-navy) 62%);
+    color: var(--suffa-on-dark);
+  }
+
+  /* The live dot on a pill. */
+  .live-dot {
+    width: 0.4375rem;
+    height: 0.4375rem;
+    border-radius: 9999px;
+    background: var(--suffa-green);
+    flex: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .live-dot {
+    animation: suffa-live 2s infinite;
+  }
+}
+
+@keyframes suffa-live {
+  0% {
+    box-shadow: 0 0 0 0 rgb(72 192 153 / 0.7);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 7px rgb(72 192 153 / 0);
+  }
+}

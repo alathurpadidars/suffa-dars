@@ -1,0 +1,166 @@
+{
+  "site": {
+    "skipToContent": "Skip to content",
+    "topBar": {
+      "runBy": "A project of ADSA, the Alathurpadi Dars Students Association",
+      "mainSite": "alathurpadidars.in"
+    },
+    "nav": {
+      "label": "Main",
+      "home": "Home",
+      "courses": "Courses",
+      "freeClasses": "Free classes",
+      "signIn": "Sign in",
+      "register": "Register",
+      "myLearning": "My learning"
+    },
+    "footer": {
+      "about": "SUFFA Online Dars brings the classes of Alathurpadi Dars online, for Malayalis everywhere.",
+      "explore": "Explore",
+      "account": "Your account",
+      "runBy": "Run by",
+      "adsa": "ADSA, Alathurpadi Dars Students Association",
+      "dars": "Alathurpadi Dars, Melmuri, Malappuram",
+      "mainSite": "Visit alathurpadidars.in",
+      "rights": "© {year} ADSA. All rights reserved."
+    },
+    "home": {
+      "eyebrow": "Alathurpadi Dars, online",
+      "title": "Learn the dars kitabs from recognised asatid, <em>wherever you live</em>",
+      "lead": "SUFFA Online Dars is the online dars of Alathurpadi Dars: structured courses with recorded and live classes, notes and doubt clearing, for Malayalis in Kerala, the Gulf and everywhere else.",
+      "ctaCourses": "See the courses",
+      "ctaFree": "Watch free classes",
+      "highlights": {
+        "label": "At a glance",
+        "tracks": "Separate men's and women's tracks",
+        "recorded": "Recorded classes you can watch at any time",
+        "doubts": "Doubts answered by the asatid"
+      },
+      "about": {
+        "title": "What SUFFA Online Dars is",
+        "lead": "Thousands of Malayalis want to study the classical dars kitabs the traditional way: with an ustad, line by line. Work, life abroad and family duties keep most of them from a residential dars. SUFFA brings the dars to them.",
+        "structured": {
+          "title": "A real syllabus",
+          "body": "Courses follow the dars curriculum, subject by subject, with notes for every class."
+        },
+        "asatid": {
+          "title": "Recognised asatid",
+          "body": "Classes are taught by asatid of Alathurpadi Dars, in the Samastha tradition."
+        },
+        "anywhere": {
+          "title": "Wherever you are",
+          "body": "Watch on the website or the app, in Kerala, the Gulf or anywhere else."
+        },
+        "doubts": {
+          "title": "Ask your doubts",
+          "body": "Ask about any class you study. The asatid answer, and you can ask without showing your name."
+        }
+      },
+      "how": {
+        "title": "How it works",
+        "account": {
+          "title": "Create a free account",
+          "body": "Sign in with a code on WhatsApp, SMS or email. No password to remember."
+        },
+        "free": {
+          "title": "Start with free classes",
+          "body": "Free classes are open to everyone with an account."
+        },
+        "course": {
+          "title": "Join a course",
+          "body": "Apply for the men's or women's track and study the full syllabus."
+        },
+        "learn": {
+          "title": "Learn and ask",
+          "body": "Watch the classes, read the notes and ask your doubts."
+        }
+      },
+      "courses": {
+        "title": "Courses",
+        "body": "Full dars courses, and free series open to everyone.",
+        "all": "All courses"
+      },
+      "free": {
+        "title": "Free classes",
+        "body": "Watch these with a free account.",
+        "all": "All free classes",
+        "empty": "No free classes are published yet."
+      },
+      "runBy": {
+        "title": "Who runs SUFFA",
+        "body": "SUFFA Online Dars is run by ADSA, the Alathurpadi Dars Students Association. Alathurpadi Dars, in Melmuri, Malappuram, is the academic authority, and the curriculum follows the tradition of Samastha Kerala Jam'iyyat al-Ulama. Students of the dars build and run the platform.",
+        "link": "Visit alathurpadidars.in"
+      },
+      "join": {
+        "title": "Start with a free account",
+        "body": "Watch the free classes today, and apply for a course when admissions open.",
+        "register": "Register",
+        "signIn": "I already have an account",
+        "soon": "Registration opens soon."
+      }
+    },
+    "courses": {
+      "title": "Courses",
+      "description": "Choose a course for your track. Free courses are open to everyone.",
+      "loading": "Loading courses…",
+      "loadError": "Courses could not be loaded.",
+      "empty": "No courses are open yet.",
+      "view": "View course",
+      "viewLabel": "View {title}",
+      "starts": "Starts {date}",
+      "duration": "Duration: {duration}",
+      "subjects": "Subjects",
+      "audience": "For"
+    },
+    "course": {
+      "back": "All courses",
+      "loading": "Loading course…",
+      "notFoundTitle": "Course not found",
+      "notFoundBody": "The link may be wrong, or the course is no longer offered.",
+      "fee": "Fee",
+      "starts": "Starts",
+      "duration": "Duration",
+      "audience": "For",
+      "notDecided": "To be announced",
+      "subjectsTitle": "What you study",
+      "applyTitle": "Join this course",
+      "applyFree": "Join for free",
+      "apply": "Apply",
+      "applying": "Sending…",
+      "signInToApply": "Sign in to apply",
+      "signInHint": "A free account is enough. New here? Signing in creates one.",
+      "admissionsSoon": "Admissions open soon.",
+      "joinedTitle": "You have joined this course",
+      "joinedBody": "Its classes are in My learning.",
+      "appliedTitle": "Application received",
+      "appliedBody": "Payment opens when the fee is announced. We will let you know.",
+      "alreadyTitle": "You are already in this course",
+      "wrongTrackTitle": "This course is for another track",
+      "wrongTrackBody": "Men's and women's classes are separate. Choose a course for your track.",
+      "failedTitle": "That did not work",
+      "failedBody": "Please try again in a moment.",
+      "openLearning": "Open My learning"
+    },
+    "freeClasses": {
+      "title": "Free classes",
+      "description": "Open to anyone with a free account. Sign in to watch.",
+      "loading": "Loading free classes…",
+      "loadError": "Free classes could not be loaded.",
+      "empty": "No free classes are published yet.",
+      "published": "Published {date}"
+    },
+    "class": {
+      "back": "Free classes",
+      "loading": "Loading class…",
+      "notFoundTitle": "Class not found",
+      "notFoundBody": "It may have been removed, or the link is wrong.",
+      "signInToWatch": "Sign in to watch",
+      "signInMessage": "Sign in with a free account to watch this class.",
+      "enrolledMessage": "This class is for students enrolled in its course.",
+      "watch": "Watch now",
+      "watchMessage": "You are signed in. Open the class in My learning.",
+      "soonMessage": "Watching opens when sign-in is ready.",
+      "subject": "Subject"
+    }
+  }
+}

@@ -5,7 +5,7 @@ Alathurpadi Dars, Melmuri, Malappuram, Kerala · [alathurpadidars.in](https://al
 
 Malayalis anywhere in the world can study the classical dars kitabs with recognised asatid, through recorded and live classes, notes, doubt clearing and assessment, on the web and in the Android app.
 
-> **Status:** development started 11 Dec 2026. First batch starts **1 Ramadan 1448 (≈ 8 Feb 2027)**. Code not scaffolded yet: begin with [docs/23-start-here.md](docs/23-start-here.md).
+> **Status:** development started 11 Dec 2026. First batch starts **1 Ramadan 1448 (≈ 8 Feb 2027)**. The pnpm workspace and `apps/web` are scaffolded. The first screens are the public website, the student area and admin (classes, students, payments, doubts), in the theme of the team's app design "SUFFA app UI V12", running on a development mock of the API ([apps/web/README.md](apps/web/README.md)). New here? Begin with [docs/23-start-here.md](docs/23-start-here.md).
 
 | Start here | |
 |---|---|

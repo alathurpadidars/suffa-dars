@@ -1,0 +1,56 @@
+/*
+ * Tailwind CSS v4 theme built from the SUFFA tokens. An app imports it after
+ * "tailwindcss" and adds `@source` for this package (see apps/web/app/globals.css).
+ * Fonts are loaded by the app with next/font and exposed as --font-* variables.
+ */
+@import "./tokens.css";
+
+@theme inline {
+  /* "brand" is the primary colour: blue. */
+  --color-brand: var(--suffa-blue);
+  --color-brand-strong: var(--suffa-blue-strong);
+  --color-brand-bright: var(--suffa-blue-bright);
+  --color-brand-light: var(--suffa-blue-light);
+  --color-brand-soft: var(--suffa-blue-soft);
+  --color-brand-tint: var(--suffa-blue-tint);
+  --color-logo: var(--suffa-logo);
+  /* Deep navy surfaces. */
+  --color-navy: var(--suffa-navy);
+  --color-navy-deep: var(--suffa-navy-deep);
+  /* "accent" is green. accent-ink is the only green for text on light surfaces. */
+  --color-accent: var(--suffa-green);
+  --color-accent-light: var(--suffa-green-light);
+  --color-accent-ink: var(--suffa-green-ink);
+  --color-accent-soft: var(--suffa-green-soft);
+  --color-on-accent: var(--suffa-on-green);
+  --color-violet: var(--suffa-violet);
+  --color-violet-soft: var(--suffa-violet-soft);
+  --color-teal: var(--suffa-teal);
+  --color-teal-soft: var(--suffa-teal-soft);
+  --color-sparkle: var(--suffa-sparkle);
+  --color-track-women: var(--suffa-track-women);
+  --color-track-women-soft: var(--suffa-track-women-soft);
+  --color-ink: var(--suffa-ink);
+  --color-muted: var(--suffa-muted);
+  --color-dim: var(--suffa-dim);
+  --color-paper: var(--suffa-paper);
+  --color-paper-alt: var(--suffa-paper-alt);
+  --color-line: var(--suffa-line);
+  --color-line-strong: var(--suffa-line-strong);
+  --color-on-dark: var(--suffa-on-dark);
+  --color-on-dark-muted: var(--suffa-on-dark-muted);
+  --color-success: var(--suffa-success);
+  --color-success-soft: var(--suffa-success-soft);
+  --color-warning: var(--suffa-warning);
+  --color-warning-soft: var(--suffa-warning-soft);
+  --color-danger: var(--suffa-danger);
+  --color-danger-soft: var(--suffa-danger-soft);
+
+  --shadow-card: var(--suffa-card-shadow);
+  --shadow-glow: 0 12px 24px -14px var(--suffa-blue-strong);
+
+  /* As in the V12 app design: Inter for text, Poppins for headings, Anek Malayalam. */
+  --font-sans: var(--font-inter), var(--font-anek-malayalam), ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    var(--font-poppins), var(--font-anek-malayalam), ui-sans-serif, system-ui, sans-serif;
+}

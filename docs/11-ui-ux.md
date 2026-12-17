@@ -15,26 +15,47 @@ The way to get **simple and powerful at the same time** is: a **very simple surf
 5. **Arabic is treated with care.** Correct RTL, proper fonts, harakat never clipped.
 6. **Privacy visible.** Women's track shows no photos of students; anonymous doubt option is clear.
 
-## 2. Brand (from the PDFs)
+## 2. Brand: the SUFFA app design (V12)
 
-| Token | Value (🟡 to confirm, [G6](00-open-questions.md#g-features-and-ux)) | Use |
+**Decided 17 Dec 2026** by the project lead: the whole project (website, student area, admin, and later the Flutter app) uses the theme of **"SUFFA app UI V12"**, the clickable app prototype the team designed with Claude. It replaces the navy-and-gold theme of alathurpadidars.in chosen earlier the same day ([G6](00-open-questions.md#g-features-and-ux)). TODO(lead): keep the V12 file where every developer can open it (the team drive or Figma), and link it here.
+
+**The look, in one line:** a bright blue for actions, a green for free / done / good news, deep navy surfaces with flowing waves, white cards with soft shadows, on a pale blue page.
+
+| Token (`--suffa-…`) | Value | Use |
 |---|---|---|
-| `brand-blue` | `#2F6FC0` (approx. from PDFs) | Primary, men's track, links |
-| `brand-pink` | `#E83E8C` (approx.) | Women's track accents |
-| `ink` | `#1E1E1E` | Body text |
-| `paper` | `#FFFFFF` / `#F6F8FB` | Backgrounds |
-| `muted` | `#6B7280` | Secondary text |
-| `success` / `warning` / `danger` | green / amber / red (accessible shades) | States |
-| Wordmark | **SUFFA** (blue) **ONLINE DARS** (black), geometric sans | Header, certificates |
+| `blue` | `#0859df` | Primary: links, active items, solid buttons (white text 6.0 : 1; 6.0 : 1 as text on white) |
+| `blue-bright` → `blue-strong` | `#2c7bff` → `#064bd6` | The gradient of the main call to action, with a blue glow under it |
+| `blue-light` / `blue-soft` / `blue-tint` | `#9cc4ff` / `#eef5ff` / `#e8f1ff` | Blue on navy (headings, focus ring); tinted pills, chips, selected tabs |
+| `logo` | `#1b5fa4` | "ONLINE DARS" in the wordmark |
+| `navy` / `navy-deep` | `#06285a` / `#081c42` | Top strip, footer, admin sidebar, dark cards (`surface-sig`: `#0e5298` → navy) |
+| `green` | `#48c099` | Accent fills and dots: Free, done, live. **Never as text on white** (2.2 : 1) |
+| `green-light` / `green-ink` / `green-soft` | `#6fe3bb` / `#157a58` / `#e7faf8` | Green on navy (9.3 : 1); green text on white (5.3 : 1); green-tinted backgrounds (Free badge, answers) |
+| `violet`, `teal` (+ `-soft`) | `#6d4ae0`, `#0e7490` | Extra tile colours (icons on the home page, admin counts) |
+| `sparkle` | `#f2c96b` | The small gold star on the hero. Decoration only |
+| `track-women` | `#9d174d` on `#fce7f3` | Women's-track badges (6.7 : 1); always with the words "Women's track" |
+| `ink` / `muted` / `dim` | `#0b1f4b` / `#5a6b85` / `#8a97ad` | Text (15.9 : 1); secondary text (5.4 : 1); placeholders only |
+| `paper` / `paper-alt` | `#ffffff` / `#f5f9ff` | Cards; the page (with a teal and a blue glow: `page-glow`) |
+| `line` / `line-strong` | `#dfe9f8` / `#c3d3ea` | Borders |
+| `success` / `warning` / `danger` | `#157a58` / `#92400e` / `#b91c1c` | States (each 4.5 : 1 or more on its soft background) |
 
-Design tokens live in `packages/ui/tokens.css` (CSS variables) and are mirrored to Flutter `ThemeData`. **Dark mode** is a token swap ([G7](00-open-questions.md#g-features-and-ux)).
+**Shapes and pieces** (all in `apps/web/components/brand` and `packages/ui`):
+
+- **Hero**: a full-width blue gradient (`#0d63ea` → `#0a43ae` → `#062a66`) with a faint four-pointed-star lattice, a light in the top end corner, a gold sparkle, and a soft wave at the bottom that fades into the page. Inner pages use a smaller version for their title.
+- **Cards**: white, radius 20 px, a soft shadow (`--suffa-card-shadow`). Dark cards use `surface-sig` with the flowing waves.
+- **Course cards** start with a coloured band: blue for the men's track, green (`#13785e` → navy) for the women's, teal for free series open to everyone. White text on every band stays above 4.5 : 1.
+- **Class cards** show the subject's cover picture (`apps/web/assets/covers`). TODO(media): the covers are the V12 placeholders until the media team supplies the real ones; they carry no text and no Quran script.
+- **Buttons and badges** are pills or rounded rectangles (radius 12–16 px); the main action is the blue gradient, and on dark surfaces it is white.
+- **Phones**: the student area has the app's floating tab bar at the bottom (My learning, My doubts, Profile, Courses).
+- **Logo**: the leaf icon from V12 (`apps/web/assets/brand/suffa-icon.png`, also the browser icon) beside the words **SUFFA** (ink; white on navy) over **ONLINE DARS** (logo blue). TODO(lead): an official logo file (SVG) to replace the copy taken from the prototype.
+
+Design tokens live in `packages/ui/src/tokens.css` (CSS variables), are named for Tailwind in `packages/ui/src/theme.css` (`brand` = blue, `accent` = green), and are mirrored to Flutter `ThemeData`. **Dark mode** is a token swap ([G7](00-open-questions.md#g-features-and-ux)).
 
 ## 3. Typography
 
 | Script | Font | Notes |
 |---|---|---|
 | Malayalam | **Anek Malayalam** (used in your PDFs) | 17–18 px base on mobile; line-height 1.7 |
-| Latin | **Poppins** or **Inter** (PDF headings look like Poppins) | 16 px base |
+| Latin | **Inter** for text, **Poppins** for headings and buttons (as in V12) | 16 px base; headings bold with tight letter spacing |
 | Arabic | **Noto Naskh Arabic** (UI), **Amiri** (long text) | 1.15× size of surrounding text; line-height 2 for harakat |
 | Quran | **KFGQPC Uthmanic Script Hafs** (or the font the academic team approves) | Only verified text |
 

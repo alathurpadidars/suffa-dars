@@ -1,6 +1,6 @@
 # Academics data
 
-Human-readable curriculum pages and machine-readable CSVs, built from the PDFs in [`/Academic`](../../Academic/).
+Human-readable curriculum pages and machine-readable CSVs, built from the academic team's module distribution PDFs. The PDFs are kept privately outside this public repository; ask the project lead for them.
 
 > ⚠️ Transcribed from PDF page images on 11 Dec 2026. **The academic team must verify** before seeding production. Use the `curriculum-import` skill for new subjects.
 

@@ -1,0 +1,35 @@
+{
+  "name": "@suffa/db",
+  "version": "0.0.0",
+  "private": true,
+  "description": "SUFFA database: Drizzle schema, migrations, seed and the dev-only commands (docs/06-database.md). Owner: lane 1 (Platform)",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schema": "./src/schema/index.ts",
+    "./testing": "./src/testing.ts"
+  },
+  "scripts": {
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx src/cli/migrate.ts",
+    "db:seed": "tsx src/cli/seed.ts",
+    "db:reset": "tsx src/cli/reset.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "drizzle-orm": "0.45.4",
+    "pg": "8.23.1",
+    "uuidv7": "1.2.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@suffa/config": "workspace:*",
+    "@types/node": "24.19.5",
+    "@types/pg": "8.23.1",
+    "drizzle-kit": "0.31.11",
+    "tsx": "4.23.16",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

@@ -39,6 +39,11 @@ const EnvSchema = z.object({
     .string()
     .regex(/^[A-Za-z0-9.-]+:[0-9]{2,5}$/)
     .optional(),
+  /**
+   * How many requests one internet address may make in a minute before the API
+   * answers 429 (core/rate-limit.ts).
+   */
+  RATE_LIMIT_PER_MINUTE: z.coerce.number().int().min(1).default(600),
   /** Comma-separated origins allowed to call the API with cookies, e.g. the website. */
   CORS_ORIGINS: z
     .string()

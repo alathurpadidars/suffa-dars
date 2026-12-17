@@ -45,7 +45,7 @@ export function fakeTokenVerifier(
 /** The Authorization header for a Firebase user in tests, e.g. signedInAs('demo-support'). */
 export const signedInAs = (uid: string) => ({ authorization: `Bearer test-token.${uid}` });
 
-/** Builds the API as the server does, for app.inject() tests. */
+/** Builds the API as the server does, for app.inject() tests. Pass `env` to change a setting. */
 export async function buildTestApp(options: Partial<BuildAppOptions> = {}) {
   const db = options.db ?? (await sharedTestDatabase()).db;
   return buildApp({ env: testEnv(), verifyIdToken: fakeTokenVerifier(), ...options, db });

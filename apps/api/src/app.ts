@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import cookie from '@fastify/cookie';
 import cors from '@fastify/cors';
 import helmet from '@fastify/helmet';
 import swagger from '@fastify/swagger';
@@ -11,13 +12,14 @@ import {
   validatorCompiler,
   type ZodTypeProvider,
 } from 'fastify-type-provider-zod';
-import { authPlugin, type TokenVerifier } from './core/auth';
+import { authPlugin, type SignInProvider } from './core/auth';
 import { dbPlugin } from './core/db';
 import { registerErrorHandling } from './core/errors';
 import { healthRoutes, type ReadinessCheck } from './core/health';
 import { providersPlugin } from './core/providers';
 import { rateLimitPlugin } from './core/rate-limit';
 import type { Env } from './env';
+import { authModule } from './modules/auth';
 import { coursesModule } from './modules/courses';
 import { usersModule } from './modules/users';
 import type { EmailProvider } from './providers/email';
@@ -27,8 +29,8 @@ export type BuildAppOptions = {
   env: Env;
   /** The database every module uses (createDatabase(), or createTestDatabase() in tests). */
   db: Db;
-  /** Checks sign-in tokens: Firebase in the server, a stand-in in tests (test/helpers.ts). */
-  verifyIdToken: TokenVerifier;
+  /** Firebase sign-in: tokens and session cookies. A stand-in in tests (test/helpers.ts). */
+  signIn: SignInProvider;
   /** File storage (MinIO in development; a stand-in in tests). */
   storage: Storage;
   /** Email (Mailpit in development; kept in memory in tests). */
@@ -67,7 +69,7 @@ function loggerOptions(env: Env): FastifyServerOptions['logger'] {
 export async function buildApp({
   env,
   db,
-  verifyIdToken,
+  signIn,
   storage,
   email,
   readinessChecks = [],
@@ -118,6 +120,13 @@ export async function buildApp({
             description:
               'Sign in with Firebase (the Auth emulator in development), then send the ID token.',
           },
+          sessionCookie: {
+            type: 'apiKey',
+            in: 'cookie',
+            name: 'suffa_session',
+            description:
+              'The website: POST /v1/auth/session sets it. Changes also need the x-csrf-token header.',
+          },
         },
       },
     },
@@ -130,11 +139,13 @@ export async function buildApp({
   // Before sign-in, so a flood is refused before any token or database work.
   await app.register(rateLimitPlugin, { perMinute: env.RATE_LIMIT_PER_MINUTE });
   await app.register(dbPlugin, { db });
-  await app.register(authPlugin, { verifyIdToken });
+  await app.register(cookie);
+  await app.register(authPlugin, { signIn, allowedOrigins: env.CORS_ORIGINS });
   await app.register(providersPlugin, { storage, email });
   await app.register(healthRoutes, { checks: readinessChecks });
 
   // Feature modules, one line each, under /v1 (see apps/api/src/modules/README.md).
+  await app.register(authModule);
   await app.register(coursesModule);
   await app.register(usersModule);
 

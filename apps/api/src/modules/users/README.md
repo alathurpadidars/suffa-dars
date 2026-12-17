@@ -26,4 +26,4 @@ The sign-in check itself is in `src/core/auth.ts` (lane 1), because every module
 
 ## Still to come (phase 2, lane 2)
 
-The sign-up form (`PUT /v1/me/profile`: name, gender, country, WhatsApp, consents), the website's session cookie with a CSRF token, WhatsApp and email codes, staff management of users and roles, and checking for revoked tokens.
+The sign-up form (`PUT /v1/me/profile`: name, gender, country, WhatsApp, consents), WhatsApp and email codes, and staff management of users and roles. The website's session cookie is in the [auth module](../auth/README.md).

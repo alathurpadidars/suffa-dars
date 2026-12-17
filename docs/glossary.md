@@ -8,8 +8,8 @@ One word per idea, taken from the final design ([decision log](decision-log.md) 
 |---|---|---|---|---|
 | **Course** | What a student joins: a paid course (Men's course, 1 year; Women's course, 2 years) or a free course | `Course` | `courses` | "program", "track" (as a course) |
 | **Free course** | A course open to everyone: Tahseen al-Qira'ah (video) and Qasas al-Nabiyyin (audiobook) | `Course` with `isFree` | `courses.is_free` | — |
-| **Year** | One year of a paid course | `CourseYear` | `course_years` | `program_years` |
-| **Subject** | One kitab taught in one course year: Fiqh (*Kitab al-Mutafarrid*), Tasawwuf (*al-Arba'in al-Nawawiyya*) | `Subject` | `subjects` | — |
+| **Year** | One year of a paid course (the Women's course has two) | `yearNo` | `course_subjects.year_no` | `program_years` |
+| **Subject** | One kitab taught as a series of lessons: Fiqh (*Kitab al-Mutafarrid*), Tasawwuf (*al-Arba'in al-Nawawiyya*). Shared: both paid courses teach Fiqh and Tasawwuf in year 1, from the same lessons | `Subject` | `subjects`, `course_subjects` | — |
 | **Lesson** (ക്ലാസ് in the Malayalam UI); **Part** in an audiobook | One numbered unit with its recording and notes. The academic PDFs call it a module | `Lesson` | `lessons` | "module" (academic), "class" in the web code |
 | **Package** | The subjects a student chooses in a paid course: Fiqh, Tasawwuf or both | `Package` | `enrolment_subjects` | — |
 | **Plan** | How often the student pays: every 3 months, every 6 months or the full year | `Plan` | `plans` | "fee" |

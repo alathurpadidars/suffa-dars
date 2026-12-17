@@ -21,5 +21,5 @@ The academic team publishes "Module Distribution" PDFs (see `Academic/` and `doc
    - `title_en`: leave empty unless the academic team provided it.
 3. Update the matching human-readable page in `docs/academics/` (table) so non-developers can review.
 4. Validate: module numbers continuous, counts match the header (e.g. "Modules: 28 | Revision: 02" → 30 rows), every row has `title_ar` and `title_ml`.
-5. Seed picks the CSVs up via `packages/db/seed/curriculum.ts`. Run `pnpm db:seed` locally and open the course page to check rendering (RTL Arabic, Malayalam font).
+5. Name the file as the subject's `lessonsFile` in `packages/db/src/seed/courses.ts`. `pnpm db:seed` reads it and stops with the file and row if a check fails (`packages/db/src/seed/curriculum.ts`). Then open the course page to check rendering (RTL Arabic, Malayalam font).
 6. PR label `academic-content`; request review from the academic coordinator.

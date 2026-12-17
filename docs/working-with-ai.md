@@ -4,7 +4,7 @@
 
 ## Once, before your first task
 
-- Your laptop is set up to run SUFFA: see [18 Environment setup](18-environment-setup.md).
+- Your laptop is set up to run SUFFA: follow [Run SUFFA on your laptop](run-on-your-laptop.md) once (under an hour).
 - You are in the `alathurpadidars` organisation on GitHub, and the project lead has assigned you an issue.
 - You know your **lane** (the part of the project you own): see "Team and lanes" in [`AGENTS.md`](../AGENTS.md#team-and-lanes).
 

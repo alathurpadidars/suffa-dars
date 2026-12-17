@@ -23,8 +23,11 @@ The team shares one Claude account and most are not trained programmers (`AGENTS
 3. The docs and code the issue links, the module's `README.md`, and the contract in `packages/contracts`.
 4. Search `packages/ui`, `packages/contracts` and open pull requests for something that already does this.
 
-## 3. Branch
-From the latest `main`: `feat/<module>-<short>`, `fix/<module>-<short>`, `docs/<short>` or `chore/<short>`. Skip this when a "Where I stopped" note already names a branch: use that one.
+## 3. Branch, and get up to date
+- A "Where I stopped" note names a branch: check it out and run `pnpm sync`.
+- No branch yet: `git switch main`, `pnpm sync`, then `git switch -c <branch>`: `feat/<module>-<short>`, `fix/<module>-<short>`, `docs/<short>` or `chore/<short>`.
+
+`pnpm sync` (`scripts/sync.mts`) takes in the branch's newer commits from GitHub (work pushed from another computer or chat), merges the latest `main`, and runs `pnpm install` when packages changed. It says when `pnpm db:migrate` is needed. It stops, changing nothing, if there are uncommitted changes: commit them first. Never ask the developer to pull; this is your job.
 
 ## 4. Plan the change
 - List the files you will touch. Stay inside the issue's scope.
@@ -37,6 +40,7 @@ From the latest `main`: `feat/<module>-<short>`, `fix/<module>-<short>`, `docs/<
 - No religious content (`TODO(academic): …`), no secrets, no real personal data, money in paise.
 
 ## 6. Check locally
+Run `pnpm sync` first, so you test against the latest `main`. Then:
 ```bash
 pnpm lint && pnpm typecheck && pnpm test
 bash .github/scripts/check-repo-rules.sh
@@ -50,11 +54,11 @@ Changed a skill? Edit it in `.agents/skills/`, then `pnpm skills:sync`.
 - Review is requested from the folder's owner automatically (`CODEOWNERS`).
 
 ## 8. After review
-Answer every comment, push fixes as new commits, and re-request review. Keep the branch up to date with `main` by merging `main` into it.
+Answer every comment, push fixes as new commits, and re-request review. Before each push, run `pnpm sync` (it merges the latest `main`; never rebase).
 
 ## Whenever you stop: leave a "Where I stopped" note
 Before the chat ends, when the developer says they are stopping, or when you are about to wait for someone, leave the work so that **any agent, in any app or computer, can carry on from the developer's name alone**:
-1. Commit what you have, even if it is unfinished (for example `wip(enrolments): plan choice form`), and **push the branch**. Files live on the branch, never only on one computer. Run the checks first if you can; say in the note if they fail.
+1. Commit what you have, even if it is unfinished (for example `wip(enrolments): plan choice form`), run `pnpm sync`, and **push the branch**. Files live on the branch, never only on one computer. Run the checks first if you can; say in the note if they fail.
 2. Post **one comment on the issue** (`gh issue comment <number> --body-file <file>`, or ask the developer to paste it on the issue page if you cannot reach GitHub):
 
 ```markdown

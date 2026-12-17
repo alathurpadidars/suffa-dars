@@ -136,9 +136,8 @@ To stop everything, press **Ctrl+C** in each window.
 ## Every day
 
 ```bash
-git pull          # the newest code (your agent does this on your branch)
-pnpm install      # new building blocks, if any
-pnpm db:migrate   # new tables, if any
+pnpm sync         # the newest code, and new building blocks if any (your agent does this for you)
+pnpm db:migrate   # new tables, if any (pnpm sync tells you when)
 ```
 
 Then start the two windows as in step 7. If your database gets into a strange state, `pnpm db:reset` empties **your own** database and fills it again.

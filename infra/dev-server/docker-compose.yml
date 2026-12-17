@@ -53,7 +53,7 @@ services:
 
   mailpit:
     # Catches every email the apps send in development. Web inbox on port 8025.
-    image: axllent/mailpit:v1.35.0
+    image: axllent/mailpit:v1.35.1
     restart: unless-stopped
     environment:
       MP_MAX_MESSAGES: 2000

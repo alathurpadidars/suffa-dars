@@ -9,6 +9,7 @@ import type { Razorpay } from '../../providers/razorpay';
 import { type CourseFacts, getCourseFacts } from '../courses';
 import { applyConfirmedPayment, getEnrolmentToPay } from '../enrolments';
 import { getPeople } from '../users';
+import type { PaymentConfirmed } from './events';
 import { financialYear, receiptNumber } from './receipts';
 import {
   findPayment,
@@ -213,6 +214,7 @@ const PAID_EVENTS = new Set(['payment.captured', 'order.paid']);
 const METHODS = new Set(['upi', 'card', 'netbanking', 'wallet']);
 
 export type WebhookOutcome = 'paid' | 'repeat' | 'ignored' | 'amount_mismatch';
+export type WebhookResult = { outcome: WebhookOutcome; confirmed?: PaymentConfirmed };
 
 /**
  * Razorpay's server tells us a payment was captured. This, and nothing the
@@ -226,7 +228,7 @@ export async function handleRazorpayWebhook(
   razorpay: Razorpay | null,
   input: { rawBody: string; signature?: string; eventId?: string },
   now: Date = new Date(),
-): Promise<WebhookOutcome> {
+): Promise<WebhookResult> {
   if (!razorpay) throw notSetUp();
   if (!input.signature || !razorpay.checkWebhookSignature(input.rawBody, input.signature)) {
     throw new ApiProblem({
@@ -247,15 +249,15 @@ export async function handleRazorpayWebhook(
   }
   const entity = event.payload.payment?.entity;
 
-  return db.transaction(async (tx): Promise<WebhookOutcome> => {
+  return db.transaction(async (tx): Promise<WebhookResult> => {
     if (!(await noteEvent(tx, { provider: 'razorpay', eventId, type: event.event }))) {
-      return 'repeat';
+      return { outcome: 'repeat' };
     }
     // payment.failed is one failed try: Checkout may still succeed on the same order.
-    if (!PAID_EVENTS.has(event.event) || !entity?.order_id) return 'ignored';
+    if (!PAID_EVENTS.has(event.event) || !entity?.order_id) return { outcome: 'ignored' };
     const payment = await findPaymentByOrder(tx, entity.order_id);
-    if (!payment) return 'ignored';
-    if (payment.status === 'paid' || payment.status === 'refunded') return 'repeat';
+    if (!payment) return { outcome: 'ignored' };
+    if (payment.status === 'paid' || payment.status === 'refunded') return { outcome: 'repeat' };
     if (entity.amount !== payment.amountMinor || entity.currency !== payment.currency) {
       await recordAudit(tx, {
         actorUserId: null,
@@ -270,7 +272,7 @@ export async function handleRazorpayWebhook(
           providerPaymentId: entity.id,
         },
       });
-      return 'amount_mismatch';
+      return { outcome: 'amount_mismatch' };
     }
     const year = financialYear(now);
     await markPaid(tx, payment.id, {
@@ -284,7 +286,7 @@ export async function handleRazorpayWebhook(
       planId: payment.planId,
       paidAt: now,
     });
-    if (!placed) {
+    if (placed === 'ended') {
       // Money taken for an enrolment that has ended: finance must look (#34 audit list).
       await recordAudit(tx, {
         actorUserId: null,
@@ -295,7 +297,13 @@ export async function handleRazorpayWebhook(
         meta: { enrolmentId: payment.enrolmentId },
       });
     }
-    return 'paid';
+    const confirmed: PaymentConfirmed = {
+      paymentId: payment.id,
+      userId: payment.userId,
+      enrolmentId: payment.enrolmentId,
+      activated: placed === 'activated',
+    };
+    return { outcome: 'paid', confirmed };
   });
 }
 
@@ -368,4 +376,16 @@ export async function getPaymentForStaff(
   await auditWomenReads(db, staff, [row], context.ip, true);
   const [payment] = await toStaffPayments(db, [row], context.locale);
   return payment as StaffPayment;
+}
+
+/** A payment as its student sees it (for the receipt email, notifications module). */
+export async function getPaymentFacts(
+  db: Db,
+  paymentId: string,
+  locale: Locale,
+): Promise<Payment | undefined> {
+  const row = await findPayment(db, paymentId);
+  if (!row) return undefined;
+  const [payment] = await toPayments(db, [row], locale);
+  return payment;
 }

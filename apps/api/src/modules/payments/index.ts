@@ -5,3 +5,7 @@ import { paymentRoutes } from './routes';
 export const paymentsModule: FastifyPluginAsync = async (app) => {
   await app.register(paymentRoutes);
 };
+
+// What other modules may use. They never query the payment tables themselves.
+export type { PaymentConfirmed } from './events';
+export { getPaymentFacts } from './service';

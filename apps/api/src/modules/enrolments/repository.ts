@@ -63,6 +63,15 @@ async function withSubjects(db: Db, rows: EnrolmentRow[]): Promise<EnrolmentWith
   }));
 }
 
+/** One enrolment with its subjects, if it exists. */
+export async function findEnrolmentWithSubjects(
+  db: Db,
+  id: string,
+): Promise<EnrolmentWithSubjects | undefined> {
+  const rows = await db.select().from(enrolments).where(eq(enrolments.id, id));
+  return (await withSubjects(db, rows))[0];
+}
+
 /** A person's enrolments, newest first. */
 export async function listEnrolmentsOfUser(
   db: Db,

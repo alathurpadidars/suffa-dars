@@ -92,6 +92,12 @@ export const enrolmentRoutes: FastifyPluginAsyncZod = async (app) => {
         ip: request.ip,
         locale: requestLocale(request),
       });
+      // After the commit: the welcome email (notifications module).
+      app.events.emit('enrolment.activated', {
+        enrolmentId: enrolment.id,
+        userId: request.body.userId,
+        source: request.body.source,
+      });
       return reply.status(created ? 201 : 200).send(enrolment);
     },
   );

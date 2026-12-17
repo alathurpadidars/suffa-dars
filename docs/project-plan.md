@@ -93,7 +93,7 @@ The student dashboard, lessons and video, doubts, and the rest of the super admi
 
 1. Pick your next issue from the tables above: yours, and with nothing to wait for.
 2. Start a new chat with the agent: "I am [name]. I want to work on issue #[number]." ([working with AI](working-with-ai.md))
-3. The agent makes a branch, writes the code and tests, and opens a pull request that starts with "In plain words" and `Closes #[number]`.
+3. The agent makes a branch, writes the code and tests. Whenever you stop, it uploads the branch and leaves a **"📌 Where I stopped"** comment on the issue, so the next chat, in any agent, app or computer, carries on from your name alone. When the work is done, it opens a pull request that starts with "In plain words" and `Closes #[number]`.
 4. The project lead (or the lane's reviewer) reads it, approves it, and clicks **Squash and merge**. Agents never merge.
 5. The issue closes, and the next issue that waited for it can start.
 

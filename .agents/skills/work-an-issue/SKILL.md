@@ -17,13 +17,14 @@ The team shares one Claude account and most are not trained programmers (`AGENTS
 - It has **acceptance criteria**, and for a screen a design reference (Figma V12 frame or a page in `design/prototypes/`), and for an endpoint a contract or a description of one. If something is missing, ask in the issue. Do not guess a fact the project lead must supply: leave `TODO(lead): …`.
 
 ## 2. Read before you write
+0. **The issue's latest "📌 Where I stopped" comment**, if it has one (`gh issue view <number> --comments`, or the issue page on GitHub). It names the branch and says what is done and what is next. Check out that branch and carry on from there instead of starting again. Work may have started in another chat, agent, app or computer.
 1. `docs/decision-log.md`: it wins over any older doc.
 2. `docs/glossary.md`: use its words (course, subject, lesson, plan, enrolment) in names, contracts and UI.
 3. The docs and code the issue links, the module's `README.md`, and the contract in `packages/contracts`.
 4. Search `packages/ui`, `packages/contracts` and open pull requests for something that already does this.
 
 ## 3. Branch
-From the latest `main`: `feat/<module>-<short>`, `fix/<module>-<short>`, `docs/<short>` or `chore/<short>`.
+From the latest `main`: `feat/<module>-<short>`, `fix/<module>-<short>`, `docs/<short>` or `chore/<short>`. Skip this when a "Where I stopped" note already names a branch: use that one.
 
 ## 4. Plan the change
 - List the files you will touch. Stay inside the issue's scope.
@@ -50,6 +51,22 @@ Changed a skill? Edit it in `.agents/skills/`, then `pnpm skills:sync`.
 
 ## 8. After review
 Answer every comment, push fixes as new commits, and re-request review. Keep the branch up to date with `main` by merging `main` into it.
+
+## Whenever you stop: leave a "Where I stopped" note
+Before the chat ends, when the developer says they are stopping, or when you are about to wait for someone, leave the work so that **any agent, in any app or computer, can carry on from the developer's name alone**:
+1. Commit what you have, even if it is unfinished (for example `wip(enrolments): plan choice form`), and **push the branch**. Files live on the branch, never only on one computer. Run the checks first if you can; say in the note if they fail.
+2. Post **one comment on the issue** (`gh issue comment <number> --body-file <file>`, or ask the developer to paste it on the issue page if you cannot reach GitHub):
+
+```markdown
+📌 Where I stopped (<developer's name>, <date and time, IST>)
+- Branch: `<branch>` · Pull request: <link, or "not opened yet">
+- Done: <what works now, in plain words>
+- Next: <the next one to three steps>
+- Waiting for: <a person, an answer or another issue, or "nothing">
+- Checks: <passing, or what fails>
+```
+
+Write a new comment each time; the latest one counts. Never put secrets, passwords, codes or personal data in a note: the repository and its issues are public. Notes need no clean-up: they close with the issue.
 
 ## Never
 - Approve or merge a pull request, yours or anyone's (an agent never does).

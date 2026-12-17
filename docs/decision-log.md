@@ -23,6 +23,8 @@ Each entry says what was decided, where the project lead said it, and which docu
 | D-15 | 17 Dec 2026 | **Agent instructions and skills are written for this project,** for Claude, GPT (Codex) and Gemini: `AGENTS.md` is the one source, and skills live in `.agents/skills/` with a copy in `.claude/skills/` |
 | D-16 | 17 Dec 2026 | **The academic PDFs are kept out of this public repository** (PR 9). The tables taken from them stay in `docs/academics/` |
 | D-17 | 17 Dec 2026 | **A demo logo** is used everywhere until the final logo and brand guide are ready, kept in one place so the final logo replaces it in one step |
+| D-18 | 17 Dec 2026 | **Lane owners:** the project lead (Muhammed Navar) takes lanes 1, 2 and 3 (platform, sign-in and payments API, learning API); Ramshad V takes lanes 4 and 5 (website and super admin, Android). Shanib, Atheeq Rahman and Muhammed Thoyyib have no lane yet. Completes D-14 |
+| D-19 | 17 Dec 2026 | **One project plan, [`docs/project-plan.md`](project-plan.md), and every chat about this project follows it.** Work starts only from an issue in it; only the project lead changes it. The GitHub milestones and issues are its working copy |
 
 ## Documents now out of date
 
@@ -36,5 +38,5 @@ Fix each one in a small PR, and remove its line here when it is done.
 | `docs/14-mobile-app.md`, `docs/25-play-store.md` §11 (buy on the website only) | D-03 |
 | `docs/16-academics.md` (Tahseen as a paid subject) | D-01, D-02 |
 | `docs/22-modular-development-guide.md`, `docs/23-start-here.md` (four seats) | D-10 |
-| `docs/08-timeline-and-roadmap.md` (phases and dates) | D-07, D-13 |
+| `docs/08-timeline-and-roadmap.md` (phases and dates) | D-07, D-13, D-19 |
 | `docs/10-ai-agent-setup.md` §2–5 (lists only the older skills) | D-15 |

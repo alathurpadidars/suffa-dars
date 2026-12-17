@@ -1,18 +1,15 @@
 # CODEOWNERS: who GitHub asks to review a pull request, by path.
-# The LAST matching line wins. See docs/22-modular-development-guide.md §14 and
+# The LAST matching line wins. Lanes and owners: AGENTS.md "Team and lanes"
+# and docs/project-plan.md (decision log D-18). See also
 # docs/27-github-repository-rules.md.
-#
-# TODO(lead): the seat holders' GitHub usernames are not known yet
-# (docs/00-open-questions.md, "Still needed from the project lead", item 1).
-# When the seats are assigned, replace the commented lines below with real
-# usernames in the same PR that fills the seat table in docs/22 §2.
 # Every username here must have write access to the repository, or GitHub
 # ignores the line.
 
-# Default: the project lead reviews anything not covered below.
+# Default: the project lead (lanes 1, 2 and 3: platform, sign-in and payments
+# API, learning API) reviews anything not covered below.
 *                                   @NavarMP
 
-# Repository rules, CI and agent instructions: project lead (later also seat A).
+# Repository rules, CI and agent instructions: project lead.
 /.github/                           @NavarMP
 /CLAUDE.md                          @NavarMP
 /AGENTS.md                          @NavarMP
@@ -23,18 +20,9 @@
 /infra/                             @NavarMP
 /docs/decisions/                    @NavarMP
 
-# Seat lines, to enable when usernames are known (review partners A<->C, B<->D):
-# /apps/api/src/core/                 @seat-a-username
-# /apps/api/src/modules/auth/         @seat-a-username @seat-c-username
-# /apps/api/src/modules/payments/     @seat-c-username @seat-a-username
-# /apps/api/src/modules/enrolments/   @seat-c-username @seat-a-username
-# /apps/api/src/modules/curriculum/   @seat-b-username @seat-d-username
-# /apps/api/src/modules/learning/     @seat-b-username @seat-d-username
-# /apps/api/src/modules/media/        @seat-b-username @seat-d-username
-# /apps/web/                          @seat-c-username
-# /apps/mobile/                       @seat-d-username @seat-b-username
-# /packages/db/                       @seat-a-username
-# /packages/contracts/                @seat-a-username @seat-d-username
-# /packages/ui/                       @seat-c-username
-# /packages/i18n/                     @seat-b-username
-# /packages/hijri/                    @seat-b-username
+# Lane 4, website and super admin: Ramshad V.
+/apps/web/                          @rmshd
+/packages/ui/                       @rmshd
+
+# Lane 5, Android: Ramshad V.
+/apps/mobile/                       @rmshd

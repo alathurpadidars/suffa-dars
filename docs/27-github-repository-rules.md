@@ -26,7 +26,7 @@ Settings → Rules → Rulesets → [`main`](https://github.com/alathurpadidars/
 | Require conversation resolution | on | Review comments are answered, not ignored |
 | Allowed merge method | Squash only | See §1 |
 | Require status checks | `checks`, `pr-title` (GitHub Actions) | CI must pass; see §4. A PR opened before `ci.yml` reached `main` gets the checks after **Update branch** |
-| Require code owner review | **off for now** | `CODEOWNERS` lists only the project lead until the seat usernames are known; turn it on when every seat line is filled ([00, still needed #1](00-open-questions.md#-still-needed-from-the-project-lead)) |
+| Require code owner review | **off for now** | `CODEOWNERS` follows the lanes (decision log D-18), but Ramshad owns lanes 4 and 5 alone and cannot approve his own pull requests, so turning this on would block them. GitHub still asks the code owner to review; the project lead approves |
 | Bypass list | Repository admin role, **for pull requests only** | Lets an admin merge an unapproved PR in an emergency or while working alone. Every bypass is logged under Rules → Insights |
 
 Two reviewers for `auth`, `payments`, permissions, women's-track visibility, migrations and security ([22 §14](22-modular-development-guide.md#14-reviews-and-pull-requests)) is a **team rule**: GitHub rulesets cannot require a different count per path on our plan. `CODEOWNERS` makes GitHub request the right people.
@@ -48,7 +48,7 @@ Settings → [General](https://github.com/alathurpadidars/suffa-dars/settings):
 | File | What it does |
 |---|---|
 | [`workflows/ci.yml`](../.github/workflows/ci.yml) | Job `checks`: runs [`scripts/check-repo-rules.sh`](../.github/scripts/check-repo-rules.sh) (no `.env`/key files, no `.js`/`.jsx` in TypeScript folders, no file over 10 MB); once `pnpm-lock.yaml` exists, also install, lint, type-check and tests; once `packages/db` exists, also that every database schema change has its migration (`pnpm db:generate`). Job `pr-title`: PR title is a Conventional Commit |
-| [`CODEOWNERS`](../.github/CODEOWNERS) | Who is asked to review which paths. Seat lines wait for usernames (`TODO(lead)`) |
+| [`CODEOWNERS`](../.github/CODEOWNERS) | Who is asked to review which paths, by lane ([project plan](project-plan.md)) |
 | [`dependabot.yml`](../.github/dependabot.yml) | Weekly updates for GitHub Actions, monthly for dev-server images; npm to enable after scaffolding |
 | [`pull_request_template.md`](../.github/pull_request_template.md), [`ISSUE_TEMPLATE/`](../.github/ISSUE_TEMPLATE/) | What a PR or issue must say; blank issues are off and security reports go to private advisories |
 

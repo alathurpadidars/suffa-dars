@@ -7,6 +7,7 @@
 - Your laptop is set up to run SUFFA: follow [Run SUFFA on your laptop](run-on-your-laptop.md) once (under an hour).
 - You are in the `alathurpadidars` organisation on GitHub, and the project lead has assigned you an issue.
 - You know your **lane** (the part of the project you own): see "Team and lanes" in [`AGENTS.md`](../AGENTS.md#team-and-lanes).
+- You have read [the project plan](project-plan.md): the dates, who owns what, and which issue is yours next. Every chat follows it. If you want to do something that is not in it, ask the project lead to add it first.
 
 ## Start every chat like this
 

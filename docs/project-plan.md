@@ -1,0 +1,103 @@
+# SUFFA project plan
+
+**This is the one plan for SUFFA.** Every chat about this project starts here, whether it's a person or an AI agent: what we are building now, by when, who owns what, and which GitHub issue to work on. If a piece of work is not on this plan (an issue in a milestone), it is not started. Ask the project lead to add it first.
+
+Only the project lead changes this plan, through a pull request. Agents may propose a change, but never make one on their own. Where this plan and an older doc disagree, this plan wins; where it and the [decision log](decision-log.md) disagree, the decision log wins.
+
+(A "plan" in [the glossary](glossary.md) also means a fee plan of 3, 6 or 12 months. This page is the *project* plan.)
+
+## Where we are (17 Dec 2026)
+
+**Phase 1, the local base, is done** (decision log D-13). On `main`: the API, the database with courses, subjects, lessons and fee plans, permissions and women's-track privacy, sign-in through the Firebase emulator, file storage and email, CI checks, and the [laptop set-up guide](run-on-your-laptop.md).
+
+**Now: phase 2, web admissions on 23 Dec.**
+
+## Dates (GitHub milestones)
+
+| Milestone | Date | What is true on that day |
+|---|---|---|
+| [Admissions live](https://github.com/alathurpadidars/suffa-dars/milestone/1) | Wed 23 Dec 2026 | The website takes admissions: course pages, sign-up, course and fee-plan choice, payment with Razorpay or enrol by hand, "My course", and super admin users, enrolments, payments and audit log |
+| [Core complete](https://github.com/alathurpadidars/suffa-dars/milestone/2) | Sat 23 Jan 2027 | Student dashboard, the rest of the super admin, and the Android app sent for Google Play review |
+| [Code freeze](https://github.com/alathurpadidars/suffa-dars/milestone/3) | Thu 4 Feb 2027 | Only fixes from here on |
+| Classes start | Mon 8 Feb 2027 (1 Ramadan 1448) | Lessons open |
+
+## Who does what (lanes)
+
+Decided by the project lead on 17 Dec 2026 (decision log D-18). Each lane owns folders, and `.github/CODEOWNERS` asks the owner to review them.
+
+| Lane | Owner | Owns |
+|---|---|---|
+| 1 Platform | Muhammed Navar (`NavarMP`) | API set-up and `src/core`, `packages/db`, `packages/contracts`, `packages/config`, CI, environments, docs, agent instructions |
+| 2 Sign-in and payments API | Muhammed Navar (`NavarMP`) | API modules `auth`, `users`, `audit`, `notifications`, `enrolments`, `payments` |
+| 3 Learning API | Muhammed Navar (`NavarMP`) | API modules `courses`, `media`, `learning`, `doubts`, `content`; `packages/hijri` |
+| 4 Web and super admin | Ramshad V (`rmshd`) | `apps/web`, `packages/ui` |
+| 5 Android | Ramshad V (`rmshd`) | `apps/mobile` |
+
+Shanib, Atheeq Rahman and Muhammed Thoyyib: TODO(lead): no lane yet. Until then they review pull requests and take issues the project lead assigns to them.
+
+## Work for 23 Dec (milestone "Admissions live")
+
+"Waits for" means: start after that issue is merged. Issues with nothing to wait for can start now.
+
+| Issue | What | Owner | Waits for |
+|---|---|---|---|
+| [#20](https://github.com/alathurpadidars/suffa-dars/issues/20) | Outside accounts: Razorpay, address, Firebase, Resend, hosting, policies, course text, logo | Navar | Nothing (start today) |
+| [#21](https://github.com/alathurpadidars/suffa-dars/issues/21) | Admissions contracts: profile, consent, enrolment, payment | Navar | Nothing |
+| [#22](https://github.com/alathurpadidars/suffa-dars/issues/22) | Staging on the chosen host | Navar | #20 (host chosen) |
+| [#23](https://github.com/alathurpadidars/suffa-dars/issues/23) | Production, backups and alerts | Navar | #22 |
+| [#24](https://github.com/alathurpadidars/suffa-dars/issues/24) | CODEOWNERS by lane | Navar | Nothing (done in the PR that added this plan) |
+| [#25](https://github.com/alathurpadidars/suffa-dars/issues/25) | Test list for 22 Dec and go-live checklist | Navar | Nothing |
+| [#27](https://github.com/alathurpadidars/suffa-dars/issues/27) | Website sign-in: session cookie, CSRF, sign-out | Navar | #21 |
+| [#28](https://github.com/alathurpadidars/suffa-dars/issues/28) | Sign in with an email code | Navar | #27 |
+| [#29](https://github.com/alathurpadidars/suffa-dars/issues/29) | Profile and consent | Navar | #21 |
+| [#30](https://github.com/alathurpadidars/suffa-dars/issues/30) | Enrolment: choose a course and fee plan | Navar | #29 |
+| [#31](https://github.com/alathurpadidars/suffa-dars/issues/31) | Pay with Razorpay | Navar | #30, #20 (Razorpay) |
+| [#32](https://github.com/alathurpadidars/suffa-dars/issues/32) | Enrol by hand (staff) | Navar | #30 |
+| [#33](https://github.com/alathurpadidars/suffa-dars/issues/33) | Receipt and welcome emails | Navar | #31 |
+| [#34](https://github.com/alathurpadidars/suffa-dars/issues/34) | Super admin read endpoints | Navar | #30 |
+| [#26](https://github.com/alathurpadidars/suffa-dars/issues/26) | Demo logo in one shared place | Ramshad | Nothing |
+| [#35](https://github.com/alathurpadidars/suffa-dars/issues/35) | Website pages | Ramshad | Nothing |
+| [#36](https://github.com/alathurpadidars/suffa-dars/issues/36) | Sign-up and sign-in screens | Ramshad | #27, #28, #29 |
+| [#37](https://github.com/alathurpadidars/suffa-dars/issues/37) | Apply: choose, pay, result | Ramshad | #30, #31 |
+| [#38](https://github.com/alathurpadidars/suffa-dars/issues/38) | "My course" page | Ramshad | #30 |
+| [#39](https://github.com/alathurpadidars/suffa-dars/issues/39) | Super admin screens | Ramshad | #34, #32 |
+| [#40](https://github.com/alathurpadidars/suffa-dars/issues/40) | Website from sample data to the real API | Ramshad | #21 |
+| [#41](https://github.com/alathurpadidars/suffa-dars/issues/41) | Malayalam text for every admissions screen | Ramshad | #35–#38 |
+
+**If something is late:**
+
+| If… | Then… |
+|---|---|
+| Razorpay is not active by Tue 22 Dec | Students register and choose a plan; staff enrol them by hand (#32) after a bank transfer or UPI payment to ADSA, each with a reason; Razorpay is switched on when ready |
+| SMS codes are not ready | Google and email codes only on 23 Dec |
+| The email domain is not verified | SMS and Google only; receipts show on "My course" and are emailed later |
+| A pull request is not reviewed in time | It waits. Nothing reaches production without review |
+
+## Work for 23 Jan (milestone "Core complete")
+
+| Issue | What | Owner |
+|---|---|---|
+| [#42](https://github.com/alathurpadidars/suffa-dars/issues/42) | Android app: Flutter project, theme, navigation | Ramshad |
+| [#43](https://github.com/alathurpadidars/suffa-dars/issues/43) | Android app: splash, language choice, sign-in | Ramshad |
+
+The student dashboard, lessons and video, doubts, and the rest of the super admin get their issues after 23 Dec.
+
+## How milestones and issues work
+
+- An **issue** is one task on GitHub, with a number like #27. It says what to build in plain words, how we know it's done (the tick boxes), which folder it touches, and which issues it waits for. Each issue has **one owner** (the "Assignee"), so two people never build the same thing.
+- A **milestone** is a deadline that groups issues, like "Admissions live (23 Dec)". Its page shows how many of its issues are closed, so everyone sees how close we are.
+- **Labels** sort the issues: `lane:…` (whose area), `type:feature` or `type:chore`, `size:S/M/L` (under a day, one to two days, more), `needs-lead` or `needs-academic` (waiting for a fact or text), and `blocked` (waiting for another issue).
+- An issue **closes by itself** when the pull request that says `Closes #27` is merged.
+
+## How work flows
+
+1. Pick your next issue from the tables above: yours, and with nothing to wait for.
+2. Start a new chat with the agent: "I am [name]. I want to work on issue #[number]." ([working with AI](working-with-ai.md))
+3. The agent makes a branch, writes the code and tests, and opens a pull request that starts with "In plain words" and `Closes #[number]`.
+4. The project lead (or the lane's reviewer) reads it, approves it, and clicks **Squash and merge**. Agents never merge.
+5. The issue closes, and the next issue that waited for it can start.
+
+## Every chat follows this plan
+
+- **Agents:** read this page first (`AGENTS.md` says so). Work only on an issue in this plan that is assigned to the person you are working with. If they ask for something that is not here, say so and suggest they ask the project lead to add it.
+- **People:** if you have an idea or find a new task, tell the project lead. They add an issue and put it here.

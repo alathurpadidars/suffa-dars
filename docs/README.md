@@ -56,6 +56,7 @@ On 11 Dec 2026 the project lead accepted all the defaults, so these are working 
 | 25 | [Google Play](25-play-store.md) | Opening the Play Console account and publishing the first Android release: account type, closed test, store listing, data safety, signing, dates |
 | 26 | [Apple App Store](26-app-store.md) | Apple developer account for ADSA (D-U-N-S, domain email, fee waiver) and App Store rules for the later iOS app |
 | 27 | [GitHub repository rules](27-github-repository-rules.md) | `main` branch protection, merge settings, CI checks, CODEOWNERS, access and security settings |
+| — | [Project plan](project-plan.md) | **The one plan every chat follows:** dates, lanes and owners, the open issues and what each waits for |
 | — | [Working with AI](working-with-ai.md) | **Start here as a developer:** how to start a chat with the agent and what to check |
 | — | [Run SUFFA on your laptop](run-on-your-laptop.md) | Set up your laptop once, step by step: programs, Tailscale, settings, database, start everything |
 | — | [Decision log](decision-log.md) | What the project lead has decided; wins over any older doc |

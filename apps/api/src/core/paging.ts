@@ -24,3 +24,6 @@ export function toPage<T extends { id: string }>(
   const page = rows.slice(0, limit);
   return { rows: page, nextCursor: page[page.length - 1]?.id ?? null };
 }
+
+/** `%text%` for ILIKE searches, with the wildcards % and _ in the text taken literally. */
+export const containing = (text: string) => `%${text.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;

@@ -9,6 +9,7 @@ export {
   type PaymentStatus,
   StartPaymentResponse,
 } from '@suffa/contracts/admissions';
+export { ListStaffPaymentsQuery, StaffPayment, StaffPaymentPage } from '@suffa/contracts/staff';
 
 /** Problems only Razorpay's server sees (not part of the contract). */
 export const WebhookProblemCode = {

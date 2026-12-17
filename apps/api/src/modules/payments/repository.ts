@@ -1,6 +1,7 @@
 import type { Db } from '@suffa/db';
 import { schema } from '@suffa/db';
-import { and, desc, eq, sql } from '@suffa/db/orm';
+import { and, desc, eq, ilike, or, type SQL, sql } from '@suffa/db/orm';
+import { afterCursor, containing, newestFirst } from '../../core/paging';
 
 // The payments module's own tables: payments, payment_events, receipt_counters
 // (packages/db/src/schema/payments.ts).
@@ -119,4 +120,42 @@ export async function markPaid(
     .update(payments)
     .set({ ...values, status: 'paid' })
     .where(eq(payments.id, id));
+}
+
+/** One payment by id (staff; the caller applies the women's-track rule). */
+export async function findPayment(db: Db, id: string): Promise<PaymentRow | undefined> {
+  const [row] = await db.select().from(payments).where(eq(payments.id, id));
+  return row;
+}
+
+/**
+ * One page of payments for staff, newest first, plus one row to tell whether
+ * there is a next page. `visible` is the women's-track rule (trackFilter).
+ */
+export async function listPaymentsForStaff(
+  db: Db,
+  query: { status?: string; userId?: string; q?: string; limit: number; cursor?: string },
+  visible: SQL | undefined,
+): Promise<PaymentRow[]> {
+  const pattern = query.q ? containing(query.q) : undefined;
+  return db
+    .select()
+    .from(payments)
+    .where(
+      and(
+        query.status ? eq(payments.status, query.status) : undefined,
+        query.userId ? eq(payments.userId, query.userId) : undefined,
+        pattern
+          ? or(
+              ilike(payments.receiptNo, pattern),
+              ilike(payments.providerOrderId, pattern),
+              ilike(payments.providerPaymentId, pattern),
+            )
+          : undefined,
+        visible,
+        afterCursor(payments.id, query.cursor),
+      ),
+    )
+    .orderBy(...newestFirst(payments.id))
+    .limit(query.limit + 1);
 }

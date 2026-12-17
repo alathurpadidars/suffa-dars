@@ -1,7 +1,7 @@
 import type { Db } from '@suffa/db';
 import { schema } from '@suffa/db';
 import { and, desc, eq, ilike, inArray, or, type SQL } from '@suffa/db/orm';
-import { afterCursor, newestFirst } from '../../core/paging';
+import { afterCursor, containing, newestFirst } from '../../core/paging';
 
 // The users module's own tables: users, roles, permissions, role_permissions,
 // user_roles, consents (packages/db/src/schema/identity.ts).
@@ -82,9 +82,6 @@ export async function addConsent(
   return { row: existing, created: false };
 }
 
-/** `%text%` for ILIKE, with the wildcards % and _ in the text taken literally. */
-const contains = (text: string) => `%${text.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
-
 /**
  * One page of people for staff, newest first, plus one row to tell whether
  * there is a next page. `visible` is the women's-track rule (trackFilter).
@@ -94,7 +91,7 @@ export async function listUsersForStaff(
   query: { q?: string; track?: string; limit: number; cursor?: string },
   visible: SQL | undefined,
 ): Promise<UserRow[]> {
-  const pattern = query.q ? contains(query.q) : undefined;
+  const pattern = query.q ? containing(query.q) : undefined;
   return db
     .select()
     .from(users)

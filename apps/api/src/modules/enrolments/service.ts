@@ -1,11 +1,12 @@
-import type { Db } from '@suffa/db';
+import { type Db, schema } from '@suffa/db';
 import { recordAudit } from '../../core/audit';
 import { ApiProblem, CoreCode, isUniqueViolation } from '../../core/errors';
 import type { Locale } from '../../core/locale';
+import { toPage } from '../../core/paging';
 import { can, type RequestUser, requireSignedIn } from '../../core/permissions';
-import { assertTrackVisible } from '../../core/track';
+import { assertTrackVisible, trackFilter } from '../../core/track';
 import { type CourseFacts, getCourseFacts } from '../courses';
-import { getEnrolmentReadiness } from '../users';
+import { getEnrolmentReadiness, getPeople } from '../users';
 import { accessOf, accessUntilAfterPayment } from './access';
 import {
   activateEnrolment,
@@ -14,6 +15,7 @@ import {
   findEnrolment,
   findLiveEnrolment,
   insertEnrolment,
+  listEnrolmentsForStaff as listEnrolmentsForStaffRows,
   listEnrolmentsOfUser,
   updatePendingEnrolment,
 } from './repository';
@@ -24,7 +26,11 @@ import {
   type Enrolment,
   type EnrolmentSource,
   type EnrolmentStatus,
+  type ListStaffEnrolmentsQuery,
+  type StaffEnrolmentPage,
 } from './schemas';
+
+const { enrolments } = schema;
 
 const fieldProblem = (field: string, code = 'invalid') =>
   new ApiProblem({
@@ -370,4 +376,54 @@ export async function applyConfirmedPayment(
   }
   const values = { source: 'paid', accessUntil, activatedAt: payment.paidAt, planId: plan.id };
   return (await activateEnrolment(db, row.id, values)) !== undefined;
+}
+
+// ---- Staff: the enrolments list (#34) ----------------------------------------
+
+/**
+ * Staff with `student.view` list enrolments, newest first. Women's-track
+ * enrolments appear only for staff with `women_track.view`, and showing them
+ * writes an audit line (docs/02 §2).
+ */
+export async function listEnrolmentsForStaff(
+  db: Db,
+  staff: RequestUser | null,
+  query: ListStaffEnrolmentsQuery,
+  context: { ip: string | null; locale: Locale },
+): Promise<StaffEnrolmentPage> {
+  can(staff, 'student.view', query.courseId ? { courseId: query.courseId } : {});
+  const found = await listEnrolmentsForStaffRows(db, query, trackFilter(enrolments.track, staff));
+  const { rows, nextCursor } = toPage(found, query.limit);
+  const women = rows.filter((row) => row.track === 'women').map((row) => row.id);
+  if (women.length > 0) {
+    await recordAudit(db, {
+      actorUserId: staff.id,
+      action: 'enrolment.list_viewed',
+      entityType: 'enrolment',
+      ip: context.ip,
+      track: 'women',
+      meta: { enrolmentIds: women },
+    });
+  }
+  const courses = await getCourseFacts(
+    db,
+    rows.map((row) => row.courseId),
+    context.locale,
+  );
+  const people = await getPeople(
+    db,
+    rows.map((row) => row.userId),
+  );
+  return {
+    items: rows.map((row) => {
+      const course = courses.get(row.courseId);
+      if (!course) throw new Error(`Enrolment ${row.id} points at a missing course`);
+      const student = people.get(row.userId);
+      return {
+        student: student ?? { id: row.userId, fullName: null, track: null },
+        enrolment: toEnrolment(row, course),
+      };
+    }),
+    nextCursor,
+  };
 }

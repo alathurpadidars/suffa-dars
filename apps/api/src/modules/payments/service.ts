@@ -1,17 +1,22 @@
-import type { Db } from '@suffa/db';
+import { type Db, schema } from '@suffa/db';
 import { recordAudit } from '../../core/audit';
 import { ApiProblem } from '../../core/errors';
 import type { Locale } from '../../core/locale';
-import { type RequestUser, requireSignedIn } from '../../core/permissions';
+import { toPage } from '../../core/paging';
+import { can, type RequestUser, requireSignedIn } from '../../core/permissions';
+import { assertTrackVisible, trackFilter } from '../../core/track';
 import type { Razorpay } from '../../providers/razorpay';
 import { type CourseFacts, getCourseFacts } from '../courses';
 import { applyConfirmedPayment, getEnrolmentToPay } from '../enrolments';
+import { getPeople } from '../users';
 import { financialYear, receiptNumber } from './receipts';
 import {
+  findPayment,
   findPaymentByOrder,
   findPaymentOfUser,
   findWaitingPayment,
   insertPayment,
+  listPaymentsForStaff as listPaymentRows,
   listPaymentsOfUser,
   markPaid,
   nextReceiptNo,
@@ -22,9 +27,12 @@ import {
 import {
   AdmissionsProblemCode,
   type CheckoutResultRequest,
+  type ListStaffPaymentsQuery,
   type Payment,
   type PaymentStatus,
   RazorpayWebhook,
+  type StaffPayment,
+  type StaffPaymentPage,
   type StartPaymentResponse,
   WebhookProblemCode,
 } from './schemas';
@@ -289,4 +297,75 @@ export async function handleRazorpayWebhook(
     }
     return 'paid';
   });
+}
+
+// ---- Staff: the payments list (#34) ------------------------------------------
+
+/** Writes the audit line for a staff read of women's-track payments (docs/02 §2). */
+async function auditWomenReads(
+  db: Db,
+  staff: RequestUser,
+  rows: PaymentRow[],
+  ip: string | null,
+  one: boolean,
+) {
+  const women = rows.filter((row) => row.track === 'women').map((row) => row.id);
+  if (women.length === 0) return;
+  await recordAudit(db, {
+    actorUserId: staff.id,
+    action: one ? 'payment.viewed' : 'payment.list_viewed',
+    entityType: 'payment',
+    entityId: one ? (women[0] ?? null) : null,
+    ip,
+    track: 'women',
+    meta: one ? {} : { paymentIds: women },
+  });
+}
+
+async function toStaffPayments(db: Db, rows: PaymentRow[], locale: Locale) {
+  const payments = await toPayments(db, rows, locale);
+  const people = await getPeople(
+    db,
+    rows.map((row) => row.userId),
+  );
+  return rows.map((row, i) => ({
+    student: people.get(row.userId) ?? { id: row.userId, fullName: null, track: null },
+    payment: payments[i] as Payment,
+    providerOrderId: row.providerOrderId,
+    providerPaymentId: row.providerPaymentId,
+  }));
+}
+
+/**
+ * Staff with `payment.view` list payments, newest first, by status, person,
+ * receipt number or Razorpay id. Women's-track payments appear only for
+ * staff with `women_track.view`, and showing them writes an audit line.
+ */
+export async function listPaymentsForStaff(
+  db: Db,
+  staff: RequestUser | null,
+  query: ListStaffPaymentsQuery,
+  context: { ip: string | null; locale: Locale },
+): Promise<StaffPaymentPage> {
+  can(staff, 'payment.view');
+  const found = await listPaymentRows(db, query, trackFilter(schema.payments.track, staff));
+  const { rows, nextCursor } = toPage(found, query.limit);
+  await auditWomenReads(db, staff, rows, context.ip, false);
+  return { items: await toStaffPayments(db, rows, context.locale), nextCursor };
+}
+
+/** One payment for staff with `payment.view`; 404 when hidden by the women's-track rule. */
+export async function getPaymentForStaff(
+  db: Db,
+  staff: RequestUser | null,
+  paymentId: string,
+  context: { ip: string | null; locale: Locale },
+): Promise<StaffPayment> {
+  can(staff, 'payment.view');
+  const row = await findPayment(db, paymentId);
+  if (!row) throw paymentNotFound();
+  assertTrackVisible(staff, row.track as 'men' | 'women');
+  await auditWomenReads(db, staff, [row], context.ip, true);
+  const [payment] = await toStaffPayments(db, [row], context.locale);
+  return payment as StaffPayment;
 }

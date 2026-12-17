@@ -6,8 +6,15 @@ import {
   EnrolByHandRequest,
   Enrolment,
   ListEnrolmentsResponse,
+  ListStaffEnrolmentsQuery,
+  StaffEnrolmentPage,
 } from './schemas';
-import { createMyEnrolment, enrolByHand, listMyEnrolments } from './service';
+import {
+  createMyEnrolment,
+  enrolByHand,
+  listEnrolmentsForStaff,
+  listMyEnrolments,
+} from './service';
 
 export const enrolmentRoutes: FastifyPluginAsyncZod = async (app) => {
   // A student's own data: never kept by a browser cache or a proxy.
@@ -87,5 +94,23 @@ export const enrolmentRoutes: FastifyPluginAsyncZod = async (app) => {
       });
       return reply.status(created ? 201 : 200).send(enrolment);
     },
+  );
+
+  app.get(
+    '/v1/admin/enrolments',
+    {
+      schema: {
+        tags: ['enrolments', 'admin'],
+        summary: 'Staff: enrolments, newest first, by status, course or person (cursor paging)',
+        security: [{ firebaseIdToken: [] }, { sessionCookie: [] }],
+        querystring: ListStaffEnrolmentsQuery,
+        response: { 200: StaffEnrolmentPage, 400: Problem, 401: Problem, 403: Problem },
+      },
+    },
+    async (request) =>
+      listEnrolmentsForStaff(app.db, request.user, request.query, {
+        ip: request.ip,
+        locale: requestLocale(request),
+      }),
   );
 };

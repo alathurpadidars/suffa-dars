@@ -118,11 +118,11 @@ export async function updatePendingEnrolment(
   });
 }
 
-/** Makes a pending enrolment active: paid, or enrolled by hand. */
+/** Makes a pending enrolment active: paid (with the plan paid for), or enrolled by hand. */
 export async function activateEnrolment(
   db: Db,
   id: string,
-  values: { source: string; accessUntil: Date; activatedAt: Date },
+  values: { source: string; accessUntil: Date; activatedAt: Date; planId?: string },
 ): Promise<EnrolmentRow | undefined> {
   const [row] = await db
     .update(enrolments)
@@ -130,4 +130,12 @@ export async function activateEnrolment(
     .where(and(eq(enrolments.id, id), eq(enrolments.status, 'pending_payment')))
     .returning();
   return row;
+}
+
+/** Moves the end of the paid months of a live enrolment (a renewal). */
+export async function extendEnrolment(db: Db, id: string, accessUntil: Date): Promise<void> {
+  await db
+    .update(enrolments)
+    .set({ accessUntil })
+    .where(and(eq(enrolments.id, id), inArray(enrolments.status, ['active', 'suspended'])));
 }

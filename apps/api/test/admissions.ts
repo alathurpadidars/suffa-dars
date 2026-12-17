@@ -103,3 +103,47 @@ export function testRazorpay() {
   }) as typeof fetch;
   return { razorpay: createRazorpay(RAZORPAY_TEST, http), requests, state };
 }
+
+/** A Razorpay `payment.captured` (or `order.paid`) notification for an order. */
+export function capturedEvent(orderId: string, amountMinor: number, event = 'payment.captured') {
+  return {
+    entity: 'event',
+    event,
+    payload: {
+      payment: {
+        entity: {
+          id: `pay_${orderId}`,
+          order_id: orderId,
+          amount: amountMinor,
+          currency: 'INR',
+          status: 'captured',
+          method: 'upi',
+          email: 'void@example.test',
+        },
+      },
+    },
+  };
+}
+
+/** Sends a webhook as Razorpay's server would: the exact body, signed. */
+export function razorpayWebhook(
+  app: App,
+  event: object,
+  options: { eventId: string; secret?: string; signature?: string | null },
+) {
+  const body = JSON.stringify(event);
+  const signature =
+    options.signature === undefined
+      ? sign(options.secret ?? RAZORPAY_TEST.webhookSecret, body)
+      : options.signature;
+  return app.inject({
+    method: 'POST',
+    url: '/v1/payments/razorpay/webhook',
+    headers: {
+      'content-type': 'application/json',
+      'x-razorpay-event-id': options.eventId,
+      ...(signature === null ? {} : { 'x-razorpay-signature': signature }),
+    },
+    payload: body,
+  });
+}

@@ -7,7 +7,7 @@ A student's place in a batch of a paid course, with the subjects they chose (the
 | **Owner**       | Lane 2, sign-in and payments (Muhammed Navar). TODO(lead): name the backup owner                          |
 | **Tables**      | `enrolments`, `enrolment_subjects` (`packages/db/src/schema/enrolments.ts`)                               |
 | **Uses**        | `getEnrolmentReadiness()` from users (profile, track, consent); `getCourseFacts()` from courses           |
-| **Used by**     | payments: `getEnrolmentToPay()`                                                                           |
+| **Used by**     | payments: `getEnrolmentToPay()`, `applyConfirmedPayment()` (only after Razorpay's verified webhook)       |
 | **Events sent** | None yet. Activation (payments #31, enrol by hand #32) adds `enrolment.activated`                         |
 | **Permissions** | None for a student's own enrolments. Staff: `enrolment.manage` (enrol by hand, #32), `student.view` (#34) |
 

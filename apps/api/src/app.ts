@@ -1,0 +1,103 @@
+import { randomUUID } from 'node:crypto';
+import cors from '@fastify/cors';
+import helmet from '@fastify/helmet';
+import swagger from '@fastify/swagger';
+import swaggerUi from '@fastify/swagger-ui';
+import Fastify, { type FastifyServerOptions, LogController } from 'fastify';
+import {
+  jsonSchemaTransform,
+  serializerCompiler,
+  validatorCompiler,
+  type ZodTypeProvider,
+} from 'fastify-type-provider-zod';
+import { registerErrorHandling } from './core/errors';
+import { healthRoutes, type ReadinessCheck } from './core/health';
+import type { Env } from './env';
+
+export type BuildAppOptions = {
+  env: Env;
+  /** Things that must answer before the API is ready (GET /readyz). */
+  readinessChecks?: ReadinessCheck[];
+};
+
+/** A request id from the caller is kept only if it looks like one of ours. */
+const REQUEST_ID = /^[A-Za-z0-9-]{8,64}$/;
+
+/**
+ * Never log secrets or personal data (AGENTS.md rule 3; docs/13-backend-api.md §8).
+ * Modules that log a body must not log phone numbers or codes either.
+ */
+const REDACT = [
+  'req.headers.authorization',
+  'req.headers.cookie',
+  'req.headers["x-csrf-token"]',
+  'res.headers["set-cookie"]',
+];
+
+function loggerOptions(env: Env): FastifyServerOptions['logger'] {
+  if (env.APP_ENV === 'test') return false;
+  return {
+    level: env.LOG_LEVEL,
+    redact: { paths: REDACT, censor: '[hidden]' },
+    transport: { target: 'pino-pretty', options: { translateTime: 'SYS:HH:MM:ss' } },
+  };
+}
+
+/**
+ * Builds the API: core plugins first, then health, then the feature modules
+ * (apps/api/src/modules). Tests build it the same way and call it with inject().
+ */
+export async function buildApp({ env, readinessChecks = [] }: BuildAppOptions) {
+  const app = Fastify({
+    logger: loggerOptions(env),
+    genReqId: (request) => {
+      const incoming = request.headers['x-request-id'];
+      return typeof incoming === 'string' && REQUEST_ID.test(incoming) ? incoming : randomUUID();
+    },
+    logController: new LogController({ requestIdLogLabel: 'traceId' }),
+  }).withTypeProvider<ZodTypeProvider>();
+
+  app.setValidatorCompiler(validatorCompiler);
+  app.setSerializerCompiler(serializerCompiler);
+  registerErrorHandling(app);
+
+  app.addHook('onSend', async (request, reply) => {
+    reply.header('x-request-id', request.id);
+  });
+
+  // The API answers JSON only, so the page-level content security policy is left
+  // to the website; the other helmet headers stay on.
+  await app.register(helmet, { contentSecurityPolicy: false });
+  await app.register(cors, {
+    origin: env.CORS_ORIGINS,
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
+    allowedHeaders: ['content-type', 'authorization', 'x-csrf-token', 'x-request-id'],
+    exposedHeaders: ['x-request-id'],
+  });
+
+  // OpenAPI from the Zod schemas. The /docs page is for development only until the
+  // hosting is chosen (docs/decision-log.md D-12); in production it will be staff-only.
+  await app.register(swagger, {
+    openapi: {
+      info: {
+        title: 'SUFFA API',
+        version: '0.1.0',
+        description: 'SUFFA Online Dars API (docs/13-backend-api.md)',
+      },
+    },
+    transform: jsonSchemaTransform,
+  });
+  if (env.APP_ENV === 'development') {
+    await app.register(swaggerUi, { routePrefix: '/docs' });
+  }
+
+  await app.register(healthRoutes, { checks: readinessChecks });
+
+  // Feature modules are registered here, one line each, under /v1
+  // (see apps/api/src/modules/README.md).
+
+  return app;
+}
+
+export type App = Awaited<ReturnType<typeof buildApp>>;

@@ -14,6 +14,7 @@ describe('settings', () => {
       S3_FORCE_PATH_STYLE: true,
       EMAIL_PROVIDER: 'smtp',
       EMAIL_FROM: 'SUFFA Dev <dev@suffa.test>',
+      RATE_LIMIT_PER_MINUTE: 600,
     });
   });
 

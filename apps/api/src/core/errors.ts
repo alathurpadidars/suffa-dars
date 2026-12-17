@@ -14,6 +14,7 @@ export const CoreCode = {
   notFound: 'NOT_FOUND',
   unauthenticated: 'UNAUTHENTICATED',
   forbidden: 'FORBIDDEN',
+  rateLimited: 'RATE_LIMITED',
   internal: 'INTERNAL_ERROR',
 } as const;
 

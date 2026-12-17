@@ -16,6 +16,7 @@ import { dbPlugin } from './core/db';
 import { registerErrorHandling } from './core/errors';
 import { healthRoutes, type ReadinessCheck } from './core/health';
 import { providersPlugin } from './core/providers';
+import { rateLimitPlugin } from './core/rate-limit';
 import type { Env } from './env';
 import { coursesModule } from './modules/courses';
 import { usersModule } from './modules/users';
@@ -126,6 +127,8 @@ export async function buildApp({
     await app.register(swaggerUi, { routePrefix: '/docs' });
   }
 
+  // Before sign-in, so a flood is refused before any token or database work.
+  await app.register(rateLimitPlugin, { perMinute: env.RATE_LIMIT_PER_MINUTE });
   await app.register(dbPlugin, { db });
   await app.register(authPlugin, { verifyIdToken });
   await app.register(providersPlugin, { storage, email });

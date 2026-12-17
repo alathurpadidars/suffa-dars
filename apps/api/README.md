@@ -66,6 +66,7 @@ In code, modules use `app.storage` (signed upload and download links: the browse
 | `src/core/providers.ts`     | `app.storage` and `app.email` for every module                                                |
 | `src/providers/storage/`    | Signed upload (form POST with a size limit) and download links, through the S3 API            |
 | `src/providers/email/`      | `EmailProvider`: SMTP (Mailpit) now, a memory one for tests; Resend comes with staging        |
+| `src/core/rate-limit.ts`    | Requests per minute per internet address, checked before sign-in                              |
 | `src/core/permissions.ts`   | `loadRequestUser()`, `can()` and `hasPermission()`                                            |
 | `src/core/track.ts`         | The women's-track rule: `trackFilter()`, `assertTrackVisible()`                               |
 | `src/core/audit.ts`         | `recordAudit()` for every staff action that changes data                                      |
@@ -81,6 +82,7 @@ In code, modules use `app.storage` (signed upload and download links: the browse
 - **Request ids:** every response has `x-request-id`, also in every log line as `traceId`. An incoming `x-request-id` is kept if it is well formed.
 - **Logs** hide `authorization`, `cookie`, `x-csrf-token` and `set-cookie`.
 - **CORS:** only the origins in `CORS_ORIGINS` may call with cookies.
+- **Rate limit:** one internet address may make `RATE_LIMIT_PER_MINUTE` requests a minute (600 unless set); after that the API answers 429 `RATE_LIMITED` with a `retry-after` header. It runs before sign-in, so a flood never reaches the token check or the database (`src/core/rate-limit.ts`).
 
 ## Permissions and the women's track
 

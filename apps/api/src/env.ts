@@ -41,6 +41,11 @@ const EnvSchema = z.object({
    */
   FIREBASE_AUTH_EMULATOR_HOST: optional(z.string().regex(/^[A-Za-z0-9.-]+:[0-9]{2,5}$/)),
   /**
+   * How many requests one internet address may make in a minute before the API
+   * answers 429 (core/rate-limit.ts).
+   */
+  RATE_LIMIT_PER_MINUTE: z.coerce.number().int().min(1).default(600),
+  /**
    * Your storage bucket on the dev server's MinIO (the S3_* lines add-developer.sh
    * and add-storage-key.sh made for you). Optional: without them the API starts,
    * and /readyz reports storage as not set up.

@@ -232,7 +232,7 @@ sequenceDiagram
 
 **Ownership.** Each table belongs to exactly one module ([04 §5](04-architecture.md#5-modules), [06](06-database.md)). The schema file `packages/db/src/schema/<module>.ts` is edited only by that module's owner or with their review.
 
-**Your own database.** On the dev server each developer has a private database (`suffa_<name>`). Your migrations and experiments affect nobody else. `pnpm db:reset` rebuilds it in a minute. Nobody ever points their `.env` at another developer's database, and `suffa_shared` is migrated only from `main` by seat A.
+**One shared database** (decision log D-24). Every laptop uses `suffa_shared` on the dev server, so everyone sees the same test data. `pnpm db:reset` is refused on it, and only `main`'s migrations are applied to it: new migrations come from lane 1 and are applied after they merge.
 
 **Migrations with four people**
 

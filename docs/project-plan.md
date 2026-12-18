@@ -63,7 +63,7 @@ Decided by the project lead on 17 and 18 Dec 2026 (decision log D-18, D-22). Eac
 | [#37](https://github.com/alathurpadidars/suffa-dars/issues/37) | Apply: choose, pay, result | Shanib | #30, #31 |
 | [#38](https://github.com/alathurpadidars/suffa-dars/issues/38) | "My course" page | Shanib | #30 |
 | [#39](https://github.com/alathurpadidars/suffa-dars/issues/39) | Super admin screens | Ramshad | #34, #32 |
-| [#40](https://github.com/alathurpadidars/suffa-dars/issues/40) | Website from sample data to the real API | Ramshad | #21 |
+| [#40](https://github.com/alathurpadidars/suffa-dars/issues/40) | Website from sample data to the real API | Navar (D-23; Ramshad reviews `apps/web/lib/api`) | #21 |
 | [#41](https://github.com/alathurpadidars/suffa-dars/issues/41) | Malayalam text for every admissions screen | Thoyyib | #35–#38 |
 
 **If something is late:**

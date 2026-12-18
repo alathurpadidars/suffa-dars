@@ -56,6 +56,7 @@ On 11 Dec 2026 the project lead accepted all the defaults, so these are working 
 | — | [Working with AI](working-with-ai.md) | **Start here as a developer:** how to start a chat with the agent and what to check |
 | — | [Run SUFFA on your laptop](run-on-your-laptop.md) | Set up your laptop once, step by step: programs, Tailscale, settings, database, start everything |
 | — | [Admissions test list and go-live checklist](admissions-test-list.md) | The tests every person runs on 22 Dec (three devices, two languages), and what must be true before admissions go live on 23 Dec |
+| — | [Project memory](memory/README.md) | **The project's memory:** day-by-day journal, processes, lessons, state of outside accounts; what goes where |
 | — | [Decision log](decision-log.md) | What the project lead has decided; wins over any older doc |
 | — | [Glossary](glossary.md) | Product words (course, subject, lesson, plan …), dars and technical terms |
 | — | [Decisions (ADRs)](decisions/) | Architecture Decision Records |

@@ -1,7 +1,7 @@
+import logo from '@suffa/ui/brand/logo.svg';
 import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 import { type ReactNode, useId } from 'react';
-import logo from '@/assets/brand/suffa-logo.png';
 import fiqh from '@/assets/covers/fiqh.jpg';
 import qasas from '@/assets/covers/qasas.jpg';
 import tahseen from '@/assets/covers/tahseen.jpg';

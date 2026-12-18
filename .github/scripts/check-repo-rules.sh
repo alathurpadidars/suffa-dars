@@ -37,6 +37,27 @@ while IFS= read -r f; do
   fi
 done < <(git ls-files)
 
+# Project memory (AGENTS.md, "The repository is the project's memory"):
+# journal files are named by date, and docs/memory never holds phone numbers,
+# email addresses or IP addresses, because the repository is public.
+while IFS= read -r f; do
+  case "$f" in
+    docs/memory/journal/README.md) ;;
+    docs/memory/journal/*)
+      if ! basename "$f" | grep -qE '^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])\.md$'; then
+        problem "Journal file must be named YYYY-MM-DD.md: $f"
+      fi ;;
+  esac
+done < <(git ls-files -- 'docs/memory/journal')
+
+private_pattern='(\+?91[ -]?[6-9][0-9]{4}[ -]?[0-9]{5})|([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})|(\b([0-9]{1,3}\.){3}[0-9]{1,3}\b)'
+while IFS= read -r hit; do
+  case "$hit" in
+    *127.0.0.1*|*0.0.0.0*) ;;
+    *) problem "Private-looking detail in project memory (phone, email or IP address), not allowed in a public repository: ${hit%%:*}" ;;
+  esac
+done < <(git grep -I -n -o -E -e "$private_pattern" -- 'docs/memory' 2>/dev/null || true)
+
 # Agent skills: .agents/skills is the source; .claude/skills must be an exact
 # copy (Claude Code reads only .claude/skills). Fix with: pnpm skills:sync
 if ! bash scripts/sync-skills.sh --check; then

@@ -142,6 +142,14 @@ pnpm pay:confirm <id>     # confirms one: it turns paid, the course opens, the e
 
 The database is shared by the whole team, so confirm only your own payment.
 
+**Check the whole admission in one minute.** With both windows running:
+
+```bash
+pnpm check:admissions
+```
+
+It makes a new made-up student ("Check student 1234") and takes them through everything: signing in by phone and by email code, the form, the privacy policy, enrolling, paying with Razorpay test mode and confirming it, the receipt email in Mailpit, and what the staff pages show (including that staff without women's-track permission can't see her). You see one line per step: ✓ means it works, ✗ says what to fix, ○ means it was skipped (for example, payment steps until the Razorpay test keys are in `.env`). It needs the demo staff from `pnpm db:seed`. Each run makes a new check student, so you can run it as often as you like.
+
 To stop everything, press **Ctrl+C** in each window.
 
 ## Every day

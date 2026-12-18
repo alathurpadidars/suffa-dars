@@ -1,13 +1,14 @@
 # 14 · Mobile App (Flutter)
 
-✅ **Decided** (11 Dec 2026, [ADR 0009](decisions/0009-android-app-at-launch.md)): the **Android app is mandatory at launch** (1 Ramadan 1448 ≈ 8 Feb 2027) as a **study app**. Live classes arrive in P2 (with web), offline downloads in P3, **iOS in P4** (🟡 H1). iPhone users use the installable web app (PWA) until then.
+✅ **Decided** (11 Dec 2026, [ADR 0009](decisions/0009-android-app-at-launch.md)): the **Android app is mandatory at launch** (1 Ramadan 1448 ≈ 8 Feb 2027) as a **study app**. Live classes arrive in P2 (with web), offline downloads in P3. **iPhone:** the same Flutter app, built and released by the project lead on his MacBook after the Android app is sent for Google Play review (decision log D-26, [project plan](project-plan.md#later-the-iphone-app)); iPhone users use the website until then. The project must keep building for iPhone from the start (#42).
 
 | Phase | App scope |
 |---|---|
 | **P1 (launch)** | Sign-in (WhatsApp/SMS/email OTP, Google) · My Courses · lesson player (HLS, audio mode, speed, resume, progress) · notes PDF · schedule (Hijri + local time) · push reminders · Ask a doubt (text) · profile & receipts view |
 | **P2** | Live classes (LiveKit) · voice doubts · quizzes · notification centre |
 | **P3** | Offline downloads · notes & bookmarks · exams · recitation upload |
-| **P4** | iOS release · certificates · Apple sign-in |
+| **iPhone (after Android is in review, D-26)** | iOS release · Sign in with Apple · Apple in-app purchase (D-26) |
+| **P4** | Certificates |
 
 ## 1. Scope
 

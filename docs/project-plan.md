@@ -99,6 +99,30 @@ Not now: moving the docs into new folders. It would break every link and isn't w
 
 Atheeq joins the Android app once #42 (the Flutter project) is merged; his screen issues are added then. The student dashboard, lessons and video, doubts, and the rest of the super admin get their issues after 23 Dec.
 
+## Later: the iPhone app
+
+Decided by the project lead on 18 Dec 2026 (decision log D-26). The iPhone app is **the same Flutter app** as the Android app (`apps/mobile`): one code, built twice. It is not part of the 8 Feb launch; until it is out, iPhone users use the website. **Navar** builds and releases it on his MacBook **after the Android app is sent for Google Play review**, so it never slows the launch. Ramshad reviews changes in `apps/mobile`, as for any change to lane 5's folder.
+
+**Now, so the iPhone version stays easy.** Most of the work of an iPhone app disappears if the Flutter project never stops building for iPhone:
+
+| What | Owner | When |
+|---|---|---|
+| [#42](https://github.com/alathurpadidars/suffa-dars/issues/42) keeps the iPhone side working: the Flutter project keeps its `ios/` folder, every package added must support iPhone as well as Android, and the CI job also builds the iPhone version without signing (`flutter build ios --no-codesign` on GitHub's macOS machines, free for a public repository) | Ramshad (#42) | With #42 |
+| ADSA's Apple developer account (organisation), started early because Apple's checks take weeks: the same D-U-N-S number as Google Play, and an email address on ADSA's own domain ([guide 26](26-app-store.md)). The fee is US$99 a year: Apple's fee waiver does not apply to an app that sells plans (D-26) | Navar | Once the D-U-N-S number and the domain email exist. Pay only when the iPhone work starts |
+
+**After the Android app is in review (from 23 Jan),** the iPhone work becomes these issues, all Navar's, in a new milestone "iPhone app". The date is `TODO(lead)`.
+
+| Step | What | Waits for |
+|---|---|---|
+| 1 | Set up the Mac: Xcode, the iPhone simulator, signing with ADSA's Apple account; the app opens on an iPhone | #42, the Apple account |
+| 2 | Firebase on iPhone: sign-in codes and push notifications (an Apple push key uploaded to Firebase) | Step 1 |
+| 3 | Sign in with Apple. Apple requires it because the app offers Google sign-in (App Review rule 4.8). Firebase supports it, so it is mostly app work | Step 1, the Android sign-in (#43) |
+| 4 | Paying on iPhone with Apple in-app purchase, the same plans as Google Play billing on Android (D-03). The API trusts only Apple's signed server notifications (hard rule 5) | The Android payment issue |
+| 5 | Try every screen on an iPhone in Malayalam and English, and fix what looks or works differently | Steps 2 to 4 |
+| 6 | App Store listing, privacy details, a demo sign-in for Apple's reviewers, TestFlight testers, then App Review. A CI job builds and uploads the App Store version on GitHub's macOS machines, so a release never depends on one laptop | Step 5 |
+
+**Which Mac.** Until April 2027 Apple accepts apps built with Xcode 26, which still runs on Intel Macs. From April 2027 it accepts only apps built with Xcode 27, which runs only on Macs with an Apple chip (M1 or newer). On an Intel MacBook the plan still works: write and test the app on the Mac with Xcode 26, and let the CI job of step 6 build the App Store versions on GitHub's Apple-chip macOS machines. An Apple-chip Mac later makes this simpler. Details: [guide 26 §6](26-app-store.md#6-building-for-iphone--after-the-android-app-is-in-review).
+
 ## How milestones and issues work
 
 - An **issue** is one task on GitHub, with a number like #27. It says what to build in plain words, how we know it's done (the tick boxes), which folder it touches, and which issues it waits for. Each issue has **one owner** (the "Assignee"), so two people never build the same thing.

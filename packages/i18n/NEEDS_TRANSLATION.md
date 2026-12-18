@@ -295,7 +295,7 @@ Keep placeholders such as `{title}`, `{count}` and `{fields}` unchanged. Keep th
 | `site.class.soonMessage`           | Watching opens when sign-in is ready.                                                                                                                                                                  |
 | `site.class.subject`               | Subject                                                                                                                                                                                                |
 
-## messages/ml/auth.json (51)
+## messages/ml/auth.json (55)
 
 | Key                                   | English                                                                                                       |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
@@ -350,6 +350,10 @@ Keep placeholders such as `{title}`, `{count}` and `{fields}` unchanged. Keep th
 | `auth.firebase.problems.cancelled`    | Sign-in was cancelled.                                                                                        |
 | `auth.firebase.problems.offline`      | No internet connection. Check your connection and try again.                                                  |
 | `auth.firebase.problems.failed`       | Please try again in a moment, or sign in another way.                                                         |
+| `auth.firebase.mailpitHint`           | Development: the email goes to the team test mailbox (Mailpit, http://ramshad-pc:8025), not to a real inbox.  |
+| `auth.firebase.problems.invalidEmail` | This email address does not look right.                                                                       |
+| `auth.firebase.problems.tooManySent`  | Too many codes were sent to this address in the last hour. Wait a while, or sign in another way.              |
+| `auth.firebase.problems.emailNotSent` | The email could not be sent just now. Try again, or sign in another way.                                      |
 
 ## messages/ml/learn.json (84)
 

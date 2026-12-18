@@ -7,4 +7,12 @@ export {
 } from './guard';
 export { MIGRATIONS_FOLDER } from './migrate';
 export * as schema from './schema';
-export { DEMO_USERS, PERMISSIONS, type PermissionCode, ROLES, seed } from './seed';
+export {
+  DEMO_STUDENTS,
+  DEMO_USERS,
+  demoFirebaseUidFor,
+  PERMISSIONS,
+  type PermissionCode,
+  ROLES,
+  seed,
+} from './seed';

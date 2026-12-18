@@ -6,12 +6,12 @@ Drizzle ORM on PostgreSQL: the schema, the migrations, the seed data and the dev
 
 ## Your database
 
-Each developer has their own database on the dev server `ramshad-pc`, reached over Tailscale. Put the lines the dev server made for you (`DATABASE_URL` …) in the `.env` at the root of your checkout (see `.env.example`). Then, from the root:
+The whole team shares one database, `suffa_shared`, on the dev server `ramshad-pc`, reached over Tailscale ([decision log](../../docs/decision-log.md) D-24). Put the lines from the dev server's `shared.env` (`DATABASE_URL` …) in the `.env` at the root of your checkout (see `.env.example`). Then, from the root:
 
 ```bash
 pnpm db:migrate    # apply new migrations to your database
-pnpm db:seed       # roles, permissions, courses and plans, and the made-up demo users
-pnpm db:reset      # empty your database, then migrate and seed it
+pnpm db:seed       # roles, permissions, courses and plans, the demo staff and the demo students
+pnpm db:reset      # empty a database of your own, then migrate and seed it (refused on suffa_shared)
 pnpm db:generate --name <what_changed>   # after you change src/schema (no database needed)
 ```
 
@@ -19,19 +19,20 @@ pnpm db:generate --name <what_changed>   # after you change src/schema (no datab
 
 ## Folders
 
-| Path                     | What                                                                                                                                  |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/schema/`            | The tables, one file per module. Personal-data columns are marked `// PII`                                                            |
-| `migrations/`            | SQL written by `drizzle-kit generate`. Read it in review; never edit one after merge                                                  |
-| `src/seed/roles.ts`      | Every permission and the system roles, from the matrix in [docs/02](../../docs/02-users-and-roles.md) §3                              |
-| `src/seed/demo-users.ts` | Made-up people for development and tests (`.test` addresses), never production                                                        |
-| `src/seed/courses.ts`    | The four courses, their subjects, plans (fees in paise) and the first batches ([decision log](../../docs/decision-log.md) D-02, D-04) |
-| `src/seed/curriculum.ts` | Reads the lesson lists in [`docs/academics/data`](../../docs/academics/data) and checks them                                          |
-| `src/client.ts`          | `createDatabase(url)`: the connection pool and the `Db` type every module uses                                                        |
-| `src/orm.ts`             | Drizzle's query helpers (`eq`, `and`, `sql` …), exported as `@suffa/db/orm` so every app uses this package's one copy of drizzle-orm  |
-| `src/testing.ts`         | `createTestDatabase()`: an in-memory PostgreSQL (PGlite) with every migration, for tests                                              |
-| `src/guard.ts`           | The development-only check                                                                                                            |
-| `src/cli/`               | The `db:*` commands                                                                                                                   |
+| Path                          | What                                                                                                                                  |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/schema/`                 | The tables, one file per module. Personal-data columns are marked `// PII`                                                            |
+| `migrations/`                 | SQL written by `drizzle-kit generate`. Read it in review; never edit one after merge                                                  |
+| `src/seed/roles.ts`           | Every permission and the system roles, from the matrix in [docs/02](../../docs/02-users-and-roles.md) §3                              |
+| `src/seed/demo-users.ts`      | Made-up people for development and tests (`.test` addresses), never production                                                        |
+| `src/seed/demo-admissions.ts` | Made-up students at every step of the admission, for `pnpm db:seed` only (not in tests)                                               |
+| `src/seed/courses.ts`         | The four courses, their subjects, plans (fees in paise) and the first batches ([decision log](../../docs/decision-log.md) D-02, D-04) |
+| `src/seed/curriculum.ts`      | Reads the lesson lists in [`docs/academics/data`](../../docs/academics/data) and checks them                                          |
+| `src/client.ts`               | `createDatabase(url)`: the connection pool and the `Db` type every module uses                                                        |
+| `src/orm.ts`                  | Drizzle's query helpers (`eq`, `and`, `sql` …), exported as `@suffa/db/orm` so every app uses this package's one copy of drizzle-orm  |
+| `src/testing.ts`              | `createTestDatabase()`: an in-memory PostgreSQL (PGlite) with every migration, for tests                                              |
+| `src/guard.ts`                | The development-only check                                                                                                            |
+| `src/cli/`                    | The `db:*` commands                                                                                                                   |
 
 ## Tables so far
 
@@ -54,6 +55,31 @@ pnpm db:generate --name <what_changed>   # after you change src/schema (no datab
 | `email_deliveries`                         | notifications | One row per receipt or welcome email, so each goes out once; its status (sent, failed, no address)                                     |
 
 **The seed and staff edits:** the seed adds courses, plans and lessons that are missing and never changes ones already there, because staff will edit them in the super admin dashboard. `pnpm db:reset` starts your database again from the seed.
+
+## Demo people
+
+`pnpm db:seed` adds made-up people, so every screen has something to show. Their numbers (+91 00000 …) and `.test` addresses cannot belong to anyone. To use the API as one of them, start the sign-in emulator (`pnpm dev:auth`) and run `pnpm auth:token <number>`.
+
+| Number          | Who                                                          |
+| --------------- | ------------------------------------------------------------ |
+| `+910000000101` | Demo Student (men), no enrolment                             |
+| `+910000000102` | Demo Student (women), no enrolment                           |
+| `+910000000103` | Demo Ustad (teacher)                                         |
+| `+910000000104` | Demo Support: men's track only                               |
+| `+910000000105` | Demo Support (women's track): also sees women's track        |
+| `+910000000106` | Demo Finance: payments, men's track only                     |
+| `+910000000107` | Demo Admin: men's track only                                 |
+| `+910000000108` | Demo Super Admin: everything                                 |
+| `+910000000201` | Demo student 01: form filled in, not enrolled                |
+| `+910000000202` | Demo student 02: enrolled, 3 months, payment waiting         |
+| `+910000000203` | Demo student 03: paid, 6 months                              |
+| `+910000000204` | Demo student 04: enrolled by hand (bank transfer), 12 months |
+| `+910000000205` | Demo student 05 (women): 3 months, payment failed            |
+| `+910000000206` | Demo student 06 (women): paid, 12 months                     |
+| `+910000000207` | Demo student 07 (women): scholarship, 6 months               |
+| `+910000000208` | Demo student 08: signed in only, form not filled in          |
+
+Demo receipts are numbered `SUFFA-DEMO-NN`, never a real receipt number. The seed adds a demo student only when it is missing, so what someone did with them stays, and running it again changes nothing. Students 05 to 07 are on the women's track: staff without `women_track.view` never see them.
 
 **Roles to check:** the permissions of each role follow docs/02 §3. Nobody but the super admin can see women's-track data by default; give the extra role `women_track_access` to the few staff who need it.
 

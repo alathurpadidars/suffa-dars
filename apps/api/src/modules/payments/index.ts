@@ -8,4 +8,6 @@ export const paymentsModule: FastifyPluginAsync = async (app) => {
 
 // What other modules may use. They never query the payment tables themselves.
 export type { PaymentConfirmed } from './events';
+// Development only: pnpm pay:confirm (laptop-webhook.ts).
+export { capturedWebhook, findWaitingOrder, newestWaitingOrders } from './laptop-webhook';
 export { getPaymentFacts } from './service';

@@ -45,6 +45,8 @@ Run `pnpm sync` first, so you test against the latest `main`. Then:
 pnpm lint && pnpm typecheck && pnpm test
 bash .github/scripts/check-repo-rules.sh
 ```
+Changed the API, the database or the website's admission pages? With the API and the sign-in emulator running on the laptop (`pnpm dev`, `pnpm dev:auth`), also run `pnpm check:admissions`: it walks a made-up student through the whole admission in about a minute. Put its last line in the pull request. A ✗ line says what to fix.
+
 Changed a skill? Edit it in `.agents/skills/`, then `pnpm skills:sync`.
 
 ## 7. Open the pull request

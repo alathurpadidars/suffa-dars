@@ -91,10 +91,10 @@ Open <http://ramshad-pc:8025> to see the test email. That's **Mailpit**, the tea
 
 ```bash
 pnpm db:migrate   # creates the tables
-pnpm db:seed      # adds the courses, plans, lessons, roles and demo staff
+pnpm db:seed      # adds the courses, plans, lessons, roles, demo staff and demo students
 ```
 
-These only ever touch **your own** database. They refuse any database that is not on the dev server or your laptop.
+They refuse any database that is not on the dev server or your laptop. Running them again is safe: they only add what is missing. The demo people and their made-up numbers are listed in [packages/db/README.md](../packages/db/README.md#demo-people).
 
 ## 7. Start everything
 
@@ -131,6 +131,25 @@ pnpm auth:token +919999000001
 
 It signs in that made-up number on the emulator and prints a command. Run that command: it shows the new account the API made for that number.
 
+To be one of the demo people instead, use their number, for example `pnpm auth:token +910000000107` for the demo admin or `pnpm auth:token +910000000203` for a student who has paid.
+
+**Try a test payment** (once the Razorpay test keys are in your `.env`). Pay on the website with one of [Razorpay's test cards](https://razorpay.com/docs/payments/payments/test-card-details/). The payment stays "waiting", because Razorpay's confirmation (its webhook) goes to the internet, not to your laptop. Send it to your laptop yourself:
+
+```bash
+pnpm pay:confirm          # lists the payments waiting, newest first
+pnpm pay:confirm <id>     # confirms one: it turns paid, the course opens, the emails go to Mailpit
+```
+
+The database is shared by the whole team, so confirm only your own payment.
+
+**Check the whole admission in one minute.** With both windows running:
+
+```bash
+pnpm check:admissions
+```
+
+It makes a new made-up student ("Check student 1234") and takes them through everything: signing in by phone and by email code, the form, the privacy policy, enrolling, paying with Razorpay test mode and confirming it, the receipt email in Mailpit, and what the staff pages show (including that staff without women's-track permission can't see her). You see one line per step: ✓ means it works, ✗ says what to fix, ○ means it was skipped (for example, payment steps until the Razorpay test keys are in `.env`). It needs the demo staff from `pnpm db:seed`. Each run makes a new check student, so you can run it as often as you like.
+
 To stop everything, press **Ctrl+C** in each window.
 
 ## Every day
@@ -140,7 +159,7 @@ pnpm sync         # the newest code, and new building blocks if any (your agent 
 pnpm db:migrate   # new tables, if any (pnpm sync tells you when)
 ```
 
-Then start the two windows as in step 7. If your database gets into a strange state, `pnpm db:reset` empties **your own** database and fills it again.
+Then start the two windows as in step 7. The database is shared by the whole team (decision log D-24), so `pnpm db:reset` is refused on it: if something looks wrong, ask the project lead before deleting anything.
 
 ## When something goes wrong
 

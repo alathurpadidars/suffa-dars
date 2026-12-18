@@ -8,7 +8,7 @@ description: Take one SUFFA GitHub issue to one small, reviewed pull request. Us
 One issue, one owner, one small pull request. This keeps five developers and their agents from colliding (`AGENTS.md`, "Rules for AI agents").
 
 ## 0. Know who you are working with
-The team shares one Claude account and most are not trained programmers (`AGENTS.md`, "Start of every chat"). If you have not asked yet in this chat, ask which developer you are working with and which issue. Do the technical work yourself and explain each step in plain words.
+The team shares one Claude account and most are not trained programmers (`AGENTS.md`, "Start of every chat"). If you have not asked yet in this chat, ask which developer you are working with and which issue. Do the technical work yourself and explain each step in plain words, in their chat language (`AGENTS.md`, "Chat language"): Malayalam for everyone except Navar, who gets English. Everything you write on GitHub (commits, pull requests, "Where I stopped" notes) stays in English.
 
 ## 1. Check the issue is ready
 - It is in [`docs/project-plan.md`](../../../docs/project-plan.md) and **assigned** to you (or to the person you are working for). If not, stop: no issue, no work. Only the project lead adds work to the plan.

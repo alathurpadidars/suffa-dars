@@ -1,6 +1,6 @@
 # 0002 · Modular monorepo with pnpm + Turborepo
 
-- **Status:** Accepted (11 Dec 2026: the project lead chose to proceed with the defaults; [I4](../00-open-questions.md#i-technology-and-infrastructure))
+- **Status:** Accepted (11 Dec 2026: the project lead chose to proceed with the defaults; I4)
 - **Date:** 2026-12-11
 - **Related:** I4
 

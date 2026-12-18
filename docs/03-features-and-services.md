@@ -1,11 +1,11 @@
 # 03 · Features and Services
 
 **Priority:** **M** = Must · **S** = Should · **C** = Could · **W** = Won't (for now)
-**Phase:** **P1** MVP for 1 Ramadan 1448 (≈ 8 Feb 2027) · **P2** Ramadan–Shawwal (Feb–Apr 2027) · **P3** Dhu al-Qa'dah–Safar (May–Aug 2027) · **P4** Rabi' I–Sha'ban (Sep 2027–Jan 2028) · **L** later. See [08-timeline](08-timeline-and-roadmap.md).
+**Phase:** **P1** MVP for 1 Ramadan 1448 (≈ 8 Feb 2027) · **P2** Ramadan–Shawwal (Feb–Apr 2027) · **P3** Dhu al-Qa'dah–Safar (May–Aug 2027) · **P4** Rabi' I–Sha'ban (Sep 2027–Jan 2028) · **L** later. Dates up to launch: [project plan](project-plan.md); after launch: [§20](#20-roadmap-after-launch).
 
 Each feature belongs to exactly **one module** (see [04-architecture §5](04-architecture.md#5-modules)). The module code is the prefix of the feature ID.
 
-> 🟡 **Assumption** ([Q1](00-open-questions.md), [G1](00-open-questions.md#g-features-and-ux)): phases below assume a lean MVP for 1 Ramadan.
+> 🟡 **Assumption** (Q1, G1): phases below assume a lean MVP for 1 Ramadan.
 
 ## 1. Public website — `SITE`
 
@@ -243,3 +243,14 @@ See [14-mobile-app](14-mobile-app.md).
 | **Technical support** | Developers on rota | Bugs, account issues |
 | **Alumni community** | ADSA | Events, next-course offers |
 | **Sponsor-a-student** | Finance + Executive | Donors sponsor seats for those who cannot pay |
+
+## 20. Roadmap after launch
+
+Feature IDs refer to the tables above. Live classes come after the launch (decision log D-05).
+
+| Phase | Key deliverables |
+|---|---|
+| **P2** Feb–Apr 2027 | **LIVE-02–08 + APP-05 (in-app live, web and Android)** · DOUBT-02–04, 06 · ASSESS-01 · PROG-02–03 · TEACH-02–03 · NOTIFY-02, 04–05 · PAY-05–06 · ENRL-06–07 · MEDIA-03, 05 · ADMIN-03 · SYS-05 |
+| **P3** May–Aug 2027 | APP-03 (offline downloads) · LEARN-06–07, 09 · ASSESS-02–05 · FIN-01–05 · COMM-03 · SITE-07, 09 · CURR-05 · USER-05 · MEDIA-06 |
+| **P4** Sep 2027–Jan 2028 | CERT-01–03 · SITE-10 · APP-04 (iOS) · AUTH-06 · CURR-06–07 · women's year-2 curriculum · ACAD-05 · batch 1449 setup · **handover #1** |
+| **Later** | Guardian accounts, kitab reader, transcripts, viva booking, forum search, more courses |

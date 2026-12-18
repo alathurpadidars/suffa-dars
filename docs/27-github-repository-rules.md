@@ -1,6 +1,6 @@
 # 27 · GitHub repository rules
 
-What GitHub enforces on [alathurpadidars/suffa-dars](https://github.com/alathurpadidars/suffa-dars), why, and how a maintainer changes it. The everyday workflow for developers is in [CONTRIBUTING.md](../CONTRIBUTING.md) and [09 §4–5](09-sdlc-and-workflow.md#4-git-workflow).
+What GitHub enforces on [alathurpadidars/suffa-dars](https://github.com/alathurpadidars/suffa-dars), why, and how a maintainer changes it. The everyday workflow for developers is in [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 **Set up:** 16 Dec 2026 (files in PR #4; the GitHub settings in §2–4 were applied the same evening from the `alathurpadidars` account). Anyone who changes a setting on GitHub updates this page in the same week (settings are not in git, so this page is their only record).
 
@@ -26,10 +26,10 @@ Settings → Rules → Rulesets → [`main`](https://github.com/alathurpadidars/
 | Require conversation resolution | on | Review comments are answered, not ignored |
 | Allowed merge method | Squash only | See §1 |
 | Require status checks | `checks`, `pr-title` (GitHub Actions) | CI must pass; see §4. A PR opened before `ci.yml` reached `main` gets the checks after **Update branch** |
-| Require code owner review | **off for now** | `CODEOWNERS` follows the lanes (decision log D-18), but Ramshad owns lanes 4 and 5 alone and cannot approve his own pull requests, so turning this on would block them. GitHub still asks the code owner to review; the project lead approves |
+| Require code owner review | **off for now** | `CODEOWNERS` follows the lanes (decision log D-18, D-22), but most lanes have a single owner, who cannot approve their own pull requests, so turning this on would block them. GitHub still asks the code owner to review; the project lead approves |
 | Bypass list | Repository admin role, **for pull requests only** | Lets an admin merge an unapproved PR in an emergency or while working alone. Every bypass is logged under Rules → Insights |
 
-Two reviewers for `auth`, `payments`, permissions, women's-track visibility, migrations and security ([22 §14](22-modular-development-guide.md#14-reviews-and-pull-requests)) is a **team rule**: GitHub rulesets cannot require a different count per path on our plan. `CODEOWNERS` makes GitHub request the right people.
+Two reviewers for `auth`, `payments`, permissions, women's-track visibility, migrations and security is a **team rule**: GitHub rulesets cannot require a different count per path on our plan. `CODEOWNERS` makes GitHub request the right people.
 
 ## 3. Repository settings
 
@@ -52,7 +52,7 @@ Settings → [General](https://github.com/alathurpadidars/suffa-dars/settings):
 | [`dependabot.yml`](../.github/dependabot.yml) | Weekly updates for GitHub Actions, monthly for dev-server images; npm to enable after scaffolding |
 | [`pull_request_template.md`](../.github/pull_request_template.md), [`ISSUE_TEMPLATE/`](../.github/ISSUE_TEMPLATE/) | What a PR or issue must say; blank issues are off and security reports go to private advisories |
 
-The fuller CI in [09 §6](09-sdlc-and-workflow.md#6-code-quality-gates-ci) (API tests with PostgreSQL, migrations, build, E2E, Flutter) is added by seat A while scaffolding. **Keep the job names `checks` and `pr-title`**, or update the ruleset in the same PR, otherwise every PR waits forever for a check that never runs.
+The fuller CI in [09 §6](09-sdlc-and-workflow.md#1-code-quality-gates-ci) (API tests with PostgreSQL, migrations, build, E2E, Flutter) is added by seat A while scaffolding. **Keep the job names `checks` and `pr-title`**, or update the ruleset in the same PR, otherwise every PR waits forever for a check that never runs.
 
 ## 5. People and access
 
@@ -62,12 +62,12 @@ The repository is owned by the **personal account** `alathurpadidars`, not by a 
 |---|---|---|
 | `alathurpadidars` (ADSA account) | Owner / admin | The only account that can change settings or bypass the ruleset |
 | Seat developers, project lead (`NavarMP`) | Collaborator (Write) | [Settings → Collaborators](https://github.com/alathurpadidars/suffa-dars/settings/access) → Add people |
-| Volunteers, alumni helpers | Collaborator (Write) | After the contributor agreement ([09 §11](09-sdlc-and-workflow.md#11-contribution-by-outside-volunteers)) |
+| Volunteers, alumni helpers | Collaborator (Write) | After the contributor agreement ([CONTRIBUTING.md](../CONTRIBUTING.md)) |
 | AI agents | Act through a person's or the ADSA account | A person reviews every agent PR |
 
 Pull requests opened by agents from the project's Claude sessions are authored by `alathurpadidars`, so a collaborator (today `NavarMP`) can approve them; a PR cannot be approved by its own author.
 
-When someone joins or leaves, follow [20 §3](20-handover-and-maintenance.md#3-handover-and-the-yearly-review): add or remove them as collaborator, update `CODEOWNERS` and the seat table in [22 §2](22-modular-development-guide.md#2-the-four-seats) in one PR.
+When someone joins or leaves, follow [20 §3](20-handover-and-maintenance.md#3-handover-and-the-yearly-review): add or remove them as collaborator, update `CODEOWNERS` and the lanes table in [`AGENTS.md`](../AGENTS.md#team-and-lanes) in one PR.
 
 **Still to do by the account holder:**
 

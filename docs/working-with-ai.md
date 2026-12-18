@@ -15,6 +15,8 @@ We share one Claude account, so the agent cannot tell who you are. Copy this, fi
 
 > I am **[your name]**, lane **[your lane]**. I want to work on issue **#[number]**: [title]. Please explain each step in simple words.
 
+You can write it in Malayalam too. **The agent answers in Malayalam** (the project lead gets English). Commands, file names and some technical words stay in English. Prefer English? Say "Reply in English" (or "English-il parayoo"). Code, pull requests and the notes on GitHub stay in English whatever you choose.
+
 No issue yet? Send: "I am [your name]. Which issue should I work on next?" The agent lists the issues assigned to you.
 
 Carrying on from yesterday, or from another app or computer? Send: "I am [your name]. Continue my work." The agent finds your issue and reads its latest **📌 Where I stopped** note, which says where the work is and what comes next.
@@ -53,6 +55,17 @@ Say: **"I'm stopping now. Leave a note."** The agent saves and uploads your work
 | Migration | A change to the database's tables. The project lead reviews every one |
 | Lane | The part of the project you own (for example, Android or the website) |
 | Dev server | Ramshad's computer `ramshad-pc`, which holds everyone's development database and files, reached over Tailscale |
+
+## Extra tools for your agent (optional)
+
+An agent can connect to outside tools through "MCP servers". None is needed. If you add one, keep to these limits:
+
+| Server | Use | Caution |
+|---|---|---|
+| GitHub | Issues, PRs from the agent | Use a fine-grained token limited to this repo |
+| Playwright | Agent can click through the local app | Local only |
+| Postgres (read-only) | Agent can inspect the **local** dev DB | Never connect to production |
+| Sentry | Read production errors to fix bugs | Read-only token |
 
 ## Getting help
 

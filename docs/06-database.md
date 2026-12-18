@@ -208,4 +208,4 @@ flowchart LR
 | Video masters | Indefinitely | S3 Glacier Deep Archive |
 | Deleted accounts | PII erased within 30 days; payment records anonymised but kept | — |
 
-> 🟡 Retention periods are proposals; confirm with the CA and a lawyer ([L2](00-open-questions.md#l-legal-privacy-compliance)).
+> 🟡 Retention periods are proposals; confirm with the CA and a lawyer (L2).

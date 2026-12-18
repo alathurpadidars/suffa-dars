@@ -1,3 +1,5 @@
+/** A new id, the same kind every table uses (UUID v7), for when the id is needed before the insert. */
+export { uuidv7 as newId } from 'uuidv7';
 export { createDatabase, type Database, type Db, type Schema } from './client';
 export {
   assertDevDatabase,

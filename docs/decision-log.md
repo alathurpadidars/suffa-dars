@@ -26,6 +26,7 @@ Each entry says what was decided, where the project lead said it, and which docu
 | D-18 | 17 Dec 2026 | **Lane owners:** the project lead (Muhammed Navar) takes lanes 1, 2 and 3 (platform, sign-in and payments API, learning API); Ramshad V takes lanes 4 and 5 (website and super admin, Android). Shanib, Atheeq Rahman and Muhammed Thoyyib have no lane yet. Completes D-14 |
 | D-19 | 17 Dec 2026 | **One project plan, [`docs/project-plan.md`](project-plan.md), and every chat about this project follows it.** Work starts only from an issue in it; only the project lead changes it. The GitHub milestones and issues are its working copy |
 | D-20 | 17 Dec 2026 | **Paid months count from the first class day.** A plan's months start on the batch's first class day (1 Ramadan), or on the day of payment for a student who pays after classes have started. So 3 months paid on 23 Dec 2026 cover lessons from about 8 Feb to about 8 May 2027. Chosen by the project lead in the admissions contracts work (#21) |
+| D-21 | 18 Dec 2026 | **Agents chat in Malayalam** with every developer except the project lead, who gets English. Only the chat: code, commit messages, pull requests, issue notes and docs stay in English. A developer can ask for English (or Manglish) at any time. Rules in `AGENTS.md`, "Chat language" |
 
 ## Documents now out of date
 

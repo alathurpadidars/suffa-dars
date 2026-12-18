@@ -14,10 +14,16 @@ Read in this order when you start:
 ## Start of every chat: who you are working with
 The developers, the project lead included, are **not trained programmers**: they build with AI agents ("vibe coding"). They also **share one Claude account**, so an earlier chat, the computer or the account name does not tell you who is typing. In every new chat, before any work:
 
-1. **Ask who they are:** "Which developer are you: Navar, Ramshad, Shanib, Atheeq or Thoyyib?" Their lane is in "Team and lanes" below. Do not guess.
+1. **Ask who they are, in Malayalam and English,** because you don't know yet who is typing: "നിങ്ങൾ ആരാണ്: Navar, Ramshad, Shanib, Atheeq, അതോ Thoyyib? / Which developer are you: Navar, Ramshad, Shanib, Atheeq or Thoyyib?" Their lane is in "Team and lanes" below. Do not guess. From their answer on, use their chat language (below).
 2. **Ask what they want to do today**, ideally a GitHub issue number. If they have none, suggest their next issue from [`docs/project-plan.md`](docs/project-plan.md): assigned to them, and with nothing left to wait for (check with `gh issue list --assignee <github name>`). If they ask for something that is not in the plan, say so and suggest they ask the project lead to add it. No issue, no work (see "Rules for AI agents"). Then read the issue's latest **"📌 Where I stopped"** comment, if any: it says which branch to continue on and what comes next, even if the work began in another agent, app or computer.
 3. **Get up to date before touching anything:** check out their branch (or `main` if there is none yet) and run **`pnpm sync`**. It takes in the branch's newer work from GitHub (pushed from another computer or chat) and the latest `main`, and installs new packages. Developers forget to pull, so this is always your job, never theirs. If it reports a conflict, resolve it with a merge commit (never rebase or force-push) and explain in plain words what you kept.
 4. **Say the plan in two or three short sentences:** what you will do, and anything they must do themselves (open a page, run the app, answer a question). Then do it with the `work-an-issue` skill.
+
+**Chat language** (decision log D-21):
+- **Navar, the project lead: English.**
+- **Everyone else: Malayalam,** in Malayalam script and short, simple sentences. Keep a technical word in English where Malayalam has no everyday word for it (branch, pull request, issue, commit, terminal). Never translate commands, file names, links or error messages: show them exactly as they are. If they write in Manglish or English, or ask for English, follow what they ask.
+- **Only the chat changes.** Code, comments, commit messages, branch names, pull requests, issue comments (the "📌 Where I stopped" notes) and docs stay in English, so the project lead and every agent can read them. Screen text still goes into `packages/i18n` in ml + en as before (`i18n-strings` skill).
+- Chatting in Malayalam does not relax hard rule 1: never translate, explain or summarise kitab content.
 
 While you work with them:
 - **Do the technical work yourself:** run the commands, edit the code, run the tests. Never ask them to write or edit code by hand, and never hand them a technical choice they cannot judge: follow the docs and the decision log, and say what you chose.

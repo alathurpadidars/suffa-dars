@@ -73,4 +73,4 @@ Steps: **detect → assign incident lead → stabilise (rollback/flag off) → c
 | `otp-outage.md` | SMS (Firebase) down: steer students to WhatsApp, email or Google sign-in; WhatsApp down: SMS; email (Resend) down or domain unverified: WhatsApp, SMS or Google ([24 §15](24-email.md#15-when-email-breaks)); notify students |
 | `live-class-failure.md` | Teacher can't go live: backup laptop/hotspot, reschedule, notify |
 | `new-batch.md` | Create batch, generate schedule, open admissions, Hijri override |
-| `handover.md` | A seat or module changing hands, and the yearly Sha'ban review ([20](20-handover-and-maintenance.md#3-handover-and-the-yearly-review)) |
+| `handover.md` | A lane or module changing hands, and the yearly Sha'ban review ([20](20-handover-and-maintenance.md#3-handover-and-the-yearly-review)) |

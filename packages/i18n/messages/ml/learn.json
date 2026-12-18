@@ -137,6 +137,125 @@
       "paidOn": "Paid {date}",
       "paid": "Paid",
       "refunded": "Refunded"
+    },
+    "apply": {
+      "title": "Apply",
+      "titleFor": "Apply for the {course}",
+      "description": "Choose your subjects and a plan, then pay online.",
+      "signedOutTitle": "Sign in to apply",
+      "signedOutBody": "Sign in first. You come back to this page afterwards.",
+      "signIn": "Sign in",
+      "notFoundTitle": "Course not found",
+      "notFoundBody": "The link may be wrong. Choose a course from the courses page.",
+      "freeTitle": "This course is free",
+      "freeBody": "You do not need to apply or pay. Its classes are open to you.",
+      "openLearning": "Go to my learning",
+      "alreadyTitle": "You are already in this course",
+      "alreadyBody": "Nothing is due now. See your plan and receipts on My course.",
+      "openMyCourse": "Open My course",
+      "waitingTitle": "Do not pay again",
+      "waitingBody": "A payment for this course is still being checked. It shows on My course within a few minutes.",
+      "subjectsTitle": "Your subjects",
+      "subjectsHint": "Choose one subject or both. The fee is the same.",
+      "chooseSubject": "Choose at least one subject.",
+      "plansTitle": "Your plan",
+      "choosePlan": "Choose a plan.",
+      "noPlans": "No plan is on sale for this course just now.",
+      "pay": "Pay",
+      "payAmount": "Pay {amount}",
+      "paying": "Opening the payment…",
+      "payHint": "Payment is by Razorpay: UPI, card or netbanking. Your place is confirmed once Razorpay confirms the payment.",
+      "months": "{count, plural, one {# month} other {# months}}",
+      "wasPrice": "Was",
+      "save": "save {amount}",
+      "problems": {
+        "needsDetails": {
+          "title": "Finish signing up first",
+          "body": "Agree to the privacy policy and fill in your details, then come back here.",
+          "link": "Finish signing up"
+        },
+        "wrongTrack": {
+          "title": "This course is for the other track",
+          "body": "Men's and women's classes are separate. Choose the course for your track."
+        },
+        "admissionsClosed": {
+          "title": "Admissions are closed",
+          "body": "No batch of this course is taking students now. Look again later."
+        },
+        "alreadyEnrolled": {
+          "title": "You are already in this course",
+          "body": "Nothing is due now. See your course on My course."
+        },
+        "nothingDue": {
+          "title": "Nothing to pay now",
+          "body": "Your paid months have not ended. See them on My course."
+        },
+        "planRetired": {
+          "title": "This plan has changed",
+          "body": "Its price changed. Choose a plan again."
+        },
+        "paymentsNotSetUp": {
+          "title": "Online payment is not open yet",
+          "body": "Please try again later, or contact the office."
+        },
+        "providerFailed": {
+          "title": "The payment could not start",
+          "body": "Razorpay did not answer. Nothing was taken. Try again in a moment."
+        },
+        "offline": {
+          "title": "No internet connection",
+          "body": "Check your connection and try again."
+        },
+        "failed": {
+          "title": "That did not work",
+          "body": "Please try again in a moment."
+        },
+        "closed": {
+          "title": "Payment not finished",
+          "body": "The payment window was closed. If money was taken from your account, do not pay again: it shows on My course within a few minutes."
+        },
+        "checkoutFailed": {
+          "title": "The payment did not go through",
+          "body": "No money was taken. You can try again, perhaps another way."
+        },
+        "checkoutNotLoaded": {
+          "title": "The payment window did not open",
+          "body": "Check your connection, or turn off any blocker for this site, and try again."
+        }
+      }
+    },
+    "payment": {
+      "title": "Your payment",
+      "signedOutTitle": "Sign in to see your payment",
+      "signIn": "Sign in",
+      "notFoundTitle": "Payment not found",
+      "notFoundBody": "The link may be wrong. See your payments on My course.",
+      "paid": {
+        "title": "Payment received",
+        "body": "Thank you. Your place is confirmed, and the receipt is on its way by email."
+      },
+      "pending": {
+        "title": "Do not pay again",
+        "body": "We are checking your payment with Razorpay. This page updates by itself.",
+        "slowBody": "This is taking longer than usual. Do not pay again: look at My course in a few minutes."
+      },
+      "failed": {
+        "title": "The payment did not go through",
+        "body": "No money was taken. You can try again."
+      },
+      "refunded": {
+        "title": "This payment was refunded",
+        "body": "The money was given back to you."
+      },
+      "tryAgain": "Try again",
+      "detailsTitle": "Payment details",
+      "course": "Course",
+      "plan": "Plan",
+      "amount": "Amount",
+      "started": "Started",
+      "receiptNo": "Receipt number",
+      "openMyCourse": "Open My course",
+      "months": "{count, plural, one {# month} other {# months}}"
     }
   }
 }

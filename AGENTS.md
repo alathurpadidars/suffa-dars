@@ -102,6 +102,7 @@ pnpm db:reset         # drop and rebuild YOUR dev database (migrate + seed)
 pnpm services:check   # is the database, storage, email and sign-in reachable? (plain ✓/✗ advice)
 pnpm dev:auth         # start the Firebase Auth emulator (sign-in on your laptop; leave it running)
 pnpm auth:token +919999000001   # sign in a made-up phone number on the emulator, print a token
+pnpm pay:confirm <paymentId>    # confirm a Razorpay TEST payment on your laptop (Razorpay's webhook can't reach it)
 ```
 Flutter: `cd apps/mobile && fvm flutter test`. Repository rules: `bash .github/scripts/check-repo-rules.sh`.
 

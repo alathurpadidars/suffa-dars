@@ -131,6 +131,15 @@ pnpm auth:token +919999000001
 
 It signs in that made-up number on the emulator and prints a command. Run that command: it shows the new account the API made for that number.
 
+**Try a test payment** (once the Razorpay test keys are in your `.env`). Pay on the website with one of [Razorpay's test cards](https://razorpay.com/docs/payments/payments/test-card-details/). The payment stays "waiting", because Razorpay's confirmation (its webhook) goes to the internet, not to your laptop. Send it to your laptop yourself:
+
+```bash
+pnpm pay:confirm          # lists the payments waiting, newest first
+pnpm pay:confirm <id>     # confirms one: it turns paid, the course opens, the emails go to Mailpit
+```
+
+The database is shared by the whole team, so confirm only your own payment.
+
 To stop everything, press **Ctrl+C** in each window.
 
 ## Every day
@@ -140,7 +149,7 @@ pnpm sync         # the newest code, and new building blocks if any (your agent 
 pnpm db:migrate   # new tables, if any (pnpm sync tells you when)
 ```
 
-Then start the two windows as in step 7. If your database gets into a strange state, `pnpm db:reset` empties **your own** database and fills it again.
+Then start the two windows as in step 7. The database is shared by the whole team (decision log D-24), so `pnpm db:reset` is refused on it: if something looks wrong, ask the project lead before deleting anything.
 
 ## When something goes wrong
 

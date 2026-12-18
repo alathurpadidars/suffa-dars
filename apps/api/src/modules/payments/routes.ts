@@ -6,14 +6,19 @@ import { requestLocale } from '../../core/locale';
 import {
   CheckoutResultRequest,
   ListPaymentsResponse,
+  ListStaffPaymentsQuery,
   Payment,
+  StaffPayment,
+  StaffPaymentPage,
   StartPaymentResponse,
 } from './schemas';
 import {
   checkCheckoutResult,
   getMyPayment,
+  getPaymentForStaff,
   handleRazorpayWebhook,
   listMyPayments,
+  listPaymentsForStaff,
   startPayment,
 } from './service';
 
@@ -117,6 +122,42 @@ export const paymentRoutes: FastifyPluginAsyncZod = async (app) => {
         request.body,
         requestLocale(request),
       ),
+  );
+
+  app.get(
+    '/v1/admin/payments',
+    {
+      schema: {
+        tags: ['payments', 'admin'],
+        summary: 'Staff: payments, newest first, by status, person, receipt or Razorpay id',
+        security: signedIn,
+        querystring: ListStaffPaymentsQuery,
+        response: { 200: StaffPaymentPage, 400: Problem, 401: Problem, 403: Problem },
+      },
+    },
+    async (request) =>
+      listPaymentsForStaff(app.db, request.user, request.query, {
+        ip: request.ip,
+        locale: requestLocale(request),
+      }),
+  );
+
+  app.get(
+    '/v1/admin/payments/:paymentId',
+    {
+      schema: {
+        tags: ['payments', 'admin'],
+        summary: 'Staff: one payment, with its student and Razorpay ids',
+        security: signedIn,
+        params: z.object({ paymentId: z.uuid() }),
+        response: { 200: StaffPayment, 400: Problem, 401: Problem, 403: Problem, 404: Problem },
+      },
+    },
+    async (request) =>
+      getPaymentForStaff(app.db, request.user, request.params.paymentId, {
+        ip: request.ip,
+        locale: requestLocale(request),
+      }),
   );
 
   // Razorpay's server calls this. The signature covers the exact bytes, so the

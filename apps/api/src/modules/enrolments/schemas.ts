@@ -9,3 +9,4 @@ export {
   type EnrolmentStatus,
   ListEnrolmentsResponse,
 } from '@suffa/contracts/admissions';
+export { ListStaffEnrolmentsQuery, StaffEnrolmentPage } from '@suffa/contracts/staff';

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { Consent } from './admissions';
+import { Consent, Enrolment, EnrolmentStatus, Payment, PaymentStatus } from './admissions';
 import { Gender, Track } from './common';
 
 // ---------------------------------------------------------------------------
@@ -15,9 +15,11 @@ import { Gender, Track } from './common';
 //   GET /v1/admin/audit            ListAuditQuery -> AuditPage   (audit.view)
 //   GET /v1/admin/users            ListUsersQuery -> UserPage    (student.view)
 //   GET /v1/admin/users/{userId}   -> UserDetail                 (student.view)
+//   GET /v1/admin/enrolments       ListStaffEnrolmentsQuery -> StaffEnrolmentPage (student.view)
+//   GET /v1/admin/payments         ListStaffPaymentsQuery -> StaffPaymentPage     (payment.view)
+//   GET /v1/admin/payments/{paymentId} -> StaffPayment                            (payment.view)
 //
 // Reading a women's-track person's data writes an audit line (docs/02 §2).
-// Enrolments and payments follow in the next pull request of #34.
 // ---------------------------------------------------------------------------
 
 export const PAGE_LIMIT_MAX = 100;
@@ -118,3 +120,43 @@ export type ListUsersQuery = z.infer<typeof ListUsersQuery>;
 
 export const UserPage = pageOf(UserSummary);
 export type UserPage = z.infer<typeof UserPage>;
+
+// ---- Enrolments -----------------------------------------------------------
+
+/** An enrolment with its student, for the staff list. */
+export const StaffEnrolment = z.object({ student: PersonRef, enrolment: Enrolment });
+export type StaffEnrolment = z.infer<typeof StaffEnrolment>;
+
+export const ListStaffEnrolmentsQuery = PageQuery.extend({
+  status: EnrolmentStatus.optional(),
+  courseId: z.uuid().optional(),
+  /** One person's enrolments (from the users list). */
+  userId: z.uuid().optional(),
+});
+export type ListStaffEnrolmentsQuery = z.infer<typeof ListStaffEnrolmentsQuery>;
+
+export const StaffEnrolmentPage = pageOf(StaffEnrolment);
+export type StaffEnrolmentPage = z.infer<typeof StaffEnrolmentPage>;
+
+// ---- Payments -------------------------------------------------------------
+
+/** A payment with its student and Razorpay's ids, for finance. */
+export const StaffPayment = z.object({
+  student: PersonRef,
+  payment: Payment,
+  /** Razorpay's order (order_…) and payment (pay_…) ids, to find it in Razorpay's dashboard. */
+  providerOrderId: z.string().nullable(),
+  providerPaymentId: z.string().nullable(),
+});
+export type StaffPayment = z.infer<typeof StaffPayment>;
+
+export const ListStaffPaymentsQuery = PageQuery.extend({
+  status: PaymentStatus.optional(),
+  userId: z.uuid().optional(),
+  /** Part of a receipt number, or of a Razorpay order or payment id. */
+  q: z.string().trim().min(3).max(64).optional(),
+});
+export type ListStaffPaymentsQuery = z.infer<typeof ListStaffPaymentsQuery>;
+
+export const StaffPaymentPage = pageOf(StaffPayment);
+export type StaffPaymentPage = z.infer<typeof StaffPaymentPage>;

@@ -1,6 +1,7 @@
 import type { Db } from '@suffa/db';
 import { schema } from '@suffa/db';
-import { and, desc, eq, inArray } from '@suffa/db/orm';
+import { and, desc, eq, inArray, type SQL } from '@suffa/db/orm';
+import { afterCursor, newestFirst } from '../../core/paging';
 
 // The enrolments module's own tables: enrolments, enrolment_subjects
 // (packages/db/src/schema/enrolments.ts).
@@ -138,4 +139,30 @@ export async function extendEnrolment(db: Db, id: string, accessUntil: Date): Pr
     .update(enrolments)
     .set({ accessUntil })
     .where(and(eq(enrolments.id, id), inArray(enrolments.status, ['active', 'suspended'])));
+}
+
+/**
+ * One page of enrolments for staff, newest first, plus one row to tell whether
+ * there is a next page. `visible` is the women's-track rule (trackFilter).
+ */
+export async function listEnrolmentsForStaff(
+  db: Db,
+  query: { status?: string; courseId?: string; userId?: string; limit: number; cursor?: string },
+  visible: SQL | undefined,
+): Promise<EnrolmentWithSubjects[]> {
+  const rows = await db
+    .select()
+    .from(enrolments)
+    .where(
+      and(
+        query.status ? eq(enrolments.status, query.status) : undefined,
+        query.courseId ? eq(enrolments.courseId, query.courseId) : undefined,
+        query.userId ? eq(enrolments.userId, query.userId) : undefined,
+        visible,
+        afterCursor(enrolments.id, query.cursor),
+      ),
+    )
+    .orderBy(...newestFirst(enrolments.id))
+    .limit(query.limit + 1);
+  return withSubjects(db, rows);
 }

@@ -24,12 +24,14 @@ import { auditModule } from './modules/audit';
 import { authModule } from './modules/auth';
 import { coursesModule } from './modules/courses';
 import { enrolmentsModule } from './modules/enrolments';
+import { mediaModule } from './modules/media';
 import { notificationsModule } from './modules/notifications';
 import { paymentsModule } from './modules/payments';
 import { usersModule } from './modules/users';
 import type { EmailProvider } from './providers/email';
 import type { Razorpay } from './providers/razorpay';
 import type { Storage } from './providers/storage';
+import { createLaptopVideo, type VideoProvider } from './providers/video';
 
 export type BuildAppOptions = {
   env: Env;
@@ -43,6 +45,8 @@ export type BuildAppOptions = {
   email: EmailProvider;
   /** Razorpay (test keys in development; a stand-in in tests). Null: paying answers 503. */
   razorpay?: Razorpay | null;
+  /** Lesson recordings. Default: the laptop provider over `storage` (src/providers/video). */
+  video?: VideoProvider;
   /** Things that must answer before the API is ready (GET /readyz). */
   readinessChecks?: ReadinessCheck[];
 };
@@ -81,6 +85,7 @@ export async function buildApp({
   storage,
   email,
   razorpay = null,
+  video = createLaptopVideo(storage),
   readinessChecks = [],
 }: BuildAppOptions) {
   const app = Fastify({
@@ -150,7 +155,7 @@ export async function buildApp({
   await app.register(dbPlugin, { db });
   await app.register(cookie);
   await app.register(authPlugin, { signIn, allowedOrigins: env.CORS_ORIGINS });
-  await app.register(providersPlugin, { storage, email, razorpay });
+  await app.register(providersPlugin, { storage, email, razorpay, video });
   await app.register(eventsPlugin);
   await app.register(healthRoutes, { checks: readinessChecks });
 
@@ -159,6 +164,7 @@ export async function buildApp({
   await app.register(authModule);
   await app.register(coursesModule);
   await app.register(enrolmentsModule);
+  await app.register(mediaModule);
   await app.register(notificationsModule);
   await app.register(paymentsModule);
   await app.register(usersModule);

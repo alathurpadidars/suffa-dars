@@ -1,8 +1,17 @@
 import type { Course } from '@suffa/contracts/catalogue';
+import type { SubjectOption } from '@suffa/contracts/curriculum';
+import type { LessonRef } from '@suffa/contracts/learning';
 import type { Db } from '@suffa/db';
 import { ApiProblem } from '../../core/errors';
 import { type Locale, localText } from '../../core/locale';
-import { type CourseDetails, findCoursesById, findPublishedCourses } from './repository';
+import {
+  type CourseDetails,
+  findCoursesById,
+  findLesson,
+  findPublishedCourses,
+  findSubjectWithLessons,
+  type LessonRow,
+} from './repository';
 import { CourseProblemCode } from './schemas';
 
 // The public catalogue: anyone may read it, signed in or not, so there is no
@@ -127,4 +136,50 @@ export async function getCourseFacts(
       },
     ]),
   );
+}
+
+// ---- For the media and learning modules (#91, #92) ----------------------------
+
+/**
+ * A subject and its lessons in order, titles in the locale; null when there is
+ * no such subject. Lessons are the same for every course and track that teaches
+ * the subject, so this reads no student data and needs no track filter.
+ */
+export async function getSubjectLessons(
+  db: Db,
+  subjectId: string,
+  locale: Locale,
+): Promise<{ subject: SubjectOption; lessons: LessonRef[] } | null> {
+  const found = await findSubjectWithLessons(db, subjectId);
+  if (!found) return null;
+  const { subject, lessons } = found;
+  return {
+    subject: {
+      id: subject.id,
+      code: subject.code,
+      title: localText(locale, { en: subject.titleEn, ml: subject.titleMl }),
+    },
+    lessons: lessons.map((lesson) => toLessonRef(lesson, locale)),
+  };
+}
+
+/** One lesson, or null when there is no such lesson. */
+export async function getLesson(
+  db: Db,
+  lessonId: string,
+  locale: Locale,
+): Promise<LessonRef | null> {
+  const row = await findLesson(db, lessonId);
+  return row ? toLessonRef(row, locale) : null;
+}
+
+function toLessonRef(lesson: LessonRow, locale: Locale): LessonRef {
+  return {
+    id: lesson.id,
+    subjectId: lesson.subjectId,
+    number: lesson.number,
+    kind: lesson.kind as LessonRef['kind'],
+    title: localText(locale, { en: lesson.titleEn, ml: lesson.titleMl }),
+    titleAr: lesson.titleAr,
+  };
 }

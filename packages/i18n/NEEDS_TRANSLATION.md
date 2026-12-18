@@ -51,7 +51,7 @@ Keep placeholders such as `{title}`, `{count}` and `{fields}` unchanged. Keep th
 | `common.labels.fee.toBeAnnounced`               | Fee to be announced                                                                                              |
 | `common.labels.fee.from`                        | From {amount} for {months} months                                                                                |
 
-## messages/ml/site.json (261)
+## messages/ml/site.json (265)
 
 | Key                                | English                                                                                                                                                                                                |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -316,6 +316,10 @@ Keep placeholders such as `{title}`, `{count}` and `{fields}` unchanged. Keep th
 | `site.help.feedback.message`       | Your message                                                                                                                                                                                           |
 | `site.help.feedback.placeholder`   | Tell us what helps and what does not                                                                                                                                                                   |
 | `site.help.feedback.send`          | Send                                                                                                                                                                                                   |
+| `site.plans.title`                 | {months, plural, other {#-month plan}}                                                                                                                                                                 |
+| `site.plans.forMonths`             | for {months, plural, one {# month} other {# months}}                                                                                                                                                   |
+| `site.plans.listPrice`             | Regular price                                                                                                                                                                                          |
+| `site.plans.save`                  | Save {amount}                                                                                                                                                                                          |
 ## messages/ml/auth.json (77)
 
 | Key                                   | English                                                                                                       |

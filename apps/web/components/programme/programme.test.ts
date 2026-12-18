@@ -3,7 +3,7 @@ import { createElement, type ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { MEN_COURSE_FIXTURE, WOMEN_COURSE_FIXTURE } from '@/lib/test-utils/catalogue-fixtures';
 import { renderWithIntl } from '@/lib/test-utils/render-with-intl';
-import { ProgrammeError, ProgrammeLoading, ProgrammePage } from './programme-page';
+import { ProgrammeError, ProgrammePage } from './programme-page';
 
 // next-intl's Link needs the Next.js router, which unit tests do not have: a plain link
 // stands in for it. The cover picture uses next/image, which needs the Next.js build.
@@ -151,13 +151,5 @@ describe('ProgrammeError', () => {
     expect(text).toContain('This course could not be loaded');
     expect(html).toMatch(/<a href="\/courses\/women"[^>]*>Try again<\/a>/);
     expect(text).not.toContain('₹');
-  });
-});
-
-describe('ProgrammeLoading', () => {
-  it('says the course is loading', () => {
-    const { html, text } = renderWithIntl(createElement(ProgrammeLoading));
-    expect(html).toContain('aria-busy="true"');
-    expect(text).toContain('Loading course…');
   });
 });

@@ -66,32 +66,3 @@ export function ProgrammeError({ code }: { code: string }) {
     </div>
   );
 }
-
-/**
- * While the course loads on the server (the route's loading.tsx). It keeps the space the
- * page will take: grey blocks where the hero's lines, chips and buttons will be, and the
- * page at least one screen tall, so the footer is not shown and then pushed away when the
- * course arrives (that jump measured 0.66 layout shift). Still, no animation.
- */
-export function ProgrammeLoading() {
-  const t = useTranslations('site.programme');
-  const nav = useTranslations('site.nav');
-  const block = 'rounded-full bg-white/12';
-  return (
-    <div className="theme-auto min-h-dvh bg-paper-alt text-ink" aria-busy="true">
-      <PageHero title={t('loading')} crumbs={[{ label: nav('courses'), href: '/courses' }]}>
-        <div aria-hidden="true">
-          <div className={`mt-3 h-[1.5em] max-w-[60ch] text-lg ${block}`} />
-          <div className="mt-5 flex flex-wrap gap-2">
-            <div className={`h-[34px] w-32 ${block}`} />
-            <div className={`h-[34px] w-44 ${block}`} />
-          </div>
-          <div className="mt-[30px] flex flex-wrap gap-3">
-            <div className={`h-[50px] w-52 ${block}`} />
-            <div className={`h-[50px] w-36 ${block}`} />
-          </div>
-        </div>
-      </PageHero>
-    </div>
-  );
-}

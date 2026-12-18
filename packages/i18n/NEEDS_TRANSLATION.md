@@ -51,7 +51,7 @@ Keep placeholders such as `{title}`, `{count}` and `{fields}` unchanged. Keep th
 | `common.labels.fee.toBeAnnounced`               | Fee to be announced                                                                                              |
 | `common.labels.fee.from`                        | From {amount}                                                                                                    |
 
-## messages/ml/site.json (333)
+## messages/ml/site.json (332)
 
 | Key                                | English                                                                                                                                                                                                                              |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -327,7 +327,6 @@ Keep placeholders such as `{title}`, `{count}` and `{fields}` unchanged. Keep th
 | `site.programme.errorTitle`        | This course could not be loaded                                                                                                                                                                                                      |
 | `site.programme.errorBody`         | Something went wrong on our side. Please try again in a moment.                                                                                                                                                                      |
 | `site.programme.retry`             | Try again                                                                                                                                                                                                                            |
-| `site.programme.loading`           | Loading course…                                                                                                                                                                                                                      |
 | `site.courses.tag`                 | FREE                                                                                                                                                                                                                                 |
 | `site.courses.freeTitle`           | Free for everyone                                                                                                                                                                                                                    |
 | `site.courses.freeLead`            | Open to everyone, at no cost.                                                                                                                                                                                                        |

@@ -1,5 +1,8 @@
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { isValidElement, type ReactElement } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { ApiError, TIMEOUT_ERROR } from '@/lib/api/api-error';
 import {
   MEN_COURSE_FIXTURE,
   QASAS_COURSE_FIXTURE,
@@ -95,6 +98,24 @@ describe('the course route', () => {
     expect(failed.props.code).toBe('men');
     loadCourse.mockResolvedValueOnce({ status: 'error', error: new Error('down') });
     expect((await page('en', 'qasas')).type).toBe(ProgrammeError);
+  });
+
+  it('treats a timeout as a failure, never as a missing course', async () => {
+    const timeout = new ApiError({ title: 'Request timed out', status: 0, code: TIMEOUT_ERROR });
+    loadCourse.mockResolvedValueOnce({ status: 'error', error: timeout });
+    expect((await page('ml', 'women')).type).toBe(ProgrammeError);
+  });
+
+  it('has no loading.tsx on its way from app/, so a missing course gets HTTP 404', () => {
+    // A loading.tsx here or in any folder above would stream the page, and a streamed
+    // response keeps status 200 (page.tsx). The not-found page then could not send 404.
+    const app = fileURLToPath(new URL('../../../../', import.meta.url));
+    const folders = ['', '[locale]/', '[locale]/(public)/', '[locale]/(public)/courses/'];
+    folders.push('[locale]/(public)/courses/[code]/');
+    for (const folder of folders) {
+      expect(existsSync(`${app}${folder}loading.tsx`), `${folder}loading.tsx`).toBe(false);
+    }
+    expect(existsSync(`${app}[locale]/(public)/courses/[code]/not-found.tsx`)).toBe(true);
   });
 
   it('titles the page with the course name from the API', async () => {

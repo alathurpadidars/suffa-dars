@@ -11,11 +11,12 @@ type Params = { params: Promise<{ locale: string; code: string }> };
 // One route for every course, rendered on the server from GET /v1/courses/{code}. The API
 // says whether the course is free (`isFree`): a free course (Tahseen, Qasas) gets the
 // prototype's `course()` page, a paid course (Men's, Women's) its `programme()` page.
-// A code the API does not know gets this folder's not-found page. Its HTTP status stays
-// 200: loading.tsx starts the response before the course is known, and the status cannot
-// change after that (node_modules/next/dist/docs: loading.js, "Status codes"). Next.js
-// adds <meta name="robots" content="noindex">, so search engines do not list the page.
-// Measured for browsers, Twitterbot, Bingbot and Googlebot (issue #35).
+// A code the API does not know (404) gets this folder's not-found page with HTTP status
+// 404 and <meta name="robots" content="noindex">. That needs the course before anything is
+// sent: so this route has no loading.tsx and no Suspense boundary, because a streamed
+// response starts with status 200 and cannot change it (node_modules/next/dist/docs/app/
+// api-reference/file-conventions/loading.md, "Status codes"). An API failure or timeout
+// is not a missing course: it shows ProgrammeError with status 200 (issue #35, audit B4).
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const locale = await localeFrom(params);

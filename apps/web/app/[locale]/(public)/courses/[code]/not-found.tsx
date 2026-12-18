@@ -7,8 +7,8 @@ import { Link } from '@/i18n/navigation';
 
 // A course code the catalogue API does not know (404 COURSE_NOT_FOUND). It keeps the
 // page hero, so the header looks the same on every /courses/{code} address
-// (startsWithHero in lib/site/navigation.ts). At least one screen tall, as the loading
-// state before it, so the footer does not jump into view.
+// (startsWithHero in lib/site/navigation.ts). At least one screen tall, so the footer
+// stays below the fold. Sent with HTTP status 404 (see page.tsx in this folder).
 export default function CourseNotFound() {
   const t = useTranslations('site.course');
   const nav = useTranslations('site.nav');

@@ -347,8 +347,7 @@
       "privateBody": "Classes, students and doubts in the Women’s course are visible only to women students and permitted staff.",
       "errorTitle": "This course could not be loaded",
       "errorBody": "Something went wrong on our side. Please try again in a moment.",
-      "retry": "Try again",
-      "loading": "Loading course…"
+      "retry": "Try again"
     },
     "course": {
       "back": "All courses",

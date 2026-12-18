@@ -17,7 +17,7 @@ Existing online options are mostly scattered YouTube lectures or WhatsApp groups
 >
 > **Mission:** Deliver structured, authentic, affordable dars courses from Alathurpadi Dars online, through recorded and live classes, notes, doubt clearing and assessment — and build a platform that students of the dars can run and improve for generations.
 
-> 🟡 **Assumption** ([A1](00-open-questions.md#a-vision-organisation-and-governance)): wording to be confirmed by the committee.
+> 🟡 **Assumption** (A1): wording to be confirmed by the committee.
 
 ## 3. Who runs it
 
@@ -27,7 +27,7 @@ Existing online options are mostly scattered YouTube lectures or WhatsApp groups
 | **ADSA** — Alathurpadi Dars Students Association | Owner and operator of SUFFA Online Dars; students build and run it |
 | **Samastha Kerala Jam'iyyat al-Ulama** | Religious and scholarly reference; curriculum follows its tradition |
 
-> 🟡 **Assumption** ([A3](00-open-questions.md#a-vision-organisation-and-governance), [Q3](00-open-questions.md)): ADSA owns the code and runs operations; content copyright stays with the dars/teachers. Legal entity for payments still to be confirmed.
+> 🟡 **Assumption** (A3, Q3): ADSA owns the code and runs operations; content copyright stays with the dars/teachers. Legal entity for payments still to be confirmed.
 
 ## 4. Scope
 
@@ -94,7 +94,7 @@ flowchart TB
   MC --> MKT[Marketing team]
 ```
 
-> 🟡 **Assumption** ([A4](00-open-questions.md#a-vision-organisation-and-governance), [Q12](00-open-questions.md)): five committees, members renewed each academic year (handover in Sha'ban).
+> 🟡 **Assumption** (A4, Q12): five committees, members renewed each academic year (handover in Sha'ban).
 
 **Decision rights (RACI-lite):**
 
@@ -109,7 +109,7 @@ flowchart TB
 
 ## 8. Success metrics (year 1)
 
-| Area | Metric | Target (🟡 assumption, [Q4](00-open-questions.md)) |
+| Area | Metric | Target (🟡 assumption, Q4) |
 |---|---|---|
 | Reach | Enrolled students in batch 1 | 300 |
 | Reach | Countries represented | 10+ |
@@ -137,7 +137,7 @@ flowchart TB
 
 | # | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|---|
-| R1 | Platform not ready for 1 Ramadan 1448 | High | High | Lean MVP; cut scope, never outside tools; **Plan B** ([08](08-timeline-and-roadmap.md#3-plan-b)) |
+| R1 | Platform not ready for 1 Ramadan 1448 | High | High | Lean MVP; cut scope, never outside tools; "If something is late" in the [project plan](project-plan.md) |
 | R2 | A developer becomes unavailable (exams, illness, work after graduation) | High | High | Owner + backup per module, docs, small PRs; developers may keep their seat as alumni |
 | R3 | Razorpay activation delayed (entity/KYC) | Medium | High | Start KYC now; payment pages as fallback |
 | R4 | Video costs grow faster than fees | Medium | Medium | Cloudflare Stream is billed per minute watched: no preloading, monthly cost review against fees, cost alerts; provider can be swapped behind `VideoProvider` |

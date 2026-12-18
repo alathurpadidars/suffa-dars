@@ -14,7 +14,7 @@ description: Record a SUFFA architecture decision as an ADR in docs/decisions. U
    - **Options considered:** at least two, with honest pros/cons.
    - **Decision:** one or two sentences.
    - **Consequences:** what gets easier/harder, follow-up tasks, when to revisit.
-   - **Related:** question IDs from `docs/00-open-questions.md`, issues, PRs.
+   - **Related:** decision log entries (D-NN), issues, PRs.
 4. Add a row to `docs/decisions/README.md` and, if architectural, to the table in `docs/04-architecture.md` §13.
-5. If it answers an open question, mark that question answered in `docs/00-open-questions.md` with a link to the ADR.
+5. If it settles a row of "Still needed from the project lead" in `docs/decision-log.md`, mark that row done with a link to the ADR.
 6. If it replaces an older ADR, set the old one's status to `Superseded by NNNN` (do not delete or rewrite its content).

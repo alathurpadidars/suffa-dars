@@ -1,6 +1,6 @@
 # 0007 · Managed hosting for phase 1
 
-- **Status:** Accepted (11 Dec 2026: the project lead chose to proceed with the defaults; [I1](../00-open-questions.md#i-technology-and-infrastructure)). Since [0010](0010-local-first-development.md) this applies to **production only**; development is local-first
+- **Status:** Accepted (11 Dec 2026: the project lead chose to proceed with the defaults; I1). Since [0010](0010-local-first-development.md) this applies to **production only**; development is local-first
 - **Date:** 2026-12-11
 - **Related:** I1, Q7
 

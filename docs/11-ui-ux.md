@@ -17,7 +17,7 @@ The way to get **simple and powerful at the same time** is: a **very simple surf
 
 ## 2. Brand: the SUFFA app design (V12)
 
-**Decided 17 Dec 2026** by the project lead: the whole project (website, student area, admin, and later the Flutter app) uses the theme of **"SUFFA app UI V12"**, the clickable app prototype the team designed with Claude. It replaces the navy-and-gold theme of alathurpadidars.in chosen earlier the same day ([G6](00-open-questions.md#g-features-and-ux)). TODO(lead): keep the V12 file where every developer can open it (the team drive or Figma), and link it here.
+**Decided 17 Dec 2026** by the project lead: the whole project (website, student area, admin, and later the Flutter app) uses the theme of **"SUFFA app UI V12"**, the clickable app prototype the team designed with Claude. It replaces the navy-and-gold theme of alathurpadidars.in chosen earlier the same day (G6). TODO(lead): keep the V12 file where every developer can open it (the team drive or Figma), and link it here.
 
 **The look, in one line:** a bright blue for actions, a green for free / done / good news, deep navy surfaces with flowing waves, white cards with soft shadows, on a pale blue page.
 
@@ -48,7 +48,7 @@ The way to get **simple and powerful at the same time** is: a **very simple surf
 - **Phones**: the student area has the app's floating tab bar at the bottom (My learning, My doubts, Profile, Courses).
 - **Logo**: the leaf icon from V12 (`apps/web/assets/brand/suffa-icon.png`, also the browser icon) beside the words **SUFFA** (ink; white on navy) over **ONLINE DARS** (logo blue). TODO(lead): an official logo file (SVG) to replace the copy taken from the prototype.
 
-Design tokens live in `packages/ui/src/tokens.css` (CSS variables), are named for Tailwind in `packages/ui/src/theme.css` (`brand` = blue, `accent` = green), and are mirrored to Flutter `ThemeData`. **Dark mode** is a token swap ([G7](00-open-questions.md#g-features-and-ux)).
+Design tokens live in `packages/ui/src/tokens.css` (CSS variables), are named for Tailwind in `packages/ui/src/theme.css` (`brand` = blue, `accent` = green), and are mirrored to Flutter `ThemeData`. **Dark mode** is a token swap (G7).
 
 ## 3. Typography
 
@@ -63,11 +63,11 @@ All fonts self-hosted via `next/font` (no third-party requests) and bundled in t
 
 ## 4. Languages and direction
 
-- UI: **Malayalam** and **English** (switch in header and profile). 🟡 [Q10](00-open-questions.md)
+- UI: **Malayalam** and **English** (switch in header and profile). 🟡 Q10
 - Academic content: titles in **Arabic + Malayalam** (as in the module distribution PDFs).
 - Layout direction stays **LTR** for Malayalam/English UI; Arabic blocks are `dir="rtl"`.
 - Use CSS logical properties everywhere so an Arabic UI could be added later.
-- Dates: "**1 Ramadan 1448** · Mon 8 Feb 2027" — Hijri first (🟡 [F1](00-open-questions.md#f-language-culture-and-religious-guidelines)).
+- Dates: "**1 Ramadan 1448** · Mon 8 Feb 2027" — Hijri first (🟡 F1).
 - Times: student's local time with zone ("9:30 PM IST · 8:00 PM your time (Dubai)").
 
 ## 5. Information architecture

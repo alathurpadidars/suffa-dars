@@ -75,5 +75,5 @@ apps/web/
 ## 6. Testing
 
 - Component tests with Vitest + Testing Library for complex components (player controls, OTP input, checkout).
-- Playwright E2E for critical journeys ([09 §7](09-sdlc-and-workflow.md#7-testing-strategy)), run locally and in CI: `apps/web/e2e/`, `pnpm --filter @suffa/web test:e2e`.
+- Playwright E2E for critical journeys ([09 §7](09-sdlc-and-workflow.md#2-testing-strategy)), run locally and in CI: `apps/web/e2e/`, `pnpm --filter @suffa/web test:e2e`.
 - Visual check in **ml** and **en**, on 360 px width and desktop.

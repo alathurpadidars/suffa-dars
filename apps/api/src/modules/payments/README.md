@@ -45,4 +45,5 @@ The student's endpoints are `no-store`.
 ## Try it on your laptop
 
 1. In the Razorpay dashboard, switch to **Test mode** and make a key (TODO(lead): the ADSA Razorpay account, issue #20). Put the three `RAZORPAY_*` lines in your `.env` (never in chat or issues).
-2. For the webhook to reach your laptop, Razorpay needs a public address; until the hosting is chosen, test the webhook with the automated tests (`pnpm --filter @suffa/api test`).
+2. Pay on the website with a Razorpay test card. Razorpay's webhook cannot reach a laptop, so the payment stays `pending`.
+3. Run `pnpm pay:confirm` to list the waiting payments, then `pnpm pay:confirm <paymentId>`. It sends the `payment.captured` webhook Razorpay would send, signed with your own test webhook secret, to the API on your laptop (`apps/api/src/cli/pay-confirm.ts`, `laptop-webhook.ts`). The API checks it like any other, so the rule holds: only a verified webhook marks a payment paid. It refuses to run outside development, with live keys or with a database that is not the dev server's, and never talks to Razorpay.

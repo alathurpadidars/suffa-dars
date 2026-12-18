@@ -45,6 +45,12 @@ export type SignInProvider = {
   verifySessionCookie(sessionCookie: string): Promise<VerifiedToken>;
   /** Ends every session and token of this Firebase user, on every device. */
   revokeSessions(uid: string): Promise<void>;
+  /**
+   * For an email address the person has just proved is theirs (an email code):
+   * finds or creates the Firebase user with that address, marks it verified,
+   * and returns a custom token to sign in with.
+   */
+  customTokenForEmail(email: string): Promise<string>;
 };
 
 /** How the request was signed in: the app's Bearer token, or the website's session cookie. */

@@ -2,6 +2,7 @@ import { Problem } from '@suffa/contracts/problem';
 import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod';
 import { z } from 'zod';
 import { ApiProblem } from '../../core/errors';
+import { requestLocale } from '../../core/locale';
 import {
   assertAllowedOrigin,
   CSRF_COOKIE,
@@ -10,8 +11,15 @@ import {
   setCsrfCookie,
   setSessionCookies,
 } from '../../core/session';
-import { CreateSessionRequest, Session } from './schemas';
-import { startSession } from './service';
+import {
+  CheckEmailCodeRequest,
+  CreateSessionRequest,
+  EmailCodeSent,
+  EmailCodeSignIn,
+  SendEmailCodeRequest,
+  Session,
+} from './schemas';
+import { checkEmailCode, sendEmailCode, startSession } from './service';
 
 export const authRoutes: FastifyPluginAsyncZod = async (app) => {
   app.post(
@@ -76,6 +84,47 @@ export const authRoutes: FastifyPluginAsyncZod = async (app) => {
       if (request.user) await app.signIn.revokeSessions(request.user.firebaseUid);
       clearSessionCookies(reply);
       return reply.status(204).send(null);
+    },
+  );
+
+  app.post(
+    '/v1/auth/email-codes',
+    {
+      // Before sign-in, from the website or the app: no session, so no CSRF token.
+      config: { csrf: false },
+      schema: {
+        tags: ['auth'],
+        summary: 'Email a 6-digit sign-in code',
+        body: SendEmailCodeRequest,
+        response: { 202: EmailCodeSent, 400: Problem, 429: Problem, 503: Problem },
+      },
+    },
+    async (request, reply) => {
+      const sent = await sendEmailCode(app.db, app.email, {
+        address: request.body.email,
+        locale: requestLocale(request),
+      });
+      return reply.status(202).send(sent);
+    },
+  );
+
+  app.post(
+    '/v1/auth/email-codes/check',
+    {
+      config: { csrf: false },
+      schema: {
+        tags: ['auth'],
+        summary: 'Check an email code; answers a Firebase custom token to sign in with',
+        body: CheckEmailCodeRequest,
+        response: { 200: EmailCodeSignIn, 400: Problem, 429: Problem },
+      },
+    },
+    async (request, reply) => {
+      reply.header('cache-control', 'no-store');
+      return checkEmailCode(app.db, app.signIn, {
+        address: request.body.email,
+        code: request.body.code,
+      });
     },
   );
 };

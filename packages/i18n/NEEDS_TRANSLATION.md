@@ -734,3 +734,13 @@ Keep placeholders such as `{title}`, `{count}` and `{fields}` unchanged. Keep th
 | `media.classes.form.subjectLoadError`           | Subjects could not be loaded. Save a draft now, and choose the subject later.                           |
 | `media.classes.form.subjectHint`                | Needed to publish.                                                                                      |
 | `media.classes.noSubject`                       | No subject yet                                                                                          |
+
+## messages/ml/email.json (5)
+
+| Key                        | English                                                                                     |
+| -------------------------- | ------------------------------------------------------------------------------------------- |
+| `email.footer`             | SUFFA Online Dars · Alathurpadi Dars Students Association                                   |
+| `email.signInCode.subject` | Your SUFFA sign-in code: {code}                                                             |
+| `email.signInCode.intro`   | Use this code to sign in to SUFFA Online Dars:                                              |
+| `email.signInCode.expires` | It works once, for {minutes} minutes.                                                       |
+| `email.signInCode.ignore`  | If you did not ask for this code, you can ignore this email. Nobody can sign in without it. |

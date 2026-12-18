@@ -64,6 +64,7 @@ Choices an agent made while building, so work could go on, that the project lead
 | Chats for the free courses | #90 | Enrolled students also get a chat for Tahseen and Qasas (V12 lists four ustads), by track, with no batch |
 | Lesson previews | #90 | Guests and students not enrolled get a 3-minute preview of lesson 1, played from a separate short clip so the preview never opens the whole lesson |
 | Doubt hours: who sets them | #90 | Each subject chat has its own hours, set by staff with `curriculum.manage`; until set, students cannot ask. Ustads may answer outside the hours (D-29) |
+| Flutter SDK version | #42 | Flutter 3.50.3 pinned with FVM; the same version is used for CI. |
 
 ## Still needed from the project lead
 

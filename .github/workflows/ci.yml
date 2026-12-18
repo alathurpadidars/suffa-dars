@@ -73,6 +73,27 @@ jobs:
             exit 1
           fi
 
+  flutter:
+    name: Flutter (Android and iOS)
+    runs-on: macos-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.3'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+      - run: flutter build ios --no-codesign
+
   pr-title:
     name: pr-title
     if: github.event_name == 'pull_request'

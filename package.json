@@ -19,6 +19,7 @@
     "db:seed": "pnpm --filter @suffa/db db:seed",
     "db:reset": "pnpm --filter @suffa/db db:reset",
     "auth:token": "pnpm --filter @suffa/api auth:token",
+    "pay:confirm": "pnpm --filter @suffa/api pay:confirm",
     "services:check": "pnpm --filter @suffa/api services:check",
     "skills:sync": "bash scripts/sync-skills.sh",
     "sync": "node scripts/sync.mts"

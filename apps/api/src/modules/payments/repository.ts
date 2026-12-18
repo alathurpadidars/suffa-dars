@@ -159,3 +159,19 @@ export async function listPaymentsForStaff(
     .orderBy(...newestFirst(payments.id))
     .limit(query.limit + 1);
 }
+
+/** Razorpay payments still waiting for their webhook, newest first (pnpm pay:confirm). */
+export async function listWaitingOrders(db: Db, limit: number): Promise<PaymentRow[]> {
+  return db
+    .select()
+    .from(payments)
+    .where(
+      and(
+        eq(payments.provider, 'razorpay'),
+        eq(payments.status, 'pending'),
+        sql`${payments.providerOrderId} is not null`,
+      ),
+    )
+    .orderBy(desc(payments.createdAt))
+    .limit(limit);
+}

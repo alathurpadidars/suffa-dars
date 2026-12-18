@@ -45,36 +45,33 @@ export async function findPublishedCourses(
   if (rows.length === 0) return [];
   const ids = rows.map((course) => course.id);
 
-  const [subjectRows, planRows, batchRows] = await Promise.all([
-    db
-      .select({
-        courseId: courseSubjects.courseId,
-        id: subjects.id,
-        code: subjects.code,
-        titleEn: subjects.titleEn,
-        titleMl: subjects.titleMl,
-        yearNo: courseSubjects.yearNo,
-      })
-      .from(courseSubjects)
-      .innerJoin(subjects, eq(subjects.id, courseSubjects.subjectId))
-      .where(inArray(courseSubjects.courseId, ids))
-      .orderBy(asc(courseSubjects.yearNo), asc(courseSubjects.sortOrder)),
-    db
-      .select()
-      .from(plans)
-      .where(and(inArray(plans.courseId, ids), eq(plans.status, 'active')))
-      .orderBy(asc(plans.months)),
-    db
-      .select()
-      .from(batches)
-      .where(
-        and(
-          inArray(batches.courseId, ids),
-          inArray(batches.status, ['planned', 'admissions_open']),
-        ),
-      )
-      .orderBy(asc(batches.startsOn)),
-  ]);
+  // One after another, not Promise.all: inside a transaction `db` is one
+  // connection, and pg refuses overlapping queries on one connection (pg@9).
+  const subjectRows = await db
+    .select({
+      courseId: courseSubjects.courseId,
+      id: subjects.id,
+      code: subjects.code,
+      titleEn: subjects.titleEn,
+      titleMl: subjects.titleMl,
+      yearNo: courseSubjects.yearNo,
+    })
+    .from(courseSubjects)
+    .innerJoin(subjects, eq(subjects.id, courseSubjects.subjectId))
+    .where(inArray(courseSubjects.courseId, ids))
+    .orderBy(asc(courseSubjects.yearNo), asc(courseSubjects.sortOrder));
+  const planRows = await db
+    .select()
+    .from(plans)
+    .where(and(inArray(plans.courseId, ids), eq(plans.status, 'active')))
+    .orderBy(asc(plans.months));
+  const batchRows = await db
+    .select()
+    .from(batches)
+    .where(
+      and(inArray(batches.courseId, ids), inArray(batches.status, ['planned', 'admissions_open'])),
+    )
+    .orderBy(asc(batches.startsOn));
 
   return rows.map((course) => ({
     course,
@@ -91,24 +88,31 @@ export async function findPublishedCourses(
 export async function findCoursesById(db: Db, ids: readonly string[]): Promise<CourseDetails[]> {
   if (ids.length === 0) return [];
   const list = [...new Set(ids)];
-  const [rows, subjectRows, planRows, batchRows] = await Promise.all([
-    db.select().from(courses).where(inArray(courses.id, list)),
-    db
-      .select({
-        courseId: courseSubjects.courseId,
-        id: subjects.id,
-        code: subjects.code,
-        titleEn: subjects.titleEn,
-        titleMl: subjects.titleMl,
-        yearNo: courseSubjects.yearNo,
-      })
-      .from(courseSubjects)
-      .innerJoin(subjects, eq(subjects.id, courseSubjects.subjectId))
-      .where(inArray(courseSubjects.courseId, list))
-      .orderBy(asc(courseSubjects.yearNo), asc(courseSubjects.sortOrder)),
-    db.select().from(plans).where(inArray(plans.courseId, list)).orderBy(asc(plans.months)),
-    db.select().from(batches).where(inArray(batches.courseId, list)).orderBy(asc(batches.startsOn)),
-  ]);
+  // One after another: see findPublishedCourses.
+  const rows = await db.select().from(courses).where(inArray(courses.id, list));
+  const subjectRows = await db
+    .select({
+      courseId: courseSubjects.courseId,
+      id: subjects.id,
+      code: subjects.code,
+      titleEn: subjects.titleEn,
+      titleMl: subjects.titleMl,
+      yearNo: courseSubjects.yearNo,
+    })
+    .from(courseSubjects)
+    .innerJoin(subjects, eq(subjects.id, courseSubjects.subjectId))
+    .where(inArray(courseSubjects.courseId, list))
+    .orderBy(asc(courseSubjects.yearNo), asc(courseSubjects.sortOrder));
+  const planRows = await db
+    .select()
+    .from(plans)
+    .where(inArray(plans.courseId, list))
+    .orderBy(asc(plans.months));
+  const batchRows = await db
+    .select()
+    .from(batches)
+    .where(inArray(batches.courseId, list))
+    .orderBy(asc(batches.startsOn));
   return rows.map((course) => ({
     course,
     subjects: subjectRows.filter((row) => row.courseId === course.id),

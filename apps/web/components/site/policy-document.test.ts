@@ -2,7 +2,7 @@ import { createElement } from 'react';
 import { describe, expect, it } from 'vitest';
 import { parsePolicy } from '@/lib/site/policy';
 import { readPrivacyPolicy } from '@/lib/site/policy.server';
-import { renderWithIntl } from '@/lib/test-utils/render-with-intl';
+import { renderWithIntl, textOf } from '@/lib/test-utils/render-with-intl';
 import { PolicyBlocks, PolicyText } from './policy-document';
 
 const policy = parsePolicy(readPrivacyPolicy());
@@ -11,7 +11,7 @@ const page = renderWithIntl(createElement(PolicyBlocks, { blocks: policy.blocks 
 describe('PolicyBlocks with the privacy policy draft', () => {
   it('gives each of the 15 sections a level-2 heading, in order', () => {
     const headings = [...page.html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) =>
-      (m[1] ?? '').replace(/<[^>]+>/g, ''),
+      textOf(m[1] ?? ''),
     );
     expect(headings).toHaveLength(15);
     expect(headings[0]).toBe('1. Introduction');

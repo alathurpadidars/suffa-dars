@@ -1,5 +1,6 @@
 import type { Course } from '@suffa/contracts/catalogue';
 import type { Locale } from '@suffa/i18n';
+import { cache } from 'react';
 import { ApiError, toApiError } from './api-error';
 import { apiBaseUrl } from './mode';
 import { createHttpSiteApi } from './site.http';
@@ -16,6 +17,12 @@ import { createHttpSiteApi } from './site.http';
 export const CATALOGUE_REVALIDATE_SECONDS = 60;
 /** For `revalidateTag('catalogue')` when courses or plans change. */
 export const CATALOGUE_TAG = 'catalogue';
+/**
+ * How long a page waits for the catalogue, headers and body together, before it shows
+ * its "could not load" state instead. Provisional (issue #35 audit, B1): change it here
+ * once the API's real response times are known.
+ */
+export const CATALOGUE_TIMEOUT_MS = 8000;
 
 /**
  * What a page gets back. It never throws, so each page chooses what to show:
@@ -37,11 +44,19 @@ function catalogueApi(locale: Locale, options: CatalogueOptions) {
     // Public data: no session cookie, so one cached copy per language serves everyone.
     credentials: 'omit',
     next: { revalidate: CATALOGUE_REVALIDATE_SECONDS, tags: [CATALOGUE_TAG] },
+    timeoutMs: CATALOGUE_TIMEOUT_MS,
   });
 }
 
+// Both loaders are wrapped in React's cache(), so one server render asks the API once
+// for the same arguments: a course page calls loadCourse from generateMetadata and from
+// the page. Next.js would merge such fetches by itself, but not ones that carry an
+// AbortSignal, as the time limit does (node_modules/next/dist/docs/app/api-reference/
+// functions/fetch.md, "Memoization"). The cache lives for one server request only and is
+// keyed by every argument, so each locale and each course code gets its own answer.
+
 /** Published courses with their subjects and plans, in the page's language. */
-export async function loadCourses(
+export const loadCourses = cache(async function loadCourses(
   locale: Locale,
   options: CatalogueOptions = {},
 ): Promise<CatalogueResult<Course[]>> {
@@ -50,10 +65,10 @@ export async function loadCourses(
   } catch (error) {
     return failed('GET /v1/courses', error);
   }
-}
+});
 
 /** One published course by its code ("men", "women", "tahseen", "qasas"). */
-export async function loadCourse(
+export const loadCourse = cache(async function loadCourse(
   code: string,
   locale: Locale,
   options: CatalogueOptions = {},
@@ -64,7 +79,7 @@ export async function loadCourse(
     if (error instanceof ApiError && error.status === 404) return { status: 'not-found' };
     return failed('GET /v1/courses/{code}', error);
   }
-}
+});
 
 /** Logs the failure on the server (no personal data: the catalogue is public). */
 function failed(request: string, error: unknown): { status: 'error'; error: ApiError } {

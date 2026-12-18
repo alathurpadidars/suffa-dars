@@ -1,9 +1,10 @@
 import type { Course } from '@suffa/contracts/catalogue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { NETWORK_ERROR, UNEXPECTED_RESPONSE } from './api-error';
+import { NETWORK_ERROR, TIMEOUT_ERROR, UNEXPECTED_RESPONSE } from './api-error';
 import {
   CATALOGUE_REVALIDATE_SECONDS,
   CATALOGUE_TAG,
+  CATALOGUE_TIMEOUT_MS,
   loadCourse,
   loadCourses,
 } from './site.server';
@@ -55,6 +56,7 @@ describe('server catalogue', () => {
   });
   afterEach(() => {
     vi.restoreAllMocks();
+    vi.useRealTimers();
   });
 
   it('reads the courses in the page language, cached, without the session cookie', async () => {
@@ -69,6 +71,47 @@ describe('server catalogue', () => {
     expect(seen[0]?.init).toMatchObject({
       next: { revalidate: CATALOGUE_REVALIDATE_SECONDS, tags: [CATALOGUE_TAG] },
     });
+    expect(seen[0]?.init?.signal).toBeInstanceOf(AbortSignal);
+  });
+
+  it('waits 8 seconds at most (provisional, issue #35 audit B1)', () => {
+    expect(CATALOGUE_TIMEOUT_MS).toBe(8000);
+  });
+
+  it('returns a timeout error, not an exception, when the API does not answer', async () => {
+    vi.useFakeTimers();
+    const pending = loadCourses('en', {
+      baseUrl: BASE,
+      fetchImpl: () => new Promise<Response>(() => {}),
+    });
+    await vi.advanceTimersByTimeAsync(CATALOGUE_TIMEOUT_MS);
+    const result = await pending;
+    expect(result.status === 'error' && result.error.code).toBe(TIMEOUT_ERROR);
+    expect(console.error).toHaveBeenCalledOnce();
+    // The log names the request and the code, never the API address.
+    const logged = String(vi.mocked(console.error).mock.calls[0]?.[0]);
+    expect(logged).toContain('GET /v1/courses failed: TIMEOUT');
+    expect(logged).not.toContain(BASE);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it('returns a timeout error when a course body stops arriving', async () => {
+    vi.useFakeTimers();
+    const pending = loadCourse('men', 'en', {
+      baseUrl: BASE,
+      fetchImpl: async () =>
+        new Response(
+          new ReadableStream({
+            start(controller) {
+              controller.enqueue(new TextEncoder().encode('{"id":'));
+            },
+          }),
+          { status: 200 },
+        ),
+    });
+    await vi.advanceTimersByTimeAsync(CATALOGUE_TIMEOUT_MS);
+    const result = await pending;
+    expect(result.status === 'error' && result.error.code).toBe(TIMEOUT_ERROR);
   });
 
   it('reads one course by its code', async () => {

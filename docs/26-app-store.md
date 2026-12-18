@@ -1,11 +1,11 @@
 # 26 · Apple App Store: developer account and the future iOS app
 
-> **Status:** Draft v0.1 · 16 Dec 2026 (7 Rajab 1448) · Apple's rules checked on the web on 16 Dec 2026 (sources at the end).
-> **Owner:** project lead (account), seat D (app). **Related:** [25 Google Play](25-play-store.md), [14 Mobile app](14-mobile-app.md), [ADR 0009](decisions/0009-android-app-at-launch.md), H1.
+> **Status:** Draft v0.2 · 18 Dec 2026 (9 Rajab 1448) · Apple's rules checked on the web on 16 and 18 Dec 2026 (sources at the end).
+> **Owner:** project lead, Muhammed Navar (account and iPhone app, decision log D-26). **Related:** [project plan, "Later: the iPhone app"](project-plan.md#later-the-iphone-app), [25 Google Play](25-play-store.md), [14 Mobile app](14-mobile-app.md), [ADR 0009](decisions/0009-android-app-at-launch.md), H1.
 
-The iOS app is **not** part of the 8 Feb 2027 launch: it is planned for **phase 4**, once a Mac is available (H1, [14](14-mobile-app.md)). iPhone users use the installable web app until then. This guide is about getting the **Apple developer account** ready early, because Apple's organisation checks are slow, and about the App Store rules that will shape the iOS app.
+The iPhone app is **not** part of the 8 Feb 2027 launch. It is the **same Flutter app** as the Android app, built and released by the project lead on his MacBook **after the Android app is sent for Google Play review** (decision log D-26, [project plan](project-plan.md#later-the-iphone-app)). iPhone users use the website until then. This guide is about getting the **Apple developer account** ready early, because Apple's organisation checks are slow, and about the App Store rules that will shape the iOS app.
 
-Steps marked 👤 are for the project lead or a trustee; 🛠 for seat D.
+Steps marked 👤 are for the project lead or a trustee; 🛠 for the developer who builds the iPhone app (the project lead, D-26).
 
 ---
 
@@ -15,7 +15,7 @@ Steps marked 👤 are for the project lead or a trustee; 🛠 for seat D.
 2. 👤 **A working email on ADSA's own domain** (for example `apps@alathurpadidars.in`). Apple requires the enrolling person's work email to be on the organisation's domain. The domain has **no email today** (no MX records on 16 Dec), so this must be set up first.
 3. 👤 **Enrol as an organisation** (free to apply). Apple verifies ADSA, then emails you to pay.
 4. 👤 **Ask for the fee waiver** while enrolling (§3). If it is not granted, the fee is **US$99 a year**.
-5. 🛠 Nothing to build yet. Before iOS work starts, decide how purchases work on iPhone (§5); that is the main risk.
+5. 🛠 Nothing iPhone-only to build yet, but the Flutter project must **keep building for iPhone** from the start (#42): keep its `ios/` folder, add only packages that support iPhone, and let CI build the iPhone version. Before iPhone step 4, confirm how purchases work on iPhone (§5).
 
 **When to pay:** the yearly fee starts when you buy the membership. Doing the verification now and **buying when iOS work starts** avoids paying for months with no app, unless the fee waiver makes it free anyway.
 
@@ -66,8 +66,8 @@ Our iPhone app would sell nothing inside the app, so ADSA **may** qualify if it 
 
 | Rule | Why it matters for SUFFA | Plan |
 |---|---|---|
-| **Payments (3.1.1 / 3.1.3)** | Digital content bought outside the app is a grey area on iOS. "Reader" apps may let users open content bought elsewhere, but the list is magazines, newspapers, books, audio, music and video. "Multiplatform services" may unlock web purchases **only if the same items are also sold through in-app purchase**. Apps must not point users to the web to buy (outside the US storefront) | Decide before iOS work starts, in an ADR: (a) study-only iOS app with no buy buttons or links, relying on the reader rule, or (b) Apple in-app purchase for course fees (Apple takes a commission, and the fee waiver ends). `TODO(lead)` + Chartered Accountant |
-| **Sign-in (4.8)** | If the app offers **Google sign-in**, Apple requires another privacy-friendly option too (in practice **Sign in with Apple**) | Phone OTP and email OTP are our own sign-in; either add Sign in with Apple on iOS or hide Google sign-in there |
+| **Payments (3.1.1 / 3.1.3)** | Unlocking paid content inside an app must use Apple in-app purchase (3.1.1). "Reader" apps may let users open content bought elsewhere, but the list is magazines, newspapers, books, audio, music and video, and online courses are judged case by case. "Multiplatform services" may unlock web purchases **only if the same items are also sold through in-app purchase**. Apps must not point users to the web to buy (outside the US storefront) | **Plan default (D-26): Apple in-app purchase**, the same plans as Google Play billing on Android (D-03). Flutter's `in_app_purchase` package covers both stores; the API trusts only Apple's signed App Store Server Notifications (hard rule 5). Apple keeps **15%** under the Small Business Program (proceeds under US$1 million a year; ADSA must enrol), and the fee waiver ends. The other way, a study-only iPhone app with no buy button or link, risks rejection. Still `TODO(lead)` before iPhone step 4, together with D-03's open questions (same price as the website?) + Chartered Accountant |
+| **Sign-in (4.8)** | If the app offers **Google sign-in**, Apple requires another privacy-friendly option too (in practice **Sign in with Apple**) | Phone OTP and email OTP are our own sign-in, but the app also offers Google. **Plan (D-26): add Sign in with Apple** on iPhone (Firebase supports it; iPhone step 3) |
 | **Account deletion (5.1.1(v))** | Apps with accounts must let users delete the account **inside the app** | Same feature as on Android ([25 §5](25-play-store.md#5-create-the-app-in-play-console--once-the-account-is-verified)) |
 | **Minimum functionality (4.2)** | A wrapped website is refused | The Flutter app (player, audio mode, downloads) is a real app |
 | **Reviewer login** | App Review needs a working demo login | Same fixed Firebase test number as Android ([25 §8](25-play-store.md#8-sign-in-for-googles-reviewers)) |
@@ -75,9 +75,12 @@ Our iPhone app would sell nothing inside the app, so ADSA **may** qualify if it 
 
 ---
 
-## 6. Building for iPhone (🛠, phase 4)
+## 6. Building for iPhone (🛠, after the Android app is in review)
 
-- **A Mac is needed** for Xcode, or a cloud macOS build service (GitHub Actions macOS runners or Codemagic). An iPhone for testing.
+- **The same Flutter code** as Android (`apps/mobile`); the iPhone-only parts live in `apps/mobile/ios/`.
+- **A Mac with an Apple chip.** Since 28 Apr 2026 Apple accepts only builds made with **Xcode 26** or later. From **April 2027** it accepts only builds made with the **iOS 27 SDK (Xcode 27)**, and Xcode 27 runs only on a Mac with an **Apple chip (M1 or newer)** and **macOS Tahoe 26.6 or later**. Check the MacBook: Apple menu → About This Mac shows "Chip: Apple M…" or "Processor: Intel". An Intel Mac can still send builds through a cloud macOS service (GitHub Actions macOS runners, free for a public repository, or Codemagic), but testing on it gets hard.
+- **Lowest iOS version: 15.** Xcode 26.6 and 27 build for iOS 15 and newer.
+- **An iPhone for testing.** The simulator on the Mac covers most screens; push notifications and purchases are best tried on a real iPhone (a borrowed one is enough).
 - Bundle ID: **`in.alathurpadidars.suffa`**, the same as Android; register it in Certificates, Identifiers & Profiles.
 - Signing certificates and the App Store Connect API key go in the password manager and CI secrets, never in the repo.
 - Push notifications: an APNs key uploaded to Firebase.
@@ -100,11 +103,12 @@ Our iPhone app would sell nothing inside the app, so ADSA **may** qualify if it 
 | App Review Guidelines | <https://developer.apple.com/app-store/review/guidelines/> |
 | App Store Connect (after enrolment) | <https://appstoreconnect.apple.com> |
 
-## 8. Sources (checked 16 Dec 2026)
+## 8. Sources (checked 16 and 18 Dec 2026)
 
 - [Apple: Enrollment](https://developer.apple.com/support/enrollment/) (legal entity, D-U-N-S, legal binding authority, domain email, website, US$99)
 - [Apple: D-U-N-S Number](https://developer.apple.com/support/d-u-n-s/) (free, up to 5 business days)
 - [Apple: Membership fee waivers](https://developer.apple.com/support/fee-waiver) (nonprofits, accredited education, government; no digital sales in apps)
 - [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) (3.1.1, 3.1.3, 4.2, 4.8, 5.1.1(v))
+- Checked 18 Dec 2026: [Apple: Upcoming requirements](https://developer.apple.com/news/upcoming-requirements/) (Xcode 26 since 28 Apr 2026; iOS 13 or later since 9 Sep 2026), [9to5Mac, 10 Sep 2026](https://9to5mac.com/2026/09/10/apple-now-accepting-app-store-submissions-built-for-ios-27-macos-27-more/) (iOS 27 SDK from April 2027; macOS 27 is Apple silicon only), [Xcode 27 requirements](https://blakecrosley.com/blog/xcode-27-release) (macOS Tahoe 26.6, Apple silicon, iOS 15 lowest target), [App Store Small Business Program](https://developer.apple.com/app-store/small-business-program/) (15%, under US$1 million)
 
 Rules change often. Re-check before each step and update this document in the same PR.

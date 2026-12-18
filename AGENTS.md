@@ -9,7 +9,8 @@ Read in this order when you start:
 1. [`docs/project-plan.md`](docs/project-plan.md): **the one plan every chat follows**: what we build now, by which date, who owns which lane, and which issues are open and what each waits for. Work that is not in it is not started; the project lead adds it first.
 2. [`docs/decision-log.md`](docs/decision-log.md): what the project lead has decided. **Where any other doc disagrees with it, the decision log wins.**
 3. [`docs/glossary.md`](docs/glossary.md): the words we use (course, subject, lesson, plan, enrolment …).
-4. The GitHub issue you are working on, then the docs it links. Full index: [`docs/README.md`](docs/README.md). Decisions with reasons: [`docs/decisions/`](docs/decisions/).
+4. [`docs/memory/README.md`](docs/memory/README.md) and the last two days of [`docs/memory/journal/`](docs/memory/journal/): what happened recently, how we work, lessons, and the state of outside accounts.
+5. The GitHub issue you are working on, then the docs it links. Full index: [`docs/README.md`](docs/README.md). Decisions with reasons: [`docs/decisions/`](docs/decisions/).
 
 ## Start of every chat: who you are working with
 The developers, the project lead included, are **not trained programmers**: they build with AI agents ("vibe coding"). They also **share one Claude account**, so an earlier chat, the computer or the account name does not tell you who is typing. In every new chat, before any work:
@@ -35,6 +36,12 @@ While you work with them:
 - If they ask for something against the hard rules below, explain why in one sentence and suggest who can help (usually the project lead).
 
 A plain-language guide for the developers themselves: [`docs/working-with-ai.md`](docs/working-with-ai.md).
+
+## The repository is the project's memory
+Decision log D-27. If it is not written in this repository, the project does not know it.
+- **Your own memory is only a shortcut.** Claude's project memory, Codex memory or an earlier chat may be out of date or missing for the next agent. Where it disagrees with the repository, the repository wins.
+- **Write it down the same day, in a pull request:** a decision goes to `docs/decision-log.md`; a choice you made that the project lead has not confirmed goes to its "Waiting for the lead" section; what happened goes to today's `docs/memory/journal/YYYY-MM-DD.md`; a new process, a lesson or a change in an outside account goes to `docs/memory/` ([what goes where](docs/memory/README.md)). If it happened in a chat or on a decision card, open a small `docs(memory): …` pull request that day. Use the `record-memory` skill.
+- **The repository is public:** never write logins, keys, phone numbers, email addresses, IP addresses, ADSA's money or private details about a person. Write "held by the project lead".
 
 ## Hard rules
 1. **Never write religious content.** Do not generate or "improve" fiqh rulings, hadith text or translations, Quran text, tafsir, Malayalam explanations of kitab content, or answers to students' doubts. Academic content comes only from approved asatid via the academic team. If a task needs such content, leave a clearly marked placeholder (`TODO(academic): …`) and say so.
@@ -137,6 +144,7 @@ Each API feature module lives in `apps/api/src/modules/<module>/` with `README.m
 | Load a syllabus from the academic team | `curriculum-import` |
 | Make a big or hard-to-reverse choice | `write-adr` |
 | Hand over a module or role | `handover-notes` |
+| Record a decision, an action, a lesson or an account change | `record-memory` |
 | Third-party skills (`frontend-design`, `webapp-testing`, `next-performance`, `pdf`, `xlsx`, `skill-creator`) | see `.agents/skills/THIRD_PARTY.md` |
 
 ## When unsure

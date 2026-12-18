@@ -68,6 +68,7 @@ Decided by the project lead on 17 and 18 Dec 2026 (decision log D-18, D-22). Eac
 | [#72](https://github.com/alathurpadidars/suffa-dars/issues/72) | Confirm a test payment on your laptop (`pnpm pay:confirm`) | Navar | Nothing |
 | [#73](https://github.com/alathurpadidars/suffa-dars/issues/73) | One-minute admission check on your laptop (`pnpm check:admissions`) | Navar | #72 |
 | [#74](https://github.com/alathurpadidars/suffa-dars/issues/74) | Demo data for every admissions screen | Navar | Nothing |
+| [#81](https://github.com/alathurpadidars/suffa-dars/issues/81) | The project's memory in the repository: `docs/memory/`, the rule in `AGENTS.md`, the `record-memory` skill (D-27) | Navar | Nothing |
 
 **If something is late:**
 

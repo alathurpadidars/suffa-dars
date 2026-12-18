@@ -1,0 +1,16 @@
+# Kept out of the shared dev app images (infra/dev-server/shared-app/Dockerfile).
+**/node_modules
+**/.next
+**/.turbo
+**/dist
+**/coverage
+.git
+.env
+.env.*
+!.env.example
+**/*.pem
+infra/dev-server/backups
+infra/dev-server/developers
+apps/mobile
+design
+docs

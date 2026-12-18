@@ -1,0 +1,65 @@
+# SUFFA shared dev app (decision log D-31, issue #111): the website, the API and
+# the Firebase Auth emulator from `main`, always running on the dev server for the
+# whole team, over Tailscale only. It uses the same database, storage and email as
+# every laptop (the services in ../docker-compose.yml, which must be running).
+#
+#   cp .env.example .env    # on the dev server only, then fill it in (README.md)
+#   docker compose pull && docker compose up -d
+#
+# Its own Compose project, so it is restarted or updated without touching the
+# database. Images: built by GitHub Actions (.github/workflows/shared-app-images.yml).
+
+name: suffa-app
+
+services:
+  api:
+    image: ghcr.io/alathurpadidars/suffa-dars/shared-api:${IMAGE_TAG:-main}
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    environment:
+      APP_ENV: development
+      HOST: 0.0.0.0
+      PORT: "4000"
+      FIREBASE_PROJECT_ID: demo-suffa
+      FIREBASE_AUTH_EMULATOR_HOST: auth:9099
+      CORS_ORIGINS: https://${SHARED_APP_HOST:?Set SHARED_APP_HOST in .env}
+    extra_hosts:
+      # Inside the container, the dev server's name points back at this computer,
+      # so the API uses the very same database, storage and email lines as a laptop.
+      - "${DEV_SERVER_HOST:-ramshad-pc}:host-gateway"
+    ports:
+      - "127.0.0.1:${API_PORT:-4100}:4000"
+    mem_limit: 384m
+    depends_on:
+      - auth
+
+  web:
+    image: ghcr.io/alathurpadidars/suffa-dars/shared-web:${IMAGE_TAG:-main}
+    restart: unless-stopped
+    init: true
+    environment:
+      # Addresses the browser uses: everything over HTTPS (tailscale serve), because
+      # the sign-in cookie is Secure and an https page may not call an http address.
+      SUFFA_API_URL: https://${SHARED_APP_HOST:?Set SHARED_APP_HOST in .env}:8443
+      SUFFA_AUTH_URL: https://${SHARED_APP_HOST:?Set SHARED_APP_HOST in .env}:10000
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3100}:3000"
+    mem_limit: 256m
+    depends_on:
+      - api
+
+  auth:
+    image: ghcr.io/alathurpadidars/suffa-dars/shared-auth:${IMAGE_TAG:-main}
+    restart: unless-stopped
+    init: true
+    # Saves the test accounts before it stops (auth-start.sh).
+    stop_grace_period: 30s
+    volumes:
+      - authdata:/emulator/data
+    ports:
+      - "127.0.0.1:${AUTH_PORT:-9199}:9099"
+    mem_limit: 320m
+
+volumes:
+  authdata:

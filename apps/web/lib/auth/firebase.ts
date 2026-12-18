@@ -31,9 +31,18 @@ export function firebaseConfig(env: FirebaseEnv = fromEnv) {
     apiKey: env.apiKey || 'demo-key',
     projectId,
     authDomain: env.authDomain || `${projectId}.firebaseapp.com`,
-    /** "127.0.0.1:9099" in development; empty with a real Firebase project. */
+    /**
+     * "127.0.0.1:9099" in development; empty with a real Firebase project. A full
+     * address (https://…) is used as it is: the shared dev app serves the emulator over
+     * HTTPS, because an https page may not call an http address.
+     */
     emulatorHost: env.emulatorHost ?? '127.0.0.1:9099',
   };
+}
+
+/** "127.0.0.1:9099" becomes http://127.0.0.1:9099; a full http(s) address is kept. */
+export function emulatorUrl(emulatorHost: string): string {
+  return /^https?:\/\//.test(emulatorHost) ? emulatorHost : `http://${emulatorHost}`;
 }
 
 let auth: Auth | undefined;
@@ -44,7 +53,7 @@ export function firebaseAuth(): Auth {
   const { emulatorHost, ...options } = firebaseConfig();
   auth = getAuth(getApps()[0] ?? initializeApp(options));
   if (emulatorHost) {
-    connectAuthEmulator(auth, `http://${emulatorHost}`, { disableWarnings: true });
+    connectAuthEmulator(auth, emulatorUrl(emulatorHost), { disableWarnings: true });
   }
   return auth;
 }

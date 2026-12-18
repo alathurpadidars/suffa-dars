@@ -200,6 +200,29 @@ export const CreateEnrolmentRequest = z.object({
 });
 export type CreateEnrolmentRequest = z.infer<typeof CreateEnrolmentRequest>;
 
+// ---- Staff: enrol by hand (#32) --------------------------------------------
+//   POST /v1/admin/enrolments   EnrolByHandRequest -> Enrolment, active
+//        (201 new; 200 when it activates the student's pending enrolment).
+//        Needs `enrolment.manage`; women's-track students only for staff with
+//        `women_track.view` (others get 404). Written to the audit log.
+
+export const ENROL_BY_HAND_REASON_MAX = 500;
+
+/**
+ * Staff enrol a student who paid ADSA directly (bank transfer, UPI) or who is
+ * given a free place, when Razorpay is not an option. The student has filled
+ * in the sign-up form already.
+ */
+export const EnrolByHandRequest = CreateEnrolmentRequest.extend({
+  /** The student (`Account.id`). */
+  userId: z.uuid({ error: requiredOrInvalid }),
+  /** manual: paid ADSA directly; scholarship: a free place. */
+  source: z.enum(['manual', 'scholarship'], { error: requiredOrInvalid }),
+  /** Why, e.g. "Paid ₹899 by UPI on 22 Dec, reference 123456". Kept in the audit log. */
+  reason: requiredText(ENROL_BY_HAND_REASON_MAX),
+});
+export type EnrolByHandRequest = z.infer<typeof EnrolByHandRequest>;
+
 // ---- Payment --------------------------------------------------------------
 
 /** Who took the money: Razorpay (website), Google Play (Android app) or staff (enrol by hand). */

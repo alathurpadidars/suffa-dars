@@ -103,3 +103,17 @@ export async function updatePendingEnrolment(
     return { ...row, subjectIds: [...subjectIds] };
   });
 }
+
+/** Makes a pending enrolment active: paid, or enrolled by hand. */
+export async function activateEnrolment(
+  db: Db,
+  id: string,
+  values: { source: string; accessUntil: Date; activatedAt: Date },
+): Promise<EnrolmentRow | undefined> {
+  const [row] = await db
+    .update(enrolments)
+    .set({ ...values, status: 'active' })
+    .where(and(eq(enrolments.id, id), eq(enrolments.status, 'pending_payment')))
+    .returning();
+  return row;
+}

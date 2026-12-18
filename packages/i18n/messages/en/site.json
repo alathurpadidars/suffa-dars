@@ -111,8 +111,8 @@
         "audioBook": "Audio book",
         "tahseenAbout": "Learn to read the Qur’an well, one short lesson at a time.",
         "qasasAbout": "Listen to the stories of the prophets, part by part.",
-        "videoCount": "{count, plural, one {# video lesson} other {# video lessons}} · free for life",
-        "audioCount": "{count, plural, one {# audio part} other {# audio parts}} · free for life",
+        "videoFree": "Video lessons · free for life",
+        "audioFree": "Audio parts · free for life",
         "start": "Start free"
       },
       "course": {
@@ -187,6 +187,7 @@
           "half": "Every 6 months",
           "year": "Full year"
         },
+        "months": "{count, plural, one {# month} other {# months}}",
         "timesAYear": "× {count} in a year",
         "once": "once",
         "save": "Save {amount}",

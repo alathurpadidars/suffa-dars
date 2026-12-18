@@ -6,7 +6,8 @@ import fiqh from '@/assets/covers/fiqh.jpg';
 import qasas from '@/assets/covers/qasas.jpg';
 import tahseen from '@/assets/covers/tahseen.jpg';
 import { StarField } from '@/components/site/pattern';
-import { Countdown, HeroActions } from './hero-client';
+import { Countdown } from './catalogue-parts';
+import { HeroActions } from './hero-client';
 import { Icon, type IconName } from './icons';
 
 /** The wave at the foot of the blue hero, fading into the page colour. */

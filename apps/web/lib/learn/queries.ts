@@ -11,6 +11,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiError } from '../api/api-error';
 import { learnerApi } from '../api/learner';
 import { studentApi } from '../api/student';
+import { PAYMENT_POLL_MS } from '../payments/apply';
 import { isPreviewAvailable } from '../preview-access';
 
 export const learnKeys = {
@@ -90,6 +91,20 @@ export function useMyPayments() {
     queryKey: learnKeys.payments,
     queryFn: () => studentApi().payments(),
     retry: (failures, error) => !isSignedOut(error) && failures < 1,
+  });
+}
+
+/**
+ * One payment, for the result page (#37). While it is "pending" it asks again every
+ * few seconds, until `poll` is false: the status changes only after Razorpay's webhook.
+ */
+export function useMyPayment(paymentId: string, poll: boolean) {
+  return useQuery({
+    queryKey: [...learnKeys.payments, paymentId] as const,
+    queryFn: () => studentApi().payment(paymentId),
+    retry: (failures, error) => !isSignedOut(error) && failures < 1,
+    refetchInterval: (query) =>
+      poll && query.state.data?.status === 'pending' ? PAYMENT_POLL_MS : false,
   });
 }
 

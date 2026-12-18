@@ -3,10 +3,14 @@
 //
 //   pnpm auth:token +919999000001
 //
+// With a made-up demo number from `pnpm db:seed` (packages/db/README.md), you
+// are signed in as that demo person: the emulator account gets their Firebase id.
+//
 // Development only: it refuses to run unless FIREBASE_AUTH_EMULATOR_HOST is set,
 // so it can never reach a real Firebase project.
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { demoFirebaseUidFor } from '@suffa/db';
 
 const envFile = fileURLToPath(new URL('../../../../.env', import.meta.url));
 if (existsSync(envFile)) process.loadEnvFile(envFile);
@@ -30,6 +34,24 @@ async function post(path: string, body: unknown): Promise<Record<string, unknown
   return json;
 }
 
+/** Makes the emulator account for a demo person, with their seeded Firebase id. */
+async function createDemoAccount(localId: string) {
+  const res = await fetch(
+    `http://${emulator}/identitytoolkit.googleapis.com/v1/projects/${project}/accounts`,
+    {
+      method: 'POST',
+      // "owner" is the emulator's own admin token; a real project refuses it.
+      headers: { 'content-type': 'application/json', authorization: 'Bearer owner' },
+      body: JSON.stringify({ localId, phoneNumber: phone }),
+    },
+  );
+  if (res.ok) return;
+  const message = JSON.stringify(await res.json());
+  // Already made on an earlier run: fine.
+  if (message.includes('DUPLICATE_LOCAL_ID') || message.includes('PHONE_NUMBER_EXISTS')) return;
+  throw new Error(`The emulator refused the demo account: ${message}`);
+}
+
 async function main() {
   if (!emulator) {
     throw new Error(
@@ -41,6 +63,8 @@ async function main() {
       `"${phone}" is not a phone number in +<country><number> form, e.g. +919999000001`,
     );
   }
+  const demoUid = demoFirebaseUidFor(phone);
+  if (demoUid) await createDemoAccount(demoUid);
   const { sessionInfo } = await post('accounts:sendVerificationCode', {
     phoneNumber: phone,
     recaptchaToken: 'emulator',

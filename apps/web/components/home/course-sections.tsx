@@ -1,16 +1,15 @@
 import { pillClasses } from '@suffa/ui';
-import Image from 'next/image';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { StarField } from '@/components/site/pattern';
 import { Link } from '@/i18n/navigation';
-import { FREE_COURSES, SUBJECTS, subjectCover } from '@/lib/site/home-sample';
+import { FreeCourseCards, SubjectCards } from './catalogue-parts';
 import { Icon, type IconName } from './icons';
 import { band, h2Class, leadBase, Pill, SectionHead, wrap } from './parts';
 
 /** "Two courses, free for life": Tahseen and Qasas as cover cards. */
 export async function FreeCourses() {
   const t = await getTranslations('site.home.free');
-  const ts = await getTranslations('site.home.subjects');
+  const _ts = await getTranslations('site.home.subjects');
   // The second name is in the other script: Malayalam on the English page, and back.
   const altLang = (await getLocale()) === 'ml' ? 'en' : 'ml';
 
@@ -28,51 +27,7 @@ export async function FreeCourses() {
             </Link>
           }
         />
-        <ul className="grid grid-cols-2 gap-5 max-[720px]:grid-cols-1">
-          {FREE_COURSES.map(({ id, kind, count }) => (
-            <li
-              key={id}
-              className="relative flex flex-col overflow-hidden rounded-[26px] border border-line bg-paper transition-transform duration-200 hover:-translate-y-1"
-            >
-              <div className="relative aspect-[16/8] overflow-hidden">
-                <Image
-                  src={subjectCover(id)}
-                  alt=""
-                  fill
-                  sizes="(min-width: 721px) 50vw, 100vw"
-                  className="object-cover"
-                />
-                <span className="absolute start-3.5 top-3.5 rounded-full bg-accent px-3 py-[5px] text-[13px] font-bold text-on-accent">
-                  {t('tag')}
-                </span>
-                <span className="absolute end-3.5 bottom-3.5 flex items-center gap-1.5 rounded-full bg-[#06285a]/80 px-3 py-1.5 text-[13px] font-semibold text-white backdrop-blur-[6px]">
-                  <Icon name={kind === 'audio' ? 'audio' : 'play'} />
-                  {kind === 'audio' ? t('audioBook') : t('video')}
-                </span>
-              </div>
-              <div className="flex flex-1 flex-col gap-1.5 px-[22px] pt-5 pb-6">
-                <h3 className="font-display text-[22px] leading-[1.15] font-bold">
-                  {/* The whole card opens the free classes; the title names the link. */}
-                  <Link href="/free-classes" className="after:absolute after:inset-0">
-                    {ts(`${id}.name`)}
-                  </Link>
-                </h3>
-                <span lang={altLang} className="text-[15px] text-muted">
-                  {ts(`${id}.alt`)}
-                </span>
-                <p className="text-muted">{t(`${id}About`)}</p>
-                <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-3.5">
-                  <span className="text-sm text-muted">
-                    {kind === 'audio' ? t('audioCount', { count }) : t('videoCount', { count })}
-                  </span>
-                  <span aria-hidden="true" className={pillClasses()}>
-                    {t('start')}
-                  </span>
-                </div>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <FreeCourseCards altLang={altLang} />
       </div>
     </section>
   );
@@ -81,7 +36,7 @@ export async function FreeCourses() {
 /** "The full dars course": the dark card with the two tracks and the four subjects. */
 export async function FullCourse() {
   const t = await getTranslations('site.home.course');
-  const ts = await getTranslations('site.home.subjects');
+  const _ts = await getTranslations('site.home.subjects');
   const tracks = [
     { title: t('mens'), note: t('mensDuration') },
     { title: t('womens'), note: t('womensDuration') },
@@ -130,25 +85,7 @@ export async function FullCourse() {
                 ))}
               </ul>
             </div>
-            <ul className="grid grid-cols-2 gap-3.5">
-              {SUBJECTS.map(({ id, cover }) => (
-                <li
-                  key={id}
-                  className="overflow-hidden rounded-[22px] border border-white/15 bg-white/7"
-                >
-                  <Image
-                    src={cover}
-                    alt=""
-                    sizes="(min-width: 901px) 25vw, 50vw"
-                    className="aspect-[16/10] h-auto w-full object-cover"
-                  />
-                  <div className="px-3.5 pt-3 pb-3.5">
-                    <b className="block font-display text-base font-semibold">{ts(`${id}.name`)}</b>
-                    <small className="text-[13.5px] text-[#c9dbff]">{ts(`${id}.meta`)}</small>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <SubjectCards />
           </div>
         </div>
       </div>

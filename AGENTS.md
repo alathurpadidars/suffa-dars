@@ -58,17 +58,19 @@ A plain-language guide for the developers themselves: [`docs/working-with-ai.md`
 - **Search before building:** check the issue board, `packages/ui` and `packages/contracts` first. A shared piece is one small PR to the shared package, never a copy.
 
 ## Team and lanes
-Five developers. Each lane owns folders; `CODEOWNERS` follows the lanes. Owners set by the project lead on 17 Dec 2026 (decision log D-18).
+Five developers. Each lane owns folders; `CODEOWNERS` follows the lanes. Owners set by the project lead on 17 and 18 Dec 2026 (decision log D-18, D-22).
 
 | Lane | Owner | Owns |
 |---|---|---|
 | 1 Platform | Muhammed Navar (`NavarMP`, project lead) | `apps/api` set-up and `src/core` (sign-in check, permissions, women's-track filter), `packages/db`, `packages/contracts`, `packages/config`, CI, environments, docs, agent instructions and skills |
 | 2 Sign-in and payments API | Muhammed Navar (`NavarMP`) | API modules `auth` (session cookies, WhatsApp and email codes), `users`, `audit`, `notifications`, `enrolments`, `payments` |
 | 3 Learning API | Muhammed Navar (`NavarMP`) | API modules `courses` (courses, subjects, lessons, plans, batches), `media`, `learning`, `doubts`, `content`; `packages/hijri` |
-| 4 Web and super admin | Ramshad V (`rmshd`) | `apps/web` (website, student dashboard, super admin), `packages/ui` |
-| 5 Android | Ramshad V (`rmshd`) | `apps/mobile` |
+| 4 Website and student pages | Shanib (`shanibofficial`) | In `apps/web`: the website, sign-in, apply and student pages (`app/[locale]/(public)`, `(auth)`, `(student)`; `components/site`, `home`, `learn`, `brand`; `lib/site`, `lib/learn`; `assets`). `packages/ui` (the shared look, including the web video and audio player) and `design/` |
+| 5 Android | Ramshad V (`rmshd`, leads) and Atheeq Rahman (`atheeqrahmanr-blip`) | `apps/mobile`. Ramshad sets up the project (#42); Atheeq builds screens after that |
+| 6 Super admin and web set-up | Ramshad V (`rmshd`) | In `apps/web`: the super admin, which is also the staff panel where ustads answer doubts (`app/[locale]/(admin)`, `components/admin`, `lib/admin*`), and the shared web set-up (root files, layout, `lib/api`) |
+| 7 Quality and text | Muhammed Thoyyib (`muhammed-thoyyib`) | Screen text in Malayalam and English (`packages/i18n`), end-to-end tests (`apps/web/e2e`) and test lists; tries every pull request on a phone in both languages; loads syllabus data from the academic team (`curriculum-import` skill) |
 
-Shanib (`shanibofficial`), Atheeq Rahman (`atheeqrahmanr-blip`) and Muhammed Thoyyib (`muhammed-thoyyib`) have no lane yet (TODO(lead)). Until they do, they review pull requests and work only on issues the project lead assigns to them.
+**A feature is a chain of issues, not one person's job.** Sign-in, payment, the video and audio players and doubts each pass through several lanes in order: the contract and the API (lanes 1 to 3), then the screens in the lane that owns each dashboard (4, 5, 6), then testing and text (7). Each step is its own issue with its own owner, and "waits for" the step before it. A shared piece, such as the video player, is built once (`packages/ui` on the web, one Flutter widget in the app), never copied. There is no separate teacher dashboard at launch: ustads use the staff panel (lane 6), which shows only what their permissions allow.
 
 ## Repository layout
 Built so far: `apps/web`, `packages/config`, `packages/contracts`, `packages/i18n`, `packages/ui`, `infra/dev-server`, `docs`, `design`.

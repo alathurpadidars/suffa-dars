@@ -26,7 +26,7 @@ Settings → Rules → Rulesets → [`main`](https://github.com/alathurpadidars/
 | Require conversation resolution | on | Review comments are answered, not ignored |
 | Allowed merge method | Squash only | See §1 |
 | Require status checks | `checks`, `pr-title` (GitHub Actions) | CI must pass; see §4. A PR opened before `ci.yml` reached `main` gets the checks after **Update branch** |
-| Require code owner review | **off for now** | `CODEOWNERS` follows the lanes (decision log D-18), but Ramshad owns lanes 4 and 5 alone and cannot approve his own pull requests, so turning this on would block them. GitHub still asks the code owner to review; the project lead approves |
+| Require code owner review | **off for now** | `CODEOWNERS` follows the lanes (decision log D-18, D-22), but most lanes have a single owner, who cannot approve their own pull requests, so turning this on would block them. GitHub still asks the code owner to review; the project lead approves |
 | Bypass list | Repository admin role, **for pull requests only** | Lets an admin merge an unapproved PR in an emergency or while working alone. Every bypass is logged under Rules → Insights |
 
 Two reviewers for `auth`, `payments`, permissions, women's-track visibility, migrations and security ([22 §14](22-modular-development-guide.md#14-reviews-and-pull-requests)) is a **team rule**: GitHub rulesets cannot require a different count per path on our plan. `CODEOWNERS` makes GitHub request the right people.

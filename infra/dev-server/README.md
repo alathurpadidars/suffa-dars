@@ -7,6 +7,7 @@ One computer that holds the **development** database and file storage for the wh
 | PostgreSQL 18 | 5432, or `POSTGRES_PORT` | One database per developer (`suffa_<name>`) plus `suffa_shared` |
 | MinIO | 9000 (API), 9001 (console) | S3-compatible storage: notes PDFs, images, voice notes, video masters |
 | Mailpit | 1025 (SMTP), 8025 (inbox) | Catches every email the apps send, so nothing reaches real people |
+| Shared dev app | 443, 8443, 10000 (HTTPS) | The website, API and sign-in emulator from `main`, always running for the whole team: [`shared-app/`](shared-app/README.md) (D-31) |
 
 Recorded video is not stored here. It lives in the **development** Cloudflare Stream account ([ADR 0011](../../docs/decisions/0011-cloudflare-stream.md)).
 

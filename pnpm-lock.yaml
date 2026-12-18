@@ -248,6 +248,9 @@ importers:
       nodemailer:
         specifier: 10.6.7
         version: 10.6.7
+      pino-pretty:
+        specifier: 13.2.0
+        version: 13.2.0
       zod:
         specifier: 4.6.7
         version: 4.6.7
@@ -258,9 +261,6 @@ importers:
       '@types/node':
         specifier: 24.19.5
         version: 24.19.5
-      pino-pretty:
-        specifier: 13.2.0
-        version: 13.2.0
       tsx:
         specifier: 4.23.16
         version: 4.23.16

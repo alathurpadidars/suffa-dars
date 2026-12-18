@@ -3,6 +3,7 @@ import {
   DeleteObjectCommand,
   GetObjectCommand,
   HeadBucketCommand,
+  HeadObjectCommand,
   S3Client,
 } from '@aws-sdk/client-s3';
 import { createPresignedPost } from '@aws-sdk/s3-presigned-post';
@@ -43,6 +44,8 @@ export interface Storage {
     fileName?: string;
   }): Promise<DownloadLink>;
   delete(key: string): Promise<void>;
+  /** The file's size in bytes, or null when there is no such file (an upload not finished yet). */
+  sizeOf(key: string): Promise<number | null>;
   /** Answers when the bucket can be reached with these keys (for /readyz). */
   ping(): Promise<void>;
 }
@@ -91,7 +94,13 @@ export function createStorage(env: Env): Storage {
     const missing = async (): Promise<never> => {
       throw new StorageNotConfiguredError();
     };
-    return { presignUpload: missing, presignDownload: missing, delete: missing, ping: missing };
+    return {
+      presignUpload: missing,
+      presignDownload: missing,
+      delete: missing,
+      sizeOf: missing,
+      ping: missing,
+    };
   }
   const bucket = S3_BUCKET;
   const client = new S3Client({
@@ -138,6 +147,18 @@ export function createStorage(env: Env): Storage {
 
     async delete(key) {
       await client.send(new DeleteObjectCommand({ Bucket: bucket, Key: key }));
+    },
+
+    async sizeOf(key) {
+      try {
+        const head = await client.send(new HeadObjectCommand({ Bucket: bucket, Key: key }));
+        return head.ContentLength ?? 0;
+      } catch (err) {
+        const status = (err as { $metadata?: { httpStatusCode?: number } }).$metadata
+          ?.httpStatusCode;
+        if (status === 404) return null;
+        throw err;
+      }
     },
 
     async ping() {

@@ -2,11 +2,11 @@
 
 SUFFA Online Dars must outlive every individual who builds it. This document is the plan for that.
 
-✅ **Known** ([N1](00-open-questions.md#n-team-development-process-handover), [N2](00-open-questions.md#n-team-development-process-handover)): students usually stay at the dars for about **7 years**, and a developer **may keep the same job for all of those years and go on doing it as an alumnus** (project lead, 11 Dec 2026). Developers are free in the evenings and from **Thursday noon to Saturday 9:30 AM**, with 3 days' leave a month.
+✅ **Known** (N1, N2): students usually stay at the dars for about **7 years**, and a developer **may keep the same job for all of those years and go on doing it as an alumnus** (project lead, 11 Dec 2026). Developers are free in the evenings and from **Thursday noon to Saturday 9:30 AM**, with 3 days' leave a month.
 
 ## 1. Long service and the ladder
 
-**Nobody is rotated out by the calendar.** A seat ([22 §2](22-modular-development-guide.md#2-the-four-seats)), a module or a role stays with the person who holds it for as long as they are willing and able, through their years at the dars and after they graduate. It changes hands only when that person steps down ([§3](#3-handover-and-the-yearly-review)).
+**Nobody is rotated out by the calendar.** A lane ([`AGENTS.md`](../AGENTS.md#team-and-lanes)), a module or a role stays with the person who holds it for as long as they are willing and able, through their years at the dars and after they graduate. It changes hands only when that person steps down ([§3](#3-handover-and-the-yearly-review)).
 
 The ladder below describes how a developer **grows**, not a timetable. People move up when they are ready and when there is a place, and a new student starts at the first step whenever they join.
 
@@ -66,7 +66,7 @@ A short absence (exams, monthly leave, travel) is **not** a handover: the backup
 | 2 | The outgoing owner runs the `handover-notes` skill for each module → `docs/handover/<year>-<module>.md` |
 | 3 | Pair sessions: outgoing and incoming owner do one release together |
 | 4 | **Access change**: the new owner gets access; access the outgoing owner no longer needs is removed; shared secrets they held are rotated |
-| 5 | Module READMEs, `CODEOWNERS` and the seat table in [22 §2](22-modular-development-guide.md#2-the-four-seats) are updated in the same PR |
+| 5 | Module READMEs, `CODEOWNERS` and the lanes table in [`AGENTS.md`](../AGENTS.md#team-and-lanes) are updated in the same PR |
 
 An outgoing owner who stays on as an alumni advisor keeps read access.
 
@@ -118,4 +118,4 @@ Sha'ban is the last month before each new batch (1 Ramadan). The team uses it fo
 
 1. Freeze feature work; only security fixes and content operations continue.
 2. The platform keeps running on managed services without daily attention; the alumni on the team and the ADSA office hold access.
-3. Bring in alumni volunteers through the contribution process ([09 §11](09-sdlc-and-workflow.md#11-contribution-by-outside-volunteers)).
+3. Bring in alumni volunteers through the contribution process ([CONTRIBUTING.md](../CONTRIBUTING.md)).

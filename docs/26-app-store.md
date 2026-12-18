@@ -1,9 +1,9 @@
 # 26 · Apple App Store: developer account and the future iOS app
 
 > **Status:** Draft v0.1 · 16 Dec 2026 (7 Rajab 1448) · Apple's rules checked on the web on 16 Dec 2026 (sources at the end).
-> **Owner:** project lead (account), seat D (app). **Related:** [25 Google Play](25-play-store.md), [14 Mobile app](14-mobile-app.md), [ADR 0009](decisions/0009-android-app-at-launch.md), [H1](00-open-questions.md#h-mobile-app-flutter).
+> **Owner:** project lead (account), seat D (app). **Related:** [25 Google Play](25-play-store.md), [14 Mobile app](14-mobile-app.md), [ADR 0009](decisions/0009-android-app-at-launch.md), H1.
 
-The iOS app is **not** part of the 8 Feb 2027 launch: it is planned for **phase 4**, once a Mac is available ([H1](00-open-questions.md#h-mobile-app-flutter), [14](14-mobile-app.md)). iPhone users use the installable web app until then. This guide is about getting the **Apple developer account** ready early, because Apple's organisation checks are slow, and about the App Store rules that will shape the iOS app.
+The iOS app is **not** part of the 8 Feb 2027 launch: it is planned for **phase 4**, once a Mac is available (H1, [14](14-mobile-app.md)). iPhone users use the installable web app until then. This guide is about getting the **Apple developer account** ready early, because Apple's organisation checks are slow, and about the App Store rules that will shape the iOS app.
 
 Steps marked 👤 are for the project lead or a trustee; 🛠 for seat D.
 

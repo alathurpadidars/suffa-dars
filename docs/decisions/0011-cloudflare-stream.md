@@ -26,5 +26,5 @@
 - **No DRM.** Protection is signed URLs, allowed origins and the student's name shown over the player. Question D6 stays open if piracy becomes a real problem.
 - Cloudflare allows **one webhook address per account**. In development the API can also poll the video's status, so each developer does not need a public address.
 - `media` keeps its `VideoProvider` interface; the adapter is now `cloudflare-stream`. Database value `provider = 'cloudflare_stream'`.
-- Open point for phase 2: Cloudflare Stream Live could carry simple one-way broadcasts with one vendor, but browser broadcasts cannot be recorded there. Decide before live work starts ([R6](../00-open-questions.md#r-local-first-development-and-the-11-dec-evening-decisions)).
+- Open point for phase 2: Cloudflare Stream Live could carry simple one-way broadcasts with one vendor, but browser broadcasts cannot be recorded there. Decide before live work starts (R6).
 - Revisit if video cost passes ₹15,000 a month.

@@ -2,10 +2,11 @@
 
 One folder per feature area, each owned by one lane (`AGENTS.md`, "Team and lanes").
 
-| Module                         | What                                                       | Endpoints                                   |
-| ------------------------------ | ---------------------------------------------------------- | ------------------------------------------- |
-| [`courses`](courses/README.md) | The public catalogue: courses, subjects, plans and batches | `GET /v1/courses`, `GET /v1/courses/{code}` |
-| [`users`](users/README.md)     | Accounts, roles and permissions                            | `GET /v1/me/account`                        |
+| Module                         | What                                                       | Endpoints                                                                 |
+| ------------------------------ | ---------------------------------------------------------- | ------------------------------------------------------------------------- |
+| [`auth`](auth/README.md)       | The website's session cookie, CSRF token and sign-out      | `POST /v1/auth/session`, `GET /v1/auth/session`, `POST /v1/auth/sign-out` |
+| [`courses`](courses/README.md) | The public catalogue: courses, subjects, plans and batches | `GET /v1/courses`, `GET /v1/courses/{code}`                               |
+| [`users`](users/README.md)     | Accounts, roles and permissions                            | `GET /v1/me/account`                                                      |
 
 Permission checks and the women's-track rule are in `src/core/` (`permissions.ts`, `track.ts`), not in a module, so every module uses the same ones.
 

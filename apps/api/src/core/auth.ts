@@ -6,10 +6,17 @@ import type { FastifyRequest } from 'fastify';
 import fp from 'fastify-plugin';
 import { ApiProblem } from './errors';
 import { loadRequestUser, type RequestUser } from './permissions';
+import {
+  assertAllowedOrigin,
+  assertCsrfToken,
+  changesData,
+  clearSessionCookies,
+  SESSION_COOKIE,
+} from './session';
 
 const { users } = schema;
 
-/** What the API takes from a verified Firebase ID token. */
+/** What the API takes from a verified Firebase ID token or session cookie. */
 export type VerifiedToken = {
   /** The Firebase user id; `users.firebase_uid`. */
   uid: string;
@@ -18,50 +25,116 @@ export type VerifiedToken = {
   email: string | null;
   emailVerified: boolean;
   name: string | null;
+  /** When the person last signed in with Firebase. */
+  authTime: Date;
+  /** When the token or session cookie stops working. */
+  expiresAt: Date;
 };
 
-/** Checks a Firebase ID token and returns its claims, or throws if it is not valid. */
-export type TokenVerifier = (idToken: string) => Promise<VerifiedToken>;
+/**
+ * Firebase Authentication as the API uses it: core/firebase.ts in the server,
+ * a stand-in in tests (test/helpers.ts). Every check also refuses tokens and
+ * sessions that were revoked (signed out everywhere) or whose user is disabled.
+ */
+export type SignInProvider = {
+  /** Checks a Firebase ID token, or throws. */
+  verifyIdToken(idToken: string): Promise<VerifiedToken>;
+  /** Turns a checked ID token into a session cookie that lasts `expiresInMs`. */
+  createSessionCookie(idToken: string, expiresInMs: number): Promise<string>;
+  /** Checks a session cookie, or throws. */
+  verifySessionCookie(sessionCookie: string): Promise<VerifiedToken>;
+  /** Ends every session and token of this Firebase user, on every device. */
+  revokeSessions(uid: string): Promise<void>;
+};
+
+/** How the request was signed in: the app's Bearer token, or the website's session cookie. */
+export type SignedInWith = 'bearer' | 'session';
 
 declare module 'fastify' {
+  interface FastifyInstance {
+    /** Firebase sign-in, for the auth module's routes. Other modules never need it. */
+    signIn: SignInProvider;
+    /** Our own sites (CORS_ORIGINS): the only ones that may use the session cookie. */
+    allowedOrigins: readonly string[];
+  }
   interface FastifyRequest {
     /** The signed-in person, or null. Services pass it to can() (src/core/permissions.ts). */
     user: RequestUser | null;
+    signedInWith: SignedInWith | null;
+    /** When the session or token ends; null when signed out. */
+    signedInUntil: Date | null;
+  }
+  interface FastifyContextConfig {
+    /**
+     * false only for the routes that start or end a session (modules/auth):
+     * they check the Origin themselves, and a page that lost its CSRF token
+     * must still be able to sign in again or sign out.
+     */
+    csrf?: boolean;
   }
 }
 
 /**
- * Sign-in (docs/decision-log.md D-08). The Android app, and for now the website,
- * send the Firebase ID token as `Authorization: Bearer <token>`. When the header
- * is there, the token must be valid, or the request answers 401; when it is not,
- * `request.user` is null and only public routes answer. The first request of a
- * new Firebase user creates their `users` row.
- *
- * Phase 2 adds the website's session cookie with a CSRF token, and checks for
- * revoked tokens.
+ * Sign-in (docs/decision-log.md D-08), on every request:
+ * - The Android app sends the Firebase ID token as `Authorization: Bearer <token>`.
+ *   When the header is there, the token must be valid, or the request answers 401.
+ * - The website sends the session cookie (core/session.ts). A request that
+ *   changes data must also come from one of our sites with the CSRF token,
+ *   or it answers 403. A session that has ended or was revoked counts as
+ *   signed out, and its cookies are removed.
+ * - With neither, `request.user` is null and only public routes answer.
+ * The first request of a new Firebase user creates their `users` row.
  */
-export const authPlugin = fp<{ verifyIdToken: TokenVerifier }>(
-  async (app, { verifyIdToken }) => {
+export const authPlugin = fp<{ signIn: SignInProvider; allowedOrigins: readonly string[] }>(
+  async (app, { signIn, allowedOrigins }) => {
+    app.decorate('signIn', signIn);
+    app.decorate('allowedOrigins', allowedOrigins);
     app.decorateRequest('user', null);
-    app.addHook('onRequest', async (request) => {
+    app.decorateRequest('signedInWith', null);
+    app.decorateRequest('signedInUntil', null);
+    app.addHook('onRequest', async (request, reply) => {
       const token = bearerToken(request);
-      if (token === null) return;
+      if (token !== null) {
+        let claims: VerifiedToken;
+        try {
+          claims = await signIn.verifyIdToken(token);
+        } catch (err) {
+          logRefusal(request, err, 'Sign-in token refused');
+          throw ApiProblem.unauthenticated('The sign-in token is not valid or has expired.');
+        }
+        request.user = await findOrCreateUser(app.db, claims);
+        request.signedInWith = 'bearer';
+        request.signedInUntil = claims.expiresAt;
+        return;
+      }
+
+      const session = request.cookies[SESSION_COOKIE];
+      if (!session) return;
+      // Checked before the session itself, so a forged request costs no Firebase call.
+      if (changesData(request) && request.routeOptions.config.csrf !== false) {
+        assertAllowedOrigin(request, allowedOrigins);
+        assertCsrfToken(request);
+      }
       let claims: VerifiedToken;
       try {
-        claims = await verifyIdToken(token);
+        claims = await signIn.verifySessionCookie(session);
       } catch (err) {
-        // The reason helps a developer; the token itself is never logged.
-        request.log.info(
-          { reason: err instanceof Error ? err.message : 'unknown' },
-          'Sign-in token refused',
-        );
-        throw ApiProblem.unauthenticated('The sign-in token is not valid or has expired.');
+        logRefusal(request, err, 'Session cookie refused');
+        clearSessionCookies(reply);
+        return;
       }
       request.user = await findOrCreateUser(app.db, claims);
+      request.signedInWith = 'session';
+      request.signedInUntil = claims.expiresAt;
     });
   },
-  { name: 'suffa-auth', dependencies: ['suffa-db'] },
+  { name: 'suffa-auth', dependencies: ['suffa-db', '@fastify/cookie'] },
 );
+
+/** The reason helps a developer; the token itself is never logged. */
+function logRefusal(request: FastifyRequest, err: unknown, message: string) {
+  request.log.info({ reason: err instanceof Error ? err.message : 'unknown' }, message);
+}
 
 /** The token in `Authorization: Bearer <token>`, or null when there is none. */
 function bearerToken(request: FastifyRequest): string | null {

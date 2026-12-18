@@ -1,15 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import type { TokenVerifier } from '../src/core/auth';
+import type { SignInProvider } from '../src/core/auth';
 import { loadEnv } from '../src/env';
-import { buildTestApp, fakeTokenVerifier } from './helpers';
+import { buildTestApp, fakeSignIn } from './helpers';
 
 /** A token checker that counts how often it was asked. */
 function countingVerifier() {
-  const inner = fakeTokenVerifier();
+  const inner = fakeSignIn();
   const counter = { calls: 0 };
-  const verify: TokenVerifier = async (token) => {
-    counter.calls += 1;
-    return inner(token);
+  const verify: SignInProvider = {
+    ...inner,
+    verifyIdToken: async (token) => {
+      counter.calls += 1;
+      return inner.verifyIdToken(token);
+    },
   };
   return { verify, counter };
 }
@@ -35,7 +38,7 @@ describe('rate limit', () => {
     const { verify, counter } = countingVerifier();
     const app = await buildTestApp({
       env: loadEnv({ APP_ENV: 'test', RATE_LIMIT_PER_MINUTE: '2' }),
-      verifyIdToken: verify,
+      signIn: verify,
     });
     const headers = { authorization: 'Bearer not-a-real-token' };
     const answers: number[] = [];

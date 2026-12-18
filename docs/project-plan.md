@@ -79,6 +79,15 @@ Decided by the project lead on 17 and 18 Dec 2026 (decision log D-18, D-22). Eac
 | The email domain is not verified | SMS and Google only; receipts show on "My course" and are emailed later |
 | A pull request is not reviewed in time | It waits. Nothing reaches production without review |
 
+## Shared dev app (milestone "Admissions live")
+
+Added by the project lead on 18 Dec 2026 (decision log D-31). One always-running copy of the website and API on the dev server, for everyone to open over Tailscale. It runs `main` on the shared database; developers still run their own branch on their laptop. It is not staging or production (D-25 still holds).
+
+| Issue | What | Owner | Waits for |
+|---|---|---|---|
+| [#111](https://github.com/alathurpadidars/suffa-dars/issues/111) | Website, API and sign-in emulator always running in Docker on the dev server, images built by GitHub Actions | Navar (Ramshad reviews the `apps/web` set-up) | Nothing |
+| [#112](https://github.com/alathurpadidars/suffa-dars/issues/112) | `pnpm shared:status`, `restart`, `update` and `logs` from any laptop over Tailscale | Navar | #111; the dev server's owner turns on OpenSSH Server once |
+
 ## Docs clean-up (milestone "Admissions live")
 
 Several docs still describe decisions that have since changed (Better Auth, Vercel, the ₹1,500 fee, four seats), and agents read them. These three issues make the docs match the [decision log](decision-log.md). They only change wording, so each review is quick. Nothing waits for them, and they wait for nothing except where shown.

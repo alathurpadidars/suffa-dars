@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { z } from 'zod';
 import {
   ChatMessage,
+  DoubtHours,
   LessonDetail,
   PostMessageRequest,
   SaveProgressRequest,
@@ -127,5 +128,21 @@ describe('ChatMessage', () => {
     expect(ChatMessage.safeParse(message).success).toBe(true);
     expect(ChatMessage.safeParse({ ...message, body: null }).success).toBe(false);
     expect(ChatMessage.safeParse({ ...message, body: null, hidden: true }).success).toBe(true);
+  });
+});
+
+describe('DoubtHours (D-29)', () => {
+  it('takes a window such as 9 to 10 PM', () => {
+    expect(DoubtHours.parse({ opens: '21:00', closes: '22:00' })).toEqual({
+      opens: '21:00',
+      closes: '22:00',
+    });
+  });
+
+  it('refuses a window that ends before it opens, or a time that is not HH:MM', () => {
+    expect(errorsOf(DoubtHours, { opens: '22:00', closes: '21:00' })).toEqual([
+      { field: 'closes', code: 'invalid' },
+    ]);
+    expect(DoubtHours.safeParse({ opens: '9:00', closes: '24:00' }).success).toBe(false);
   });
 });

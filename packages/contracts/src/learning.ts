@@ -54,12 +54,15 @@ import { CourseRef } from './students';
 //   GET  /v1/chats/{chatId}/messages?before=&limit= -> MessagePage (newest first)
 //   POST /v1/chats/{chatId}/voice-uploads   StartVoiceUploadRequest -> FileUpload (201)
 //   POST /v1/chats/{chatId}/messages        PostMessageRequest -> ChatMessage (201)
-//        students `doubt.ask`; staff `doubt.answer` for the subject (scope)
+//        students `doubt.ask`, only inside the chat's doubt hours (409
+//        OUTSIDE_DOUBT_HOURS, D-29); staff `doubt.answer` for the subject, any time
 //   PUT  /v1/me/chats/{chatId}/read         MarkReadRequest -> 204
 //   GET  /v1/admin/chats?subjectId=&track=&waiting= -> AdminChatPage (doubt.answer)
 //   GET  /v1/admin/chats/{chatId}/messages  -> MessagePage (with students' names)
 //   PUT  /v1/admin/chats/{chatId}/messages/{messageId}/hidden HideMessageRequest
 //        -> ChatMessage (doubt.answer)
+//   PUT  /v1/admin/chats/{chatId}/doubt-hours DoubtHours -> ChatRef
+//        (curriculum.manage for the course)
 //
 // TODO(lead), listed in the pull request:
 //   1. When lessons open: one by one on the batch's weekly timetable (built here;
@@ -68,7 +71,10 @@ import { CourseRef } from './students';
 //      lead decides, other students show as "Student" (author name null).
 //   3. Do enrolled students also get chats for the free courses (V12 lists four
 //      ustads), and do those chats have a batch? Built here: yes, without a batch.
-//   4. Doubt hours (V12 note): a daily window for asking? Not built.
+//   4. Doubt hours: DECIDED (decision log D-29). Students ask only in a daily
+//      window, e.g. 9.00 to 10.00 PM India time. Still to confirm: is the window
+//      set per subject chat (built here) or one for all, and may the ustad answer
+//      outside it (built here: yes; only students' questions are limited)?
 // ---------------------------------------------------------------------------
 
 /** Length of the free preview of lesson 1, in seconds (V12: 3 minutes). */
@@ -344,6 +350,22 @@ export type SaveScheduleRequest = z.infer<typeof SaveScheduleRequest>;
 
 // ---- Subject chats (doubts) ----------------------------------------------------
 
+/** A time of day in India time (Asia/Kolkata, no daylight saving), "HH:MM", 24-hour. */
+export const TimeOfDay = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
+export type TimeOfDay = z.infer<typeof TimeOfDay>;
+
+/**
+ * Doubt hours (D-29): the daily window when students may ask, e.g. 21:00 to
+ * 22:00. Staff set it; `closes` after `opens`, both on the same day.
+ */
+export const DoubtHours = z
+  .object({ opens: TimeOfDay, closes: TimeOfDay })
+  .refine(({ opens, closes }) => closes > opens, {
+    path: ['closes'],
+    error: FieldErrorCode.invalid,
+  });
+export type DoubtHours = z.infer<typeof DoubtHours>;
+
 export const ChatRef = z.object({
   id: z.uuid(),
   course: CourseRef,
@@ -351,6 +373,10 @@ export const ChatRef = z.object({
   track: Track,
   /** Null for a free course's chat. */
   batch: BatchRef.nullable(),
+  /** When students may ask. Null until staff set the hours: then asking is closed. */
+  doubtHours: DoubtHours.nullable(),
+  /** Whether students may ask right now (the API decides, by India time). */
+  isOpenNow: z.boolean(),
 });
 export type ChatRef = z.infer<typeof ChatRef>;
 
@@ -481,6 +507,8 @@ export const LearningProblemCode = {
   chatNotFound: 'CHAT_NOT_FOUND',
   /** 400: the voice upload is missing, not finished, or someone else's. */
   voiceNotUploaded: 'VOICE_NOT_UPLOADED',
+  /** 409: a student asked outside the chat's doubt hours (D-29). */
+  outsideDoubtHours: 'OUTSIDE_DOUBT_HOURS',
   /** 429: too many messages in a short time. */
   tooManyMessages: 'TOO_MANY_MESSAGES',
 } as const;

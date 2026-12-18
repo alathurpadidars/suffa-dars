@@ -108,9 +108,7 @@ test('admin adds a student, and the student count goes up', async ({ page }) => 
   await page.getByLabel('Full name').fill('E2E student added by the office');
   await page.getByRole('radio', { name: 'Male', exact: true }).check();
   await page.getByLabel('Mobile number').fill('00000 00999');
-  await page
-    .getByLabel('Course', { exact: true })
-    .selectOption({ label: "Men's course" });
+  await page.getByLabel('Course', { exact: true }).selectOption({ label: "Men's course" });
   await page.getByRole('radio', { name: /Scholarship/ }).check();
   await page.getByRole('button', { name: 'Add student' }).click();
 

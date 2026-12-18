@@ -2,6 +2,9 @@ import { z } from 'zod';
 import { SubjectOption } from './curriculum';
 
 // ---------------------------------------------------------------------------
+// @deprecated for learning: replaced by ./learning (#90). Kept only until the
+// website's sample screens move over; build nothing new on this file.
+//
 // Admin classes: a recorded video or audio lesson that staff prepare and publish.
 //
 // Owner: media module (seat B). Status: PROPOSED. The web admin preview uses it

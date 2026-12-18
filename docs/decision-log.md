@@ -34,6 +34,7 @@ Each entry says what was decided, where the project lead said it, and which docu
 | D-26 | 18 Dec 2026 | **The iPhone app comes after the Android app.** It is the same Flutter app (`apps/mobile`), built and released by **Navar** on his MacBook once the Android app is sent for Google Play review; it is not part of the 8 Feb launch, and iPhone users use the website until then. Meanwhile the Flutter project must keep building for iPhone (#42), and ADSA's Apple developer account is started early. **iPhone users pay inside the app with Apple in-app purchase,** like Google Play billing on Android (D-03), chosen by the project lead on a decision card on 18 Dec. Apple keeps 15% under its Small Business Program, and Apple's fee waiver no longer applies (US$99 a year). D-03's open questions (same price as the website? renew automatically?) cover the iPhone too. Plan: [project plan, "Later: the iPhone app"](project-plan.md#later-the-iphone-app). Replaces "iOS in phase 4, once a Mac is available" in ADR 0009 |
 | D-27 | 18 Dec 2026 | **The repository is the project's memory.** Every decision, process, lesson, account state and day-by-day action is written in the repository the same day, in [`docs/memory/`](memory/README.md) or this log, so every agent and person on any account knows it. An agent's own memory (Claude's project memory, Codex memory, old chats) is only a shortcut, and the repository wins. **Public repository only:** private facts (logins, phone numbers, emails, money, personal details) stay with the project lead and the password manager; the repository says "held by the project lead". Asked by the project lead in the project chat, approved on a decision card. Issue #81 |
 | D-28 | 18 Dec 2026 | **One shared Tailscale login.** The team does not use one Tailscale user per person: the project's shared Tailscale login is signed in on every developer's device, so access to the dev server is controlled per device, not per person. Said by the project lead in the project chat. Replaces "invite each developer" in `infra/dev-server/README.md` §2.3 and ADR 0010 |
+| D-29 | 18 Dec 2026 | **Doubt hours.** Students ask doubts in a subject chat only during its daily doubt hours, for example 9.00 to 10.00 PM India time; outside them they can read the chat but not ask. Said by the project lead in the thread on the learning API, answering the #90 question. Contract: `DoubtHours` in `packages/contracts/src/learning.ts` |
 
 ## Waiting for the lead
 
@@ -56,6 +57,11 @@ Choices an agent made while building, so work could go on, that the project lead
 | Settings and tests | Phase 1 | One `.env` at the repository root; tests use PGlite (an in-memory PostgreSQL) |
 | Sign-in rate limit | Phase 1 | Kept in the API's memory for now. `TODO(lead)`: decide with hosting (trusted proxy, a PostgreSQL store) |
 | Email sending domain | docs/24 | Proposed `suffa.alathurpadidars.in`, to be confirmed with Still needed row 8 |
+| When lessons open | #90 | One by one, on each batch's timetable (a date and time per lesson, set by staff from the academic team's timetable), not all at once |
+| Names in a shared subject chat | #90 | Students see the ustad's name and their own, and other students as "Student"; staff see every name |
+| Chats for the free courses | #90 | Enrolled students also get a chat for Tahseen and Qasas (V12 lists four ustads), by track, with no batch |
+| Lesson previews | #90 | Guests and students not enrolled get a 3-minute preview of lesson 1, played from a separate short clip so the preview never opens the whole lesson |
+| Doubt hours: who sets them | #90 | Each subject chat has its own hours, set by staff with `curriculum.manage`; until set, students cannot ask. Ustads may answer outside the hours (D-29) |
 
 ## Still needed from the project lead
 

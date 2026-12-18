@@ -6,6 +6,9 @@ import { AccessLevel, MediaType } from './media';
 import { Enrolment, STUDENT_NAME_MAX } from './students';
 
 // ---------------------------------------------------------------------------
+// @deprecated for learning: replaced by ./learning (#90). Kept only until the
+// website's sample screens move over; build nothing new on this file.
+//
 // The student side: sign-in, profile, My learning, lessons. The Android app uses
 // the same endpoints (docs/14), so web and app show the same things.
 //

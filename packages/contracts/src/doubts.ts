@@ -3,6 +3,9 @@ import { requiredText, Track } from './common';
 import { SubjectOption } from './curriculum';
 
 // ---------------------------------------------------------------------------
+// @deprecated for learning: replaced by ./learning (#90). Kept only until the
+// website's sample screens move over; build nothing new on this file.
+//
 // Doubts: a student's question about a class, answered by a teacher.
 //
 // Owner: doubts module (seat B). Status: PROPOSED.

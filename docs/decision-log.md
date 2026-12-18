@@ -56,6 +56,11 @@ Choices an agent made while building, so work could go on, that the project lead
 | Settings and tests | Phase 1 | One `.env` at the repository root; tests use PGlite (an in-memory PostgreSQL) |
 | Sign-in rate limit | Phase 1 | Kept in the API's memory for now. `TODO(lead)`: decide with hosting (trusted proxy, a PostgreSQL store) |
 | Email sending domain | docs/24 | Proposed `suffa.alathurpadidars.in`, to be confirmed with Still needed row 8 |
+| When lessons open | #90 | One by one, on each batch's timetable (a date and time per lesson, set by staff from the academic team's timetable), not all at once |
+| Names in a shared subject chat | #90 | Students see the ustad's name and their own, and other students as "Student"; staff see every name |
+| Chats for the free courses | #90 | Enrolled students also get a chat for Tahseen and Qasas (V12 lists four ustads), by track, with no batch |
+| Lesson previews | #90 | Guests and students not enrolled get a 3-minute preview of lesson 1, played from a separate short clip so the preview never opens the whole lesson |
+| Doubt hours | #90 | Not built: students can ask at any time (the V12 note asks about a daily window) |
 
 ## Still needed from the project lead
 

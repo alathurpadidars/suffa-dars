@@ -3,17 +3,17 @@
 **For every developer, in plain words.** Follow this once, from top to bottom. It takes under an hour. At the end, your laptop runs:
 
 - the **website** at <http://localhost:3000>. For now it still shows sample data; it uses the API from phase 2.
-- the **API** at <http://127.0.0.1:4000>, with the real courses and plans from your own database,
+- the **API** at <http://127.0.0.1:4000>, with the real courses and plans from the team's shared database,
 - the **sign-in emulator**, a stand-in for Firebase, so you can sign in with a made-up phone number. No SMS and no cost.
 
-Your database, your file storage and the test mailbox live on the **dev server**. That's Ramshad's computer, `ramshad-pc`, which your laptop reaches over **Tailscale**, a private network for the team. Nothing on your laptop touches real students or real money.
+The team's shared database, the file storage and the test mailbox live on the **dev server**. Everyone sees the same data, so `pnpm db:reset` is refused there; never delete data someone else may be using. That's Ramshad's computer, `ramshad-pc`, which your laptop reaches over **Tailscale**, a private network for the team. Nothing on your laptop touches real students or real money.
 
 > **Using Claude or another AI agent?** It can do steps 1, 2, 3, 5, 6 and 7 for you: say "Set up my laptop with docs/run-on-your-laptop.md". **Do step 4 yourself.** Your settings file holds your passwords, and an agent must never read it, and you must never paste it into a chat.
 
 ## Before you start: what you need from the project lead
 
-- [ ] An **invitation to the team's Tailscale**. Accept it with the account you will use.
-- [ ] Your **settings file**, named after you (for example `navar.env`), and the **storage key file** `minio-shared-key.env`. The project lead sends both privately, never in a group chat.
+- [ ] **Tailscale** signed in with the team's shared Tailscale account (the project lead signs you in).
+- [ ] The team's **settings file** `shared.env` (everyone uses the same database, decision log D-24), and the **storage key file** `minio-shared-key.env`. The project lead sends both privately, never in a group chat.
 - [ ] Access to the **`alathurpadidars` organisation on GitHub**.
 
 ## 1. Install the programs (once)

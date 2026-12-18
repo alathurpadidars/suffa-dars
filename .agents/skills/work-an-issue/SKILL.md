@@ -53,7 +53,7 @@ Changed a skill? Edit it in `.agents/skills/`, then `pnpm skills:sync`.
 - **Title:** a Conventional Commit, for example `feat(enrolments): add plan choice`. It becomes the commit on `main`.
 - **Description:** fill in `.github/pull_request_template.md`. Start with `Closes #<issue>`, then **In plain words**: what changes for students or staff, how to try it, what could go wrong. The reviewer may not read code. Add screenshots for UI (phone and desktop, Malayalam and English). List every `TODO(lead)` and `TODO(academic)` you left.
 - **Say who wrote it:** for example "Written with Claude Code; checked by <name>".
-- Review is requested from the folder's owner automatically (`CODEOWNERS`).
+- Review is requested from `NavarMP` and `alathurpadidars` automatically (`CODEOWNERS`); only their approval counts (D-30). If the PR touches another lane's folders, also ask that lane's owner to look.
 
 ## 8. Write down what you learned
 In the same pull request, use the `record-memory` skill: a line in today's `docs/memory/journal/YYYY-MM-DD.md`, every decision the project lead made in this chat in `docs/decision-log.md`, every choice of yours he has not confirmed under "Waiting for the lead", and any lesson or account change in `docs/memory/`. The repository is the project's memory (D-27); your own memory is not.

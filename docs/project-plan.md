@@ -23,7 +23,7 @@ Only the project lead changes this plan, through a pull request. Agents may prop
 
 ## Who does what (lanes)
 
-Decided by the project lead on 17 and 18 Dec 2026 (decision log D-18, D-22). Each lane owns folders, and `.github/CODEOWNERS` asks the owner to review them. The folders of each lane are listed in [`AGENTS.md`](../AGENTS.md#team-and-lanes).
+Decided by the project lead on 17 and 18 Dec 2026 (decision log D-18, D-22). Each lane owns folders; only `NavarMP` or `alathurpadidars` approves pull requests (D-30). The folders of each lane are listed in [`AGENTS.md`](../AGENTS.md#team-and-lanes).
 
 | Lane | Owner | In short |
 |---|---|---|

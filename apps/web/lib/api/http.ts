@@ -4,7 +4,14 @@ import { ApiError, NETWORK_ERROR, TIMEOUT_ERROR, UNEXPECTED_RESPONSE } from './a
 
 export type HttpClient = {
   get<T>(path: string, schema: z.ZodType<T>): Promise<T>;
-  send<T>(method: 'POST' | 'PUT', path: string, body: unknown, schema: z.ZodType<T>): Promise<T>;
+  /** `body` undefined sends no body. `headers` adds headers, e.g. the CSRF token. */
+  send<T>(
+    method: 'POST' | 'PUT',
+    path: string,
+    body: unknown,
+    schema: z.ZodType<T>,
+    headers?: Record<string, string>,
+  ): Promise<T>;
 };
 
 /** Settings for one client. The defaults suit the browser calling the API as the user. */
@@ -97,10 +104,11 @@ export function createHttpClient(
     path: string,
     schema: z.ZodType<T>,
     body?: unknown,
+    extraHeaders: Record<string, string> = {},
   ): Promise<T> {
     const deadline = timeoutMs === undefined ? undefined : startDeadline(timeoutMs);
     try {
-      return await request(method, path, schema, body, deadline);
+      return await request(method, path, schema, body, extraHeaders, deadline);
     } finally {
       deadline?.clear();
     }
@@ -111,11 +119,14 @@ export function createHttpClient(
     path: string,
     schema: z.ZodType<T>,
     body: unknown,
+    extraHeaders: Record<string, string>,
     deadline: Deadline | undefined,
   ): Promise<T> {
     const headers: Record<string, string> = { accept: 'application/json' };
     if (body !== undefined) headers['content-type'] = 'application/json';
     if (locale) headers['accept-language'] = locale;
+    // Headers for one request, e.g. the CSRF token on a POST (they win over the above).
+    Object.assign(headers, extraHeaders);
     const wait = <R>(work: Promise<R>) => (deadline ? deadline.race(work) : work);
 
     let response: Response;
@@ -167,7 +178,7 @@ export function createHttpClient(
 
   return {
     get: (path, schema) => call('GET', path, schema),
-    send: (method, path, body, schema) => call(method, path, schema, body),
+    send: (method, path, body, schema, headers) => call(method, path, schema, body, headers),
   };
 }
 

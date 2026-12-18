@@ -1,11 +1,10 @@
 'use client';
 
 import { cn, pillClasses } from '@suffa/ui';
-import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { useEffect, useId, useRef, useState } from 'react';
-import logo from '@/assets/brand/suffa-logo.png';
 import { Icon, type IconName } from '@/components/home/icons';
+import { Wordmark } from '@/components/wordmark';
 import { Link, usePathname, useRouter } from '@/i18n/navigation';
 import { useMe, useSignOut } from '@/lib/learn/queries';
 import { isPreviewAvailable } from '@/lib/preview-access';
@@ -23,7 +22,7 @@ import { NavItem } from './site-nav';
 export function LogoPill({ className }: { className?: string }) {
   return (
     <span className={cn('flex shrink-0 items-center rounded-xl bg-white px-2.5 py-1.5', className)}>
-      <Image src={logo} alt="SUFFA Online Dars" className="h-7 w-auto" priority />
+      <Wordmark size="sm" />
     </span>
   );
 }

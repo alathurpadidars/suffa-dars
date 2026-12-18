@@ -68,6 +68,16 @@ const EnvSchema = z.object({
   SMTP_URL: optional(z.url({ protocol: /^smtps?$/ })),
   EMAIL_FROM: z.string().min(3).default('SUFFA Dev <dev@suffa.test>'),
   EMAIL_REPLY_TO: optional(z.string()),
+  /**
+   * Razorpay (website payments, docs/07-finance.md). TEST keys only: a live key
+   * (rzp_live_…) is refused, because development never touches real money
+   * (AGENTS.md rule 10). Set all three or none; without them, paying answers 503.
+   */
+  RAZORPAY_KEY_ID: optional(
+    z.string().regex(/^rzp_test_[A-Za-z0-9]+$/, 'must be a Razorpay TEST key id (rzp_test_…)'),
+  ),
+  RAZORPAY_KEY_SECRET: optional(z.string().min(8)),
+  RAZORPAY_WEBHOOK_SECRET: optional(z.string().min(8)),
   /** Comma-separated origins allowed to call the API with cookies, e.g. the website. */
   CORS_ORIGINS: z
     .string()
@@ -81,11 +91,21 @@ const EnvSchema = z.object({
     .pipe(z.array(z.url({ protocol: /^https?$/ })).min(1)),
 });
 
-export type Env = z.infer<typeof EnvSchema>;
+/** Settings that only make sense together. */
+const CheckedEnvSchema = EnvSchema.refine(
+  (env) =>
+    [env.RAZORPAY_KEY_ID, env.RAZORPAY_KEY_SECRET, env.RAZORPAY_WEBHOOK_SECRET].filter(Boolean)
+      .length %
+      3 ===
+    0,
+  { error: 'set all three RAZORPAY_* settings, or none', path: ['RAZORPAY_KEY_ID'] },
+);
+
+export type Env = z.infer<typeof CheckedEnvSchema>;
 
 /** Reads and checks the settings. Throws one error that lists every bad value. */
 export function loadEnv(source: NodeJS.ProcessEnv = process.env): Env {
-  const parsed = EnvSchema.safeParse(source);
+  const parsed = CheckedEnvSchema.safeParse(source);
   if (!parsed.success) {
     const lines = parsed.error.issues.map(
       (issue) => `  ${issue.path.join('.') || '(settings)'}: ${issue.message}`,

@@ -1,6 +1,6 @@
 # 0005 · Better Auth, passwordless
 
-- **Status:** Proposed
+- **Status:** Superseded by [0015](0015-firebase-auth-for-all-sign-in.md)
 - **Date:** 2026-12-11
 - **Related:** B4, ADR 0008
 

@@ -30,7 +30,7 @@ Sign-in is Firebase Authentication ([decision log](../../docs/decision-log.md) D
 3. In another terminal, start the API: `pnpm --filter @suffa/api dev`. It logs "Sign-in uses the Firebase Auth emulator".
 4. Get a sign-in token for a made-up phone number: `pnpm auth:token +919999000001`. It prints the token and a `curl` command for <http://127.0.0.1:4000/v1/me/account>, which shows the account it created.
 
-The website and the Android app will sign in with Firebase themselves and send the token as `Authorization: Bearer <token>`. Every request with that header is checked; a bad or expired token answers 401. The first request of a new person creates their account (`src/core/auth.ts`). Session cookies for the website, WhatsApp codes and revoked-token checks come in phase 2.
+The Android app signs in with Firebase itself and sends the token as `Authorization: Bearer <token>`. Every request with that header is checked; a bad, expired or revoked token answers 401. The website sends the token once to `POST /v1/auth/session` and gets an httpOnly session cookie and a CSRF token instead ([auth module](src/modules/auth/README.md)). The first request of a new person creates their account (`src/core/auth.ts`). WhatsApp codes come later.
 
 ## Storage and email
 
@@ -61,15 +61,19 @@ In code, modules use `app.storage` (signed upload and download links: the browse
 | `src/core/errors.ts`        | `ApiProblem` and the problem+json error handler                                               |
 | `src/core/health.ts`        | `GET /healthz` and `GET /readyz`                                                              |
 | `src/core/db.ts`            | `app.db`, the Drizzle database from `packages/db`                                             |
-| `src/core/auth.ts`          | Sign-in: checks the `Bearer` token, sets `request.user`, creates the account on first sign-in |
-| `src/core/firebase.ts`      | The Firebase token check (the emulator in development)                                        |
+| `src/core/auth.ts`          | Sign-in: checks the `Bearer` token or session cookie, sets `request.user`, makes new accounts |
+| `src/core/session.ts`       | The website's session and CSRF cookies, and the CSRF and Origin checks                        |
+| `src/core/firebase.ts`      | Firebase sign-in: tokens, session cookies, sign-out everywhere (the emulator in development)  |
 | `src/core/providers.ts`     | `app.storage` and `app.email` for every module                                                |
 | `src/providers/storage/`    | Signed upload (form POST with a size limit) and download links, through the S3 API            |
 | `src/providers/email/`      | `EmailProvider`: SMTP (Mailpit) now, a memory one for tests; Resend comes with staging        |
+| `src/providers/razorpay/`   | Razorpay orders and signature checks (test keys only); `null` without keys                    |
 | `src/core/rate-limit.ts`    | Requests per minute per internet address, checked before sign-in                              |
 | `src/core/permissions.ts`   | `loadRequestUser()`, `can()` and `hasPermission()`                                            |
 | `src/core/track.ts`         | The women's-track rule: `trackFilter()`, `assertTrackVisible()`                               |
 | `src/core/audit.ts`         | `recordAudit()` for every staff action that changes data                                      |
+| `src/core/paging.ts`        | Cursor paging for staff lists: `afterCursor()`, `newestFirst()`, `toPage()`                   |
+| `src/core/events.ts`        | `app.events`: events between modules, run after the answer                                    |
 | `src/core/locale.ts`        | The language a request asks for (`Accept-Language`: ml or en)                                 |
 | `src/modules/`              | Feature modules, one folder each ([README](src/modules/README.md))                            |
 | `src/cli/emulator-token.ts` | `pnpm auth:token`: a sign-in token from the emulator, for trying the API                      |

@@ -2,9 +2,10 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { assertDevDatabase, createDatabase, type DevDatabase } from '@suffa/db';
 import { buildApp } from './app';
-import { firebaseTokenVerifier } from './core/firebase';
+import { firebaseSignIn } from './core/firebase';
 import { type Env, loadEnv } from './env';
 import { createEmailProvider } from './providers/email';
+import { razorpayFromEnv } from './providers/razorpay';
 import { createStorage } from './providers/storage';
 
 // Settings come from the .env file at the root of your checkout: copy
@@ -34,9 +35,10 @@ const database = createDatabase(env.DATABASE_URL as string, { applicationName: '
 const app = await buildApp({
   env,
   db: database.db,
-  verifyIdToken: firebaseTokenVerifier(env.FIREBASE_PROJECT_ID),
+  signIn: firebaseSignIn(env.FIREBASE_PROJECT_ID),
   storage,
   email,
+  razorpay: razorpayFromEnv(env),
   readinessChecks: [
     { name: 'database', check: database.ping },
     { name: 'storage', check: storage.ping },

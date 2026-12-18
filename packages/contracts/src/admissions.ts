@@ -36,6 +36,9 @@ import { CourseRef, STUDENT_NAME_MAX } from './students';
 //   GET  /v1/me/payments         -> ListPaymentsResponse (receipts)     (#31)
 //   GET  /v1/me/payments/{paymentId} -> Payment (the result page asks again
 //                                every few seconds while it is "pending")
+//   POST /v1/me/payments/{paymentId}/checkout CheckoutResultRequest -> Payment
+//                                (Checkout's answer, checked; still "pending" until
+//                                Razorpay's webhook confirms it)              (#31)
 //
 // Staff screens (enrol by hand #32, super admin lists #34) add their own
 // requests in those issues, built from these shapes.
@@ -200,6 +203,29 @@ export const CreateEnrolmentRequest = z.object({
 });
 export type CreateEnrolmentRequest = z.infer<typeof CreateEnrolmentRequest>;
 
+// ---- Staff: enrol by hand (#32) --------------------------------------------
+//   POST /v1/admin/enrolments   EnrolByHandRequest -> Enrolment, active
+//        (201 new; 200 when it activates the student's pending enrolment).
+//        Needs `enrolment.manage`; women's-track students only for staff with
+//        `women_track.view` (others get 404). Written to the audit log.
+
+export const ENROL_BY_HAND_REASON_MAX = 500;
+
+/**
+ * Staff enrol a student who paid ADSA directly (bank transfer, UPI) or who is
+ * given a free place, when Razorpay is not an option. The student has filled
+ * in the sign-up form already.
+ */
+export const EnrolByHandRequest = CreateEnrolmentRequest.extend({
+  /** The student (`Account.id`). */
+  userId: z.uuid({ error: requiredOrInvalid }),
+  /** manual: paid ADSA directly; scholarship: a free place. */
+  source: z.enum(['manual', 'scholarship'], { error: requiredOrInvalid }),
+  /** Why, e.g. "Paid ₹899 by UPI on 22 Dec, reference 123456". Kept in the audit log. */
+  reason: requiredText(ENROL_BY_HAND_REASON_MAX),
+});
+export type EnrolByHandRequest = z.infer<typeof EnrolByHandRequest>;
+
 // ---- Payment --------------------------------------------------------------
 
 /** Who took the money: Razorpay (website), Google Play (Android app) or staff (enrol by hand). */
@@ -262,6 +288,19 @@ export const StartPaymentResponse = z.object({
 });
 export type StartPaymentResponse = z.infer<typeof StartPaymentResponse>;
 
+/**
+ * What Razorpay Checkout hands the website after the student pays. The API
+ * checks the signature (400 CHECKOUT_SIGNATURE_BAD when it does not match) and
+ * answers the payment, which stays "pending" until Razorpay's own server
+ * notification confirms it (AGENTS.md rule 5). Show "Do not pay again" meanwhile.
+ */
+export const CheckoutResultRequest = z.object({
+  razorpayOrderId: z.string().min(1).max(64),
+  razorpayPaymentId: z.string().min(1).max(64),
+  razorpaySignature: z.string().min(1).max(128),
+});
+export type CheckoutResultRequest = z.infer<typeof CheckoutResultRequest>;
+
 // ---- Errors ---------------------------------------------------------------
 
 export const AdmissionsProblemCode = {
@@ -278,8 +317,18 @@ export const AdmissionsProblemCode = {
   alreadyEnrolled: 'ALREADY_ENROLLED',
   /** 409: no batch of this course is taking admissions now. */
   admissionsClosed: 'ADMISSIONS_CLOSED',
+  /** 409: a free course (Tahseen, Qasas) needs no enrolment: it opens for everyone signed in. */
+  freeCourse: 'FREE_COURSE',
   /** 409: nothing to pay for this enrolment now. */
   paymentNotDue: 'PAYMENT_NOT_DUE',
   enrolmentNotFound: 'ENROLMENT_NOT_FOUND',
   paymentNotFound: 'PAYMENT_NOT_FOUND',
+  /** 409: the enrolment's plan is no longer offered (its price changed): choose a plan again. */
+  planRetired: 'PLAN_RETIRED',
+  /** 400: Checkout's signature does not match this payment. */
+  checkoutSignatureBad: 'CHECKOUT_SIGNATURE_BAD',
+  /** 503: online payment is not set up on this server (no Razorpay keys). */
+  paymentsNotSetUp: 'PAYMENTS_NOT_SET_UP',
+  /** 502: Razorpay did not answer; nothing was charged. Try again. */
+  paymentProviderFailed: 'PAYMENT_PROVIDER_FAILED',
 } as const;

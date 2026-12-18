@@ -199,7 +199,7 @@ function ClassesTable({ items }: { items: AdminClass[] }) {
   const cell = 'px-4 py-3.5 lg:px-5';
 
   return (
-    <div className="hidden overflow-hidden rounded-[20px] border border-line/70 bg-paper shadow-card md:block">
+    <div className="relative hidden overflow-x-auto rounded-[20px] border border-line/70 bg-paper shadow-card md:block">
       <table className="w-full border-collapse text-[15px]">
         <thead className="border-b border-line/70 bg-brand-tint/50 text-[13px] text-muted">
           <tr>

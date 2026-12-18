@@ -82,7 +82,8 @@ export type SeedCourse = {
   sortOrder: number;
   subjects: readonly { code: SubjectCode; yearNo: number }[];
   plans: readonly SeedPlan[];
-  batches: readonly { code: string; startsOn: string }[];
+  /** `admissions_open` lets students enrol; staff change it in the super admin later. */
+  batches: readonly { code: string; startsOn: string; status: 'planned' | 'admissions_open' }[];
 };
 
 // 1 Ramadan 1448 is about 8 Feb 2027 (docs/academics/README.md).
@@ -106,7 +107,7 @@ export const COURSES = [
       { code: 'TASAWWUF', yearNo: 1 },
     ],
     plans: STANDARD_PLANS,
-    batches: [{ code: 'men-1448', startsOn: FIRST_DAY_1448 }],
+    batches: [{ code: 'men-1448', startsOn: FIRST_DAY_1448, status: 'admissions_open' }],
   },
   {
     code: 'women',
@@ -125,7 +126,7 @@ export const COURSES = [
       { code: 'TASAWWUF', yearNo: 1 },
     ],
     plans: STANDARD_PLANS,
-    batches: [{ code: 'women-1448', startsOn: FIRST_DAY_1448 }],
+    batches: [{ code: 'women-1448', startsOn: FIRST_DAY_1448, status: 'admissions_open' }],
   },
   {
     code: 'tahseen',

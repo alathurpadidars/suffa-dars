@@ -5,7 +5,8 @@
       "pageTitle": "{page} | SUFFA Admin"
     },
     "brand": {
-      "area": "Admin"
+      "area": "Admin",
+      "panel": "Control panel"
     },
     "skipToContent": "Skip to content",
     "nav": {
@@ -15,7 +16,15 @@
       "students": "Students",
       "payments": "Payments",
       "doubts": "Doubts",
-      "website": "Open the website"
+      "website": "Open the website",
+      "groups": {
+        "overview": "Overview",
+        "people": "People",
+        "academics": "Academics",
+        "money": "Money"
+      },
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu"
     },
     "devPreview": {
       "title": "Development preview",

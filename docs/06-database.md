@@ -83,8 +83,8 @@ flowchart LR
 
 ## 4. Tables by module
 
-### `auth` (managed by Better Auth)
-`users`, `sessions` *(auth sessions — named `auth_sessions` to avoid clashing with class sessions)*, `accounts`, `verifications`, `two_factors`.
+### `auth` (Firebase sign-in; our session tables)
+`users`, `auth_sessions` *(our sign-in sessions; the name avoids a clash with class `sessions`)*, `accounts` (linked sign-in methods, with the Firebase user id), `two_factors`.
 
 ### `users`
 | Table | Key columns |
@@ -208,4 +208,4 @@ flowchart LR
 | Video masters | Indefinitely | S3 Glacier Deep Archive |
 | Deleted accounts | PII erased within 30 days; payment records anonymised but kept | — |
 
-> 🟡 Retention periods are proposals; confirm with the CA and a lawyer ([L2](00-open-questions.md#l-legal-privacy-compliance)).
+> 🟡 Retention periods are proposals; confirm with the CA and a lawyer (L2).

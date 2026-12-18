@@ -10,12 +10,15 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "auth:token": "tsx src/cli/emulator-token.ts",
+    "pay:confirm": "tsx src/cli/pay-confirm.ts",
+    "check:admissions": "tsx src/cli/check-admissions.ts",
     "services:check": "tsx src/cli/check-services.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "3.1190.0",
     "@aws-sdk/s3-presigned-post": "3.1190.0",
     "@aws-sdk/s3-request-presigner": "3.1190.0",
+    "@fastify/cookie": "11.1.5",
     "@fastify/cors": "11.4.3",
     "@fastify/helmet": "13.2.1",
     "@fastify/rate-limit": "11.3.0",

@@ -75,12 +75,14 @@ The home page, the course list (`/courses`), each course (`/courses/{code}`) and
 
 Each area talks to one interface, which has two adapters, chosen by `NEXT_PUBLIC_API_MODE` ([lib/api/mode.ts](lib/api/mode.ts)):
 
-| Interface                                                                | Used by                                     | HTTP adapter                                           |
-| ------------------------------------------------------------------------ | ------------------------------------------- | ------------------------------------------------------ |
-| `SiteApi` ([lib/api/site.ts](lib/api/site.ts))                           | website: free classes in the browser        | [site.http.ts](lib/api/site.http.ts)                   |
-| `LearnerApi` ([lib/api/learner.ts](lib/api/learner.ts))                  | sign-in, student area                       | [learner.http.ts](lib/api/learner.http.ts)             |
-| `AdminApi` ([lib/api/admin.ts](lib/api/admin.ts))                        | admin: students, payments, doubts, overview | [admin.http.ts](lib/api/admin.http.ts)                 |
-| `AdminClassesApi` ([lib/api/admin-classes.ts](lib/api/admin-classes.ts)) | admin: classes                              | [admin-classes.http.ts](lib/api/admin-classes.http.ts) |
+| Interface                                                                | Used by                                                                                         | HTTP adapter                                                                        |
+| ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `SiteApi` ([lib/api/site.ts](lib/api/site.ts))                           | website: free classes in the browser                                                            | [site.http.ts](lib/api/site.http.ts)                                                |
+| `LearnerApi` ([lib/api/learner.ts](lib/api/learner.ts))                  | sign-in, student area                                                                           | [learner.http.ts](lib/api/learner.http.ts)                                          |
+| `AdminApi` ([lib/api/admin.ts](lib/api/admin.ts))                        | admin: students, payments, doubts, overview                                                     | [admin.http.ts](lib/api/admin.http.ts)                                              |
+| `AdminClassesApi` ([lib/api/admin-classes.ts](lib/api/admin-classes.ts)) | admin: classes                                                                                  | [admin-classes.http.ts](lib/api/admin-classes.http.ts)                              |
+| `StudentApi` ([lib/api/student.ts](lib/api/student.ts))                  | admissions: sign-in session, email codes, profile, privacy policy, enrolment, payment (#36–#38) | [student.http.ts](lib/api/student.http.ts) (no mock: always the API on your laptop) |
+| `StaffApi` ([lib/api/staff.ts](lib/api/staff.ts))                        | super admin admissions: users, enrolments, payments, enrol by hand, audit log (#39)             | [staff.http.ts](lib/api/staff.http.ts) (no mock: always the API on your laptop)     |
 
 | `NEXT_PUBLIC_API_MODE`                   | What happens                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -89,7 +91,9 @@ Each area talks to one interface, which has two adapters, chosen by `NEXT_PUBLIC
 
 To switch, copy [.env.example](.env.example) to `.env.local` and change the values. Never commit `.env.local`.
 
-What is sample data in the mock: the courses, the fee (shown as "to be announced"; sample payments use a ₹1.00 placeholder, `TODO(lead)`), course summaries (`TODO(academic)`), students, payments, doubts and answers. None of it is real, and none of it is academic content.
+Moving to the real API one area at a time (#40): with `http`, the **courses and plans** come from the API. In `next dev`, the free classes still come from the sample data, because the API has no classes yet ([lib/api/site.ts](lib/api/site.ts)).
+
+What is sample data in the mock: the courses and their 3, 6 and 12-month plans (the prices of decision log D-04; sample payments use a ₹1.00 placeholder), course summaries (`TODO(academic)`), students, payments, doubts and answers. None of it is real, and none of it is academic content.
 
 ## File map
 

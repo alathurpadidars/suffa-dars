@@ -9,15 +9,22 @@ Read in this order when you start:
 1. [`docs/project-plan.md`](docs/project-plan.md): **the one plan every chat follows**: what we build now, by which date, who owns which lane, and which issues are open and what each waits for. Work that is not in it is not started; the project lead adds it first.
 2. [`docs/decision-log.md`](docs/decision-log.md): what the project lead has decided. **Where any other doc disagrees with it, the decision log wins.**
 3. [`docs/glossary.md`](docs/glossary.md): the words we use (course, subject, lesson, plan, enrolment …).
-4. The GitHub issue you are working on, then the docs it links. Full index: [`docs/README.md`](docs/README.md). Decisions with reasons: [`docs/decisions/`](docs/decisions/).
+4. [`docs/memory/README.md`](docs/memory/README.md) and the last two days of [`docs/memory/journal/`](docs/memory/journal/): what happened recently, how we work, lessons, and the state of outside accounts.
+5. The GitHub issue you are working on, then the docs it links. Full index: [`docs/README.md`](docs/README.md). Decisions with reasons: [`docs/decisions/`](docs/decisions/).
 
 ## Start of every chat: who you are working with
 The developers, the project lead included, are **not trained programmers**: they build with AI agents ("vibe coding"). They also **share one Claude account**, so an earlier chat, the computer or the account name does not tell you who is typing. In every new chat, before any work:
 
-1. **Ask who they are:** "Which developer are you: Navar, Ramshad, Shanib, Atheeq or Thoyyib?" Their lane is in "Team and lanes" below. Do not guess.
+1. **Ask who they are, in Malayalam and English,** because you don't know yet who is typing: "നിങ്ങൾ ആരാണ്: Navar, Ramshad, Shanib, Atheeq, അതോ Thoyyib? / Which developer are you: Navar, Ramshad, Shanib, Atheeq or Thoyyib?" Their lane is in "Team and lanes" below. Do not guess. From their answer on, use their chat language (below).
 2. **Ask what they want to do today**, ideally a GitHub issue number. If they have none, suggest their next issue from [`docs/project-plan.md`](docs/project-plan.md): assigned to them, and with nothing left to wait for (check with `gh issue list --assignee <github name>`). If they ask for something that is not in the plan, say so and suggest they ask the project lead to add it. No issue, no work (see "Rules for AI agents"). Then read the issue's latest **"📌 Where I stopped"** comment, if any: it says which branch to continue on and what comes next, even if the work began in another agent, app or computer.
 3. **Get up to date before touching anything:** check out their branch (or `main` if there is none yet) and run **`pnpm sync`**. It takes in the branch's newer work from GitHub (pushed from another computer or chat) and the latest `main`, and installs new packages. Developers forget to pull, so this is always your job, never theirs. If it reports a conflict, resolve it with a merge commit (never rebase or force-push) and explain in plain words what you kept.
 4. **Say the plan in two or three short sentences:** what you will do, and anything they must do themselves (open a page, run the app, answer a question). Then do it with the `work-an-issue` skill.
+
+**Chat language** (decision log D-21):
+- **Navar, the project lead: English.**
+- **Everyone else: Malayalam,** in Malayalam script and short, simple sentences. Keep a technical word in English where Malayalam has no everyday word for it (branch, pull request, issue, commit, terminal). Never translate commands, file names, links or error messages: show them exactly as they are. If they write in Manglish or English, or ask for English, follow what they ask.
+- **Only the chat changes.** Code, comments, commit messages, branch names, pull requests, issue comments (the "📌 Where I stopped" notes) and docs stay in English, so the project lead and every agent can read them. Screen text still goes into `packages/i18n` in ml + en as before (`i18n-strings` skill).
+- Chatting in Malayalam does not relax hard rule 1: never translate, explain or summarise kitab content.
 
 While you work with them:
 - **Do the technical work yourself:** run the commands, edit the code, run the tests. Never ask them to write or edit code by hand, and never hand them a technical choice they cannot judge: follow the docs and the decision log, and say what you chose.
@@ -29,6 +36,12 @@ While you work with them:
 - If they ask for something against the hard rules below, explain why in one sentence and suggest who can help (usually the project lead).
 
 A plain-language guide for the developers themselves: [`docs/working-with-ai.md`](docs/working-with-ai.md).
+
+## The repository is the project's memory
+Decision log D-27. If it is not written in this repository, the project does not know it.
+- **Your own memory is only a shortcut.** Claude's project memory, Codex memory or an earlier chat may be out of date or missing for the next agent. Where it disagrees with the repository, the repository wins.
+- **Write it down the same day, in a pull request:** a decision goes to `docs/decision-log.md`; a choice you made that the project lead has not confirmed goes to its "Waiting for the lead" section; what happened goes to today's `docs/memory/journal/YYYY-MM-DD.md`; a new process, a lesson or a change in an outside account goes to `docs/memory/` ([what goes where](docs/memory/README.md)). If it happened in a chat or on a decision card, open a small `docs(memory): …` pull request that day. Use the `record-memory` skill.
+- **The repository is public:** never write logins, keys, phone numbers, email addresses, IP addresses, ADSA's money or private details about a person. Write "held by the project lead".
 
 ## Hard rules
 1. **Never write religious content.** Do not generate or "improve" fiqh rulings, hadith text or translations, Quran text, tafsir, Malayalam explanations of kitab content, or answers to students' doubts. Academic content comes only from approved asatid via the academic team. If a task needs such content, leave a clearly marked placeholder (`TODO(academic): …`) and say so.
@@ -52,17 +65,19 @@ A plain-language guide for the developers themselves: [`docs/working-with-ai.md`
 - **Search before building:** check the issue board, `packages/ui` and `packages/contracts` first. A shared piece is one small PR to the shared package, never a copy.
 
 ## Team and lanes
-Five developers. Each lane owns folders; `CODEOWNERS` follows the lanes. Owners set by the project lead on 17 Dec 2026 (decision log D-18).
+Five developers. Each lane owns folders; `CODEOWNERS` follows the lanes. Owners set by the project lead on 17 and 18 Dec 2026 (decision log D-18, D-22).
 
 | Lane | Owner | Owns |
 |---|---|---|
 | 1 Platform | Muhammed Navar (`NavarMP`, project lead) | `apps/api` set-up and `src/core` (sign-in check, permissions, women's-track filter), `packages/db`, `packages/contracts`, `packages/config`, CI, environments, docs, agent instructions and skills |
 | 2 Sign-in and payments API | Muhammed Navar (`NavarMP`) | API modules `auth` (session cookies, WhatsApp and email codes), `users`, `audit`, `notifications`, `enrolments`, `payments` |
 | 3 Learning API | Muhammed Navar (`NavarMP`) | API modules `courses` (courses, subjects, lessons, plans, batches), `media`, `learning`, `doubts`, `content`; `packages/hijri` |
-| 4 Web and super admin | Ramshad V (`rmshd`) | `apps/web` (website, student dashboard, super admin), `packages/ui` |
-| 5 Android | Ramshad V (`rmshd`) | `apps/mobile` |
+| 4 Website and student pages | Shanib (`shanibofficial`) | In `apps/web`: the website, sign-in, apply and student pages (`app/[locale]/(public)`, `(auth)`, `(student)`; `components/site`, `home`, `learn`, `brand`; `lib/site`, `lib/learn`; `assets`). `packages/ui` (the shared look, including the web video and audio player) and `design/` |
+| 5 Android | Ramshad V (`rmshd`, leads) and Atheeq Rahman (`atheeqrahmanr-blip`) | `apps/mobile`. Ramshad sets up the project (#42); Atheeq builds screens after that. The project keeps building for iPhone too; the iPhone release is Navar's, after the Android app is in review (decision log D-26) |
+| 6 Super admin and web set-up | Ramshad V (`rmshd`) | In `apps/web`: the super admin, which is also the staff panel where ustads answer doubts (`app/[locale]/(admin)`, `components/admin`, `lib/admin*`), and the shared web set-up (root files, layout, `lib/api`) |
+| 7 Quality and text | Muhammed Thoyyib (`muhammed-thoyyib`) | Screen text in Malayalam and English (`packages/i18n`), end-to-end tests (`apps/web/e2e`) and test lists; tries every pull request on a phone in both languages; loads syllabus data from the academic team (`curriculum-import` skill) |
 
-Shanib (`shanibofficial`), Atheeq Rahman (`atheeqrahmanr-blip`) and Muhammed Thoyyib (`muhammed-thoyyib`) have no lane yet (TODO(lead)). Until they do, they review pull requests and work only on issues the project lead assigns to them.
+**A feature is a chain of issues, not one person's job.** Sign-in, payment, the video and audio players and doubts each pass through several lanes in order: the contract and the API (lanes 1 to 3), then the screens in the lane that owns each dashboard (4, 5, 6), then testing and text (7). Each step is its own issue with its own owner, and "waits for" the step before it. A shared piece, such as the video player, is built once (`packages/ui` on the web, one Flutter widget in the app), never copied. There is no separate teacher dashboard at launch: ustads use the staff panel (lane 6), which shows only what their permissions allow.
 
 ## Repository layout
 Built so far: `apps/web`, `packages/config`, `packages/contracts`, `packages/i18n`, `packages/ui`, `infra/dev-server`, `docs`, `design`.
@@ -72,7 +87,7 @@ Agent files: this `AGENTS.md`; `CLAUDE.md` (imports it); `.gemini/settings.json`
 
 ## How development runs
 - **Local-first** (ADR 0010, confirmed 17 Dec): the website, API and worker run on each developer's laptop with `pnpm dev`. Setting up a laptop: follow [`docs/run-on-your-laptop.md`](docs/run-on-your-laptop.md); the developer fills in `.env` themselves (hard rule 3).
-- **PostgreSQL, MinIO (S3 API) and Mailpit** run on the shared dev server **`ramshad-pc`**, reached over Tailscale. Each developer has their own database and bucket, named after them. No Redis (ADR 0013).
+- **PostgreSQL, MinIO (S3 API) and Mailpit** run on the shared dev server **`ramshad-pc`**, reached over Tailscale. The whole team shares one database (`suffa_shared`) and bucket (decision log D-24): `pnpm db:reset` is refused there, and only `main`'s migrations are applied to it (new migrations come from lane 1). No Redis (ADR 0013).
 - **Sign-in:** Firebase Authentication for every sign-in method, checked by our API, with roles and permissions in our own database. In development it is the Firebase Auth emulator on your laptop (decision log D-08).
 - **Email** always goes through the `EmailProvider` interface: Mailpit in development, Resend later (ADR 0014, `docs/24-email.md`).
 - **Recorded video:** Cloudflare Stream (ADR 0011). **Payments:** Razorpay on the website, Google Play billing in the Android app (decision log D-03).
@@ -94,6 +109,8 @@ pnpm db:reset         # drop and rebuild YOUR dev database (migrate + seed)
 pnpm services:check   # is the database, storage, email and sign-in reachable? (plain ✓/✗ advice)
 pnpm dev:auth         # start the Firebase Auth emulator (sign-in on your laptop; leave it running)
 pnpm auth:token +919999000001   # sign in a made-up phone number on the emulator, print a token
+pnpm pay:confirm <paymentId>    # confirm a Razorpay TEST payment on your laptop (Razorpay's webhook can't reach it)
+pnpm check:admissions # the whole admission against your laptop's API, one ✓/✗ line per step (before a PR)
 ```
 Flutter: `cd apps/mobile && fvm flutter test`. Repository rules: `bash .github/scripts/check-repo-rules.sh`.
 
@@ -112,7 +129,7 @@ Each API feature module lives in `apps/api/src/modules/<module>/` with `README.m
 ## Git and GitHub (docs/27, CONTRIBUTING.md)
 - `main` is protected: never push to it; work on a branch (`feat/<module>-<short>`, `fix/…`, `docs/…`, `chore/…`) and open a PR.
 - PRs are squash-merged, so the **PR title must be a Conventional Commit** (`feat(payments): add refund approval`); CI job `pr-title` checks it.
-- CI job `checks` runs `.github/scripts/check-repo-rules.sh` (no `.env`/keys, no `.js` in TS folders, no files over 10 MB, skills copy in step), then lint, type-check and tests. Run them locally before pushing.
+- CI job `checks` runs `.github/scripts/check-repo-rules.sh` (no `.env`/keys, no `.js` in TS folders, no files over 10 MB, skills copy in step, no phone numbers, emails or IP addresses in `docs/memory/`), then lint, type-check and tests. Run them locally before pushing.
 - A person reviews and approves every PR, including an agent's. Never weaken a ruleset, CI job or `CODEOWNERS` line to get a PR through; keep the job names `checks` and `pr-title`.
 - The repository is public: commit nothing that is not fit to publish.
 
@@ -127,7 +144,8 @@ Each API feature module lives in `apps/api/src/modules/<module>/` with `README.m
 | Load a syllabus from the academic team | `curriculum-import` |
 | Make a big or hard-to-reverse choice | `write-adr` |
 | Hand over a module or role | `handover-notes` |
+| Record a decision, an action, a lesson or an account change | `record-memory` |
 | Third-party skills (`frontend-design`, `webapp-testing`, `next-performance`, `pdf`, `xlsx`, `skill-creator`) | see `.agents/skills/THIRD_PARTY.md` |
 
 ## When unsure
-Check `docs/decision-log.md` first, then `docs/00-open-questions.md` (its defaults were accepted on 11 Dec 2026). A row marked ⏳ still needs a fact from the project lead: never invent it; leave a clearly marked `TODO(lead): …` and mention it in the PR description.
+Check `docs/decision-log.md` first. Its "Still needed from the project lead" list holds the facts that are still missing: never invent it; leave a clearly marked `TODO(lead): …` and mention it in the PR description.

@@ -128,3 +128,13 @@ export function registerErrorHandling(app: FastifyInstance) {
     sendProblem(request, reply, { status: 404, code: CoreCode.notFound, title: 'Not found' }),
   );
 }
+
+/** Whether a database error is PostgreSQL's unique_violation (on the error or a cause inside it). */
+export function isUniqueViolation(err: unknown): boolean {
+  let current: unknown = err;
+  for (let depth = 0; depth < 5 && typeof current === 'object' && current !== null; depth++) {
+    if ((current as { code?: unknown }).code === '23505') return true;
+    current = (current as { cause?: unknown }).cause;
+  }
+  return false;
+}

@@ -1,5 +1,6 @@
 'use client';
 
+import { AdmissionsProblemCode } from '@suffa/contracts/admissions';
 import type { AskDoubtRequest, StudentDoubt } from '@suffa/contracts/doubts';
 import type {
   CompleteProfileRequest,
@@ -9,6 +10,7 @@ import type {
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiError } from '../api/api-error';
 import { learnerApi } from '../api/learner';
+import { studentApi } from '../api/student';
 import { isPreviewAvailable } from '../preview-access';
 
 export const learnKeys = {
@@ -18,10 +20,17 @@ export const learnKeys = {
   lesson: (classId: string) => ['learn', 'lesson', classId] as const,
   doubts: ['learn', 'doubts'] as const,
   receipts: ['learn', 'receipts'] as const,
+  enrolments: ['learn', 'enrolments'] as const,
+  payments: ['learn', 'payments'] as const,
 };
 
 export function isSignedOut(error: unknown): boolean {
   return error instanceof ApiError && error.status === 401;
+}
+
+/** Signed in on the real API, but the sign-up form is not saved yet (#36 shows it). */
+export function needsProfile(error: unknown): boolean {
+  return error instanceof ApiError && error.code === AdmissionsProblemCode.profileNotFound;
 }
 
 /**
@@ -33,7 +42,7 @@ export function useMe() {
   return useQuery({
     queryKey: learnKeys.me,
     queryFn: () => learnerApi().me(),
-    retry: (failures, error) => !isSignedOut(error) && failures < 1,
+    retry: (failures, error) => !isSignedOut(error) && !needsProfile(error) && failures < 1,
     enabled: isPreviewAvailable(),
   });
 }
@@ -64,12 +73,35 @@ export function useReceipts() {
   return useQuery({ queryKey: learnKeys.receipts, queryFn: () => learnerApi().receipts() });
 }
 
+/**
+ * The signed-in student's enrolments and payments from the SUFFA API, for "My course"
+ * (#38). Always the real API (lib/api/student.ts). Errors with 401 when signed out.
+ */
+export function useMyEnrolments() {
+  return useQuery({
+    queryKey: learnKeys.enrolments,
+    queryFn: () => studentApi().enrolments(),
+    retry: (failures, error) => !isSignedOut(error) && failures < 1,
+  });
+}
+
+export function useMyPayments() {
+  return useQuery({
+    queryKey: learnKeys.payments,
+    queryFn: () => studentApi().payments(),
+    retry: (failures, error) => !isSignedOut(error) && failures < 1,
+  });
+}
+
 export function useSendCode() {
   return useMutation({ mutationFn: (request: SendCodeRequest) => learnerApi().sendCode(request) });
 }
 
-/** After sign-in or sign-out every cached answer may belong to someone else. */
-function useResetAfterAccountChange() {
+/**
+ * After sign-in or sign-out every cached answer may belong to someone else. The
+ * Firebase sign-in (#36) calls this once our session has started.
+ */
+export function useResetAfterAccountChange() {
   const queryClient = useQueryClient();
   return () => queryClient.resetQueries({ queryKey: learnKeys.all });
 }

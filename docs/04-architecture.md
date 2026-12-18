@@ -20,8 +20,8 @@
 | Backend API | **Fastify** | 5.12 | Your choice; fast, plugin system maps perfectly to modules |
 | Validation / contracts | **Zod** + `fastify-type-provider-zod` + `@fastify/swagger` | Zod 4 | One schema → validation, TS types, OpenAPI docs, Dart client |
 | Database | **PostgreSQL** | 18 (or newest the host supports) | Your choice |
-| ORM / migrations | **Drizzle ORM + drizzle-kit** | 0.45+ | SQL-like, light, no binary engine; migrations as SQL files students can read. 🟡 ([I5](00-open-questions.md#i-technology-and-infrastructure)) |
-| Auth | **Better Auth** (self-hosted, inside the API) | 1.7+ | Email OTP, Google, phone OTP, 2FA, sessions in our Postgres, no per-user fees |
+| ORM / migrations | **Drizzle ORM + drizzle-kit** | 0.45+ | SQL-like, light, no binary engine; migrations as SQL files students can read. 🟡 (I5) |
+| Auth | **Firebase Authentication** for every sign-in method; our API checks the token and keeps users, roles and sessions in our Postgres | — | One sign-in system for SMS, Google and email ([ADR 0015](decisions/0015-firebase-auth-for-all-sign-in.md)) |
 | Background jobs | **pg-boss** (queue in Postgres) | latest | No Redis needed ([ADR 0013](decisions/0013-no-redis-at-launch.md)); retries, cron |
 | Object storage | **Amazon S3** (ap-south-1 Mumbai) in production; **MinIO** on the dev server in development | — | Your choice; PDFs, images, voice doubts, video masters. Code uses the S3 API only, so the switch is a setting ([ADR 0010](decisions/0010-local-first-development.md)) |
 | Video (recorded) | **Cloudflare Stream**, played in our own player | — | Your choice ([ADR 0011](decisions/0011-cloudflare-stream.md)); see [05-video-platform](05-video-platform.md) |
@@ -56,7 +56,7 @@ flowchart LR
   P --> EM[Email - Resend]
   P --> FCM[Push - FCM]
   P --> WA[WhatsApp Business API<br/>OTP + notifications]
-  P --> FB[Firebase Auth<br/>SMS OTP]
+  P --> FB[Firebase Auth<br/>all sign-in]
   P --> GG[Google sign-in]
 ```
 
@@ -108,7 +108,7 @@ Each module is a **vertical slice**: its own API routes, service, database table
 
 | Module | Owns tables | Depends on | Phase |
 |---|---|---|---|
-| `auth` | users, sessions, accounts, verifications, two_factor | — | P1 |
+| `auth` | users, auth_sessions, accounts, two_factors | — | P1 |
 | `users` | profiles, roles, permissions, user_roles, invitations | auth | P1 |
 | `curriculum` | programs, program_years, subjects, kitabs, modules | — | P1 |
 | `batches` | batches, batch_subjects, teacher_assignments, sessions (schedule), hijri_overrides, holidays | curriculum, users | P1 |
@@ -207,7 +207,7 @@ Details: [13-backend-api](13-backend-api.md).
 
 ## 8. Authentication and authorisation
 
-- **Better Auth** mounted in Fastify at `/v1/auth/*`; Next.js uses cookies (same parent domain, e.g. `app.` and `api.` subdomains), Flutter uses bearer tokens.
+- **Firebase Authentication** for every sign-in method. The API (`/v1/auth/*`) checks the Firebase token and starts our session: Next.js uses a session cookie on the same parent domain (e.g. `app.` and `api.` subdomains) with a CSRF token; Flutter sends a bearer token ([ADR 0015](decisions/0015-firebase-auth-for-all-sign-in.md)).
 - **Phone (SMS) OTP** is verified by Firebase on the client; the API checks the Firebase ID token and then creates our own session ([ADR 0012](decisions/0012-firebase-phone-otp.md)). Firebase never decides roles or permissions.
 - Authorisation = **permission check** (`can(user, 'doubt.answer', { batchId })`) in the service layer, using roles → permissions from the database, cached per request.
 - Row-level filtering for gender tracks and batch scopes is done in repositories, with tests.
@@ -216,14 +216,14 @@ Details: [13-backend-api](13-backend-api.md).
 
 ✅ **Decided** (11 Dec 2026, [ADR 0010](decisions/0010-local-first-development.md)): **develop locally, use the cloud only for production.** Development data lives on one **dev server** (a computer at the dars) reached over Tailscale.
 
-> 🟡 **Assumption** for production ([I1](00-open-questions.md#i-technology-and-infrastructure), [Q7](00-open-questions.md)): managed platforms, because nobody in a volunteer student team should have to patch servers.
+> ⏳ **Hosts not chosen yet** (decision log D-12; ADR 0007 is reopened). The earlier assumption was managed platforms, because nobody in a volunteer student team should have to patch servers. The table below keeps that earlier assumption until the hosts are chosen after the local base is ready.
 
 | Environment | Purpose | Web + API + worker | Database | Files | Video | Deploys |
 |---|---|---|---|---|---|---|
 | **Local** | Each developer's daily work | `pnpm dev` on the developer's machine | Own database `suffa_<name>` on the **dev server** | Own MinIO bucket on the dev server | Cloudflare Stream **dev** account | — |
 | **Shared demo** | Show work to teachers and committee before the cloud exists | `main` branch running on the dev server | `suffa_shared` | `suffa-shared` bucket | dev account | Tech lead pulls `main` after the weekly merge |
-| **Staging** (cloud, from ≈ 1 Jan 2027) | Final checks with real services, UAT | `staging.` on Vercel + Railway | Neon `staging` | S3 staging bucket | dev account | On merge to `main` |
-| **Production** (cloud, before admissions open) | Real users | Vercel + Railway (2 instances) | Neon (or AWS RDS) | S3 (Mumbai) | Cloudflare Stream **production** account | Manual promote with tag `vX.Y.Z` |
+| **Staging** (cloud, from ≈ 1 Jan 2027) | Final checks with real services, UAT | Not chosen yet (D-12) | Not chosen yet (D-12) | S3 staging bucket | dev account | On merge to `main` |
+| **Production** (cloud, before admissions open) | Real users | Not chosen yet (D-12) | Not chosen yet (D-12) | S3 (Mumbai) | Cloudflare Stream **production** account | Manual promote with tag `vX.Y.Z` |
 
 How to set up a developer machine and the dev server: [18-environment-setup](18-environment-setup.md) and [`infra/dev-server`](../infra/dev-server/README.md).
 
@@ -233,9 +233,9 @@ How to set up a developer machine and the dev server: [18-environment-setup](18-
 |---|---|---|
 | Development | Dev server (existing computer), Tailscale free plan, MinIO | $0 |
 | Video, development account | Cloudflare Stream, 1,000 min stored | $5 |
-| Web (Next.js), production | Vercel Pro (1–2 deploy seats) | $20–40 |
-| API + worker, production | Railway (usage-based) | $10–25 |
-| PostgreSQL, production | Neon (Launch plan) — or Railway Postgres | $5–20 |
+| Web (Next.js), production | Not chosen yet (D-12) | — |
+| API + worker, production | Not chosen yet (D-12) | — |
+| PostgreSQL, production | Not chosen yet (D-12) | — |
 | Files, production | AWS S3 Mumbai + Glacier for masters | $2–5 |
 | Video (recorded), production | Cloudflare Stream | $50–75 at 300 students (grows with minutes watched) |
 | Video (live, from P2) | LiveKit Cloud (Ship plan) | $50–70 |
@@ -243,7 +243,7 @@ How to set up a developer machine and the dev server: [18-environment-setup](18-
 | Monitoring | Sentry free, UptimeRobot free | $0 |
 | Domain + DNS | Registrar + Cloudflare DNS (free) | ~₹1,500/year |
 | OTP + notifications | Firebase SMS + WhatsApp Business Platform | ~$30–60 (depends on how many students choose SMS) |
-| **Total in production** | | **≈ $170–300 / month (≈ ₹14,000–25,000)** |
+| **Total in production** | | **≈ $170–300 / month (≈ ₹14,000–25,000)**, an earlier estimate that includes the three hosts above; redo it once they are chosen (D-12) |
 
 Until the cloud is switched on (≈ 1 Jan 2027) the running cost is about **$5 a month**.
 
@@ -251,11 +251,11 @@ Until the cloud is switched on (≈ 1 Jan 2027) the running cost is about **$5 a
 
 **Alternative (all-AWS, phase 3+ if needed):** ECS Fargate or App Runner + RDS PostgreSQL + CloudFront, all in Mumbai. More control and data residency, but needs more DevOps skill. Revisit when monthly users > 5,000 or cost > ₹25,000/month.
 
-> Prices change; re-check before signing up. Keep every account under an **ADSA-owned email** ([I2](00-open-questions.md#i-technology-and-infrastructure)).
+> Prices change; re-check before signing up. Keep every account under an **ADSA-owned email** (I2).
 
 ## 10. Domains
 
-> 🟡 **Assumption** ([Q9](00-open-questions.md)):
+> 🟡 **Assumption** (Q9):
 
 | Host | Serves |
 |---|---|
@@ -276,7 +276,7 @@ Video is served from Cloudflare Stream's own address (`customer-<code>.cloudflar
 | **Feature flags** | `feature_flags` table + admin UI; cached 60 s |
 | **Rate limiting** | `@fastify/rate-limit` (in memory) on auth, OTP, doubts, payments; Firebase's own limits for SMS |
 | **Caching** | Next.js caching for public pages; **no Redis at launch** — the signs that mean "add it" are in [ADR 0013](decisions/0013-no-redis-at-launch.md) |
-| **Backups** | Production: Neon point-in-time restore + nightly `pg_dump` to S3 (encrypted), monthly restore drill. Dev server: nightly `pg_dumpall`, kept 7 days |
+| **Backups** | Production (host not chosen yet, D-12): the database host's point-in-time restore + nightly `pg_dump` to S3 (encrypted), monthly restore drill. Dev server: nightly `pg_dumpall`, kept 7 days |
 | **Accessibility** | WCAG 2.2 AA target; see [11-ui-ux](11-ui-ux.md) |
 | **Security** | See [19-security-privacy-legal](19-security-privacy-legal.md) |
 
@@ -286,7 +286,7 @@ Video is served from Cloudflare Stream's own address (`customer-<code>.cloudflar
 |---|---|---|
 | Launch | < 1,000 | Defaults above |
 | Growth | 1,000–10,000 | 2+ API instances, read replica, CDN caching, review video cost per student |
-| Large | 10,000+ | Move to AWS (ECS/RDS) or bigger Railway plan; Redis cache; search engine (Meilisearch) for doubts/FAQ |
+| Large | 10,000+ | Move to AWS (ECS/RDS) or a bigger plan of the chosen host; Redis cache; search engine (Meilisearch) for doubts/FAQ |
 
 ## 13. Architecture decisions
 
@@ -296,9 +296,9 @@ Video is served from Cloudflare Stream's own address (`customer-<code>.cloudflar
 | [0002](decisions/0002-modular-monorepo.md) | Modular monorepo with pnpm + Turborepo | Accepted |
 | [0003](decisions/0003-api-owns-business-logic.md) | API owns all business logic; Next.js calls the API | Proposed |
 | [0004](decisions/0004-drizzle-orm.md) | Drizzle ORM for database access and migrations | Accepted |
-| [0005](decisions/0005-better-auth.md) | Better Auth, passwordless | Proposed |
+| [0005](decisions/0005-better-auth.md) | Better Auth, passwordless | Superseded by 0015 |
 | [0006](decisions/0006-video-in-platform.md) | Everything in-platform; LiveKit for live (Bunny part superseded by 0011) | Accepted |
-| [0007](decisions/0007-managed-hosting.md) | Managed hosting (Vercel, Railway, Neon) for production | Accepted |
+| [0007](decisions/0007-managed-hosting.md) | Managed hosting for production: not chosen yet (D-12) | Reopened |
 | [0008](decisions/0008-sign-in-methods.md) | Sign-in: WhatsApp OTP + SMS OTP + email OTP + Google at launch | Accepted |
 | [0009](decisions/0009-android-app-at-launch.md) | Android study app at launch | Accepted |
 | [0010](decisions/0010-local-first-development.md) | Local-first development on a shared dev server; cloud only for production | Accepted |
@@ -306,3 +306,4 @@ Video is served from Cloudflare Stream's own address (`customer-<code>.cloudflar
 | [0012](decisions/0012-firebase-phone-otp.md) | Firebase Authentication for mobile-number (SMS) OTP | Accepted |
 | [0013](decisions/0013-no-redis-at-launch.md) | No Redis at launch | Accepted |
 | [0014](decisions/0014-resend-transactional-email.md) | Resend for transactional email; Mailpit in development | Accepted |
+| [0015](decisions/0015-firebase-auth-for-all-sign-in.md) | Firebase Authentication for all sign-in (supersedes 0005) | Accepted |

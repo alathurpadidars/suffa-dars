@@ -1,6 +1,6 @@
 # 0007 · Managed hosting for phase 1
 
-- **Status:** Accepted (11 Dec 2026: the project lead chose to proceed with the defaults; [I1](../00-open-questions.md#i-technology-and-infrastructure)). Since [0010](0010-local-first-development.md) this applies to **production only**; development is local-first
+- **Status:** Reopened: hosting is not chosen yet (decision log D-12, 17 Dec 2026). The choice below is kept as the earlier proposal and is not in use. Staging and production hosts are chosen after the local base is ready. Earlier status: Accepted (11 Dec 2026: the project lead chose to proceed with the defaults; I1). Since [0010](0010-local-first-development.md) this applies to **production only**; development is local-first
 - **Date:** 2026-12-11
 - **Related:** I1, Q7
 

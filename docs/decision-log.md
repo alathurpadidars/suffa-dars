@@ -26,6 +26,62 @@ Each entry says what was decided, where the project lead said it, and which docu
 | D-18 | 17 Dec 2026 | **Lane owners:** the project lead (Muhammed Navar) takes lanes 1, 2 and 3 (platform, sign-in and payments API, learning API); Ramshad V takes lanes 4 and 5 (website and super admin, Android). Shanib, Atheeq Rahman and Muhammed Thoyyib have no lane yet. Completes D-14 |
 | D-19 | 17 Dec 2026 | **One project plan, [`docs/project-plan.md`](project-plan.md), and every chat about this project follows it.** Work starts only from an issue in it; only the project lead changes it. The GitHub milestones and issues are its working copy |
 | D-20 | 17 Dec 2026 | **Paid months count from the first class day.** A plan's months start on the batch's first class day (1 Ramadan), or on the day of payment for a student who pays after classes have started. So 3 months paid on 23 Dec 2026 cover lessons from about 8 Feb to about 8 May 2027. Chosen by the project lead in the admissions contracts work (#21) |
+| D-21 | 18 Dec 2026 | **Agents chat in Malayalam** with every developer except the project lead, who gets English. Only the chat: code, commit messages, pull requests, issue notes and docs stay in English. A developer can ask for English (or Manglish) at any time. Rules in `AGENTS.md`, "Chat language" |
+| D-22 | 18 Dec 2026 | **Lanes by dashboard.** Navar keeps lanes 1, 2 and 3. Lane 4, the website and student pages, `packages/ui` and `design/`: **Shanib**. Lane 5, Android: **Ramshad** (leads) with **Atheeq**. Lane 6, the super admin (also the staff panel where ustads answer doubts) and the shared web set-up: **Ramshad**. Lane 7, Malayalam and English text, end-to-end tests and test lists: **Thoyyib**. A feature (sign-in, payment, video and audio players, doubts) is a chain of issues across these lanes, not one person's job. #26 and #35–#38 move to Shanib, #41 to Thoyyib. Replaces lane 4 of D-18 and its "no lane yet" |
+| D-23 | 18 Dec 2026 | **#40 moves to Navar.** Switching the website from sample data to the real API (`apps/web/lib/api`) is done by the API owner, so all backend, database and API work sits with Navar. The folder stays in lane 6, so Ramshad reviews the pull request; Ramshad keeps #39, which builds on it |
+| D-24 | 18 Dec 2026 | **One shared development database.** Every developer's laptop uses the same database and bucket on the dev server (`suffa_shared`, settings file `shared.env`) instead of one each. Everyone sees the same test data. `pnpm db:reset` is refused on it (`packages/db/src/guard.ts`), and only `main`'s migrations are applied to it: new migrations come from lane 1 and are applied after they merge. The per-person databases stay on the server, unused. Replaces "one database per developer" in ADR 0010 and docs/22 |
+| D-25 | 18 Dec 2026 | **Local first.** No discussion of hosting, staging or production until the whole admission works on our laptops (sign-up, profile, course and plan, Razorpay test payment, "My course", super admin, in Malayalam and English), even if the 23 Dec date slips. Staging (#22) and production (#23) wait for that. Tools that make the local run complete come first: #72, #73, #74 |
+| D-26 | 18 Dec 2026 | **The iPhone app comes after the Android app.** It is the same Flutter app (`apps/mobile`), built and released by **Navar** on his MacBook once the Android app is sent for Google Play review; it is not part of the 8 Feb launch, and iPhone users use the website until then. Meanwhile the Flutter project must keep building for iPhone (#42), and ADSA's Apple developer account is started early. **iPhone users pay inside the app with Apple in-app purchase,** like Google Play billing on Android (D-03), chosen by the project lead on a decision card on 18 Dec. Apple keeps 15% under its Small Business Program, and Apple's fee waiver no longer applies (US$99 a year). D-03's open questions (same price as the website? renew automatically?) cover the iPhone too. Plan: [project plan, "Later: the iPhone app"](project-plan.md#later-the-iphone-app). Replaces "iOS in phase 4, once a Mac is available" in ADR 0009 |
+| D-27 | 18 Dec 2026 | **The repository is the project's memory.** Every decision, process, lesson, account state and day-by-day action is written in the repository the same day, in [`docs/memory/`](memory/README.md) or this log, so every agent and person on any account knows it. An agent's own memory (Claude's project memory, Codex memory, old chats) is only a shortcut, and the repository wins. **Public repository only:** private facts (logins, phone numbers, emails, money, personal details) stay with the project lead and the password manager; the repository says "held by the project lead". Asked by the project lead in the project chat, approved on a decision card. Issue #81 |
+| D-28 | 18 Dec 2026 | **One shared Tailscale login.** The team does not use one Tailscale user per person: the project's shared Tailscale login is signed in on every developer's device, so access to the dev server is controlled per device, not per person. Said by the project lead in the project chat. Replaces "invite each developer" in `infra/dev-server/README.md` §2.3 and ADR 0010 |
+| D-29 | 18 Dec 2026 | **Doubt hours.** Students ask doubts in a subject chat only during its daily doubt hours, for example 9.00 to 10.00 PM India time; outside them they can read the chat but not ask. Said by the project lead in the thread on the learning API, answering the #90 question. Contract: `DoubtHours` in `packages/contracts/src/learning.ts` |
+
+## Waiting for the lead
+
+Choices an agent made while building, so work could go on, that the project lead has not confirmed yet. Each stays as built until the project lead says otherwise. To confirm one, move it to the table above as a D- row; to change it, open an issue. Collected on 18 Dec 2026 from the pull requests that made them.
+
+| Choice | Made in | What was built |
+|---|---|---|
+| Profile fields | #21 (PR 46) | The V12 form (name, gender, place, state, district) plus country and WhatsApp number; only name, gender and country are required |
+| Gender is locked after the profile is saved | #21 (PR 46) | A student cannot change it; staff correct it |
+| Consent | #21 (PR 46) | Only the privacy policy; its version is the policy's date |
+| Free courses need no enrolment | #21 (PR 46) | Tahseen and Qasas have no enrolment or payment |
+| Receipt numbers | #31 | `SUFFA-2026-27-00001` style, one series per financial year. `TODO(lead)`: check with the CA |
+| Renewals and refunds | #31 | Not built yet |
+| Staff list of people | #34 | `/v1/admin/users` (all people), not a students-only list |
+| The audit log records a track | #34 | Each audit line keeps the track (men or women) of the student it is about, so the women's-track rule applies to the log too |
+| Events inside the API | #33 | A small in-API event bus until the worker (pg-boss) exists |
+| Subjects and course codes | Phase 1 | Fiqh and Tasawwuf are shared by the men's and women's courses; course codes `men`, `women`, `tahseen`, `qasas` |
+| Fee plan prices | Phase 1 | A price change retires the old plan and adds a new one, so paid enrolments keep their price |
+| Seed data | Phase 1 | The seed never overwrites what staff changed |
+| Settings and tests | Phase 1 | One `.env` at the repository root; tests use PGlite (an in-memory PostgreSQL) |
+| Sign-in rate limit | Phase 1 | Kept in the API's memory for now. `TODO(lead)`: decide with hosting (trusted proxy, a PostgreSQL store) |
+| Email sending domain | docs/24 | Proposed `suffa.alathurpadidars.in`, to be confirmed with Still needed row 8 |
+| When lessons open | #90 | One by one, on each batch's timetable (a date and time per lesson, set by staff from the academic team's timetable), not all at once |
+| Names in a shared subject chat | #90 | Students see the ustad's name and their own, and other students as "Student"; staff see every name |
+| Chats for the free courses | #90 | Enrolled students also get a chat for Tahseen and Qasas (V12 lists four ustads), by track, with no batch |
+| Lesson previews | #90 | Guests and students not enrolled get a 3-minute preview of lesson 1, played from a separate short clip so the preview never opens the whole lesson |
+| Doubt hours: who sets them | #90 | Each subject chat has its own hours, set by staff with `curriculum.manage`; until set, students cannot ask. Ustads may answer outside the hours (D-29) |
+
+## Still needed from the project lead
+
+Facts only ADSA knows, and actions only ADSA can take. No default can supply them: until each arrives, leave a `TODO(lead): …` and carry on. Listed in the order they start to block work. Moved here from the old open-questions doc on 17 Dec 2026; the question IDs (Q3, H3 …) point into that list, which the [archived copy](https://github.com/alathurpadidars/suffa-dars/blob/78ee9d4676a6db91210afa1dccd055e1e7f326f0/docs/00-open-questions.md) keeps, with the defaults accepted on 11 Dec 2026.
+
+| # | What is needed | Why a default cannot supply it | Needed by | Questions |
+|---|---|---|---|---|
+| 1 | ~~Names of the developers and their GitHub usernames~~ **Done:** five developers and their lanes (D-10, D-18; names in [`AGENTS.md`](../AGENTS.md#team-and-lanes)). Still open: lanes for Shanib, Atheeq Rahman and Muhammed Thoyyib, and the alumni mentor, if there is one | Reviews, `CODEOWNERS`, Tailscale invitations and personal databases are per person | This week | R1, Q8 |
+| 2 | **Google Play Console account**: decided 16 Dec 2026 as an **organisation account in ADSA's name**. Still needed: ADSA's registration certificate and PAN, and the **D-U-N-S number** request | Only ADSA can apply for its D-U-N-S number (free through Apple's D-U-N-S tool, up to 5 business days) | D-U-N-S requested by 18 Dec 2026; checkpoint 2 Jan 2027. Step-by-step: [25](25-play-store.md) | H3 |
+| 3 | **The registered body that collects the fees**: its name, PAN and bank account | Razorpay will not activate without them, and its checks take weeks. Meta's business verification for WhatsApp needs the same documents | Start now; active before admissions open (23 Dec 2026, D-07) | Q3 |
+| 4 | **A Chartered Accountant's advice**: fees or donations, GST (including the tax on the fees, D-04), and payments from students abroad | These are legal questions. Until the advice arrives the plan is Indian payments first, international after approval | Before admissions open | K4, K5, K8 |
+| 5 | **A password manager organisation and an ADSA-owned email** for every account, with two people holding recovery | Only the association can create and own these. Development secrets already exist on the dev server and need a safe home | Password manager this week; the rest before launch | I2, I3 |
+| 6 | **From the academic team:** check the module tables in [`academics/`](academics/README.md) against the source files, or share the sources; later the kitabs for the women's second year | Academic content is never guessed or re-typed without checking ([`AGENTS.md`](../AGENTS.md#hard-rules) hard rule 1) | Module tables by ≈ 20 Dec, before the curriculum seed data is final; year 2 well before Ramadan 1449 | C13, C4 |
+| 7 | ~~The fee amount~~ **Done:** D-04. Still open: its tax treatment (row 4) | | | Q2, K1 |
+| 8 | **The domain**: the exact name, bought, and under ADSA's control. With it: the **subdomain that sends email**, the support email address and a mailbox for DMARC reports ([24 §5](24-email.md#5-the-sending-domain-and-its-dns-records)) | Needed for production, for sending email, and for the business verifications. Email sign-in can be built against Mailpit meanwhile, but no real email can be sent until a sending domain is verified in Resend | This month | Q9 |
+| 9 | **Confirmation of the money** | The plan as it now stands costs about **₹5.24 lakh in year 1** and **₹14,000–25,000 a month** in production ([07](07-finance.md)) | Before the production accounts are opened | Q7, O2 |
+| 10 | **Policies reviewed by an advocate**, the **grievance officer's** name and contact, and each teacher's signed **content licence** | Razorpay requires the three policies on the site; the others need real people and signatures | Before admissions open | L1, L2, L3 |
+| 11 | Later: committee members' names, the list of existing social channels, the logo (a demo logo is used until then, D-17) | Real-world facts and artwork | Before the module that uses each | A4, M1, G6 |
+
+**Last chance to change:** the Android application ID is `in.alathurpadidars.suffa` (R5). It becomes **permanent** at the first upload to Google Play. If another ID is wanted, say so before then.
 
 ## Documents now out of date
 
@@ -33,11 +89,7 @@ Fix each one in a small PR, and remove its line here when it is done.
 
 | Document | Out of date because of |
 |---|---|
-| `docs/04-architecture.md` §9 (hosting), `decisions/0007-managed-hosting.md` | D-12 |
-| `decisions/0005-better-auth.md`, `docs/13-backend-api.md` §4–5, `docs/24-email.md` §4 (Better Auth email code) | D-08 |
-| `docs/07-finance.md` (₹1,500 yearly fee) | D-04 |
+| `docs/07-finance.md` §7–8 (budget and break-even still use the ₹1,500 yearly fee; §5 and the price table are done). `TODO(lead, K1)` | D-04 |
 | `docs/14-mobile-app.md`, `docs/25-play-store.md` §11 (buy on the website only) | D-03 |
 | `docs/16-academics.md` (Tahseen as a paid subject) | D-01, D-02 |
-| `docs/22-modular-development-guide.md`, `docs/23-start-here.md` (four seats) | D-10 |
-| `docs/08-timeline-and-roadmap.md` (phases and dates) | D-07, D-13, D-19 |
-| `docs/10-ai-agent-setup.md` §2–5 (lists only the older skills) | D-15 |
+| `docs/22-modular-development-guide.md` (seat names left in its sections) | D-10 |

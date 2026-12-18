@@ -8,6 +8,11 @@ export type AuditEntry = {
   entityType: string;
   entityId?: string | null;
   ip?: string | null;
+  /**
+   * The track of the student the line is about. Set it whenever there is one:
+   * staff without women_track.view never see women's-track lines.
+   */
+  track?: 'men' | 'women' | null;
   /** Extra facts such as the reason. Never secrets, codes or card details. */
   meta?: Record<string, unknown>;
 };
@@ -24,6 +29,7 @@ export async function recordAudit(db: Db, entry: AuditEntry) {
     entityType: entry.entityType,
     entityId: entry.entityId ?? null,
     ip: entry.ip ?? null,
+    track: entry.track ?? null,
     meta: entry.meta ?? {},
   });
 }

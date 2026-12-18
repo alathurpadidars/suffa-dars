@@ -56,12 +56,12 @@ India's **Digital Personal Data Protection Act, 2023** and its Rules apply to pe
 | **Notice and consent** | Clear privacy notice in Malayalam + English at sign-up; consent checkboxes for WhatsApp messages and data use; withdrawal possible in profile |
 | **Purpose limitation** | Data used only for teaching, administration, payments, and (with consent) announcements |
 | **Data minimisation** | Only fields in the profile list in [06 §4](06-database.md#4-tables-by-module); DOB for age check; no ID documents by default |
-| **Children** | Under-18 needs verifiable guardian consent (🟡 [B3](00-open-questions.md#b-users-and-roles)) ⚖️ |
+| **Children** | Under-18 needs verifiable guardian consent (🟡 B3) ⚖️ |
 | **Rights** | Access/export and deletion requests from profile (USER-05); answered within 30 days |
 | **Security** | Section 2 controls; encryption at rest (provider) and in transit |
 | **Breach** | Incident process in [21](21-operations-and-support.md); notify affected users and authorities as the law requires ⚖️ |
-| **Grievance officer** | Named person and contact on the privacy page (🟡 [L2](00-open-questions.md#l-legal-privacy-compliance)) |
-| **Processors** | List of vendors (Vercel, Railway, Neon, AWS, Cloudflare, Google Firebase, LiveKit, Razorpay, Meta, Resend, Sentry) on the privacy page. Phone numbers used for SMS codes are processed by Google; email addresses and the emails we send are processed by Resend and stored in the United States ([24 §10](24-email.md#10-privacy-and-security)) |
+| **Grievance officer** | Named person and contact on the privacy page (🟡 L2) |
+| **Processors** | List of vendors (web, API and database hosts: not chosen yet, D-12; AWS, Cloudflare, Google Firebase, LiveKit, Razorpay, Meta, Resend, Sentry) on the privacy page. Sign-in data (phone numbers, email addresses and Google accounts) is processed by Google through Firebase; email addresses and the emails we send are processed by Resend and stored in the United States ([24 §10](24-email.md#10-privacy-and-security)) |
 | **Retention** | As in [06 §8](06-database.md#8-backups-and-data-retention) |
 
 **Women's track extra care:** no profile photos, names hidden from other students in chat/forum, staff access logged.
@@ -74,7 +74,7 @@ Razorpay requires these on the website before activation (and they are good prac
 |---|---|
 | **Terms of Use** | Who runs SUFFA, eligibility, account rules, acceptable use (no recording/sharing paid lessons), content licence, liability, governing law (India, courts at Malappuram ⚖️) |
 | **Privacy Policy** | Data collected, purposes, processors, rights, retention, grievance officer |
-| **Refund & Cancellation** | 🟡 Full refund within 7 days if < 3 lessons watched ([K3](00-open-questions.md#k-payments-pricing-finance)); how to request; timelines |
+| **Refund & Cancellation** | 🟡 Full refund within 7 days if < 3 lessons watched (K3); how to request; timelines |
 | **Contact Us** | Address (Alathurpadi Dars, Melmuri, Malappuram), email, WhatsApp support number, hours |
 | **Shipping/Delivery** | "Digital service, access on enrolment" (Razorpay asks for it) |
 
@@ -82,8 +82,8 @@ Razorpay requires these on the website before activation (and they are good prac
 
 | Item | Rule |
 |---|---|
-| Lesson recordings | Teacher signs a **content licence** granting SUFFA rights to record, store, stream (and edit) for an agreed period; moral rights respected (🟡 [L1](00-open-questions.md#l-legal-privacy-compliance)) ⚖️ |
-| Kitab texts | Use public-domain texts or texts the academic team typed; scans of printed editions only with publisher permission ([E2](00-open-questions.md#e-documents-notes-doubt-clearing-assessments)) |
+| Lesson recordings | Teacher signs a **content licence** granting SUFFA rights to record, store, stream (and edit) for an agreed period; moral rights respected (🟡 L1) ⚖️ |
+| Kitab texts | Use public-domain texts or texts the academic team typed; scans of printed editions only with publisher permission (E2) |
 | Quran text | From a verified digital mushaf source with its licence noted |
 | Fonts | Open licences only (OFL): Anek Malayalam, Noto, Amiri, KFGQPC (check its licence) |
 | Code | Owned by ADSA; contributors sign a simple contributor agreement; repository private (🟡) |
@@ -92,7 +92,7 @@ Razorpay requires these on the website before activation (and they are good prac
 ## 7. Religious content safeguards
 
 - All teaching content, quiz questions and doubt answers come from approved asatid.
-- **No AI-generated religious content** in the product or marketing ([10 §4](10-ai-agent-setup.md#4-rules-for-using-ai-on-this-project)).
+- **No AI-generated religious content** in the product or marketing ([`AGENTS.md`](../AGENTS.md#hard-rules) hard rule 1).
 - Doubt answers labelled "in the context of this lesson"; personal fatwa requests referred appropriately.
 - Mistakes found later: the academic manager can attach a correction note to a lesson.
 

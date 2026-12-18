@@ -47,7 +47,7 @@ Current offering and full module lists: [`academics/`](academics/). Database mod
 Input: batch start (Hijri + override), weekdays per subject (🟡 Mon/Wed/Sat), local class time and time zone, holidays (Eid weeks, exam breaks), number of modules (30) and specials (10).
 
 Rules:
-1. Spread each subject's 30 modules evenly between start and end (≈ 3 per month, [C1](00-open-questions.md#c-academics-and-curriculum-from-your-pdfs)).
+1. Spread each subject's 30 modules evenly between start and end (≈ 3 per month, C1).
 2. Skip holidays; if a date falls in a holiday, move to the next allowed weekday.
 3. Revision modules (29–30) are placed in the last month.
 4. Specials are spread roughly monthly and flagged for the academic manager to fix exact dates.
@@ -57,7 +57,7 @@ Rules:
 
 ## 5. Assessment
 
-> 🟡 **Assumptions** ([C7](00-open-questions.md#c-academics-and-curriculum-from-your-pdfs), [C8](00-open-questions.md#c-academics-and-curriculum-from-your-pdfs)).
+> 🟡 **Assumptions** (C7, C8).
 
 | Component | Fiqh | Tasawwuf | Tahseen | Weight |
 |---|---|---|---|---|
@@ -66,12 +66,12 @@ Rules:
 | Final exam (MCQ + short answer, time window) | ✅ | ✅ | — | 80% |
 | Recitation submission (audio, graded by ustad with rubric) | — | — | ✅ | 80% |
 
-Pass mark 40% per subject (🟡). Grades published only by the academic manager. Question banks are written **only by teachers/academic team** (never AI-generated, see [10](10-ai-agent-setup.md#4-rules-for-using-ai-on-this-project)).
+Pass mark 40% per subject (🟡). Grades published only by the academic manager. Question banks are written **only by teachers/academic team** (never AI-generated, [`AGENTS.md`](../AGENTS.md#hard-rules) hard rule 1).
 
 ## 6. Certificates
 
 - Issued per completed track-year; bilingual (Arabic + Malayalam/English).
-- Contents: student name (as on profile, Latin + Malayalam), track, year, subjects with kitabs, Hijri + Gregorian dates, signatures (🟡 Principal + ADSA President, [C8](00-open-questions.md#c-academics-and-curriculum-from-your-pdfs)), certificate code + QR to `/verify/<code>`.
+- Contents: student name (as on profile, Latin + Malayalam), track, year, subjects with kitabs, Hijri + Gregorian dates, signatures (🟡 Principal + ADSA President, C8), certificate code + QR to `/verify/<code>`.
 - Can be revoked (e.g. error) with a reason; verification page then says "revoked".
 
 ## 7. Doubt clearing policy
@@ -86,9 +86,9 @@ Pass mark 40% per subject (🟡). Grades published only by the academic manager.
 
 1. Academic Committee approves the teacher.
 2. Academic manager sends an invitation from the admin portal.
-3. Teacher signs the **content licence** (recordings may be used by SUFFA for N years — 🟡 [L1](00-open-questions.md#l-legal-privacy-compliance)).
+3. Teacher signs the **content licence** (recordings may be used by SUFFA for N years — 🟡 L1).
 4. 30-minute orientation: studio, "Go live" button, doubt inbox, grading.
-5. Honorarium details recorded in finance (🟡 [B8](00-open-questions.md#b-users-and-roles)).
+5. Honorarium details recorded in finance (🟡 B8).
 
 ## 9. Quality assurance
 

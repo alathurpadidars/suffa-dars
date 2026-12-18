@@ -7,4 +7,4 @@ export const usersModule: FastifyPluginAsync = async (app) => {
 };
 
 // What other modules may use. They never query the users tables themselves.
-export { getAccount } from './service';
+export { getAccount, getContact, getEnrolmentReadiness, getPeople } from './service';

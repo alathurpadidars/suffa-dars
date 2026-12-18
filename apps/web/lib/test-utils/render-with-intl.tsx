@@ -13,9 +13,20 @@ export function renderWithIntl(element: ReactNode, locale: Locale = 'en') {
       {element}
     </NextIntlClientProvider>,
   );
-  const text = html
-    .replace(/<[^>]+>/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-  return { html, text };
+  return { html, text: textOf(html) };
+}
+
+/**
+ * The characters outside tags, with spaces collapsed. A character walk, not a regular
+ * expression, so no part of a tag can be left behind (CodeQL js/incomplete-multi-character-sanitization).
+ */
+function textOf(html: string): string {
+  let text = '';
+  let inTag = false;
+  for (const char of html) {
+    if (char === '<') inTag = true;
+    else if (char === '>') inTag = false;
+    else if (!inTag) text += char;
+  }
+  return text.replace(/\s+/g, ' ').trim();
 }

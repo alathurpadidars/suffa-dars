@@ -38,11 +38,11 @@ Roles are **additive**: one person can hold several (e.g. Student + Developer). 
 | Admin | `admin` | all except system | Manages users, roles (not super admin), settings |
 | Super admin / developer | `super_admin` | everything | System settings, feature flags, impersonation (audited) |
 
-> 🟡 **Assumption** ([B1](00-open-questions.md#b-users-and-roles), [B2](00-open-questions.md#b-users-and-roles)): this list and additive roles.
+> 🟡 **Assumption** (B1, B2): this list and additive roles.
 
 ### Women's track rules
 
-> 🟡 **Assumption** ([Q5](00-open-questions.md)):
+> 🟡 **Assumption** (Q5):
 > - Gender is chosen at sign-up and decides the track; only an admin can correct it.
 > - Women students' **profile photos are disabled**; their names are shown only to their teachers, TAs and academic staff of the women's track.
 > - Women's track forums and doubt threads are visible only to women's track students and assigned staff.

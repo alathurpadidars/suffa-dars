@@ -19,8 +19,11 @@
     "db:seed": "pnpm --filter @suffa/db db:seed",
     "db:reset": "pnpm --filter @suffa/db db:reset",
     "auth:token": "pnpm --filter @suffa/api auth:token",
+    "pay:confirm": "pnpm --filter @suffa/api pay:confirm",
+    "check:admissions": "pnpm --filter @suffa/api check:admissions",
     "services:check": "pnpm --filter @suffa/api services:check",
     "skills:sync": "bash scripts/sync-skills.sh",
+    "brand:logo": "pnpm --filter @suffa/ui brand:logo",
     "sync": "node scripts/sync.mts"
   },
   "devDependencies": {

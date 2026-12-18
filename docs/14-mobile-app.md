@@ -1,13 +1,14 @@
 # 14 · Mobile App (Flutter)
 
-✅ **Decided** (11 Dec 2026, [ADR 0009](decisions/0009-android-app-at-launch.md)): the **Android app is mandatory at launch** (1 Ramadan 1448 ≈ 8 Feb 2027) as a **study app**. Live classes arrive in P2 (with web), offline downloads in P3, **iOS in P4** (🟡 [H1](00-open-questions.md#h-mobile-app-flutter)). iPhone users use the installable web app (PWA) until then.
+✅ **Decided** (11 Dec 2026, [ADR 0009](decisions/0009-android-app-at-launch.md)): the **Android app is mandatory at launch** (1 Ramadan 1448 ≈ 8 Feb 2027) as a **study app**. Live classes arrive in P2 (with web), offline downloads in P3. **iPhone:** the same Flutter app, built and released by the project lead on his MacBook after the Android app is sent for Google Play review (decision log D-26, [project plan](project-plan.md#later-the-iphone-app)); iPhone users use the website until then. The project must keep building for iPhone from the start (#42).
 
 | Phase | App scope |
 |---|---|
 | **P1 (launch)** | Sign-in (WhatsApp/SMS/email OTP, Google) · My Courses · lesson player (HLS, audio mode, speed, resume, progress) · notes PDF · schedule (Hijri + local time) · push reminders · Ask a doubt (text) · profile & receipts view |
 | **P2** | Live classes (LiveKit) · voice doubts · quizzes · notification centre |
 | **P3** | Offline downloads · notes & bookmarks · exams · recitation upload |
-| **P4** | iOS release · certificates · Apple sign-in |
+| **iPhone (after Android is in review, D-26)** | iOS release · Sign in with Apple · Apple in-app purchase (D-26) |
+| **P4** | Certificates |
 
 ## 1. Scope
 
@@ -15,7 +16,7 @@ The app is for **studying**, not for buying:
 
 | In the app | On the web only |
 |---|---|
-| Sign in (WhatsApp/SMS/email OTP, Google, Apple on iOS) | Buying courses (avoids app-store commission rules for digital goods — 🟡 [H2](00-open-questions.md#h-mobile-app-flutter)) |
+| Sign in (WhatsApp/SMS/email OTP, Google, Apple on iOS) | Buying courses (avoids app-store commission rules for digital goods — 🟡 H2) |
 | My Learning, lessons, audio mode, notes | Admin, finance, curriculum management |
 | Offline downloads (encrypted) | Teacher grading (P3: maybe in app) |
 | Schedule, reminders, push notifications | |
@@ -64,7 +65,7 @@ apps/mobile/
 
 | Step | Android | iOS |
 |---|---|---|
-| Account | Google Play Console **organisation account in ADSA's name** (decided 16 Dec 2026, [H3](00-open-questions.md#h-mobile-app-flutter)); needs a **D-U-N-S number** (requested free via Apple's D-U-N-S tool by 18 Dec; up to 5 business days). Step-by-step guide: [25](25-play-store.md) | Apple Developer Program (organisation, US$99/yr or fee waiver for a registered nonprofit, same D-U-N-S, ADSA domain email); guide: [26](26-app-store.md) |
+| Account | Google Play Console **organisation account in ADSA's name** (decided 16 Dec 2026, H3); needs a **D-U-N-S number** (requested free via Apple's D-U-N-S tool by 18 Dec; up to 5 business days). Step-by-step guide: [25](25-play-store.md) | Apple Developer Program (organisation, US$99/yr or fee waiver for a registered nonprofit, same D-U-N-S, ADSA domain email); guide: [26](26-app-store.md) |
 | Build | GitHub Actions → signed AAB | GitHub Actions macOS runner or a Mac → IPA |
 | Testing | Debug builds to testers from ≈ 5 Jan → internal and closed testing (teachers + 15–20 testers) as soon as the account is verified → production review **by 1 Feb** with managed publishing ([25 §12](25-play-store.md#12-dates-organisation-path)) | TestFlight |
 | Store listing | Malayalam + English, screenshots, privacy labels (data safety form) | App Privacy details |

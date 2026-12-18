@@ -8,7 +8,7 @@ description: Take one SUFFA GitHub issue to one small, reviewed pull request. Us
 One issue, one owner, one small pull request. This keeps five developers and their agents from colliding (`AGENTS.md`, "Rules for AI agents").
 
 ## 0. Know who you are working with
-The team shares one Claude account and most are not trained programmers (`AGENTS.md`, "Start of every chat"). If you have not asked yet in this chat, ask which developer you are working with and which issue. Do the technical work yourself and explain each step in plain words.
+The team shares one Claude account and most are not trained programmers (`AGENTS.md`, "Start of every chat"). If you have not asked yet in this chat, ask which developer you are working with and which issue. Do the technical work yourself and explain each step in plain words, in their chat language (`AGENTS.md`, "Chat language"): Malayalam for everyone except Navar, who gets English. Everything you write on GitHub (commits, pull requests, "Where I stopped" notes) stays in English.
 
 ## 1. Check the issue is ready
 - It is in [`docs/project-plan.md`](../../../docs/project-plan.md) and **assigned** to you (or to the person you are working for). If not, stop: no issue, no work. Only the project lead adds work to the plan.
@@ -45,6 +45,8 @@ Run `pnpm sync` first, so you test against the latest `main`. Then:
 pnpm lint && pnpm typecheck && pnpm test
 bash .github/scripts/check-repo-rules.sh
 ```
+Changed the API, the database or the website's admission pages? With the API and the sign-in emulator running on the laptop (`pnpm dev`, `pnpm dev:auth`), also run `pnpm check:admissions`: it walks a made-up student through the whole admission in about a minute. Put its last line in the pull request. A ✗ line says what to fix.
+
 Changed a skill? Edit it in `.agents/skills/`, then `pnpm skills:sync`.
 
 ## 7. Open the pull request
@@ -53,7 +55,10 @@ Changed a skill? Edit it in `.agents/skills/`, then `pnpm skills:sync`.
 - **Say who wrote it:** for example "Written with Claude Code; checked by <name>".
 - Review is requested from the folder's owner automatically (`CODEOWNERS`).
 
-## 8. After review
+## 8. Write down what you learned
+In the same pull request, use the `record-memory` skill: a line in today's `docs/memory/journal/YYYY-MM-DD.md`, every decision the project lead made in this chat in `docs/decision-log.md`, every choice of yours he has not confirmed under "Waiting for the lead", and any lesson or account change in `docs/memory/`. The repository is the project's memory (D-27); your own memory is not.
+
+## 9. After review
 Answer every comment, push fixes as new commits, and re-request review. Before each push, run `pnpm sync` (it merges the latest `main`; never rebase).
 
 ## Whenever you stop: leave a "Where I stopped" note
@@ -70,7 +75,7 @@ Before the chat ends, when the developer says they are stopping, or when you are
 - Checks: <passing, or what fails>
 ```
 
-Write a new comment each time; the latest one counts. Never put secrets, passwords, codes or personal data in a note: the repository and its issues are public. Notes need no clean-up: they close with the issue.
+Also add a line to today's journal and any decision of the day (`record-memory` skill), in the branch you push. Write a new comment each time; the latest one counts. Never put secrets, passwords, codes or personal data in a note: the repository and its issues are public. Notes need no clean-up: they close with the issue.
 
 ## Never
 - Approve or merge a pull request, yours or anyone's (an agent never does).

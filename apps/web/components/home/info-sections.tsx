@@ -1,7 +1,7 @@
 import { pillClasses } from '@suffa/ui';
+import appIcon from '@suffa/ui/brand/logo.svg';
 import Image from 'next/image';
 import { getFormatter, getTranslations } from 'next-intl/server';
-import appIcon from '@/assets/brand/suffa-icon.png';
 import { FeeCourseTabs } from '@/components/fees/fee-course-tabs';
 import { CoursePlans, PlanGrid } from '@/components/fees/fees-page';
 import { AboutValues } from '@/components/site/about-values';

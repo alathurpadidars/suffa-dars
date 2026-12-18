@@ -8,7 +8,7 @@ Words used on this page (SPF, DKIM, DMARC, transactional email) are explained in
 
 ## 1. What email is for
 
-Email is the fourth sign-in channel (after WhatsApp, SMS and Google, [ADR 0008](decisions/0008-sign-in-methods.md)) and one of three notification channels (WhatsApp, push and email, [G3](00-open-questions.md#g-features-and-ux)).
+Email is the fourth sign-in channel (after WhatsApp, SMS and Google, [ADR 0008](decisions/0008-sign-in-methods.md)) and one of three notification channels (WhatsApp, push and email, G3).
 
 | Email | Sent when | Owning module (seat) | Sent by | Phase |
 |---|---|---|---|---|
@@ -94,60 +94,13 @@ export interface EmailProvider {
 
 ## 4. Sign-in with an email code
 
-Better Auth's [`emailOTP` plugin](https://better-auth.com/docs/plugins/email-otp) does the work; we give it a function that sends the code.
+**Pending.** Sign-in with an email address moves to Firebase Authentication, as decided in D-08 ([ADR 0015](decisions/0015-firebase-auth-for-all-sign-in.md)). Firebase's email sign-in works with a link or a password, not the 6-digit code this section described before, so the design here is not final.
 
-```mermaid
-sequenceDiagram
-  participant S as Student (web or app)
-  participant A as API (Better Auth)
-  participant E as EmailProvider
-  participant M as Inbox
-  S->>A: POST /v1/auth/email-otp/send-verification-otp { email, type: "sign-in" }
-  A->>A: Rate limits (IP, address)
-  A->>A: Make a 6-digit code, store only its hash, valid 10 min
-  A-->>S: 200 (same answer whether or not the address is known)
-  A-)E: Send the code (not awaited)
-  E-)M: "Your SUFFA code"
-  S->>A: POST /v1/auth/sign-in/email-otp { email, otp }
-  A->>A: Compare with the hash, count the try (max 5)
-  A-->>S: Our session (cookie on web, bearer token in the app)
-```
+``TODO(lead): choose the email sign-in method (a link, a password, or a 6-digit code built on Firebase). Until then the email sign-in is not built.``
 
-| Setting | Value | Note |
-|---|---|---|
-| `otpLength` | 6 | Same as the WhatsApp code |
-| `expiresIn` | 600 seconds | Same 10 minutes as the WhatsApp code ([13 §5](13-backend-api.md#5-phone-sign-in-decided-adr-0008-adr-0012)); the plugin's default is 5 minutes |
-| `allowedAttempts` | 5 | The limit already set in [19 §2](19-security-privacy-legal.md#2-threats-and-controls) |
-| `storeOTP` | `hashed` | The plugin's default stores codes in plain text. We never store or log a code |
-| `disableSignUp` | `false` | A new student may register with an email address |
-| `sendVerificationOTP` | Calls `EmailProvider`, **not awaited** | Better Auth's advice: the answer then takes the same time whether or not the send works |
-| Rate limit, per IP | 🟡 5 "send" requests per 10 minutes; 10 "verify" requests per 10 minutes | Better Auth `rateLimit.customRules` on the two paths |
-| Rate limit, per address | 🟡 1 per minute, 5 per hour, 10 per day | Checked in our sender. Stops someone using our form to flood a stranger's inbox |
-| Rate limit storage | 🟡 `database` | Exact across two API instances, and needs no Redis ([ADR 0013](decisions/0013-no-redis-at-launch.md)) |
+Our own email (receipts, reminders, invitations) still goes through `EmailProvider` in sections 1 to 3 and does not change.
 
-More rules for the `auth` owner:
-
-- Rate limiting is **off by default in development** in Better Auth. Turn it on in tests that check it.
-- Behind Railway's proxy, tell Better Auth which header holds the real client IP (`advanced.ipAddress`). The default `X-Forwarded-For` can be set by the client.
-- A successful code proves the address, so the user's `emailVerified` becomes true.
-- An email address added later in the profile must be proved with a code before it can be used to sign in. Joining an email address to an account that started with a phone number happens only from inside the signed-in profile.
-- Staff still need TOTP 2FA after the email code ([ADR 0008](decisions/0008-sign-in-methods.md)).
-- The Android app uses the same two endpoints.
-- Logs never contain the code or the full address ([13 §8](13-backend-api.md#8-errors-and-logging)).
-
-```ts
-// apps/api/src/core/auth.ts — sketch, not final code
-emailOTP({
-  otpLength: 6,
-  expiresIn: 600,
-  allowedAttempts: 5,
-  storeOTP: 'hashed',
-  async sendVerificationOTP({ email, otp, type }) {
-    void sendOtpEmail({ email, otp, type }); // not awaited on purpose
-  },
-}),
-```
-
+Whatever method is chosen: rate limits per address and per IP, staff still need TOTP 2FA after sign-in ([ADR 0008](decisions/0008-sign-in-methods.md)), and logs never contain a code or a full address ([13 §8](13-backend-api.md#8-errors-and-logging)).
 ## 5. The sending domain and its DNS records
 
 Mail providers decide whether to trust an email by checking three things. All three are DNS records that we publish:
@@ -158,7 +111,7 @@ Mail providers decide whether to trust an email by checking three things. All th
 | **DKIM** | The email was signed by the domain's key and not changed on the way | A seal on every email; the public key sits in DNS |
 | **DMARC** | What to do when SPF and DKIM fail, and where to send reports | "If it is not really from us, reject it, and tell us" |
 
-**⏳ The sending domain is not chosen yet.** It depends on the domain question ([Q9](00-open-questions.md), row 8 of "Still needed from the project lead"). `TODO(lead): the sending domain`. Proposal: a subdomain of the domain ADSA already owns, so that work can start now, and a second sending domain on the new SUFFA domain once that is bought. The rest of this page writes `<sending-domain>`.
+**⏳ The sending domain is not chosen yet.** It depends on the domain question (Q9, row 8 of ["Still needed from the project lead"](decision-log.md#still-needed-from-the-project-lead)). `TODO(lead): the sending domain`. Proposal: a subdomain of the domain ADSA already owns, so that work can start now, and a second sending domain on the new SUFFA domain once that is bought. The rest of this page writes `<sending-domain>`.
 
 When the domain is added, Resend gives the exact records. They follow this pattern (names are shown in full; most DNS panels want only the part before the root domain):
 
@@ -204,7 +157,7 @@ Key rules:
 - Most developers never need a Resend key: daily work uses Mailpit.
 - Keys live in the password manager and in the hosting provider's secret store. Never in git, chat, screenshots or issues. A key that has been pasted anywhere is **replaced**, not trusted.
 - Rotation: create the new key, switch the secret, deploy, delete the old key. This goes into `rotate-secrets.md` ([21 §6](21-operations-and-support.md#6-runbooks-to-be-written-with-the-scaffold)).
-- The Resend account follows the account rules in [18 §6](18-environment-setup.md#6-accounts-owned-by-adsa-not-by-individuals): ADSA-owned email, two admins, 2FA.
+- The Resend account follows the account rules in [18 §6](18-environment-setup.md#2-accounts-owned-by-adsa-not-by-individuals): ADSA-owned email, two admins, 2FA.
 
 ## 7. Environment variables
 
@@ -313,11 +266,11 @@ Ways to stay smaller: send class reminders by email only to students who have no
 
 ## 13. Build plan
 
-Follows the week plan in [22 §12](22-modular-development-guide.md#12-who-builds-what-week-by-week).
+Follows the [project plan](project-plan.md).
 
 | When | Seat | Work |
 |---|---|---|
-| Week 1–2 (to 24 Dec) | A | `EmailProvider` with the `smtp` and `resend` adapters and a fake for tests; env checks; Better Auth `emailOTP` with the settings of section 4; sign-in code template in ml + en; tests against Mailpit |
+| Week 1–2 (to 24 Dec) | A | `EmailProvider` with the `smtp` and `resend` adapters and a fake for tests; env checks; email sign-in as decided in section 4 (pending, TODO(lead)); our own email templates in ml + en; tests against Mailpit |
 | Week 2 | D | Email sign-in screens in the app against the same endpoints |
 | Week 3 (to 31 Dec) | A | Invitation email with `users`; per-address limits; domain verified and a real delivery test |
 | Week 4 (to 7 Jan) | A | Staging and production keys; `/v1/webhooks/resend` with signature check and `message_log` updates |

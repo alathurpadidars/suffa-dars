@@ -2,18 +2,18 @@
 
 **For every developer, in plain words.** Follow this once, from top to bottom. It takes under an hour. At the end, your laptop runs:
 
-- the **website** at <http://localhost:3000>. Its home, course and fee pages show the courses and plans from the API below; sign-in, the student area and admin still use sample data until phase 2.
-- the **API** at <http://127.0.0.1:4000>, with the real courses and plans from your own database,
+- the **website** at <http://localhost:3000>. Its home, course and fee pages always show the courses and plans from the API below; the other screens (sign-in, the student area, admin) use the API when `NEXT_PUBLIC_API_MODE=http`, and sample data otherwise.
+- the **API** at <http://127.0.0.1:4000>, with the real courses and plans from the team's shared database,
 - the **sign-in emulator**, a stand-in for Firebase, so you can sign in with a made-up phone number. No SMS and no cost.
 
-Your database, your file storage and the test mailbox live on the **dev server**. That's Ramshad's computer, `ramshad-pc`, which your laptop reaches over **Tailscale**, a private network for the team. Nothing on your laptop touches real students or real money.
+The team's shared database, the file storage and the test mailbox live on the **dev server**. Everyone sees the same data, so `pnpm db:reset` is refused there; never delete data someone else may be using. That's Ramshad's computer, `ramshad-pc`, which your laptop reaches over **Tailscale**, a private network for the team. Nothing on your laptop touches real students or real money.
 
 > **Using Claude or another AI agent?** It can do steps 1, 2, 3, 5, 6 and 7 for you: say "Set up my laptop with docs/run-on-your-laptop.md". **Do step 4 yourself.** Your settings file holds your passwords, and an agent must never read it, and you must never paste it into a chat.
 
 ## Before you start: what you need from the project lead
 
-- [ ] An **invitation to the team's Tailscale**. Accept it with the account you will use.
-- [ ] Your **settings file**, named after you (for example `navar.env`), and the **storage key file** `minio-shared-key.env`. The project lead sends both privately, never in a group chat.
+- [ ] **Tailscale** signed in with the team's shared Tailscale account (the project lead signs you in).
+- [ ] The team's **settings file** `shared.env` (everyone uses the same database, decision log D-24), and the **storage key file** `minio-shared-key.env`. The project lead sends both privately, never in a group chat.
 - [ ] Access to the **`alathurpadidars` organisation on GitHub**.
 
 ## 1. Install the programs (once)
@@ -91,10 +91,10 @@ Open <http://ramshad-pc:8025> to see the test email. That's **Mailpit**, the tea
 
 ```bash
 pnpm db:migrate   # creates the tables
-pnpm db:seed      # adds the courses, plans, lessons, roles and demo staff
+pnpm db:seed      # adds the courses, plans, lessons, roles, demo staff and demo students
 ```
 
-These only ever touch **your own** database. They refuse any database that is not on the dev server or your laptop.
+They refuse any database that is not on the dev server or your laptop. Running them again is safe: they only add what is missing. The demo people and their made-up numbers are listed in [packages/db/README.md](../packages/db/README.md#demo-people).
 
 ## 7. Start everything
 
@@ -131,6 +131,25 @@ pnpm auth:token +919999000001
 
 It signs in that made-up number on the emulator and prints a command. Run that command: it shows the new account the API made for that number.
 
+To be one of the demo people instead, use their number, for example `pnpm auth:token +910000000107` for the demo admin or `pnpm auth:token +910000000203` for a student who has paid.
+
+**Try a test payment** (once the Razorpay test keys are in your `.env`). Pay on the website with one of [Razorpay's test cards](https://razorpay.com/docs/payments/payments/test-card-details/). The payment stays "waiting", because Razorpay's confirmation (its webhook) goes to the internet, not to your laptop. Send it to your laptop yourself:
+
+```bash
+pnpm pay:confirm          # lists the payments waiting, newest first
+pnpm pay:confirm <id>     # confirms one: it turns paid, the course opens, the emails go to Mailpit
+```
+
+The database is shared by the whole team, so confirm only your own payment.
+
+**Check the whole admission in one minute.** With both windows running:
+
+```bash
+pnpm check:admissions
+```
+
+It makes a new made-up student ("Check student 1234") and takes them through everything: signing in by phone and by email code, the form, the privacy policy, enrolling, paying with Razorpay test mode and confirming it, the receipt email in Mailpit, and what the staff pages show (including that staff without women's-track permission can't see her). You see one line per step: ✓ means it works, ✗ says what to fix, ○ means it was skipped (for example, payment steps until the Razorpay test keys are in `.env`). It needs the demo staff from `pnpm db:seed`. Each run makes a new check student, so you can run it as often as you like.
+
 To stop everything, press **Ctrl+C** in each window.
 
 ## Every day
@@ -140,7 +159,7 @@ pnpm sync         # the newest code, and new building blocks if any (your agent 
 pnpm db:migrate   # new tables, if any (pnpm sync tells you when)
 ```
 
-Then start the two windows as in step 7. If your database gets into a strange state, `pnpm db:reset` empties **your own** database and fills it again.
+Then start the two windows as in step 7. The database is shared by the whole team (decision log D-24), so `pnpm db:reset` is refused on it: if something looks wrong, ask the project lead before deleting anything.
 
 ## When something goes wrong
 

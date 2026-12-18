@@ -29,6 +29,7 @@ import {
   useVerifyCode,
 } from '@/lib/learn/queries';
 import { FirebaseSignIn } from './firebase-sign-in';
+import { SignUpDetails } from './sign-up-details';
 
 type Step =
   | { name: 'start' }
@@ -60,6 +61,7 @@ export function SignInFlow({ next, register }: { next: string; register: boolean
   const me = useMe();
   const resetAfterSignIn = useResetAfterAccountChange();
   const [step, setStep] = useState<Step>({ name: 'start' });
+  const [signedIn, setSignedIn] = useState(false);
 
   // Already signed in: go straight on.
   useEffect(() => {
@@ -87,15 +89,20 @@ export function SignInFlow({ next, register }: { next: string; register: boolean
         </div>
         <div className="rounded-[28px] border border-line/70 bg-paper px-5 py-8 shadow-card sm:px-10 lg:rounded-s-none lg:border-s-0">
           {apiMode() === 'http' ? (
-            // The real API: Firebase sign-in (SMS, Google), then our session (#36).
-            <FirebaseSignIn
-              register={register}
-              onSignedIn={async () => {
-                // "Signed out" was cached before the sign-in: ask the API again.
-                await resetAfterSignIn();
-                router.replace(next);
-              }}
-            />
+            // The real API: Firebase sign-in (SMS, email, Google), then our session (#36).
+            signedIn ? (
+              // Then the privacy policy and "Your details", when not done yet.
+              <SignUpDetails onDone={() => router.replace(next)} />
+            ) : (
+              <FirebaseSignIn
+                register={register}
+                onSignedIn={async () => {
+                  // "Signed out" was cached before the sign-in: ask the API again.
+                  await resetAfterSignIn();
+                  setSignedIn(true);
+                }}
+              />
+            )
           ) : step.name === 'start' ? (
             <StartStep register={register} onSent={setStep} />
           ) : step.name === 'code' ? (

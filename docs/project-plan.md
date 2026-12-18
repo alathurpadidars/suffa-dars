@@ -23,17 +23,19 @@ Only the project lead changes this plan, through a pull request. Agents may prop
 
 ## Who does what (lanes)
 
-Decided by the project lead on 17 Dec 2026 (decision log D-18). Each lane owns folders, and `.github/CODEOWNERS` asks the owner to review them.
+Decided by the project lead on 17 and 18 Dec 2026 (decision log D-18, D-22). Each lane owns folders, and `.github/CODEOWNERS` asks the owner to review them. The folders of each lane are listed in [`AGENTS.md`](../AGENTS.md#team-and-lanes).
 
-| Lane | Owner | Owns |
+| Lane | Owner | In short |
 |---|---|---|
 | 1 Platform | Muhammed Navar (`NavarMP`) | API set-up and `src/core`, `packages/db`, `packages/contracts`, `packages/config`, CI, environments, docs, agent instructions |
 | 2 Sign-in and payments API | Muhammed Navar (`NavarMP`) | API modules `auth`, `users`, `audit`, `notifications`, `enrolments`, `payments` |
 | 3 Learning API | Muhammed Navar (`NavarMP`) | API modules `courses`, `media`, `learning`, `doubts`, `content`; `packages/hijri` |
-| 4 Web and super admin | Ramshad V (`rmshd`) | `apps/web`, `packages/ui` |
-| 5 Android | Ramshad V (`rmshd`) | `apps/mobile` |
+| 4 Website and student pages | Shanib (`shanibofficial`) | The website, sign-in, apply and student pages in `apps/web`; `packages/ui`; `design/` |
+| 5 Android | Ramshad V (`rmshd`, leads), Atheeq Rahman (`atheeqrahmanr-blip`) | `apps/mobile` |
+| 6 Super admin and web set-up | Ramshad V (`rmshd`) | The super admin (staff panel, where ustads also answer doubts) and the shared set-up of `apps/web` |
+| 7 Quality and text | Muhammed Thoyyib (`muhammed-thoyyib`) | Malayalam and English screen text (`packages/i18n`), end-to-end tests, test lists, trying every pull request on a phone; syllabus data from the academic team |
 
-Shanib, Atheeq Rahman and Muhammed Thoyyib: TODO(lead): no lane yet. Until then they review pull requests and take issues the project lead assigns to them, starting with the docs clean-up below.
+**A feature is a chain of issues.** Sign-in, payment, the video and audio players and doubts are not one person's job. Each passes through the lanes in order: contract and API (Navar), then the screens (Shanib on the website, Ramshad in the super admin, Ramshad and Atheeq in the app), then Malayalam text and testing (Thoyyib). Each step is its own issue, and the screen work can start on sample data as soon as the contract is merged.
 
 ## Work for 23 Dec (milestone "Admissions live")
 
@@ -55,14 +57,14 @@ Shanib, Atheeq Rahman and Muhammed Thoyyib: TODO(lead): no lane yet. Until then 
 | [#32](https://github.com/alathurpadidars/suffa-dars/issues/32) | Enrol by hand (staff) | Navar | #30 |
 | [#33](https://github.com/alathurpadidars/suffa-dars/issues/33) | Receipt and welcome emails | Navar | #31 |
 | [#34](https://github.com/alathurpadidars/suffa-dars/issues/34) | Super admin read endpoints | Navar | #30 |
-| [#26](https://github.com/alathurpadidars/suffa-dars/issues/26) | Demo logo in one shared place | Ramshad | Nothing |
-| [#35](https://github.com/alathurpadidars/suffa-dars/issues/35) | Website pages | Ramshad | Nothing |
-| [#36](https://github.com/alathurpadidars/suffa-dars/issues/36) | Sign-up and sign-in screens | Ramshad | #27, #28, #29 |
-| [#37](https://github.com/alathurpadidars/suffa-dars/issues/37) | Apply: choose, pay, result | Ramshad | #30, #31 |
-| [#38](https://github.com/alathurpadidars/suffa-dars/issues/38) | "My course" page | Ramshad | #30 |
+| [#26](https://github.com/alathurpadidars/suffa-dars/issues/26) | Demo logo in one shared place | Shanib | Nothing |
+| [#35](https://github.com/alathurpadidars/suffa-dars/issues/35) | Website pages | Shanib | Nothing |
+| [#36](https://github.com/alathurpadidars/suffa-dars/issues/36) | Sign-up and sign-in screens | Shanib | #27, #28, #29 |
+| [#37](https://github.com/alathurpadidars/suffa-dars/issues/37) | Apply: choose, pay, result | Shanib | #30, #31 |
+| [#38](https://github.com/alathurpadidars/suffa-dars/issues/38) | "My course" page | Shanib | #30 |
 | [#39](https://github.com/alathurpadidars/suffa-dars/issues/39) | Super admin screens | Ramshad | #34, #32 |
 | [#40](https://github.com/alathurpadidars/suffa-dars/issues/40) | Website from sample data to the real API | Ramshad | #21 |
-| [#41](https://github.com/alathurpadidars/suffa-dars/issues/41) | Malayalam text for every admissions screen | Ramshad | #35–#38 |
+| [#41](https://github.com/alathurpadidars/suffa-dars/issues/41) | Malayalam text for every admissions screen | Thoyyib | #35–#38 |
 
 **If something is late:**
 
@@ -92,7 +94,7 @@ Not now: moving the docs into new folders. It would break every link and isn't w
 | [#42](https://github.com/alathurpadidars/suffa-dars/issues/42) | Android app: Flutter project, theme, navigation | Ramshad |
 | [#43](https://github.com/alathurpadidars/suffa-dars/issues/43) | Android app: splash, language choice, sign-in | Ramshad |
 
-The student dashboard, lessons and video, doubts, and the rest of the super admin get their issues after 23 Dec.
+Atheeq joins the Android app once #42 (the Flutter project) is merged; his screen issues are added then. The student dashboard, lessons and video, doubts, and the rest of the super admin get their issues after 23 Dec.
 
 ## How milestones and issues work
 

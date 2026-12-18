@@ -21,7 +21,7 @@ home=home.replace('<h2 style="margin-bottom:12px">Questions</h2>','<div class="s
 home=home.replace('<div class="feat" id="feat"></div>','<div class="feat" id="feat"></div><a class="btn p" href="#doubts" style="margin-top:24px">Ask a doubt</a>')
 footer=open(here/'footer.html',encoding='utf-8').read()
 hdr=open(here/'header.html',encoding='utf-8').read()
-out=head+defs+'\n'+hdr+'\n<main id="view"></main>\n<template id="tHome">'+home+'</template>\n'+footer+'\n<div class="toast" id="toast" role="status"></div>\n<div id="modal"></div>\n<div class="demo" id="demo"></div>\n<script>\n'+open(here/'app.js',encoding='utf-8').read()+'\n</script>\n</body>\n</html>\n'
+out=head+defs+'\n'+hdr+'\n<main id="view"></main>\n<template id="tHome">'+home+'</template>\n'+footer+'\n<div class="toast" id="toast" role="status"></div>\n<div id="modal"></div>\n<script>\n'+open(here/'app.js',encoding='utf-8').read()+'\n</script>\n</body>\n</html>\n'
 open(here/'index.src.html','w',encoding='utf-8').write(out)
 open(here/'../index.html','w',encoding='utf-8').write(out.replace('"__POLICY__"',json.dumps(open(here/'../../../content/privacy-policy.txt',encoding='utf-8').read())))
 print(len(out))

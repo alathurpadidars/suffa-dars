@@ -256,6 +256,13 @@ footer .logo{display:inline-flex;margin-bottom:14px}
 .pol .x{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:50%;background:var(--bg2);display:grid;place-items:center}
 .toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:95;background:#0B1F4B;color:#fff;padding:14px 18px;border-radius:14px;box-shadow:0 20px 40px -16px #000;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:calc(100% - 32px)}
 .toast.on{opacity:1}
+/* scroll reveal: each text and box fades up when it comes into view */
+.rv{opacity:0;translate:0 16px;filter:blur(6px);transition:opacity .6s cubic-bezier(.22,.61,.36,1),translate .6s cubic-bezier(.22,.61,.36,1),filter .6s cubic-bezier(.22,.61,.36,1);transition-delay:var(--rd,0ms)}
+.rv.in{opacity:1;translate:0 0;filter:blur(0)}
+/* text: each word fades up softly, line by line */
+.rvt .w{display:inline-block;opacity:0;translate:0 .4em;filter:blur(4px);transition:opacity .5s cubic-bezier(.22,.61,.36,1),translate .5s cubic-bezier(.22,.61,.36,1),filter .5s cubic-bezier(.22,.61,.36,1);transition-delay:var(--rd,0ms)}
+.rvt.in .w{opacity:1;translate:0 0;filter:blur(0)}
+@media(prefers-reduced-motion:reduce){.rv,.rvt .w{opacity:1;translate:none;filter:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -280,7 +287,7 @@ footer .logo{display:inline-flex;margin-bottom:14px}
   <svg class="pat" aria-hidden="true"><rect width="100%" height="100%" fill="url(#star)"/></svg>
   <div class="wrap hg">
     <div>
-      <span class="adm"><b>Admissions open</b>Batch 1448 · classes begin 1 Ramadan 1448</span>
+      <span class="adm" id="ann"><b>Admissions open</b>Batch 1448 · classes begin 1 Ramadan 1448</span>
       <h1>Study the classical dars kitabs, wherever you live</h1>
       <p class="sub">Recorded and live classes taught by recognised asatid, from the Alathurpadi Dars Students Association in Kerala. Learn in Malayalam on your phone or computer.</p>
       <div class="ctas">
@@ -289,8 +296,8 @@ footer .logo{display:inline-flex;margin-bottom:14px}
       </div>
       <div class="facts">
         <div class="cd"><b id="days">—</b><small>days until classes begin</small></div>
-        <div><b>4</b><small>subjects in one course</small></div>
-        <div><b>2</b><small>courses free for life</small></div>
+        <div><b id="nsub">4</b><small>subjects in one course</small></div>
+        <div><b id="nfree">2</b><small id="nfreet">courses free for life</small></div>
       </div>
     </div>
     <div class="stage" aria-label="The SUFFA app on a phone">
@@ -319,8 +326,21 @@ footer .logo{display:inline-flex;margin-bottom:14px}
   <svg class="wv" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C240 110 480 0 760 50S1200 110 1440 30V130H0Z" fill="url(#wg)" opacity=".35"/><path d="M0 76C260 130 520 30 800 76S1220 120 1440 64V130H0Z" style="fill:var(--bg)"/></svg>
 </section>
 
+<section id="app"><div class="wrap"><div class="app">
+  <svg class="pat" aria-hidden="true"><rect width="100%" height="100%" fill="url(#star)"/></svg>
+  <div>
+    <h2>Learn on the SUFFA app</h2>
+    <p>Sign in with a code on WhatsApp, SMS or email. Your classes, progress and doubts stay in step on every device.</p>
+    <div class="stores">
+      <button class="store"><svg class="ico" viewBox="0 0 24 24"><path d="M4 3.5 14 12 4 20.5zM14 12l3-2.5 3.5 2a.6.6 0 0 1 0 1L17 14.5zM4 3.5l13 6-3 2.5M4 20.5l13-6-3-2.5" fill="currentColor"/></svg><span><small>Get it on</small><b>Google Play</b></span></button>
+      <button class="store"><svg class="ico" viewBox="0 0 24 24"><path d="M16.5 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8s-1.8-.8-3-.8C7 7.2 5.5 8.1 4.7 9.6c-1.7 2.9-.4 7.2 1.2 9.6.8 1.2 1.7 2.4 2.9 2.4 1.2-.1 1.6-.8 3-.8s1.8.8 3 .8c1.3 0 2.1-1.2 2.8-2.3.9-1.3 1.3-2.6 1.3-2.7 0 0-2.4-.9-2.4-4zM14.3 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z" fill="currentColor"/></svg><span><small>Download on the</small><b>App Store</b></span></button>
+    </div>
+  </div>
+  <img class="ic" src="img/icon.png" alt="SUFFA app icon">
+</div></div></section>
+
 <section class="band" id="free"><div class="wrap">
-  <div class="sh"><div><span class="pill">Free for everyone</span><h2 style="margin-top:12px">Two courses, free for life</h2><p class="lead">Watch the first three minutes as a guest. Sign in with your phone number to keep learning, at no cost.</p></div><a class="btn o" href="#app">Get the app</a></div>
+  <div class="sh"><div><span class="pill">Free for everyone</span><h2 style="margin-top:12px" id="freeH">Two courses, free for life</h2><p class="lead" id="freeLead">Watch the first three minutes as a guest. Sign in with your phone number to keep learning, at no cost.</p></div><a class="btn o" href="#app">Get the app</a></div>
   <div class="grid2" id="freeList"></div>
 </div></section>
 
@@ -332,7 +352,7 @@ footer .logo{display:inline-flex;margin-bottom:14px}
         <span class="pill" style="background:#48c09933;color:#9AF2D2">One course · one fee</span>
         <h2 style="margin-top:12px">The full dars course</h2>
         <p class="lead">Choose the Men’s or the Women’s course. Every subject is included, with weekly recorded classes, live sessions and doubts answered by your ustad.</p>
-        <div class="tracks">
+        <div class="tracks" id="tracks">
           <div class="tr"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5 12 5l10 4.5-10 4.5zM6 11.3V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.7M22 9.5v5"/></svg></i><span><b>Men’s course</b><small>1 year</small></span><span class="pill">Batch 1448</span></div>
           <div class="tr"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5 12 5l10 4.5-10 4.5zM6 11.3V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.7M22 9.5v5"/></svg></i><span><b>Women’s course</b><small>2 years · private to women students and staff</small></span><span class="pill">Batch 1448</span></div>
         </div>
@@ -352,13 +372,13 @@ footer .logo{display:inline-flex;margin-bottom:14px}
   <div>
     <span class="pill">Ask a doubt</span>
     <h2 style="margin-top:12px">Chat with the ustad for each subject</h2>
-    <p class="lead">Four ustads, one for each subject. Choose the one who teaches the lesson and ask in a chat. The reply comes in the same chat, with a notification if you have moved on.</p>
+    <p class="lead" id="dLead">Four ustads, one for each subject. Choose the one who teaches the lesson and ask in a chat. The reply comes in the same chat, with a notification if you have moved on.</p>
     <div class="feat" id="feat"></div>
   </div>
   <div class="chat" aria-label="Example doubt chat">
     <div class="us" id="us"></div>
-    <div class="bub me">When is the next class?<small>8:10 pm ✓</small></div>
-    <div class="bub th">Sample reply. Your ustad’s real answer appears here.<small><span class="smp">Sample reply</span> · 8:11 pm</small></div>
+    <div class="bub me"><span id="hq">When is the next class?</span><small>8:10 pm ✓</small></div>
+    <div class="bub th" id="ha">The class is on Monday at 9:30 PM IST.<small>Ustad · 8:11 pm</small></div>
     <div class="bub me vo"><svg class="ico" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span class="wvs" id="wvs"></span><span>0:12</span></div>
     <div class="cmp"><span>Type your doubt<i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg></i></span><b><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></b></div>
   </div>
@@ -367,13 +387,11 @@ footer .logo{display:inline-flex;margin-bottom:14px}
 <section class="band fees" id="fees"><div class="wrap">
   <div class="sh"><div><h2>One fee covers the whole course</h2><p class="lead">Pay every 3 or 6 months, or once for the full year. Payment is made safely on the SUFFA website.</p></div></div>
   <div class="plans" id="plans"></div>
-  <p class="note"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 8h.01"/></svg>Sample prices for this prototype. SUFFA confirms the final fees.</p>
 </div></section>
 
 <section class="band" id="schedule"><div class="wrap">
-  <div class="sh"><div><h2>A class every few days</h2><p class="lead">New recorded classes each week at 9:30 PM in India, 8:00 PM in the UAE. Times follow your own time zone in the app.</p></div></div>
+  <div class="sh"><div><h2>A class every few days</h2><p class="lead" id="schedLead">New recorded classes each week at 9:30 PM in India, 8:00 PM in the UAE. Times follow your own time zone in the app.</p></div></div>
   <div class="week" id="week"></div>
-  <p class="note"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 8h.01"/></svg>Sample timetable. The real one comes from the academic team.</p>
 </div></section>
 
 <section class="band" id="about" style="padding-top:0"><div class="wrap ab">
@@ -389,18 +407,6 @@ footer .logo{display:inline-flex;margin-bottom:14px}
   <div id="faqs"></div>
 </div></section>
 
-<section id="app"><div class="wrap"><div class="app">
-  <svg class="pat" aria-hidden="true"><rect width="100%" height="100%" fill="url(#star)"/></svg>
-  <div>
-    <h2>Learn on the SUFFA app</h2>
-    <p>Sign in with a code on WhatsApp, SMS or email. Your classes, progress and doubts stay in step on every device.</p>
-    <div class="stores">
-      <button class="store" data-t="The Android app link is added when the app is released."><svg class="ico" viewBox="0 0 24 24"><path d="M4 3.5 14 12 4 20.5zM14 12l3-2.5 3.5 2a.6.6 0 0 1 0 1L17 14.5zM4 3.5l13 6-3 2.5M4 20.5l13-6-3-2.5" fill="currentColor"/></svg><span><small>Get it on</small><b>Google Play</b></span></button>
-      <button class="store" data-t="The iPhone app link is added when the app is released."><svg class="ico" viewBox="0 0 24 24"><path d="M16.5 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8s-1.8-.8-3-.8C7 7.2 5.5 8.1 4.7 9.6c-1.7 2.9-.4 7.2 1.2 9.6.8 1.2 1.7 2.4 2.9 2.4 1.2-.1 1.6-.8 3-.8s1.8.8 3 .8c1.3 0 2.1-1.2 2.8-2.3.9-1.3 1.3-2.6 1.3-2.7 0 0-2.4-.9-2.4-4zM14.3 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z" fill="currentColor"/></svg><span><small>Download on the</small><b>App Store</b></span></button>
-    </div>
-  </div>
-  <img class="ic" src="img/icon.png" alt="SUFFA app icon">
-</div></div></section>
 </main>
 
 <footer><div class="wrap">
@@ -410,7 +416,7 @@ footer .logo{display:inline-flex;margin-bottom:14px}
     <div><h4>Join</h4><ul><li><a href="#how">How it works</a></li><li><a href="#fees">Fees</a></li><li><a href="#app">Get the app</a></li><li><a href="#faq">Questions</a></li></ul></div>
     <div><h4>SUFFA</h4><ul><li><a href="#about">About SUFFA</a></li><li><button id="polBtn">Privacy Policy</button></li><li><button data-t="Support details come from SUFFA.">Help & support</button></li></ul></div>
   </div>
-  <div class="copy"><span>© SUFFA Online Dars · ADSA, Alathurpadi Dars</span><span>Prototype with sample data</span></div>
+  <div class="copy"><span>© SUFFA Online Dars · ADSA, Alathurpadi Dars</span></div>
 </div></footer>
 
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Privacy Policy"><article class="pol" id="pol"></article></div>

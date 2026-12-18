@@ -26,6 +26,10 @@ const paths = {
   info: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 8h.01',
   menu: 'M4 7h16M4 12h16M4 17h16',
   out: 'M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11',
+  mail: 'M3 6h18v12H3zM3 7l9 6 9-6',
+  calendar: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
+  dots: 'M5 12h.01M12 12h.01M19 12h.01',
+  receipt: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',
 } as const;
 
 export type IconName = keyof typeof paths;

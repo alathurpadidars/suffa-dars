@@ -295,53 +295,61 @@ Keep placeholders such as `{title}`, `{count}` and `{fields}` unchanged. Keep th
 | `site.class.soonMessage`           | Watching opens when sign-in is ready.                                                                                                                                                                  |
 | `site.class.subject`               | Subject                                                                                                                                                                                                |
 
-## messages/ml/auth.json (43)
+## messages/ml/auth.json (51)
 
-| Key                         | English                                                                                                       |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `auth.meta.title`           | Sign in                                                                                                       |
-| `auth.start.title`          | Sign in or register                                                                                           |
-| `auth.start.registerTitle`  | Create your free account                                                                                      |
-| `auth.start.body`           | We send you a 6-digit code. If you are new, your account is created when you sign in.                         |
-| `auth.start.byPhone`        | Phone                                                                                                         |
-| `auth.start.byEmail`        | Email                                                                                                         |
-| `auth.start.methodLabel`    | Sign in with                                                                                                  |
-| `auth.start.country`        | Country code                                                                                                  |
-| `auth.start.phone`          | Mobile number                                                                                                 |
-| `auth.start.phoneHint`      | Your WhatsApp number works best.                                                                              |
-| `auth.start.email`          | Email address                                                                                                 |
-| `auth.start.sendWhatsApp`   | Send code on WhatsApp                                                                                         |
-| `auth.start.sendSms`        | Send code by SMS                                                                                              |
-| `auth.start.sendEmail`      | Send code by email                                                                                            |
-| `auth.start.sending`        | Sending…                                                                                                      |
-| `auth.start.google`         | Continue with Google                                                                                          |
-| `auth.start.googleSoon`     | Google sign-in is not available in this preview.                                                              |
-| `auth.code.title`           | Enter the code                                                                                                |
-| `auth.code.body`            | We sent a 6-digit code to {sentTo}.                                                                           |
-| `auth.code.label`           | 6-digit code                                                                                                  |
-| `auth.code.devHint`         | Development preview: no code is sent. Any 6 digits work.                                                      |
-| `auth.code.verify`          | Continue                                                                                                      |
-| `auth.code.verifying`       | Checking…                                                                                                     |
-| `auth.code.change`          | Use another number or email                                                                                   |
-| `auth.profile.title`        | Complete your profile                                                                                         |
-| `auth.profile.body`         | This is your first time here. Tell us who you are.                                                            |
-| `auth.profile.fullName`     | Full name                                                                                                     |
-| `auth.profile.fullNameHint` | As it should appear on your certificate.                                                                      |
-| `auth.profile.gender`       | Gender                                                                                                        |
-| `auth.profile.genderHint`   | Men's and women's classes are separate. This decides your track, and only an admin can change it later.       |
-| `auth.profile.country`      | Country you live in                                                                                           |
-| `auth.profile.whatsapp`     | WhatsApp number                                                                                               |
-| `auth.profile.whatsappHint` | Optional, with country code, for example +91 98765 43210. Leave empty if it is the number you signed in with. |
-| `auth.profile.save`         | Create my account                                                                                             |
-| `auth.profile.saving`       | Saving…                                                                                                       |
-| `auth.errors.required`      | Please fill this in.                                                                                          |
-| `auth.errors.invalid`       | This does not look right.                                                                                     |
-| `auth.errors.invalid_phone` | Enter the number with its country code, digits only.                                                          |
-| `auth.errors.invalid_email` | Enter an email address like name@example.com.                                                                 |
-| `auth.errors.too_long`      | This is too long.                                                                                             |
-| `auth.errors.code`          | That code is not right. Check it and try again.                                                               |
-| `auth.errors.failedTitle`   | That did not work                                                                                             |
-| `auth.errors.failedBody`    | Please try again in a moment.                                                                                 |
+| Key                                   | English                                                                                                       |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `auth.meta.title`                     | Sign in                                                                                                       |
+| `auth.start.title`                    | Sign in or register                                                                                           |
+| `auth.start.registerTitle`            | Create your free account                                                                                      |
+| `auth.start.body`                     | We send you a 6-digit code. If you are new, your account is created when you sign in.                         |
+| `auth.start.byPhone`                  | Phone                                                                                                         |
+| `auth.start.byEmail`                  | Email                                                                                                         |
+| `auth.start.methodLabel`              | Sign in with                                                                                                  |
+| `auth.start.country`                  | Country code                                                                                                  |
+| `auth.start.phone`                    | Mobile number                                                                                                 |
+| `auth.start.phoneHint`                | Your WhatsApp number works best.                                                                              |
+| `auth.start.email`                    | Email address                                                                                                 |
+| `auth.start.sendWhatsApp`             | Send code on WhatsApp                                                                                         |
+| `auth.start.sendSms`                  | Send code by SMS                                                                                              |
+| `auth.start.sendEmail`                | Send code by email                                                                                            |
+| `auth.start.sending`                  | Sending…                                                                                                      |
+| `auth.start.google`                   | Continue with Google                                                                                          |
+| `auth.start.googleSoon`               | Google sign-in is not available in this preview.                                                              |
+| `auth.code.title`                     | Enter the code                                                                                                |
+| `auth.code.body`                      | We sent a 6-digit code to {sentTo}.                                                                           |
+| `auth.code.label`                     | 6-digit code                                                                                                  |
+| `auth.code.devHint`                   | Development preview: no code is sent. Any 6 digits work.                                                      |
+| `auth.code.verify`                    | Continue                                                                                                      |
+| `auth.code.verifying`                 | Checking…                                                                                                     |
+| `auth.code.change`                    | Use another number or email                                                                                   |
+| `auth.profile.title`                  | Complete your profile                                                                                         |
+| `auth.profile.body`                   | This is your first time here. Tell us who you are.                                                            |
+| `auth.profile.fullName`               | Full name                                                                                                     |
+| `auth.profile.fullNameHint`           | As it should appear on your certificate.                                                                      |
+| `auth.profile.gender`                 | Gender                                                                                                        |
+| `auth.profile.genderHint`             | Men's and women's classes are separate. This decides your track, and only an admin can change it later.       |
+| `auth.profile.country`                | Country you live in                                                                                           |
+| `auth.profile.whatsapp`               | WhatsApp number                                                                                               |
+| `auth.profile.whatsappHint`           | Optional, with country code, for example +91 98765 43210. Leave empty if it is the number you signed in with. |
+| `auth.profile.save`                   | Create my account                                                                                             |
+| `auth.profile.saving`                 | Saving…                                                                                                       |
+| `auth.errors.required`                | Please fill this in.                                                                                          |
+| `auth.errors.invalid`                 | This does not look right.                                                                                     |
+| `auth.errors.invalid_phone`           | Enter the number with its country code, digits only.                                                          |
+| `auth.errors.invalid_email`           | Enter an email address like name@example.com.                                                                 |
+| `auth.errors.too_long`                | This is too long.                                                                                             |
+| `auth.errors.code`                    | That code is not right. Check it and try again.                                                               |
+| `auth.errors.failedTitle`             | That did not work                                                                                             |
+| `auth.errors.failedBody`              | Please try again in a moment.                                                                                 |
+| `auth.firebase.emulatorHint`          | Development: no SMS is sent. The code is shown in the sign-in emulator window (pnpm dev:auth).                |
+| `auth.firebase.problems.invalidPhone` | This number does not look right. Check the country code and the number.                                       |
+| `auth.firebase.problems.wrongCode`    | That code is not right. Check it and try again.                                                               |
+| `auth.firebase.problems.codeExpired`  | This code has expired. Go back and ask for a new one.                                                         |
+| `auth.firebase.problems.tooManyTries` | Too many tries. Please wait a few minutes, or sign in another way.                                            |
+| `auth.firebase.problems.cancelled`    | Sign-in was cancelled.                                                                                        |
+| `auth.firebase.problems.offline`      | No internet connection. Check your connection and try again.                                                  |
+| `auth.firebase.problems.failed`       | Please try again in a moment, or sign in another way.                                                         |
 
 ## messages/ml/learn.json (84)
 

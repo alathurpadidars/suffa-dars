@@ -17,10 +17,12 @@ import { FlowWaves } from '@/components/brand/flow-waves';
 import { Wordmark } from '@/components/wordmark';
 import { useRouter } from '@/i18n/navigation';
 import { toApiError } from '@/lib/api/api-error';
+import { apiMode } from '@/lib/api/mode';
 import { COUNTRIES, toE164 } from '@/lib/countries';
 import { check, type FieldCodes } from '@/lib/form-errors';
 import { useCountryName } from '@/lib/format';
 import { useCompleteProfile, useMe, useSendCode, useVerifyCode } from '@/lib/learn/queries';
+import { FirebaseSignIn } from './firebase-sign-in';
 
 type Step =
   | { name: 'start' }
@@ -77,7 +79,10 @@ export function SignInFlow({ next, register }: { next: string; register: boolean
           </ul>
         </div>
         <div className="rounded-[28px] border border-line/70 bg-paper px-5 py-8 shadow-card sm:px-10 lg:rounded-s-none lg:border-s-0">
-          {step.name === 'start' ? (
+          {apiMode() === 'http' ? (
+            // The real API: Firebase sign-in (SMS, Google), then our session (#36).
+            <FirebaseSignIn register={register} onSignedIn={() => router.replace(next)} />
+          ) : step.name === 'start' ? (
             <StartStep register={register} onSent={setStep} />
           ) : step.name === 'code' ? (
             <CodeStep
@@ -114,7 +119,7 @@ function SiteStepText({ stepKey }: { stepKey: 'account' | 'free' | 'learn' }) {
   );
 }
 
-function StepHeading(props: { title: string; body: ReactNode }) {
+export function StepHeading(props: { title: string; body: ReactNode }) {
   return (
     <div className="mb-6 flex flex-col gap-2">
       <h1 className="font-display text-2xl font-bold tracking-tight text-ink">{props.title}</h1>

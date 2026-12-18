@@ -11,7 +11,7 @@ const covers: Record<string, StaticImageData> = {
   FIQH: fiqh,
   TASAWWUF: tasawwuf,
   TAHSEEN: tahseen,
-  FREE: qasas,
+  QASAS: qasas,
 };
 
 /** The cover for a subject code (e.g. "FIQH"), or null to draw the plain blue card. */

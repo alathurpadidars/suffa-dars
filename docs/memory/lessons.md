@@ -26,6 +26,9 @@ Things that went wrong once, and what we do now so they don't happen again. Newe
 **CI pnpm cache (17 Dec 2026).** `actions/setup-node`'s automatic pnpm cache broke CI (PR 8).
 *Rule:* keep `package-manager-cache: false`.
 
+**Sample data drifted from the API (18 Dec 2026).** The website's tests ran only against its own sample data, so its clients kept calling API routes that never existed (`/v1/me`, `/v1/admin/students`) and its sample courses kept codes and subjects the seed did not have. Every check was green; the website would have failed on the real API.
+*Rule:* the sample catalogue is built from the seed (`@suffa/db/catalogue`), and `apps/web/lib/api/routes.test.ts` fails when the website calls a route the API lacks. A route that is not built yet goes in its list with the issue that builds it (#98).
+
 ## Dev server (Windows PC `ramshad-pc`)
 
 **Docker and Tailscale on Windows (11 Dec 2026).** Bind mounts in the compose file trigger a Docker Desktop file-sharing prompt, and `localhost` in `tailscale serve` targets can reach IPv6 and the wrong program.

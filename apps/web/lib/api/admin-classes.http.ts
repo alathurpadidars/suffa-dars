@@ -9,13 +9,12 @@ export function createHttpAdminClassesApi(
   fetchImpl?: typeof fetch,
 ): AdminClassesApi {
   const http = createHttpClient(baseUrl, fetchImpl);
-  const classPath = (classId: string) => `/v1/admin/classes/${segment(classId)}`;
-
   return {
     listClasses: async () => (await http.get('/v1/admin/classes', ListAdminClassesResponse)).items,
-    getClass: (classId) => http.get(classPath(classId), AdminClass),
+    getClass: (classId) => http.get(`/v1/admin/classes/${segment(classId)}`, AdminClass),
     createClass: (request) => http.send('POST', '/v1/admin/classes', request, AdminClass),
-    updateClass: (classId, request) => http.send('PUT', classPath(classId), request, AdminClass),
+    updateClass: (classId, request) =>
+      http.send('PUT', `/v1/admin/classes/${segment(classId)}`, request, AdminClass),
     listSubjects: async () =>
       (await http.get('/v1/admin/subjects', ListSubjectOptionsResponse)).items,
   };

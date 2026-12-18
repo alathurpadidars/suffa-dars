@@ -28,12 +28,19 @@ import { CSRF_HEADER, EmailCodeSent, EmailCodeSignIn, Session } from '@suffa/con
 import { Course } from '@suffa/contracts/catalogue';
 import { Problem } from '@suffa/contracts/problem';
 import { AuditPage, StaffEnrolmentPage, StaffPaymentPage, UserPage } from '@suffa/contracts/staff';
-import { assertDevDatabase, createDatabase, type Database } from '@suffa/db';
+import { assertDevDatabase, createDatabase, type Database, DEMO_USERS } from '@suffa/db';
 import { z } from 'zod';
 import { type Env, loadEnv } from '../env';
 import { capturedWebhook, findWaitingOrder } from '../modules/payments';
 import { POLICY_VERSIONS } from '../modules/users/policies';
 import { type Emulator, emulatorFromEnv, signInWithCustomToken, signInWithPhone } from './emulator';
+
+/** A demo staff member's made-up phone number, from the seed (packages/db demo-users). */
+function demoPhone(firebaseUid: string): string {
+  const user = DEMO_USERS.find((candidate) => candidate.firebaseUid === firebaseUid);
+  if (!user) throw new Error(`No demo user ${firebaseUid} in the seed`);
+  return user.phone;
+}
 
 const envFile = fileURLToPath(new URL('../../../../.env', import.meta.url));
 if (existsSync(envFile)) process.loadEnvFile(envFile);
@@ -428,7 +435,9 @@ async function main() {
     [
       'Staff: the super admin finds the student, the place and the payment',
       async () => {
-        admin = api.bearer(await staffToken(emulator, '+910000000108', 'demo super admin'));
+        admin = api.bearer(
+          await staffToken(emulator, demoPhone('demo-super-admin'), 'demo super admin'),
+        );
         const users = read(
           await admin.send('GET', search),
           [200],
@@ -468,7 +477,9 @@ async function main() {
     [
       "Staff: the women's track is hidden from staff without permission",
       async () => {
-        const support = api.bearer(await staffToken(emulator, '+910000000104', 'demo support'));
+        const support = api.bearer(
+          await staffToken(emulator, demoPhone('demo-support'), 'demo support'),
+        );
         const users = read(await support.send('GET', search), [200], UserPage, 'The users list');
         const ids = users.items.map((user) => user.id);
         expect(

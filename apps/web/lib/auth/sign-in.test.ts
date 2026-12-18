@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ApiError } from '../api/api-error';
-import { firebaseConfig } from './firebase';
+import { emulatorUrl, firebaseConfig } from './firebase';
 import { signInProblem } from './sign-in';
 
 describe('firebaseConfig', () => {
@@ -20,6 +20,15 @@ describe('firebaseConfig', () => {
       authDomain: 'suffa-dev.firebaseapp.com',
       emulatorHost: '',
     });
+  });
+});
+
+describe('emulatorUrl', () => {
+  it('adds http:// to a host and port, and keeps a full address', () => {
+    expect(emulatorUrl('127.0.0.1:9099')).toBe('http://127.0.0.1:9099');
+    expect(emulatorUrl('https://dev.example.ts.net:10000')).toBe(
+      'https://dev.example.ts.net:10000',
+    );
   });
 });
 

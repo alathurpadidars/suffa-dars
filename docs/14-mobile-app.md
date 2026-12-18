@@ -7,7 +7,7 @@
 | **P1 (launch)** | Sign-in (WhatsApp/SMS/email OTP, Google) · My Courses · lesson player (HLS, audio mode, speed, resume, progress) · notes PDF · schedule (Hijri + local time) · push reminders · Ask a doubt (text) · profile & receipts view |
 | **P2** | Live classes (LiveKit) · voice doubts · quizzes · notification centre |
 | **P3** | Offline downloads · notes & bookmarks · exams · recitation upload |
-| **iPhone (after Android is in review, D-26)** | iOS release · Sign in with Apple · Apple in-app purchase (plan default) |
+| **iPhone (after Android is in review, D-26)** | iOS release · Sign in with Apple · Apple in-app purchase (D-26) |
 | **P4** | Certificates |
 
 ## 1. Scope

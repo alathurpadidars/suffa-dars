@@ -14,10 +14,10 @@ Steps marked 👤 are for the project lead or a trustee; 🛠 for the developer 
 1. 👤 **Same D-U-N-S number as Google Play.** Request it once through Apple's free tool ([25 §4a](25-play-store.md#4a-d-u-n-s-number-and-website--start-1718-dec)). Nothing extra to do for Apple.
 2. 👤 **A working email on ADSA's own domain** (for example `apps@alathurpadidars.in`). Apple requires the enrolling person's work email to be on the organisation's domain. The domain has **no email today** (no MX records on 16 Dec), so this must be set up first.
 3. 👤 **Enrol as an organisation** (free to apply). Apple verifies ADSA, then emails you to pay.
-4. 👤 **Ask for the fee waiver** while enrolling (§3). If it is not granted, the fee is **US$99 a year**.
-5. 🛠 Nothing iPhone-only to build yet, but the Flutter project must **keep building for iPhone** from the start (#42): keep its `ios/` folder, add only packages that support iPhone, and let CI build the iPhone version. Before iPhone step 4, confirm how purchases work on iPhone (§5).
+4. 👤 **Pay US$99 a year.** The iPhone app sells plans with Apple in-app purchase (decision log D-26), so Apple's fee waiver does not apply (§3).
+5. 🛠 Nothing iPhone-only to build yet, but the Flutter project must **keep building for iPhone** from the start (#42): keep its `ios/` folder, add only packages that support iPhone, and let CI build the iPhone version.
 
-**When to pay:** the yearly fee starts when you buy the membership. Doing the verification now and **buying when iOS work starts** avoids paying for months with no app, unless the fee waiver makes it free anyway.
+**When to pay:** the yearly fee starts when you buy the membership. Doing the verification now and **buying when iOS work starts** avoids paying for months with no app.
 
 ---
 
@@ -38,14 +38,14 @@ Steps marked 👤 are for the project lead or a trustee; 🛠 for the developer 
 
 ---
 
-## 3. Fee: US$99 a year, or a fee waiver
+## 3. Fee: US$99 a year (no fee waiver)
 
 Apple waives the yearly fee for organisations that:
 
 - are a **registered nonprofit** (recognised by the relevant authority, for example a registered charitable trust or society in India), an **accredited educational institution**, or a **government** entity; and
 - have **not** signed Apple's Paid Applications Agreement and **do not sell digital goods or services through any of their apps**.
 
-Our iPhone app would sell nothing inside the app, so ADSA **may** qualify if it is a registered nonprofit. Apple decides case by case and may ask for documents. Tick "request a fee waiver" during enrolment; for an existing membership use the waiver request form (links below). The waiver is re-checked at every yearly renewal. If ADSA ever sells inside the app, the waiver ends.
+Our iPhone app **sells plans with Apple in-app purchase** (decision log D-26, 18 Dec 2026), so ADSA signs the Paid Applications Agreement and does **not** qualify. Plan on **US$99 a year**. (Before D-26 this guide said the app would sell nothing and ADSA might qualify.)
 
 ---
 
@@ -54,9 +54,9 @@ Our iPhone app would sell nothing inside the app, so ADSA **may** qualify if it 
 1. Create the **ADSA Apple Account** with the domain email and turn on **two-factor authentication**.
 2. Open **developer.apple.com/programs/enroll** (on the web, or in the **Apple Developer** app on an iPhone, iPad or Mac) and sign in.
 3. Choose **Organisation**. Enter ADSA's legal name exactly as on the D-U-N-S record, the D-U-N-S number, website, the work email and phone, and your role.
-4. Tick **fee waiver** if ADSA is a registered nonprofit (§3).
+4. Do not tick the fee waiver (§3).
 5. Wait for **Apple Developer Support** to verify. They may phone the enrolling person or the reference; answer quickly. Apple gives no fixed time; plan on one to a few weeks.
-6. When Apple emails "next steps": accept the licence agreement and pay (or receive the waiver). Membership is confirmed within about 24 hours.
+6. When Apple emails "next steps": accept the licence agreement and pay. Membership is confirmed within about 24 hours. Before selling, accept the **Paid Applications Agreement** in App Store Connect, add ADSA's bank and tax details, and enrol in the **Small Business Program** (15% instead of 30%).
 7. 🛠 Invite the developers in **App Store Connect → Users and Access** with the *Developer* or *App Manager* role; nobody uses the owner (Account Holder) login day to day.
 8. 🛠 Record the date, the Team ID and who holds the Account Holder login in [20](20-handover-and-maintenance.md) (never passwords).
 
@@ -66,7 +66,7 @@ Our iPhone app would sell nothing inside the app, so ADSA **may** qualify if it 
 
 | Rule | Why it matters for SUFFA | Plan |
 |---|---|---|
-| **Payments (3.1.1 / 3.1.3)** | Unlocking paid content inside an app must use Apple in-app purchase (3.1.1). "Reader" apps may let users open content bought elsewhere, but the list is magazines, newspapers, books, audio, music and video, and online courses are judged case by case. "Multiplatform services" may unlock web purchases **only if the same items are also sold through in-app purchase**. Apps must not point users to the web to buy (outside the US storefront) | **Plan default (D-26): Apple in-app purchase**, the same plans as Google Play billing on Android (D-03). Flutter's `in_app_purchase` package covers both stores; the API trusts only Apple's signed App Store Server Notifications (hard rule 5). Apple keeps **15%** under the Small Business Program (proceeds under US$1 million a year; ADSA must enrol), and the fee waiver ends. The other way, a study-only iPhone app with no buy button or link, risks rejection. Still `TODO(lead)` before iPhone step 4, together with D-03's open questions (same price as the website?) + Chartered Accountant |
+| **Payments (3.1.1 / 3.1.3)** | Unlocking paid content inside an app must use Apple in-app purchase (3.1.1). "Reader" apps may let users open content bought elsewhere, but the list is magazines, newspapers, books, audio, music and video, and online courses are judged case by case. "Multiplatform services" may unlock web purchases **only if the same items are also sold through in-app purchase**. Apps must not point users to the web to buy (outside the US storefront) | **Decided (D-26, 18 Dec 2026): Apple in-app purchase**, the same plans as Google Play billing on Android (D-03). Flutter's `in_app_purchase` package covers both stores; the API trusts only Apple's signed App Store Server Notifications (hard rule 5). Apple keeps **15%** under the Small Business Program (proceeds under US$1 million a year; ADSA must enrol), and there is no fee waiver. Still open with D-03: the same price as the website? `TODO(lead)` + Chartered Accountant |
 | **Sign-in (4.8)** | If the app offers **Google sign-in**, Apple requires another privacy-friendly option too (in practice **Sign in with Apple**) | Phone OTP and email OTP are our own sign-in, but the app also offers Google. **Plan (D-26): add Sign in with Apple** on iPhone (Firebase supports it; iPhone step 3) |
 | **Account deletion (5.1.1(v))** | Apps with accounts must let users delete the account **inside the app** | Same feature as on Android ([25 §5](25-play-store.md#5-create-the-app-in-play-console--once-the-account-is-verified)) |
 | **Minimum functionality (4.2)** | A wrapped website is refused | The Flutter app (player, audio mode, downloads) is a real app |

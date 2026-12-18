@@ -32,12 +32,12 @@
     "fastify-type-provider-zod": "7.0.0",
     "firebase-admin": "14.7.0",
     "nodemailer": "10.6.7",
+    "pino-pretty": "13.2.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
     "@suffa/config": "workspace:*",
     "@types/node": "24.19.5",
-    "pino-pretty": "13.2.0",
     "tsx": "4.23.16",
     "typescript": "7.0.2",
     "vitest": "5.1.2"

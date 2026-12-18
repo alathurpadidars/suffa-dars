@@ -4,15 +4,18 @@
 
 ```mermaid
 flowchart TB
-  PR[Program / track<br/>Men 1-year · Women 2-year] --> Y[Program year]
-  Y --> SU[Subject<br/>Fiqh · Tasawwuf · Tahseen …]
+  PR[Paid course / track<br/>Men 1-year · Women 2-year] --> Y[Program year]
+  Y --> SU[Subject<br/>Fiqh · Tasawwuf]
   SU --> K[Kitab<br/>كتاب المتفرد · الأربعون النووية · …]
   SU --> MO[Modules 1–28 teaching<br/>29–30 revision]
   PR --> BA[Batch<br/>e.g. 1448-MEN, 1448-WOMEN]
   BA --> SE[Sessions<br/>dated classes, recorded or live]
   MO --> SE
   BA --> SP[Special classes ×10]
+  FR[Free courses<br/>Tahseen al-Qira'ah · Qasas al-Nabiyyin]
 ```
+
+**Courses** (decision log D-01, D-02): the paid courses are the Men's course (1 year) and the Women's course (2 years), each with two subjects, Fiqh and Tasawwuf. **Tahseen al-Qira'ah** (video) and **Qasas al-Nabiyyin** (audiobook) are **free courses**, not subjects of the paid courses: they have no fee.
 
 Current offering and full module lists: [`academics/`](academics/). Database model: [06 §3](06-database.md#3-curriculum-model-built-from-the-academic-pdfs).
 
@@ -59,7 +62,7 @@ Rules:
 
 > 🟡 **Assumptions** (C7, C8).
 
-| Component | Fiqh | Tasawwuf | Tahseen | Weight |
+| Component | Fiqh | Tasawwuf | Tahseen (free course) | Weight |
 |---|---|---|---|---|
 | Module quizzes (MCQ, auto) | ✅ | ✅ | ✅ (theory) | 20% |
 | Attendance / completion ≥ 75% | ✅ | ✅ | ✅ | required |

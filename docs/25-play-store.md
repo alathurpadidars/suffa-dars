@@ -1,11 +1,11 @@
 # 25 · Google Play: developer account and first release
 
 > **Status:** Draft v0.1 · 16 Dec 2026 (7 Rajab 1448) · Google's rules checked on the web on 16 Dec 2026 (sources at the end).
-> **Owner:** Seat D (Android) with the project lead. **Related:** [14 Mobile app](14-mobile-app.md), [ADR 0009](decisions/0009-android-app-at-launch.md), [Project plan](project-plan.md), [19 Security, privacy and legal](19-security-privacy-legal.md).
+> **Owner:** lane 5 (Android: Ramshad, with Atheeq) with the project lead. **Related:** [14 Mobile app](14-mobile-app.md), [ADR 0009](decisions/0009-android-app-at-launch.md), [Project plan](project-plan.md), [19 Security, privacy and legal](19-security-privacy-legal.md).
 
 This is the step-by-step guide to (1) opening the Google Play developer account for SUFFA Online Dars and (2) publishing the first version of the Android study app before **1 Ramadan 1448 (≈ 8 Feb 2027)**.
 
-Steps marked 👤 can only be done by the project lead or a trustee (identity, money, signatures). Steps marked 🛠 are done by seat D. Facts still missing are marked `TODO(lead)`.
+Steps marked 👤 can only be done by the project lead or a trustee (identity, money, signatures). Steps marked 🛠 are done by lane 5 (Android). Facts still missing are marked `TODO(lead)`.
 
 ---
 
@@ -26,7 +26,7 @@ flowchart LR
 
 1. 👤 **Tomorrow (17–18 Dec):** collect ADSA's registration documents and **request the D-U-N-S number through Apple's free tool** (§4a). Every day of delay here is a day off the end.
 2. 👤 **The same days:** create the dedicated ADSA Google account (§3) and add `alathurpadidars.in` to Google Search Console (§4a step 4), so website verification is instant later.
-3. 🛠 **Meanwhile, nothing waits:** seat D builds and tests the app on emulators and phones with debug builds; seat C builds the privacy and account-deletion pages; marketing prepares the store listing (§5–§10).
+3. 🛠 **Meanwhile, nothing waits:** lane 5 (Android) builds and tests the app on emulators and phones with debug builds; lane 4 (website, Shanib) builds the privacy and account-deletion pages; marketing prepares the store listing (§5–§10).
 4. 👤 **Checkpoint 2 Jan 2027:** if the D-U-N-S number has not arrived, chase D&B and consider D&B India's paid **express service** (about 24 hours; ask them for the price); the last resort is launching on the **web app first** with Android shortly after (§12).
 
 > Why this is tighter than it looks: after the number arrives, Google still verifies the organisation (documents + website), then reviews the first production release. Plan on **about 10 days** from D-U-N-S to "live". A number later than about 25 Jan means the app is unlikely to be live on 8 Feb.
@@ -90,7 +90,7 @@ Education apps are **not** in the list of apps that must use an organisation acc
    | Who | Permissions |
    |---|---|
    | Project lead (second trustee) | Admin |
-   | Seat D (Android developer) and a backup | Release to testing tracks, manage store listing, view app information; **not** production release, **not** financial data |
+   | Lane 5 (Android: Ramshad and Atheeq) | Release to testing tracks, manage store listing, view app information; **not** production release, **not** financial data |
    | Marketing team | Manage store listing only |
 
 7. 🛠 Write the date, the developer name, the D-U-N-S number and who holds the owner login into [`docs/20-handover-and-maintenance.md`](20-handover-and-maintenance.md)'s account list (no passwords, ever, in the repo).
@@ -107,17 +107,17 @@ Then complete **Dashboard → Set up your app** (all of it is required before an
 
 | Task | What we answer | Who / where |
 |---|---|---|
-| **Privacy policy** | URL of the privacy page on the website, e.g. `https://alathurpadidars.in/privacy` (`TODO(lead):` final domain, Q9). Must be public, not a PDF, mention SUFFA and the app, and match the data safety answers | Seat C builds the page; text reviewed by the advocate ([19](19-security-privacy-legal.md), L3) |
-| **App access** | "All or some functionality is restricted" → give Google's reviewers a **demo login** (§8) | Seat D |
+| **Privacy policy** | URL of the privacy page on the website, e.g. `https://alathurpadidars.in/privacy` (`TODO(lead):` final domain, Q9). Must be public, not a PDF, mention SUFFA and the app, and match the data safety answers | Lane 4 (website) builds the page; text reviewed by the advocate ([19](19-security-privacy-legal.md), L3) |
+| **App access** | "All or some functionality is restricted" → give Google's reviewers a **demo login** (§8) | Lane 5 |
 | **Ads** | **No ads** | — |
-| **Content rating** | IARC questionnaire, category **Education / Reference**. No violence, no user-to-user chat at launch (doubts are private to teachers), no gambling. Expect an "Everyone / 3+" rating | Seat D |
+| **Content rating** | IARC questionnaire, category **Education / Reference**. No violence, no user-to-user chat at launch (doubts are private to teachers), no gambling. Expect an "Everyone / 3+" rating | Lane 5 |
 | **Target audience** | 🟡 **13–15, 16–17 and 18+**. Do **not** tick ages under 13, or the app falls under the stricter Families policy. `TODO(lead):` confirm that no student is under 13 | Lead |
 | **News app** | No | — |
-| **Data safety** | See §7 | Seat D + seat A |
+| **Data safety** | See §7 | Lane 5 + lane 1 (project lead) |
 | **Government app / financial features / health** | No / none / none | — |
 | **App category** | **Education**; tags e.g. "Education", "Religion" as offered | Marketing |
 | **Store listing contact** | Support email, website, phone (optional) | Lead |
-| **Account deletion** | Required because students create accounts: a delete option **inside the app** (profile) and a **web page** where anyone can ask for deletion without the app, e.g. `/account/delete` | Seat A (API, USER-05), seat C (web page), seat D (app) |
+| **Account deletion** | Required because students create accounts: a delete option **inside the app** (profile) and a **web page** where anyone can ask for deletion without the app, e.g. `/account/delete` | Lane 2 (API, USER-05), lane 4 (web page), lane 5 (app) |
 
 ---
 
@@ -125,7 +125,7 @@ Then complete **Dashboard → Set up your app** (all of it is required before an
 
 | Track | Who | Review by Google | Use |
 |---|---|---|---|
-| **Internal testing** | Up to 100 named Google accounts (the four developers, the lead) | No, available in minutes | Every build first lands here |
+| **Internal testing** | Up to 100 named Google accounts (the five developers, the project lead included) | No, available in minutes | Every build first lands here |
 | **Closed testing** ("Alpha") | Testers in a **Google Group** we own, e.g. `suffa-app-testers@googlegroups.com` | Yes, first review can take a few days | A short test with teachers and students before launch |
 | **Open testing** | Anyone with the link | Yes | Not used at launch |
 | **Production** | Everyone in the chosen countries | Yes | 8 Feb |
@@ -135,7 +135,7 @@ An organisation account does **not** need the 14-day, 12-tester test. We still r
 1. 👤 Recruit **15–20 testers**: teachers, committee members, Alathurpadi students with Android phones, family of the team.
 2. 🛠 Create a Google Group, add the testers' Gmail addresses, attach the group to the closed track, and share the **opt-in link**. Each tester opens the link, presses "Become a tester", then installs from the Play Store.
 3. Ask testers to sign in, play a lesson in audio mode, open notes and the schedule, and report problems (a short WhatsApp group or form for the test team is fine; this is staff use, not student use). Keep the §10 notes table.
-4. 🛠 Push new builds to the same track whenever ready. Until the account exists, testers use **debug APKs** shared by seat D, so testing does not wait for D-U-N-S.
+4. 🛠 Push new builds to the same track whenever ready. Until the account exists, testers use **debug APKs** shared by lane 5, so testing does not wait for D-U-N-S.
 
 ---
 
@@ -173,7 +173,7 @@ Our app signs in with phone OTP, WhatsApp OTP, email OTP or Google ([ADR 0008](d
 
 ---
 
-## 9. Store listing (marketing team + seat D)
+## 9. Store listing (marketing team + lane 5)
 
 All text in **English (default) and Malayalam (`ml-IN`)**. The text describes the platform; it never states fiqh or other academic content ([CLAUDE.md rule 1](../CLAUDE.md)). The academic team checks any mention of kitabs and asatid before it goes live.
 
@@ -181,7 +181,7 @@ All text in **English (default) and Malayalam (`ml-IN`)**. The text describes th
 |---|---|---|
 | App name | ≤ 30 characters | `SUFFA Online Dars` |
 | Short description | ≤ 80 characters | `TODO(marketing):` e.g. "Learn classical dars kitabs online from recognised asatid." |
-| Full description | ≤ 4,000 characters | What the app does at launch (recorded classes, audio mode, notes, schedule with Hijri dates, doubts). No "best/No. 1" claims, no prices, no links to buy (§11) |
+| Full description | ≤ 4,000 characters | What the app does at launch (recorded classes, audio mode, notes, schedule with Hijri dates, doubts). No "best/No. 1" claims, no prices, no links to the website's checkout (§11) |
 | App icon | 512 × 512 PNG, 32-bit, ≤ 1 MB | From the logo (`TODO(lead):` logo, G6) |
 | Feature graphic | 1024 × 500 PNG/JPEG | Required |
 | Phone screenshots | 2–8, PNG/JPEG, 16:9 or 9:16, at least 1080 px on the short side recommended | 4–6 real screens: sign-in, My Courses, lesson player, notes, schedule. In Malayalam and English sets |
@@ -190,7 +190,7 @@ All text in **English (default) and Malayalam (`ml-IN`)**. The text describes th
 
 ---
 
-## 10. Building and signing the app (🛠 seat D)
+## 10. Building and signing the app (🛠 lane 5)
 
 1. **Requirements on 16 Dec 2026:** new apps must **target Android 16 (API 36)** or higher, be uploaded as an **Android App Bundle (`.aab`)**, and support **16 KB memory pages** (current stable Flutter does; check the bundle in Play Console → App bundle explorer). `minSdk` 24 or higher, as Flutter allows; test on an Android 10 low-end phone ([14 §5](14-mobile-app.md)).
 2. **Play App Signing (mandatory):** Google keeps the real *app signing key*. We keep only an **upload key**:
@@ -217,7 +217,7 @@ Date | Build | Testers opted in | What testers reported | What we changed
 
 ## 11. Play policies that matter for SUFFA
 
-- **Payments (study-only app):** courses are digital content. The launch app **does not sell anything**: no prices, no "Buy" or "Enrol and pay" buttons, and no links or wording that send students to the web checkout. Students who have paid on the website simply sign in and study. Free enrolment inside the app is fine. Selling inside the app later means Google Play Billing (or Google's user-choice billing programme in India) and a new decision ([07](07-finance.md)).
+- **Payments (Google Play billing):** courses are digital content, so the app **sells plans only with Google Play billing** (decision log D-03; ADR 0018 to follow). No Razorpay inside the app, and no links or wording that send students to the website's checkout. Students who have paid on the website simply sign in and study. Free courses need no payment. Still open: whether the app price is the same as the website's, and whether plans renew automatically (`TODO(lead)`, D-03).
 - **Account deletion:** in-app and web (§5).
 - **Notifications:** ask for the Android 13+ notification permission only when the student turns on class reminders.
 - **Background audio:** declare the foreground-service type `mediaPlayback` for audio mode, and explain it in the Play Console foreground-service declaration (a short screen recording may be asked for).
@@ -232,8 +232,8 @@ Date | Build | Testers opted in | What testers reported | What we changed
 |---|---|---|---|
 | **18 Dec** | **9 Rajab** | ADSA documents gathered; **D-U-N-S requested via Apple's tool**; dedicated Google account ready; Search Console set up for `alathurpadidars.in` | 👤 |
 | 24 Dec | 15 Rajab | Testers' Gmail list ≥ 15; upload key created and stored (§10) | 👤 🛠 |
-| 31 Dec | 22 Rajab | Privacy policy and account-deletion web pages live at a URL that will stay; store listing text and graphics drafted | 🛠 seat C, marketing |
-| 5 Jan | 27 Rajab | Debug build in testers' hands (sign-in, My Courses) | 🛠 seat D |
+| 31 Dec | 22 Rajab | Privacy policy and account-deletion web pages live at a URL that will stay; store listing text and graphics drafted | 🛠 lane 4 (website), marketing |
+| 5 Jan | 27 Rajab | Debug build in testers' hands (sign-in, My Courses) | 🛠 lane 5 |
 | ≈ 24 Dec | 15 Rajab | D-U-N-S number expected (up to 5 business days) | — |
 | **2 Jan** | **24 Rajab** | **Checkpoint:** D-U-N-S arrived? If not, chase D&B, consider paid express; plan B below if it slips past ≈ 25 Jan | 👤 |
 | D-U-N-S + 1 day | | Play Console sign-up, fee, documents, website verification | 👤 |

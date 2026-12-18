@@ -25,7 +25,7 @@
 | Background jobs | **pg-boss** (queue in Postgres) | latest | No Redis needed ([ADR 0013](decisions/0013-no-redis-at-launch.md)); retries, cron |
 | Object storage | **Amazon S3** (ap-south-1 Mumbai) in production; **MinIO** on the dev server in development | — | Your choice; PDFs, images, voice doubts, video masters. Code uses the S3 API only, so the switch is a setting ([ADR 0010](decisions/0010-local-first-development.md)) |
 | Video (recorded) | **Cloudflare Stream**, played in our own player | — | Your choice ([ADR 0011](decisions/0011-cloudflare-stream.md)); see [05-video-platform](05-video-platform.md) |
-| Video (live) | **LiveKit** (Cloud; open source) — React + Flutter SDKs | — | Live classes inside SUFFA, recorded to our storage ([ADR 0006](decisions/0006-video-in-platform.md)) |
+| Video (live, later phase) | **LiveKit** (Cloud; open source) — React + Flutter SDKs | — | Live classes inside SUFFA, recorded to our storage ([ADR 0006](decisions/0006-video-in-platform.md)). Not in phase 1: the launch has recorded lessons only (decision log D-05) |
 | Payments | **Razorpay** | API v1 | Your choice; UPI + cards + international |
 | OTP delivery | **Firebase Authentication** for SMS OTP (web + Android) + **WhatsApp Business Platform** (authentication templates) for WhatsApp OTP | — | Phone and WhatsApp OTP required at launch ([ADR 0008](decisions/0008-sign-in-methods.md)); Firebase chosen for SMS ([ADR 0012](decisions/0012-firebase-phone-otp.md)) |
 | Email | **Resend** (HTTPS API) in staging and production; **Mailpit** on the dev server in development | — | Your choice ([ADR 0014](decisions/0014-resend-transactional-email.md)); sign-in codes, invitations, receipts, reminders. See [24-email](24-email.md) |
@@ -52,7 +52,7 @@ flowchart LR
   P --> RZ[Razorpay]
   P --> CF[Cloudflare Stream]
   P --> S3[(Amazon S3<br/>MinIO in development)]
-  P --> LK[LiveKit<br/>live classes]
+  P -.->|later phase| LK[LiveKit<br/>live classes]
   P --> EM[Email - Resend]
   P --> FCM[Push - FCM]
   P --> WA[WhatsApp Business API<br/>OTP + notifications]
@@ -116,7 +116,7 @@ Each module is a **vertical slice**: its own API routes, service, database table
 | `payments` | orders, payments, refunds, receipts, webhook_events | enrolments (event) | P1 |
 | `media` | media_assets, asset_links | — | P1 |
 | `learning` | lesson_progress, bookmarks, notes | batches, media | P1 |
-| `live` | live_sessions, live_attendance | batches | P1 |
+| `live` | live_sessions, live_attendance | batches | Later (D-05: no live classes in phase 1) |
 | `content` | pages, announcements, posts | — | P1 |
 | `notifications` | notifications, notification_prefs, device_tokens, message_log | users | P1 |
 | `audit` | audit_logs | — | P1 |
@@ -238,7 +238,7 @@ How to set up a developer machine and the dev server: [18-environment-setup](18-
 | PostgreSQL, production | Not chosen yet (D-12) | — |
 | Files, production | AWS S3 Mumbai + Glacier for masters | $2–5 |
 | Video (recorded), production | Cloudflare Stream | $50–75 at 300 students (grows with minutes watched) |
-| Video (live, from P2) | LiveKit Cloud (Ship plan) | $50–70 |
+| Video (live, later phase, D-05) | LiveKit Cloud (Ship plan) | $50–70, only once live classes start |
 | Email | Resend ([24 §11](24-email.md#11-limits-and-cost)) | $0 on the free plan while building; $20 (Pro) from admissions |
 | Monitoring | Sentry free, UptimeRobot free | $0 |
 | Domain + DNS | Registrar + Cloudflare DNS (free) | ~₹1,500/year |

@@ -12,6 +12,7 @@ import { AudienceText, FeeText } from '@/components/labels';
 import { DetailList, EmptyState, LoadError, Loading } from '@/components/states';
 import { Link, usePathname } from '@/i18n/navigation';
 import { ApiError, toApiError } from '@/lib/api/api-error';
+import { apiMode } from '@/lib/api/mode';
 import { useDate } from '@/lib/format';
 import { useApply, useLearning, useMe } from '@/lib/learn/queries';
 import { isPreviewAvailable } from '@/lib/preview-access';
@@ -142,6 +143,13 @@ function ApplyPanel({ course }: { course: Course }) {
   let body: React.ReactNode;
   if (!isPreviewAvailable()) {
     body = <p className="text-[15px] text-muted">{t('admissionsSoon')}</p>;
+  } else if (apiMode() === 'http' && !course.isFree) {
+    // The real API: choose the subjects and a plan, then pay (#37).
+    body = (
+      <Link href={`/learn/apply/${course.code}`} className={buttonClasses({ variant: 'accent' })}>
+        {t('apply')}
+      </Link>
+    );
   } else if (me.isPending) {
     body = <Loading />;
   } else if (!me.data) {

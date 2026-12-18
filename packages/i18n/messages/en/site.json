@@ -285,6 +285,10 @@
         }
       }
     },
+    "page": {
+      "home": "Home",
+      "breadcrumb": "Breadcrumb"
+    },
     "courses": {
       "title": "Courses",
       "description": "Choose a course for your track. Free courses are open to everyone.",

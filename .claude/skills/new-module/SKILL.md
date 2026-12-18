@@ -5,7 +5,7 @@ description: Scaffold a new SUFFA feature module (Fastify plugin, Drizzle tables
 
 # New feature module
 
-Follow the module contract in `docs/04-architecture.md` §5 and the rules in `docs/22-modular-development-guide.md` (seats, import rules, contract first). A module is a vertical slice owned by one person with one backup.
+Follow the module contract in `docs/04-architecture.md` §5 and the rules in `docs/22-modular-development-guide.md` (import rules, contract first; who owns what is the lanes table in `AGENTS.md`). A module is a vertical slice owned by one person with one backup.
 
 ## Steps
 

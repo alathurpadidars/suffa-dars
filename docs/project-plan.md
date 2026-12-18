@@ -116,9 +116,9 @@ Decided by the project lead on 18 Dec 2026 (decision log D-26). The iPhone app i
 | 3 | Sign in with Apple. Apple requires it because the app offers Google sign-in (App Review rule 4.8). Firebase supports it, so it is mostly app work | Step 1, the Android sign-in (#43) |
 | 4 | Paying on iPhone with Apple in-app purchase, the same plans as Google Play billing on Android (D-03). The API trusts only Apple's signed server notifications (hard rule 5) | The Android payment issue; the choice in D-26 |
 | 5 | Try every screen on an iPhone in Malayalam and English, and fix what looks or works differently | Steps 2 to 4 |
-| 6 | App Store listing, privacy details, a demo sign-in for Apple's reviewers, TestFlight testers, then App Review | Step 5 |
+| 6 | App Store listing, privacy details, a demo sign-in for Apple's reviewers, TestFlight testers, then App Review. A CI job builds and uploads the App Store version on GitHub's macOS machines, so a release never depends on one laptop | Step 5 |
 
-**The Mac must have an Apple chip.** From April 2027 Apple accepts only apps built with Xcode 27, and Xcode 27 runs only on a Mac with an Apple chip (M1 or newer) and macOS Tahoe 26.6 or later. An Intel MacBook can still send builds through GitHub's macOS machines, but testing on it gets hard. Details: [guide 26 §6](26-app-store.md#6-building-for-iphone--after-the-android-app-is-in-review).
+**Which Mac.** Until April 2027 Apple accepts apps built with Xcode 26, which still runs on Intel Macs. From April 2027 it accepts only apps built with Xcode 27, which runs only on Macs with an Apple chip (M1 or newer). On an Intel MacBook the plan still works: write and test the app on the Mac with Xcode 26, and let the CI job of step 6 build the App Store versions on GitHub's Apple-chip macOS machines. An Apple-chip Mac later makes this simpler. Details: [guide 26 §6](26-app-store.md#6-building-for-iphone--after-the-android-app-is-in-review).
 
 ## How milestones and issues work
 

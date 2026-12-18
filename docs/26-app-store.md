@@ -78,7 +78,14 @@ Our iPhone app would sell nothing inside the app, so ADSA **may** qualify if it 
 ## 6. Building for iPhone (🛠, after the Android app is in review)
 
 - **The same Flutter code** as Android (`apps/mobile`); the iPhone-only parts live in `apps/mobile/ios/`.
-- **A Mac with an Apple chip.** Since 28 Apr 2026 Apple accepts only builds made with **Xcode 26** or later. From **April 2027** it accepts only builds made with the **iOS 27 SDK (Xcode 27)**, and Xcode 27 runs only on a Mac with an **Apple chip (M1 or newer)** and **macOS Tahoe 26.6 or later**. Check the MacBook: Apple menu → About This Mac shows "Chip: Apple M…" or "Processor: Intel". An Intel Mac can still send builds through a cloud macOS service (GitHub Actions macOS runners, free for a public repository, or Codemagic), but testing on it gets hard.
+- **Which Mac and which Xcode.** Apple menu → About This Mac shows "Chip: Apple M…" or "Processor: Intel".
+
+  | Apple accepts | Builds made with | Runs on |
+  |---|---|---|
+  | Since 28 Apr 2026 | **Xcode 26** or later | Xcode 26 to 26.3: macOS Sequoia 15.6 or later, Intel or Apple chip. Xcode 26.4 to 26.6: macOS Tahoe 26.2 or later |
+  | From **April 2027** | **Xcode 27** (iOS 27 SDK) or later | macOS Tahoe 26.6 or later, **Apple chip only** ("Xcode 27 will only install and run on Apple silicon Macs") |
+
+  **On an Intel Mac:** write and test the app with Xcode 26 on the Mac (simulator, and a cable-connected iPhone while Xcode 26 supports its iOS version). Build and upload the App Store versions in CI on GitHub's Apple-chip macOS machines (runner `xcode-27`). Standard GitHub-hosted runners are free for a public repository; check that this one counts as standard when the CI job is set up. Testers get those builds through TestFlight. An Apple-chip Mac (any M1 or newer) later removes the detour.
 - **Lowest iOS version: 15.** Xcode 26.6 and 27 build for iOS 15 and newer.
 - **An iPhone for testing.** The simulator on the Mac covers most screens; push notifications and purchases are best tried on a real iPhone (a borrowed one is enough).
 - Bundle ID: **`in.alathurpadidars.suffa`**, the same as Android; register it in Certificates, Identifiers & Profiles.
@@ -109,6 +116,6 @@ Our iPhone app would sell nothing inside the app, so ADSA **may** qualify if it 
 - [Apple: D-U-N-S Number](https://developer.apple.com/support/d-u-n-s/) (free, up to 5 business days)
 - [Apple: Membership fee waivers](https://developer.apple.com/support/fee-waiver) (nonprofits, accredited education, government; no digital sales in apps)
 - [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) (3.1.1, 3.1.3, 4.2, 4.8, 5.1.1(v))
-- Checked 18 Dec 2026: [Apple: Upcoming requirements](https://developer.apple.com/news/upcoming-requirements/) (Xcode 26 since 28 Apr 2026; iOS 13 or later since 9 Sep 2026), [9to5Mac, 10 Sep 2026](https://9to5mac.com/2026/09/10/apple-now-accepting-app-store-submissions-built-for-ios-27-macos-27-more/) (iOS 27 SDK from April 2027; macOS 27 is Apple silicon only), [Xcode 27 requirements](https://blakecrosley.com/blog/xcode-27-release) (macOS Tahoe 26.6, Apple silicon, iOS 15 lowest target), [App Store Small Business Program](https://developer.apple.com/app-store/small-business-program/) (15%, under US$1 million)
+- Checked 18 Dec 2026: [Apple: Xcode versions and the macOS each needs](https://developer.apple.com/support/xcode), [Xcode 27 release notes quoted on Apple's forum](https://developer.apple.com/forums/thread/829619) (Apple silicon only), [GitHub: Xcode 27 runner image](https://github.blog/changelog/2026-10-16-xcode-27-runner-image-generally-available/) (`xcode-27`, Apple silicon), [Apple: Upcoming requirements](https://developer.apple.com/news/upcoming-requirements/) (Xcode 26 since 28 Apr 2026; iOS 13 or later since 9 Sep 2026), [9to5Mac, 10 Sep 2026](https://9to5mac.com/2026/09/10/apple-now-accepting-app-store-submissions-built-for-ios-27-macos-27-more/) (iOS 27 SDK from April 2027; macOS 27 is Apple silicon only), [Xcode 27 requirements](https://blakecrosley.com/blog/xcode-27-release) (macOS Tahoe 26.6, Apple silicon, iOS 15 lowest target), [App Store Small Business Program](https://developer.apple.com/app-store/small-business-program/) (15%, under US$1 million)
 
 Rules change often. Re-check before each step and update this document in the same PR.

@@ -11,17 +11,20 @@ import { eq } from '@suffa/db/orm';
 import { createTestDatabase } from '@suffa/db/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+  capturedEvent,
   catalogue,
   enrol,
   RAZORPAY_TEST,
+  razorpayWebhook,
   readyStudent,
   sign,
   testRazorpay,
 } from '../../../test/admissions';
 import { buildTestApp } from '../../../test/helpers';
 import type { App } from '../../app';
+import { financialYear, receiptNumber } from './receipts';
 
-const { payments, plans } = schema;
+const { auditLogs, paymentEvents, payments, plans } = schema;
 
 let app: App;
 let db: Awaited<ReturnType<typeof createTestDatabase>>['db'];
@@ -150,12 +153,14 @@ describe('starting a payment', () => {
     const off = await noKeys.inject({ method: 'POST', url, headers });
     expect(off.statusCode).toBe(503);
     expect(Problem.parse(off.json()).code).toBe('PAYMENTS_NOT_SET_UP');
+    const hook = await razorpayWebhook(noKeys, capturedEvent('order_x', 1), { eventId: 'evt_0' });
+    expect(hook.statusCode).toBe(503);
     await noKeys.close();
   });
 });
 
-describe('Checkout’s answer', () => {
-  it('is checked, but never makes the payment paid', async () => {
+describe('confirming a payment', () => {
+  it('checks Checkout’s signature, but only the webhook makes it paid', async () => {
     const { headers, started } = await studentWithOrder();
     const url = `/v1/me/payments/${started.payment.id}/checkout`;
     const answer = {
@@ -175,5 +180,84 @@ describe('Checkout’s answer', () => {
     });
     expect(forged.statusCode).toBe(400);
     expect(Problem.parse(forged.json()).code).toBe('CHECKOUT_SIGNATURE_BAD');
+  });
+
+  it('a good webhook marks it paid, gives a receipt number and opens the course (D-20)', async () => {
+    const { headers, enrolment, started } = await studentWithOrder();
+    const event = capturedEvent(started.razorpay.orderId, 50000);
+    expect((await razorpayWebhook(app, event, { eventId: 'evt_1' })).statusCode).toBe(204);
+
+    const paid = await myPayment(headers, started.payment.id);
+    expect(paid).toMatchObject({ status: 'paid', method: 'upi', receiptNo: 'SUFFA-2026-27-00001' });
+    expect(paid.paidAt).toBe('2026-12-22T10:00:00.000Z');
+    const active = await myEnrolment(headers);
+    expect(active).toMatchObject({ id: enrolment.id, status: 'active', source: 'paid' });
+    // Three months from the first class day, 8 Feb 2027 (midnight in India).
+    expect(active.accessUntil).toBe('2027-05-07T18:30:00.000Z');
+
+    // Razorpay also sends order.paid for the same payment: nothing changes.
+    const orderPaid = capturedEvent(started.razorpay.orderId, 50000, 'order.paid');
+    expect((await razorpayWebhook(app, orderPaid, { eventId: 'evt_2' })).statusCode).toBe(204);
+    expect((await myPayment(headers, started.payment.id)).receiptNo).toBe('SUFFA-2026-27-00001');
+    expect((await myEnrolment(headers)).accessUntil).toBe(active.accessUntil);
+
+    const payAgain = await app.inject({
+      method: 'POST',
+      url: `/v1/me/enrolments/${enrolment.id}/payments`,
+      headers,
+    });
+    expect(Problem.parse(payAgain.json()).code).toBe('PAYMENT_NOT_DUE');
+  });
+
+  it('refuses a bad or missing signature and changes nothing', async () => {
+    const { headers, started } = await studentWithOrder();
+    const event = capturedEvent(started.razorpay.orderId, 50000);
+    const forged = await razorpayWebhook(app, event, { eventId: 'evt_1', secret: 'guess' });
+    expect(forged.statusCode).toBe(400);
+    expect(Problem.parse(forged.json()).code).toBe('WEBHOOK_SIGNATURE_BAD');
+    const unsigned = await razorpayWebhook(app, event, { eventId: 'evt_1', signature: null });
+    expect(unsigned.statusCode).toBe(400);
+    expect((await myPayment(headers, started.payment.id)).status).toBe('pending');
+    expect((await myEnrolment(headers)).status).toBe('pending_payment');
+    expect(await db.$count(paymentEvents)).toBe(0);
+  });
+
+  it('acts on the same event once, however often it comes', async () => {
+    const { headers, started } = await studentWithOrder();
+    const event = capturedEvent(started.razorpay.orderId, 50000);
+    for (let i = 0; i < 3; i++) {
+      expect((await razorpayWebhook(app, event, { eventId: 'evt_same' })).statusCode).toBe(204);
+    }
+    expect(await db.$count(paymentEvents)).toBe(1);
+    expect((await myPayment(headers, started.payment.id)).receiptNo).toBe('SUFFA-2026-27-00001');
+    // The next payment gets the next number: none was used up by the repeats.
+    const second = await studentWithOrder('second-payer');
+    const next = capturedEvent(second.started.razorpay.orderId, 50000);
+    await razorpayWebhook(app, next, { eventId: 'evt_next' });
+    expect((await myPayment(second.headers, second.started.payment.id)).receiptNo).toBe(
+      'SUFFA-2026-27-00002',
+    );
+  });
+
+  it('never accepts an amount that differs from the order', async () => {
+    const { headers, started } = await studentWithOrder();
+    const short = capturedEvent(started.razorpay.orderId, 100);
+    expect((await razorpayWebhook(app, short, { eventId: 'evt_short' })).statusCode).toBe(204);
+    expect((await myPayment(headers, started.payment.id)).status).toBe('pending');
+    expect((await myEnrolment(headers)).status).toBe('pending_payment');
+    const [audit] = await db
+      .select()
+      .from(auditLogs)
+      .where(eq(auditLogs.action, 'payment.amount_mismatch'));
+    expect(audit?.meta).toMatchObject({ expectedMinor: 50000, receivedMinor: 100 });
+  });
+});
+
+describe('receipt numbers', () => {
+  it('run per Indian financial year, April to March in India’s time', () => {
+    expect(financialYear(new Date('2027-03-31T18:29:59Z'))).toBe('2026-27');
+    expect(financialYear(new Date('2027-03-31T18:30:00Z'))).toBe('2027-28');
+    expect(financialYear(new Date('2099-12-31T00:00:00Z'))).toBe('2099-00');
+    expect(receiptNumber('2026-27', 12)).toBe('SUFFA-2026-27-00012');
   });
 });

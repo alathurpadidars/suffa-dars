@@ -10,6 +10,7 @@ import { accessOf, accessUntilAfterPayment } from './access';
 import {
   activateEnrolment,
   type EnrolmentWithSubjects,
+  extendEnrolment,
   findEnrolment,
   findLiveEnrolment,
   insertEnrolment,
@@ -337,4 +338,35 @@ export async function getEnrolmentToPay(
     course: { id: course.id, code: course.code, title: course.title },
     plan,
   };
+}
+
+/**
+ * Razorpay confirmed a payment (its verified webhook, never the browser:
+ * AGENTS.md rule 5). Call it inside the payments module's transaction. A
+ * waiting enrolment turns active with the plan paid for; a live one gets the
+ * months added (D-20). False when the enrolment has ended: staff must look.
+ */
+export async function applyConfirmedPayment(
+  db: Db,
+  payment: { enrolmentId: string; planId: string; paidAt: Date },
+): Promise<boolean> {
+  const row = await findEnrolment(db, payment.enrolmentId);
+  if (!row || !['pending_payment', 'active', 'suspended'].includes(row.status)) return false;
+  const course = (await getCourseFacts(db, [row.courseId], 'en')).get(row.courseId);
+  const plan = course?.plans.find((p) => p.id === payment.planId);
+  const batch = course?.batches.find((b) => b.id === row.batchId);
+  if (!plan || !batch) throw new Error(`Payment for enrolment ${row.id}: plan or batch missing`);
+  const pending = row.status === 'pending_payment';
+  const accessUntil = accessUntilAfterPayment({
+    batchStartsOn: batch.startsOn,
+    paidAt: payment.paidAt,
+    months: plan.months,
+    currentAccessUntil: pending ? null : row.accessUntil,
+  });
+  if (!pending) {
+    await extendEnrolment(db, row.id, accessUntil);
+    return true;
+  }
+  const values = { source: 'paid', accessUntil, activatedAt: payment.paidAt, planId: plan.id };
+  return (await activateEnrolment(db, row.id, values)) !== undefined;
 }

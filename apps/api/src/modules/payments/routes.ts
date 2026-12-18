@@ -9,9 +9,17 @@ import {
   Payment,
   StartPaymentResponse,
 } from './schemas';
-import { checkCheckoutResult, getMyPayment, listMyPayments, startPayment } from './service';
+import {
+  checkCheckoutResult,
+  getMyPayment,
+  handleRazorpayWebhook,
+  listMyPayments,
+  startPayment,
+} from './service';
 
 const signedIn: { [label: string]: string[] }[] = [{ firebaseIdToken: [] }, { sessionCookie: [] }];
+const header = (value: string | string[] | undefined) =>
+  typeof value === 'string' ? value : undefined;
 
 export const paymentRoutes: FastifyPluginAsyncZod = async (app) => {
   // A student's own data: never kept by a browser cache or a proxy.
@@ -110,4 +118,36 @@ export const paymentRoutes: FastifyPluginAsyncZod = async (app) => {
         requestLocale(request),
       ),
   );
+
+  // Razorpay's server calls this. The signature covers the exact bytes, so the
+  // body is kept as text here and read only after the signature is checked.
+  await app.register(async (webhook) => {
+    webhook.addContentTypeParser('application/json', { parseAs: 'string' }, (_req, body, done) =>
+      done(null, body),
+    );
+    webhook.post(
+      '/v1/payments/razorpay/webhook',
+      {
+        schema: {
+          tags: ['payments'],
+          summary: 'Razorpay webhook (payment.captured, order.paid); signed by Razorpay',
+          body: z.string(),
+          response: { 204: z.null(), 400: Problem, 503: Problem },
+        },
+      },
+      async (request, reply) => {
+        const outcome = await handleRazorpayWebhook(app.db, app.razorpay, {
+          rawBody: request.body as string,
+          signature: header(request.headers['x-razorpay-signature']),
+          eventId: header(request.headers['x-razorpay-event-id']),
+        });
+        if (outcome === 'amount_mismatch') {
+          request.log.error('Razorpay paid a different amount than the order: not accepted');
+        } else {
+          request.log.info({ outcome }, 'Razorpay webhook');
+        }
+        return reply.status(204).send(null);
+      },
+    );
+  });
 };

@@ -1,15 +1,21 @@
 import type { Db } from '@suffa/db';
+import { recordAudit } from '../../core/audit';
 import { ApiProblem } from '../../core/errors';
 import type { Locale } from '../../core/locale';
 import { type RequestUser, requireSignedIn } from '../../core/permissions';
 import type { Razorpay } from '../../providers/razorpay';
 import { type CourseFacts, getCourseFacts } from '../courses';
-import { getEnrolmentToPay } from '../enrolments';
+import { applyConfirmedPayment, getEnrolmentToPay } from '../enrolments';
+import { financialYear, receiptNumber } from './receipts';
 import {
+  findPaymentByOrder,
   findPaymentOfUser,
   findWaitingPayment,
   insertPayment,
   listPaymentsOfUser,
+  markPaid,
+  nextReceiptNo,
+  noteEvent,
   type PaymentRow,
   setProviderOrder,
 } from './repository';
@@ -18,7 +24,9 @@ import {
   type CheckoutResultRequest,
   type Payment,
   type PaymentStatus,
+  RazorpayWebhook,
   type StartPaymentResponse,
+  WebhookProblemCode,
 } from './schemas';
 
 const notSetUp = () =>
@@ -161,8 +169,7 @@ export async function getMyPayment(
 
 /**
  * Checkout's answer, checked against the key secret. A good signature changes
- * nothing: only Razorpay's webhook (next pull request) marks a payment paid
- * (AGENTS.md rule 5).
+ * nothing: only Razorpay's webhook marks a payment paid (AGENTS.md rule 5).
  */
 export async function checkCheckoutResult(
   db: Db,
@@ -192,4 +199,92 @@ export async function checkCheckoutResult(
   }
   const [payment] = await toPayments(db, [row], locale);
   return payment as Payment;
+}
+
+const PAID_EVENTS = new Set(['payment.captured', 'order.paid']);
+const METHODS = new Set(['upi', 'card', 'netbanking', 'wallet']);
+
+export type WebhookOutcome = 'paid' | 'repeat' | 'ignored' | 'amount_mismatch';
+
+/**
+ * Razorpay's server tells us a payment was captured. This, and nothing the
+ * browser says, makes a payment paid and the enrolment active (AGENTS.md
+ * rule 5). The signature is checked on the exact body; each event id is acted
+ * on once; a payment already paid (payment.captured, then order.paid) is not
+ * paid twice; an amount that differs from the order is never accepted.
+ */
+export async function handleRazorpayWebhook(
+  db: Db,
+  razorpay: Razorpay | null,
+  input: { rawBody: string; signature?: string; eventId?: string },
+  now: Date = new Date(),
+): Promise<WebhookOutcome> {
+  if (!razorpay) throw notSetUp();
+  if (!input.signature || !razorpay.checkWebhookSignature(input.rawBody, input.signature)) {
+    throw new ApiProblem({
+      status: 400,
+      code: WebhookProblemCode.signatureBad,
+      title: 'Bad signature',
+    });
+  }
+  let event: { event: string; payload: RazorpayWebhook['payload'] };
+  try {
+    event = RazorpayWebhook.parse(JSON.parse(input.rawBody));
+  } catch {
+    event = { event: '', payload: {} };
+  }
+  const { eventId } = input;
+  if (!eventId || !event.event) {
+    throw new ApiProblem({ status: 400, code: WebhookProblemCode.invalid, title: 'Not readable' });
+  }
+  const entity = event.payload.payment?.entity;
+
+  return db.transaction(async (tx): Promise<WebhookOutcome> => {
+    if (!(await noteEvent(tx, { provider: 'razorpay', eventId, type: event.event }))) {
+      return 'repeat';
+    }
+    // payment.failed is one failed try: Checkout may still succeed on the same order.
+    if (!PAID_EVENTS.has(event.event) || !entity?.order_id) return 'ignored';
+    const payment = await findPaymentByOrder(tx, entity.order_id);
+    if (!payment) return 'ignored';
+    if (payment.status === 'paid' || payment.status === 'refunded') return 'repeat';
+    if (entity.amount !== payment.amountMinor || entity.currency !== payment.currency) {
+      await recordAudit(tx, {
+        actorUserId: null,
+        action: 'payment.amount_mismatch',
+        entityType: 'payment',
+        entityId: payment.id,
+        meta: {
+          expectedMinor: payment.amountMinor,
+          receivedMinor: entity.amount,
+          currency: entity.currency,
+          providerPaymentId: entity.id,
+        },
+      });
+      return 'amount_mismatch';
+    }
+    const year = financialYear(now);
+    await markPaid(tx, payment.id, {
+      method: entity.method && METHODS.has(entity.method) ? entity.method : 'other',
+      providerPaymentId: entity.id,
+      paidAt: now,
+      receiptNo: receiptNumber(year, await nextReceiptNo(tx, year)),
+    });
+    const placed = await applyConfirmedPayment(tx, {
+      enrolmentId: payment.enrolmentId,
+      planId: payment.planId,
+      paidAt: now,
+    });
+    if (!placed) {
+      // Money taken for an enrolment that has ended: finance must look (#34 audit list).
+      await recordAudit(tx, {
+        actorUserId: null,
+        action: 'payment.paid_without_place',
+        entityType: 'payment',
+        entityId: payment.id,
+        meta: { enrolmentId: payment.enrolmentId },
+      });
+    }
+    return 'paid';
+  });
 }

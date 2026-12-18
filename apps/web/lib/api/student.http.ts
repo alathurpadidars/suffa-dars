@@ -9,59 +9,33 @@ import {
   Profile,
   StartPaymentResponse,
 } from '@suffa/contracts/admissions';
-import {
-  AuthProblemCode,
-  CSRF_HEADER,
-  EmailCodeSent,
-  EmailCodeSignIn,
-  Session,
-} from '@suffa/contracts/auth';
+import { EmailCodeSent, EmailCodeSignIn, Session } from '@suffa/contracts/auth';
 import { z } from 'zod';
 import { ApiError } from './api-error';
 import { createHttpClient, segment } from './http';
+import { createCsrf } from './session';
 import type { StudentApi } from './student';
 
 const NoContent = z.null();
 
 /**
  * The student calls over HTTP with the session cookie. Changes also send the
- * CSRF token (docs: @suffa/contracts/auth). The token lives in memory only: after
- * a page reload it is fetched again from GET /v1/auth/session, and a change
- * refused with 403 CSRF_FAILED is tried once more with a fresh token.
+ * CSRF token (./session.ts).
  */
 export function createHttpStudentApi(baseUrl: string, fetchImpl?: typeof fetch): StudentApi {
   const http = createHttpClient(baseUrl, fetchImpl);
-  let csrfToken: string | null = null;
-
-  async function freshToken(): Promise<string> {
-    csrfToken = (await http.get('/v1/auth/session', Session)).csrfToken;
-    return csrfToken;
-  }
-
-  async function change<T>(
-    method: 'POST' | 'PUT',
-    path: string,
-    body: unknown,
-    schema: z.ZodType<T>,
-  ): Promise<T> {
-    const token = csrfToken ?? (await freshToken());
-    try {
-      return await http.send(method, path, body, schema, { [CSRF_HEADER]: token });
-    } catch (err) {
-      if (!(err instanceof ApiError && err.code === AuthProblemCode.csrfFailed)) throw err;
-      return http.send(method, path, body, schema, { [CSRF_HEADER]: await freshToken() });
-    }
-  }
+  const csrf = createCsrf(http);
+  const change = csrf.change;
 
   return {
     async startSession(idToken) {
       const session = await http.send('POST', '/v1/auth/session', { idToken }, Session);
-      csrfToken = session.csrfToken;
+      csrf.remember(session.csrfToken);
       return session;
     },
     async signOut() {
       await change('POST', '/v1/auth/sign-out', undefined, NoContent);
-      csrfToken = null;
+      csrf.remember(null);
     },
     sendEmailCode: (request) => http.send('POST', '/v1/auth/email-codes', request, EmailCodeSent),
     checkEmailCode: (request) =>

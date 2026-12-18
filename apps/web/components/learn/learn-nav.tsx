@@ -1,7 +1,7 @@
 'use client';
 
 import { Button, cn } from '@suffa/ui';
-import { GraduationCap, House, MessageCircleQuestion, UserRound } from 'lucide-react';
+import { BookOpen, GraduationCap, House, MessageCircleQuestion, UserRound } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { type ReactNode, useEffect } from 'react';
 import { LoadError, Loading } from '@/components/states';
@@ -10,6 +10,7 @@ import { isSignedOut, useMe, useSignOut } from '@/lib/learn/queries';
 
 const links = [
   { key: 'learning', href: '/learn', exact: true, Icon: House },
+  { key: 'myCourse', href: '/learn/my-course', exact: false, Icon: BookOpen },
   { key: 'doubts', href: '/learn/doubts', exact: false, Icon: MessageCircleQuestion },
   { key: 'profile', href: '/learn/profile', exact: false, Icon: UserRound },
   { key: 'courses', href: '/courses', exact: false, Icon: GraduationCap },

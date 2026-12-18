@@ -432,13 +432,14 @@ Keep placeholders such as `{title}`, `{count}` and `{fields}` unchanged. Keep th
 | `learn.profile.receiptNo`    | Receipt {number}                                                                                     |
 | `learn.profile.paidOn`       | Paid {date}                                                                                          |
 
-## messages/ml/admin.json (200)
+## messages/ml/admin.json (207)
 
 | Key                                       | English                                                                                                                                      |
 | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | `admin.meta.title`                        | SUFFA Admin                                                                                                                                  |
 | `admin.meta.pageTitle`                    | {page} \| SUFFA Admin                                                                                                                        |
 | `admin.brand.area`                        | Admin                                                                                                                                        |
+| `admin.brand.panel`                       | Control panel                                                                                                                                |
 | `admin.skipToContent`                     | Skip to content                                                                                                                              |
 | `admin.nav.label`                         | Admin sections                                                                                                                               |
 | `admin.nav.overview`                      | Overview                                                                                                                                     |
@@ -447,6 +448,12 @@ Keep placeholders such as `{title}`, `{count}` and `{fields}` unchanged. Keep th
 | `admin.nav.payments`                      | Payments                                                                                                                                     |
 | `admin.nav.doubts`                        | Doubts                                                                                                                                       |
 | `admin.nav.website`                       | Open the website                                                                                                                             |
+| `admin.nav.groups.overview`               | Overview                                                                                                                                     |
+| `admin.nav.groups.people`                 | People                                                                                                                                       |
+| `admin.nav.groups.academics`              | Academics                                                                                                                                    |
+| `admin.nav.groups.money`                  | Money                                                                                                                                        |
+| `admin.nav.openMenu`                      | Open menu                                                                                                                                    |
+| `admin.nav.closeMenu`                     | Close menu                                                                                                                                   |
 | `admin.devPreview.title`                  | Development preview                                                                                                                          |
 | `admin.devPreview.body`                   | Sample data, saved in this browser only and shared with the website preview. Nothing is sent to the SUFFA API.                               |
 | `admin.devPreview.reset`                  | Reset sample data                                                                                                                            |

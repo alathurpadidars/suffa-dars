@@ -3,58 +3,76 @@
 import { cn } from '@suffa/ui';
 import {
   Clapperboard,
-  IndianRupee,
-  LayoutDashboard,
+  CreditCard,
+  House,
+  type LucideIcon,
   MessageCircleQuestion,
   Users,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
+import { type AdminSectionKey, isCurrentSection, visibleNav } from '@/lib/admin/nav';
 import { useOverview } from '@/lib/admin/queries';
+import { useStaffPermissions } from '@/lib/admin/staff-queries';
 
-// Only pages that exist are listed. Add a section here when its page is built.
-const sections = [
-  { key: 'overview', href: '/admin', Icon: LayoutDashboard, exact: true },
-  { key: 'classes', href: '/admin/classes', Icon: Clapperboard, exact: false },
-  { key: 'students', href: '/admin/students', Icon: Users, exact: false },
-  { key: 'payments', href: '/admin/payments', Icon: IndianRupee, exact: false },
-  { key: 'doubts', href: '/admin/doubts', Icon: MessageCircleQuestion, exact: false },
-] as const;
+const icons: Record<AdminSectionKey, LucideIcon> = {
+  overview: House,
+  students: Users,
+  classes: Clapperboard,
+  doubts: MessageCircleQuestion,
+  payments: CreditCard,
+};
 
-export function AdminNav() {
+/**
+ * The sidebar's links in their groups, as in the approved prototype (design/prototypes/admin):
+ * light text on the blue sidebar, the current page a white pill. A link the staff member's
+ * permissions do not allow is left out (lib/admin/nav.ts). `onNavigate` closes the phone menu.
+ */
+export function AdminNav({ onNavigate }: { onNavigate?: () => void }) {
   const t = useTranslations('admin.nav');
   const pathname = usePathname();
+  const permissions = useStaffPermissions();
   const openDoubts = useOverview().data?.doubts.open ?? 0;
 
   return (
     <nav aria-label={t('label')}>
-      <ul className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0">
-        {sections.map(({ key, href, Icon, exact }) => {
-          const current = exact ? pathname === href : pathname.startsWith(href);
-          return (
-            <li key={key} className="shrink-0 lg:shrink">
-              <Link
-                href={href}
-                aria-current={current ? 'page' : undefined}
-                className={cn(
-                  'flex min-h-11 items-center gap-2.5 rounded-xl px-3 text-[15px] font-medium whitespace-nowrap transition-colors',
-                  current
-                    ? 'bg-linear-to-br from-brand-bright to-brand-strong font-semibold text-white shadow-glow'
-                    : 'text-on-dark hover:bg-white/10 hover:text-white',
-                )}
-              >
-                <Icon aria-hidden="true" className="size-[1.125rem] shrink-0" />
-                <span>{t(key)}</span>
-                {key === 'doubts' && openDoubts > 0 ? (
-                  <span className="ms-auto rounded-full bg-accent px-2 text-xs leading-5 font-bold text-on-accent">
-                    {openDoubts}
-                  </span>
-                ) : null}
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+      {visibleNav(permissions).map((group) => (
+        <div key={group.key}>
+          <p className="px-2.5 pt-3.5 pb-1 text-xs font-semibold text-[#9db8ea]">
+            {t(`groups.${group.key}`)}
+          </p>
+          <ul className="flex flex-col gap-1">
+            {group.sections.map((section) => {
+              const current = isCurrentSection(pathname, section);
+              const Icon = icons[section.key];
+              return (
+                <li key={section.key}>
+                  <Link
+                    href={section.href}
+                    onClick={onNavigate}
+                    aria-current={current ? 'page' : undefined}
+                    className={cn(
+                      'flex min-h-[42px] items-center gap-3 rounded-xl px-3 text-[15px] transition-colors',
+                      'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white',
+                      current
+                        ? 'bg-white font-semibold text-[#0a3a9a] shadow-[0_10px_20px_-12px_#000]'
+                        : 'font-medium text-[#dce8ff] hover:bg-white/8 hover:text-white',
+                    )}
+                  >
+                    <Icon aria-hidden="true" className="size-[1.125rem] shrink-0" />
+                    <span>{t(section.key)}</span>
+                    {section.key === 'doubts' && openDoubts > 0 ? (
+                      <span className="ms-auto grid h-[22px] min-w-[22px] place-items-center rounded-full bg-accent px-1.5 text-xs font-bold text-on-accent">
+                        {openDoubts}
+                      </span>
+                    ) : null}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
     </nav>
   );
 }

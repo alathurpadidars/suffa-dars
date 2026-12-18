@@ -22,7 +22,7 @@ export default async function AdminClassesPage({ params }: Params) {
       <PageHeader
         title={t('list.title')}
         description={t('list.description')}
-        action={<AddClassLink />}
+        action={<AddClassLink onBand />}
       />
       {/* ClassesBrowser reads ?status= and ?q= from the address. */}
       <Suspense fallback={<p className="mt-8 text-[15px] text-muted">{t('loading')}</p>}>

@@ -1,5 +1,5 @@
 import type { AccessLevel, ClassStatus, MediaType } from '@suffa/contracts/media';
-import { Badge, buttonClasses } from '@suffa/ui';
+import { Badge, buttonClasses, pillClasses } from '@suffa/ui';
 import { AudioLines, Plus, Video } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
@@ -41,10 +41,14 @@ export function AccessLabel({ accessLevel }: { accessLevel: AccessLevel | null }
   return <span>{t(accessLevel)}</span>;
 }
 
-export function AddClassLink() {
+/** `onBand`: on the blue band of PageHeader, as a white pill. */
+export function AddClassLink({ onBand = false }: { onBand?: boolean }) {
   const t = useTranslations('media.classes');
   return (
-    <Link href="/admin/classes/new" className={buttonClasses()}>
+    <Link
+      href="/admin/classes/new"
+      className={onBand ? pillClasses({ variant: 'white', size: 'sm' }) : buttonClasses()}
+    >
       <Plus aria-hidden="true" className="size-[1.125rem]" />
       {t('addClass')}
     </Link>

@@ -1,7 +1,7 @@
 'use client';
 
 import type { AdminStudent } from '@suffa/contracts/students';
-import { Button, buttonClasses, cn, Notice } from '@suffa/ui';
+import { Button, buttonClasses, cn, Notice, pillClasses } from '@suffa/ui';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { EnrolmentStatusBadge, TrackBadge } from '@/components/labels';
@@ -25,10 +25,14 @@ import {
   tableHead,
 } from './filters';
 
-export function AddStudentLink() {
+/** `onBand`: on the blue band of PageHeader, as a white pill. */
+export function AddStudentLink({ onBand = false }: { onBand?: boolean }) {
   const t = useTranslations('admin.students');
   return (
-    <Link href="/admin/students/new" className={buttonClasses()}>
+    <Link
+      href="/admin/students/new"
+      className={onBand ? pillClasses({ variant: 'white', size: 'sm' }) : buttonClasses()}
+    >
       {t('add')}
     </Link>
   );

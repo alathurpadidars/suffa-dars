@@ -24,6 +24,7 @@ import { auditModule } from './modules/audit';
 import { authModule } from './modules/auth';
 import { coursesModule } from './modules/courses';
 import { enrolmentsModule } from './modules/enrolments';
+import { mediaModule } from './modules/media';
 import { notificationsModule } from './modules/notifications';
 import { paymentsModule } from './modules/payments';
 import { usersModule } from './modules/users';
@@ -163,6 +164,7 @@ export async function buildApp({
   await app.register(authModule);
   await app.register(coursesModule);
   await app.register(enrolmentsModule);
+  await app.register(mediaModule);
   await app.register(notificationsModule);
   await app.register(paymentsModule);
   await app.register(usersModule);

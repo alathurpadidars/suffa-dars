@@ -6,7 +6,7 @@ import { and, asc, eq, inArray } from '@suffa/db/orm';
 // public, so no track filter applies here: the women's course is listed for
 // everyone, and its students and their data are never read by this module.
 
-const { courses, subjects, courseSubjects, plans, batches } = schema;
+const { courses, subjects, courseSubjects, plans, batches, lessons } = schema;
 
 export type CourseRow = typeof courses.$inferSelect;
 export type SubjectLink = {
@@ -119,4 +119,28 @@ export async function findCoursesById(db: Db, ids: readonly string[]): Promise<C
     plans: planRows.filter((row) => row.courseId === course.id),
     batches: batchRows.filter((row) => row.courseId === course.id),
   }));
+}
+
+export type SubjectRow = typeof subjects.$inferSelect;
+export type LessonRow = typeof lessons.$inferSelect;
+
+/** A subject by id, with its lessons in order; null when there is no such subject. */
+export async function findSubjectWithLessons(
+  db: Db,
+  subjectId: string,
+): Promise<{ subject: SubjectRow; lessons: LessonRow[] } | null> {
+  const [subject] = await db.select().from(subjects).where(eq(subjects.id, subjectId));
+  if (!subject) return null;
+  const rows = await db
+    .select()
+    .from(lessons)
+    .where(eq(lessons.subjectId, subjectId))
+    .orderBy(asc(lessons.number));
+  return { subject, lessons: rows };
+}
+
+/** One lesson by id, or null. */
+export async function findLesson(db: Db, lessonId: string): Promise<LessonRow | null> {
+  const [row] = await db.select().from(lessons).where(eq(lessons.id, lessonId));
+  return row ?? null;
 }

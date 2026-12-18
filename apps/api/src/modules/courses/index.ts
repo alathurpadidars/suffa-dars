@@ -7,4 +7,11 @@ export const coursesModule: FastifyPluginAsync = async (app) => {
 };
 
 // What other modules may use. They never query the course tables themselves.
-export { type CourseFacts, getCourse, getCourseFacts, listCourses } from './service';
+export {
+  type CourseFacts,
+  getCourse,
+  getCourseFacts,
+  getLesson,
+  getSubjectLessons,
+  listCourses,
+} from './service';

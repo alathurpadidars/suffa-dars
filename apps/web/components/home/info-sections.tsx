@@ -4,8 +4,8 @@ import Image from 'next/image';
 import { getFormatter, getTranslations } from 'next-intl/server';
 import { StarField } from '@/components/site/pattern';
 import { Link } from '@/i18n/navigation';
-import { apiMode } from '@/lib/api/mode';
-import { SAMPLE_PLANS, SAMPLE_WEEK, SUBJECTS, subjectColour } from '@/lib/site/home-sample';
+import { SAMPLE_WEEK, SUBJECTS, subjectColour } from '@/lib/site/home-sample';
+import { FeePlanCards } from './catalogue-parts';
 import { Icon, type IconName, PlayIcon } from './icons';
 import { band, gradientBlue, h2Class, leadClass, Pill, SectionHead, wrap } from './parts';
 import { StoreButtons } from './store-buttons';
@@ -121,21 +121,9 @@ export async function DoubtsSection() {
   );
 }
 
-/**
- * "One fee covers the whole course". The prices are the prototype's samples and appear
- * only with the development mock; a production build says the fee is to be announced.
- */
+/** "One fee covers the whole course": the plans of the paid course, from the API (#99). */
 export async function FeesSection() {
   const t = await getTranslations('site.home.fees');
-  const format = await getFormatter();
-  const sample = apiMode() === 'mock';
-  // Paise in, rupees out, e.g. 89900 -> "₹899". Display only (CLAUDE.md rule 4).
-  const money = (amountMinor: number) =>
-    format.number(amountMinor / 100, {
-      style: 'currency',
-      currency: 'INR',
-      trailingZeroDisplay: 'stripIfInteger',
-    });
 
   return (
     <section id="fees" aria-labelledby="fees-title" className={`${band} bg-band`}>
@@ -150,74 +138,7 @@ export async function FeesSection() {
             </Link>
           }
         />
-        <ul className="grid grid-cols-3 gap-[18px] max-[900px]:grid-cols-1">
-          {SAMPLE_PLANS.map((plan) => (
-            <li
-              key={plan.id}
-              className={cn(
-                'relative flex flex-col gap-1.5 rounded-[26px] bg-paper px-6 py-7',
-                plan.best ? 'border-2 border-brand' : 'border border-line',
-              )}
-            >
-              {plan.best ? (
-                <span className="absolute -top-[13px] start-6 rounded-full bg-brand px-3 py-1 text-[13px] font-semibold text-white">
-                  {t('best')}
-                </span>
-              ) : null}
-              <h3 className="font-display text-lg leading-[1.15] font-bold">
-                {t(`plans.${plan.id}`)}
-              </h3>
-              {sample ? (
-                <>
-                  <p className="mt-2.5 font-display text-[40px] leading-none font-bold">
-                    {money(plan.amountMinor)}{' '}
-                    <small className="font-sans text-[15px] font-medium text-muted">
-                      {plan.timesAYear > 1
-                        ? t('timesAYear', { count: plan.timesAYear })
-                        : t('once')}
-                    </small>
-                  </p>
-                  {plan.regularMinor > plan.amountMinor ? (
-                    <span>
-                      <s className="text-[15px] text-muted">{money(plan.regularMinor)}</s>{' '}
-                      <span className="text-[15px] font-semibold text-accent-ink">
-                        {t('save', { amount: money(plan.regularMinor - plan.amountMinor) })}
-                      </span>
-                    </span>
-                  ) : (
-                    <span className="text-[15px] text-muted">{t('payAsYouGo')}</span>
-                  )}
-                </>
-              ) : (
-                <p className="mt-2.5 font-display text-2xl leading-tight font-bold">
-                  {t('toBeAnnounced')}
-                </p>
-              )}
-              <ul className="mt-3.5 mb-5 grid gap-2 text-[15px]">
-                {(['subjects', 'live', 'receipts'] as const).map((key) => (
-                  <li key={key} className="flex items-start gap-2">
-                    <Icon
-                      name="check"
-                      strokeWidth={2}
-                      className="mt-[3px] size-[18px] text-accent-ink"
-                    />
-                    {t(`features.${key}`)}
-                  </li>
-                ))}
-              </ul>
-              <Link
-                href="/#app"
-                className={pillClasses({
-                  variant: plan.best ? 'solid' : 'outline',
-                  className: 'mt-auto',
-                })}
-              >
-                {t('choose')}
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <Note>{sample ? t('sampleNote') : t('announcedNote')}</Note>
+        <FeePlanCards />
       </div>
     </section>
   );

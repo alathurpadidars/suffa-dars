@@ -35,7 +35,7 @@ test('a draft survives a refresh, is published, and both screens show it', async
   await expect(page.getByRole('main').getByText('Draft', { exact: true })).toBeVisible();
 
   // Complete it and publish.
-  await page.getByLabel('Subject', { exact: true }).selectOption({ label: 'Fiqh (year 1)' });
+  await page.getByLabel('Subject', { exact: true }).selectOption({ label: 'Fiqh' });
   await page.getByRole('radio', { name: 'Video' }).check();
   await page.getByLabel('Media reference').fill(STREAM_ID);
   await page.getByRole('radio', { name: /Enrolled students/ }).check();
@@ -52,7 +52,7 @@ test('a draft survives a refresh, is published, and both screens show it', async
   await expect(page.getByRole('heading', { level: 1, name: 'Classes' })).toBeVisible();
   const row = entry(page, title);
   await expect(row).toContainText('Published');
-  await expect(row).toContainText('Fiqh (year 1)');
+  await expect(row).toContainText('Fiqh');
   await expect(row).toContainText('Video');
   await expect(row).toContainText('Enrolled students');
 
@@ -67,13 +67,13 @@ test('a draft survives a refresh, is published, and both screens show it', async
   // Overview, freshly loaded: same status.
   await page.goto('/en/admin');
   await expect(entry(page, title)).toContainText('Published');
-  await expect(entry(page, title)).toContainText('Fiqh (year 1)');
+  await expect(entry(page, title)).toContainText('Fiqh');
 });
 
 test('a class without media cannot be published', async ({ page }) => {
   const title = 'E2E class without media';
   await startNewClass(page, title);
-  await page.getByLabel('Subject', { exact: true }).selectOption({ label: 'Fiqh (year 1)' });
+  await page.getByLabel('Subject', { exact: true }).selectOption({ label: 'Fiqh' });
   await page.getByRole('radio', { name: /Free/ }).check();
 
   await page.getByRole('button', { name: 'Publish class' }).click();

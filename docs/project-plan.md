@@ -91,6 +91,19 @@ Several docs still describe decisions that have since changed (Better Auth, Verc
 
 Not now: moving the docs into new folders. It would break every link and isn't worth it before 23 Dec.
 
+## Audit fixes: one source for every piece of data
+
+Added by the project lead on 18 Dec 2026, after a code audit. All checks pass, but the website still has an older sample-data layer that calls API endpoints that don't exist (`/v1/me`, `/v1/admin/students` and others), and its sample courses don't match the database seed. With the real API, sign-in state, apply, receipts and the staff pages would fail. The first two are in "Admissions live", because the laptop admission runs through them; the rest are in "Core complete".
+
+| Issue | What | Owner | Waits for |
+|---|---|---|---|
+| [#97](https://github.com/alathurpadidars/suffa-dars/issues/97) | Website student side on the real API only: sign-in state, apply, receipts | Navar (Shanib reviews the screens) | Nothing |
+| [#98](https://github.com/alathurpadidars/suffa-dars/issues/98) | One catalogue: sample data matches the seed, and tests that catch drift | Navar (Thoyyib reviews e2e) | Nothing |
+| [#39](https://github.com/alathurpadidars/suffa-dars/issues/39) | Admin screens use `staff.ts` only; the old admin client is deleted ([added to #39](https://github.com/alathurpadidars/suffa-dars/issues/39#issuecomment-7836493279)) | Ramshad | As #39 |
+| [#99](https://github.com/alathurpadidars/suffa-dars/issues/99) | Home page fees, subjects and first class day from the API | Shanib | #98 |
+| [#100](https://github.com/alathurpadidars/suffa-dars/issues/100) | Contracts clean-up: one list of statuses, permission codes and money format | Navar | #97, #39 |
+| [#101](https://github.com/alathurpadidars/suffa-dars/issues/101) | Colours from design tokens, and one copy of small shared pieces | Shanib | #99 |
+
 ## Work for 23 Jan (milestone "Core complete")
 
 | Issue | What | Owner |

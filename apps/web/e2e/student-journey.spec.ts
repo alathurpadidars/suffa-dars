@@ -4,7 +4,7 @@ import { expect, type Page, test } from '@playwright/test';
 // Names, doubts and answers are neutral test placeholders: no academic content
 // (CLAUDE.md rule 1), no real people (rule 3).
 
-const FREE_CLASS = 'Sample: free series, part 1';
+const FREE_CLASS = 'Sample: Qasas al-Nabiyyin, part 1 (audio)';
 
 /** Registers a new student through the sign-in flow, starting on the sign-in page. */
 async function register(page: Page, name: string, phone: string) {
@@ -81,19 +81,19 @@ test('a student joins a free course, and a paid one waits for payment', async ({
   await register(page, 'E2E course student', '50 000 0102');
   await expect(page.getByRole('heading', { name: /Welcome, E2E course student/ })).toBeVisible();
 
-  await page.goto('/en/courses/free-series');
+  await page.goto('/en/courses/qasas');
   await page.getByRole('button', { name: 'Join for free' }).click();
   await expect(page.getByText('You have joined this course')).toBeVisible();
 
-  await page.goto('/en/courses/dars-men-1448');
+  await page.goto('/en/courses/men');
   await page.getByRole('button', { name: 'Apply' }).click();
   await expect(page.getByText('Application received')).toBeVisible();
 
-  await page.goto('/en/courses/dars-women-1448');
+  await page.goto('/en/courses/women');
   await expect(page.getByText('This course is for another track')).toBeVisible();
 
   await page.goto('/en/learn');
-  await expect(page.getByText('Sample: free series').first()).toBeVisible();
+  await expect(page.getByText('Qasas al-Nabiyyin').first()).toBeVisible();
   await expect(page.getByText('Waiting for payment').first()).toBeVisible();
 });
 
@@ -110,7 +110,7 @@ test('admin adds a student, and the student count goes up', async ({ page }) => 
   await page.getByLabel('Mobile number').fill('00000 00999');
   await page
     .getByLabel('Course', { exact: true })
-    .selectOption({ label: "Dars course: men's track, year 1" });
+    .selectOption({ label: "Men's course" });
   await page.getByRole('radio', { name: /Scholarship/ }).check();
   await page.getByRole('button', { name: 'Add student' }).click();
 

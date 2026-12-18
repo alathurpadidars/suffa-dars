@@ -10,7 +10,7 @@ Only the project lead changes this plan, through a pull request. Agents may prop
 
 **Phase 1, the local base, is done** (decision log D-13). On `main`: the API, the database with courses, subjects, lessons and fee plans, permissions and women's-track privacy, sign-in through the Firebase emulator, file storage and email, CI checks, and the [laptop set-up guide](run-on-your-laptop.md).
 
-**Now: phase 2, web admissions on 23 Dec.**
+**Now: phase 2, web admissions, local first** (decision log D-25). The whole admission must work on our laptops first: a student signs up, fills in the profile, chooses a course and plan, pays with a Razorpay test card, sees "My course", and staff see it all in the super admin, in Malayalam and English. Until that works, nobody discusses hosting, staging or production (#22, #23 wait), even if 23 Dec slips.
 
 ## Dates (GitHub milestones)
 
@@ -45,7 +45,7 @@ Decided by the project lead on 17 and 18 Dec 2026 (decision log D-18, D-22). Eac
 |---|---|---|---|
 | [#20](https://github.com/alathurpadidars/suffa-dars/issues/20) | Outside accounts: Razorpay, address, Firebase, Resend, hosting, policies, course text, logo | Navar | Nothing (start today) |
 | [#21](https://github.com/alathurpadidars/suffa-dars/issues/21) | Admissions contracts: profile, consent, enrolment, payment | Navar | Nothing |
-| [#22](https://github.com/alathurpadidars/suffa-dars/issues/22) | Staging on the chosen host | Navar | #20 (host chosen) |
+| [#22](https://github.com/alathurpadidars/suffa-dars/issues/22) | Staging on the chosen host | Navar | The local finish line (D-25), then #20 (host chosen) |
 | [#23](https://github.com/alathurpadidars/suffa-dars/issues/23) | Production, backups and alerts | Navar | #22 |
 | [#24](https://github.com/alathurpadidars/suffa-dars/issues/24) | CODEOWNERS by lane | Navar | Nothing (done in the PR that added this plan) |
 | [#25](https://github.com/alathurpadidars/suffa-dars/issues/25) | Test list for 22 Dec and go-live checklist | Navar | Nothing |
@@ -65,6 +65,9 @@ Decided by the project lead on 17 and 18 Dec 2026 (decision log D-18, D-22). Eac
 | [#39](https://github.com/alathurpadidars/suffa-dars/issues/39) | Super admin screens | Ramshad | #34, #32 |
 | [#40](https://github.com/alathurpadidars/suffa-dars/issues/40) | Website from sample data to the real API | Navar (D-23; Ramshad reviews `apps/web/lib/api`) | #21 |
 | [#41](https://github.com/alathurpadidars/suffa-dars/issues/41) | Malayalam text for every admissions screen | Thoyyib | #35–#38 |
+| [#72](https://github.com/alathurpadidars/suffa-dars/issues/72) | Confirm a test payment on your laptop (`pnpm pay:confirm`) | Navar | Nothing |
+| [#73](https://github.com/alathurpadidars/suffa-dars/issues/73) | One-minute admission check on your laptop (`pnpm check:admissions`) | Navar | #72 |
+| [#74](https://github.com/alathurpadidars/suffa-dars/issues/74) | Demo data for every admissions screen | Navar | Nothing |
 
 **If something is late:**
 

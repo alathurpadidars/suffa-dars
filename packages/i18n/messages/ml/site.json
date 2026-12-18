@@ -235,16 +235,16 @@
         "title": "Questions",
         "help": "Help and support",
         "free": {
-          "q": "Are Tahseen and Qasas really free?",
-          "a": "Yes. Both are free for life. Guests can watch the first 3 minutes; sign in with your phone number to continue."
+          "q": "Are there free courses?",
+          "a": "Yes. Tahseen al-Qiraâ€™ah, a video course, and Qasas al-Nabiyyin, an audiobook, are free. The Courses page shows what is published."
         },
         "fee": {
-          "q": "What does the course fee include?",
-          "a": "One fee covers all four subjects in your course: Fiqh, Tasawwuf, Tahseen al-Qira’ah and Qasas al-Nabiyyin, with live classes and doubts."
+          "q": "How do the course fees work?",
+          "a": "The fee is per course, and the same whichever subjects you choose. Each plan pays for the months it names, counted from the first class day, or from the day you pay if classes have already started. The Fees page lists the plans."
         },
         "pay": {
           "q": "How do I pay?",
-          "a": "Choose a plan in the app, then pay on the SUFFA website. Your receipt appears in the app under Payments and receipts."
+          "a": "Fees are paid on this website once admissions open. Payment is not open yet."
         },
         "women": {
           "q": "Is the Women’s course private?",
@@ -252,7 +252,7 @@
         },
         "abroad": {
           "q": "I live outside India. Can I join?",
-          "a": "Yes. The app shows class times in your own time zone, and you can sign in with WhatsApp, SMS or email."
+          "a": "Yes. The classes are recorded, so you can watch them online from any country."
         },
         "doubt": {
           "q": "How do I ask a doubt?",
@@ -354,6 +354,30 @@
       "watchMessage": "You are signed in. Open the class in My learning.",
       "soonMessage": "Watching opens when sign-in is ready.",
       "subject": "Subject"
+    },
+    "help": {
+      "title": "Help and support",
+      "lead": "Answers to common questions, and how to reach the SUFFA team.",
+      "contact": {
+        "title": "Contact SUFFA",
+        "whatsApp": "We reply on WhatsApp.",
+        "whatsAppHours": "We reply on WhatsApp during office hours: {hours}.",
+        "email": "We reply by email.",
+        "emailHours": "We reply by email during office hours: {hours}.",
+        "form": "Send us a message with the form below. The SUFFA team reads every message.",
+        "formHours": "Send us a message with the form below. The SUFFA team reads every message during office hours: {hours}.",
+        "pending": "SUFFA will add its contact details here soon.",
+        "whatsAppButton": "Message on WhatsApp",
+        "newTab": "(opens in a new tab)"
+      },
+      "feedback": {
+        "title": "Send feedback",
+        "unavailable": "Sending feedback opens soon.",
+        "name": "Your name (optional)",
+        "message": "Your message",
+        "placeholder": "Tell us what helps and what does not",
+        "send": "Send"
+      }
     }
   }
 }

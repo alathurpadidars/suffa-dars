@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@suffa/contracts": "workspace:*",
+    "@suffa/db": "workspace:*",
     "@suffa/i18n": "workspace:*",
     "@suffa/ui": "workspace:*",
     "@tanstack/react-query": "5.108.7",

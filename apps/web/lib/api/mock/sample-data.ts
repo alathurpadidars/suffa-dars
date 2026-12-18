@@ -5,99 +5,83 @@ import type { DoubtAnswer, DoubtStatus } from '@suffa/contracts/doubts';
 import type { AdminClass } from '@suffa/contracts/media';
 import type { PaymentMethod, PaymentStatus } from '@suffa/contracts/payments';
 import type { EnrolmentSource, EnrolmentStatus } from '@suffa/contracts/students';
+import { COURSES, SUBJECTS } from '@suffa/db/catalogue';
 
 // ---------------------------------------------------------------------------
-// DEVELOPMENT SAMPLE DATA for the mock API. Nothing here is real.
+// DEVELOPMENT SAMPLE DATA for the mock API.
 //
-// - Subject names and the course dates and durations come from docs/01 section 5.
-//   Everything else is made up, and every title starts with "Sample".
+// - The catalogue (courses, subjects, fee plans, first class day) is NOT typed
+//   here: it is built from the database seed (`@suffa/db/catalogue`, decision log
+//   D-02, D-04), so sample mode shows the same codes, subjects and prices as the
+//   real API. Change the catalogue only in packages/db/src/seed/courses.ts.
+// - Everything else (classes, people, payments, doubts) is made up, and every
+//   title starts with "Sample".
 // - People are "Sample student NN", with phone numbers +91 00000 000NN that cannot
-//   belong to anyone. No real personal data (CLAUDE.md rule 3).
+//   belong to anyone. No real personal data (AGENTS.md rule 3).
 // - Doubts and answers are neutral placeholders, never academic content (rule 1).
-// - The paid courses carry the 3, 6 and 12-month plans of decision log D-04,
-//   the same prices as the database seed. Sample payments use a placeholder of ₹1.00.
-// - Never copy this into the database seed (docs/06 section 7).
+// - Sample payments use a placeholder of ₹1.00.
 // ---------------------------------------------------------------------------
 
 const id = (group: string, n: number) =>
   `019b2c4e-0000-7000-8000-${group}${String(n).padStart(11, '0')}`;
 
-export const SAMPLE_SUBJECTS: readonly SubjectOption[] = [
-  { id: id('c', 1), code: 'FIQH', title: 'Fiqh (year 1)' },
-  { id: id('c', 2), code: 'TASAWWUF', title: 'Tasawwuf (year 1)' },
-  { id: id('c', 3), code: 'TAHSEEN', title: "Tahseen al-Qira'ah (year 1)" },
-  { id: id('c', 4), code: 'FREE', title: 'Sample: free series' },
-];
+/** The seed's subjects, with stable made-up ids. English titles, as the API gives for `en`. */
+export const SAMPLE_SUBJECTS: readonly SubjectOption[] = SUBJECTS.map((subject, index) => ({
+  id: id('c', index + 1),
+  code: subject.code,
+  title: subject.titleEn,
+}));
 
-const [FIQH, TASAWWUF, TAHSEEN, FREE_SERIES] = SAMPLE_SUBJECTS as [
-  SubjectOption,
-  SubjectOption,
-  SubjectOption,
-  SubjectOption,
-];
-const YEAR_ONE = [FIQH, TASAWWUF, TAHSEEN];
+const subjectByCode = (code: string): SubjectOption => {
+  const found = SAMPLE_SUBJECTS.find((subject) => subject.code === code);
+  if (!found) throw new Error(`Subject ${code} is not in the seed`);
+  return found;
+};
+const FIQH = subjectByCode('FIQH');
+const TASAWWUF = subjectByCode('TASAWWUF');
+const TAHSEEN = subjectByCode('TAHSEEN');
+const QASAS = subjectByCode('QASAS');
 
-/** The plans of D-04 in paise, as in packages/db/src/seed/courses.ts. */
-const samplePlans = (course: number): Course['plans'] =>
-  [
-    { months: 3, priceMinor: 50000, listPriceMinor: 50000 },
-    { months: 6, priceMinor: 89900, listPriceMinor: 100000 },
-    { months: 12, priceMinor: 169900, listPriceMinor: 200000 },
-  ].map((plan, n) => ({ id: id('d', course * 10 + n), currency: 'INR' as const, ...plan }));
+/** "1 year", formatted the way the API does (apps/api courses service). */
+const yearsText = (count: number) =>
+  new Intl.NumberFormat('en', { style: 'unit', unit: 'year', unitDisplay: 'long' }).format(count);
 
 /** Placeholder for every sample payment. */
 export const SAMPLE_PAYMENT_MINOR = 100;
 
-export const SAMPLE_COURSES: readonly Course[] = [
-  {
-    id: id('b', 1),
-    code: 'dars-men-1448',
-    title: "Dars course: men's track, year 1",
-    summary: 'Sample summary. TODO(academic): the academic team writes what this course covers.',
-    audience: 'men',
-    isFree: false,
-    format: 'video',
-    feeMinor: null,
+/** The seed's courses, shaped as `GET /v1/courses` returns them (apps/api courses service). */
+export const SAMPLE_COURSES: readonly Course[] = COURSES.map((course, index) => {
+  const plans: Course['plans'] = course.plans.map((plan, n) => ({
+    id: id('d', (index + 1) * 10 + n),
+    months: plan.months,
+    priceMinor: plan.priceMinor,
+    listPriceMinor: plan.listPriceMinor,
     currency: 'INR',
-    plans: samplePlans(1),
-    startsOn: '2027-02-08',
-    durationYears: 1,
-    durationText: '1 year',
-    subjects: YEAR_ONE,
-  },
-  {
-    id: id('b', 2),
-    code: 'dars-women-1448',
-    title: "Dars course: women's track, year 1",
-    summary: 'Sample summary. TODO(academic): the academic team writes what this course covers.',
-    audience: 'women',
-    isFree: false,
-    format: 'video',
-    feeMinor: null,
+  }));
+  const fullYear = plans.find((plan) => plan.months === 12);
+  return {
+    id: id('b', index + 1),
+    code: course.code,
+    title: course.titleEn,
+    summary: null,
+    audience: course.audience,
+    isFree: course.isFree,
+    format: course.format,
+    feeMinor: course.isFree ? 0 : (fullYear?.priceMinor ?? null),
     currency: 'INR',
-    plans: samplePlans(2),
-    startsOn: '2027-02-08',
-    durationYears: 2,
-    durationText: '2 years',
-    subjects: YEAR_ONE,
-  },
-  {
-    id: id('b', 3),
-    code: 'free-series',
-    title: 'Sample: free series',
-    summary: 'Sample free course for everyone. The academic team chooses the real free series.',
-    audience: 'all',
-    isFree: true,
-    format: 'video',
-    feeMinor: 0,
-    currency: 'INR',
-    plans: [],
-    startsOn: null,
-    durationYears: null,
-    durationText: null,
-    subjects: [FREE_SERIES],
-  },
-];
+    plans,
+    startsOn: course.batches[0]?.startsOn ?? null,
+    durationYears: course.durationYears,
+    durationText: course.durationYears === null ? null : yearsText(course.durationYears),
+    subjects: course.subjects.map((subject) => subjectByCode(subject.code)),
+  };
+});
+
+const courseByCode = (code: string): Course => {
+  const found = SAMPLE_COURSES.find((course) => course.code === code);
+  if (!found) throw new Error(`Course ${code} is not in the seed`);
+  return found;
+};
 
 /** A class as the mock stores it: the subject is kept as an id and joined on read. */
 export type StoredClass = Omit<AdminClass, 'subject'> & { subjectId: string | null };
@@ -159,7 +143,9 @@ const DAY = 24 * HOUR;
 
 export function sampleData(now: Date): SampleData {
   const ago = (ms: number) => new Date(now.getTime() - ms).toISOString();
-  const [menCourse, womenCourse, freeCourse] = SAMPLE_COURSES as [Course, Course, Course];
+  const menCourse = courseByCode('men');
+  const womenCourse = courseByCode('women');
+  const freeCourse = courseByCode('tahseen');
 
   const cls = (
     n: number,
@@ -188,7 +174,7 @@ export function sampleData(now: Date): SampleData {
     }),
     cls(2, "Sample: Tahseen al-Qira'ah class 1", TAHSEEN, {
       status: 'draft',
-      accessLevel: 'enrolled',
+      accessLevel: 'free',
       createdAt: ago(4 * HOUR),
       updatedAt: ago(75 * MINUTE),
     }),
@@ -218,18 +204,19 @@ export function sampleData(now: Date): SampleData {
       createdAt: ago(2 * DAY),
       updatedAt: ago(DAY),
     }),
-    cls(6, 'Sample: free series, part 1', FREE_SERIES, {
+    cls(6, 'Sample: Qasas al-Nabiyyin, part 1 (audio)', QASAS, {
       status: 'published',
-      mediaRef: '00000000000000000000000000000003',
+      mediaType: 'audio',
+      mediaRef: 'audio/sample/qasas-01.m4a',
       accessLevel: 'free',
       publishedAt: ago(6 * DAY),
       createdAt: ago(7 * DAY),
       updatedAt: ago(6 * DAY),
     }),
-    cls(7, 'Sample: free series, part 2 (audio)', FREE_SERIES, {
+    cls(7, 'Sample: Qasas al-Nabiyyin, part 2 (audio)', QASAS, {
       status: 'published',
       mediaType: 'audio',
-      mediaRef: 'audio/sample/free-series-02.m4a',
+      mediaRef: 'audio/sample/qasas-02.m4a',
       accessLevel: 'free',
       publishedAt: ago(4 * DAY),
       createdAt: ago(5 * DAY),

@@ -1,4 +1,4 @@
-import { buttonClasses } from '@suffa/ui';
+import { pillClasses } from '@suffa/ui';
 import { UserPlus } from 'lucide-react';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
@@ -26,13 +26,16 @@ export default async function AdminOverviewPage({ params }: Params) {
         title={t('title')}
         description={t('description')}
         action={
-          <div className="flex flex-wrap gap-2">
-            <Link href="/admin/students/new" className={buttonClasses({ variant: 'secondary' })}>
+          <>
+            <AddClassLink onBand />
+            <Link
+              href="/admin/students/new"
+              className={pillClasses({ variant: 'glass', size: 'sm' })}
+            >
               <UserPlus aria-hidden="true" className="size-[1.125rem]" />
               {t('addStudent')}
             </Link>
-            <AddClassLink />
-          </div>
+          </>
         }
       />
       <OverviewStats />

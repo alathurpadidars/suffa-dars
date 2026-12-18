@@ -16,7 +16,11 @@ export default async function AdminStudentsPage({ params }: Params) {
   const t = await getTranslations('admin.students');
   return (
     <div className="flex flex-col gap-8">
-      <PageHeader title={t('title')} description={t('description')} action={<AddStudentLink />} />
+      <PageHeader
+        title={t('title')}
+        description={t('description')}
+        action={<AddStudentLink onBand />}
+      />
       <StudentsBrowser />
     </div>
   );

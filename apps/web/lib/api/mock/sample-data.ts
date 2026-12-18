@@ -14,8 +14,8 @@ import type { EnrolmentSource, EnrolmentStatus } from '@suffa/contracts/students
 // - People are "Sample student NN", with phone numbers +91 00000 000NN that cannot
 //   belong to anyone. No real personal data (CLAUDE.md rule 3).
 // - Doubts and answers are neutral placeholders, never academic content (rule 1).
-// - The fee is not decided (open questions Q2/K1): courses show "to be announced",
-//   and sample payments use a placeholder of ₹1.00. TODO(lead): the real fee.
+// - The paid courses carry the 3, 6 and 12-month plans of decision log D-04,
+//   the same prices as the database seed. Sample payments use a placeholder of ₹1.00.
 // - Never copy this into the database seed (docs/06 section 7).
 // ---------------------------------------------------------------------------
 
@@ -37,7 +37,15 @@ const [FIQH, TASAWWUF, TAHSEEN, FREE_SERIES] = SAMPLE_SUBJECTS as [
 ];
 const YEAR_ONE = [FIQH, TASAWWUF, TAHSEEN];
 
-/** Placeholder for every sample payment. TODO(lead): the fee is not decided (Q2/K1). */
+/** The plans of D-04 in paise, as in packages/db/src/seed/courses.ts. */
+const samplePlans = (course: number): Course['plans'] =>
+  [
+    { months: 3, priceMinor: 50000, listPriceMinor: 50000 },
+    { months: 6, priceMinor: 89900, listPriceMinor: 100000 },
+    { months: 12, priceMinor: 169900, listPriceMinor: 200000 },
+  ].map((plan, n) => ({ id: id('d', course * 10 + n), currency: 'INR' as const, ...plan }));
+
+/** Placeholder for every sample payment. */
 export const SAMPLE_PAYMENT_MINOR = 100;
 
 export const SAMPLE_COURSES: readonly Course[] = [
@@ -51,7 +59,7 @@ export const SAMPLE_COURSES: readonly Course[] = [
     format: 'video',
     feeMinor: null,
     currency: 'INR',
-    plans: [],
+    plans: samplePlans(1),
     startsOn: '2027-02-08',
     durationYears: 1,
     durationText: '1 year',
@@ -67,7 +75,7 @@ export const SAMPLE_COURSES: readonly Course[] = [
     format: 'video',
     feeMinor: null,
     currency: 'INR',
-    plans: [],
+    plans: samplePlans(2),
     startsOn: '2027-02-08',
     durationYears: 2,
     durationText: '2 years',

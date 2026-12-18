@@ -6,7 +6,7 @@ What GitHub enforces on [alathurpadidars/suffa-dars](https://github.com/alathurp
 
 ## 1. Summary
 
-- `main` is protected by a **ruleset** named `main`: no direct pushes, no force-push, no deletion; every change comes through a pull request with **1 approval**, resolved comments and green CI.
+- `main` is protected by a **ruleset** named `main`: no direct pushes, no force-push, no deletion; every change comes through a pull request with **1 approval from `NavarMP` or `alathurpadidars`** (decision log D-30), resolved comments and green CI. Other developers' approvals do not count.
 - Pull requests are **squash-merged** only, so `main` has one commit per PR and its message is the PR title (a Conventional Commit, checked by CI).
 - **Repository admins** can merge a PR without the approval. They still cannot push to `main` directly. The repository belongs to the personal account `alathurpadidars` (not an organisation), so that account is the only admin; collaborators such as `NavarMP` have Write and cannot bypass.
 - Secret scanning with push protection, Dependabot alerts, malware alerts and grouped security updates, CodeQL default setup and private vulnerability reporting are on.
@@ -26,10 +26,10 @@ Settings → Rules → Rulesets → [`main`](https://github.com/alathurpadidars/
 | Require conversation resolution | on | Review comments are answered, not ignored |
 | Allowed merge method | Squash only | See §1 |
 | Require status checks | `checks`, `pr-title` (GitHub Actions) | CI must pass; see §4. A PR opened before `ci.yml` reached `main` gets the checks after **Update branch** |
-| Require code owner review | **off for now** | `CODEOWNERS` follows the lanes (decision log D-18, D-22), but most lanes have a single owner, who cannot approve their own pull requests, so turning this on would block them. GitHub still asks the code owner to review; the project lead approves |
+| Require code owner review | **on** | Only the project lead (`NavarMP`) or the ADSA organisation account (`alathurpadidars`) approves (decision log D-30). `CODEOWNERS` lists both for every path; one approval from either is enough. The organisation account keeps the project manageable when the lead is away and after he leaves. A PR cannot be approved by its author, so agent PRs (opened as `alathurpadidars`) are approved as `NavarMP`, and PRs opened as `NavarMP` are approved as `alathurpadidars` |
 | Bypass list | Repository admin role, **for pull requests only** | Lets an admin merge an unapproved PR in an emergency or while working alone. Every bypass is logged under Rules → Insights |
 
-Two reviewers for `auth`, `payments`, permissions, women's-track visibility, migrations and security is a **team rule**: GitHub rulesets cannot require a different count per path on our plan. `CODEOWNERS` makes GitHub request the right people.
+There is no second-reviewer rule (D-30 replaces the earlier team rule of two reviewers for `auth`, `payments`, permissions, women's-track visibility, migrations and security). A lane owner may still be asked to look at a PR that touches their folders, but only an approval from `NavarMP` or `alathurpadidars` counts.
 
 ## 3. Repository settings
 
@@ -48,7 +48,7 @@ Settings → [General](https://github.com/alathurpadidars/suffa-dars/settings):
 | File | What it does |
 |---|---|
 | [`workflows/ci.yml`](../.github/workflows/ci.yml) | Job `checks`: runs [`scripts/check-repo-rules.sh`](../.github/scripts/check-repo-rules.sh) (no `.env`/key files, no `.js`/`.jsx` in TypeScript folders, no file over 10 MB); once `pnpm-lock.yaml` exists, also install, lint, type-check and tests; once `packages/db` exists, also that every database schema change has its migration (`pnpm db:generate`). Job `pr-title`: PR title is a Conventional Commit |
-| [`CODEOWNERS`](../.github/CODEOWNERS) | Who is asked to review which paths, by lane ([project plan](project-plan.md)) |
+| [`CODEOWNERS`](../.github/CODEOWNERS) | Who must approve: `NavarMP` or `alathurpadidars`, for every path (D-30) |
 | [`dependabot.yml`](../.github/dependabot.yml) | Weekly updates for GitHub Actions, monthly for dev-server images; npm to enable after scaffolding |
 | [`pull_request_template.md`](../.github/pull_request_template.md), [`ISSUE_TEMPLATE/`](../.github/ISSUE_TEMPLATE/) | What a PR or issue must say; blank issues are off and security reports go to private advisories |
 
@@ -67,7 +67,7 @@ The repository is owned by the **personal account** `alathurpadidars`, not by a 
 
 Pull requests opened by agents from the project's Claude sessions are authored by `alathurpadidars`, so a collaborator (today `NavarMP`) can approve them; a PR cannot be approved by its own author.
 
-When someone joins or leaves, follow [20 §3](20-handover-and-maintenance.md#3-handover-and-the-yearly-review): add or remove them as collaborator, update `CODEOWNERS` and the lanes table in [`AGENTS.md`](../AGENTS.md#team-and-lanes) in one PR.
+When someone joins or leaves, follow [20 §3](20-handover-and-maintenance.md#3-handover-and-the-yearly-review): add or remove them as collaborator, update the lanes table in [`AGENTS.md`](../AGENTS.md#team-and-lanes) in one PR.
 
 **Still to do by the account holder:**
 

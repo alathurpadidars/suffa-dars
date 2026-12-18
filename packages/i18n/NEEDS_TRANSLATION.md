@@ -295,7 +295,7 @@ Keep placeholders such as `{title}`, `{count}` and `{fields}` unchanged. Keep th
 | `site.class.soonMessage`           | Watching opens when sign-in is ready.                                                                                                                                                                  |
 | `site.class.subject`               | Subject                                                                                                                                                                                                |
 
-## messages/ml/auth.json (55)
+## messages/ml/auth.json (77)
 
 | Key                                   | English                                                                                                       |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
@@ -354,6 +354,28 @@ Keep placeholders such as `{title}`, `{count}` and `{fields}` unchanged. Keep th
 | `auth.firebase.problems.invalidEmail` | This email address does not look right.                                                                       |
 | `auth.firebase.problems.tooManySent`  | Too many codes were sent to this address in the last hour. Wait a while, or sign in another way.              |
 | `auth.firebase.problems.emailNotSent` | The email could not be sent just now. Try again, or sign in another way.                                      |
+| `auth.details.title`                  | A few quick questions                                                                                         |
+| `auth.details.body`                   | So we can open the right course for you.                                                                      |
+| `auth.details.fullName`               | Full name                                                                                                     |
+| `auth.details.fullNameHint`           | As it should appear on your certificate.                                                                      |
+| `auth.details.gender`                 | Gender                                                                                                        |
+| `auth.details.genderHint`             | Men's and women's classes are separate. This decides your track, and only an admin can change it later.       |
+| `auth.details.country`                | Country you live in                                                                                           |
+| `auth.details.state`                  | State                                                                                                         |
+| `auth.details.district`               | District                                                                                                      |
+| `auth.details.chooseDistrict`         | Choose your district                                                                                          |
+| `auth.details.place`                  | Town or village                                                                                               |
+| `auth.details.whatsapp`               | WhatsApp number                                                                                               |
+| `auth.details.whatsappHint`           | Optional, with country code, for example +91 98765 43210. For class updates.                                  |
+| `auth.details.agree`                  | I agree to the <link>Privacy Policy</link>                                                                    |
+| `auth.details.agreeRequired`          | Please tick this to go on.                                                                                    |
+| `auth.details.save`                   | Continue                                                                                                      |
+| `auth.details.saving`                 | Saving…                                                                                                       |
+| `auth.details.consentTitle`           | Our privacy policy                                                                                            |
+| `auth.details.consentBody`            | Please read our privacy policy and agree to it to go on.                                                      |
+| `auth.details.agreeSave`              | Agree and continue                                                                                            |
+| `auth.details.genderLockedTitle`      | Gender cannot be changed here                                                                                 |
+| `auth.details.genderLockedBody`       | Only the SUFFA office can change it. Contact the office if it is wrong.                                       |
 
 ## messages/ml/learn.json (193)
 

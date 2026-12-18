@@ -27,7 +27,7 @@ git push -u origin feat/payments-refund-approval # push every evening, even unfi
 Then on GitHub:
 
 1. Open a PR (use **Draft** while unfinished). Fill in the template and link the issue: `Closes #123`.
-2. GitHub asks the right reviewer automatically from [`.github/CODEOWNERS`](.github/CODEOWNERS). Add the lane owner if not ([AGENTS.md](AGENTS.md#team-and-lanes)).
+2. GitHub asks `NavarMP` and `alathurpadidars` to review automatically from [`.github/CODEOWNERS`](.github/CODEOWNERS); only their approval counts (decision log D-30). If the PR touches another lane's folders, also ask that lane's owner to look ([AGENTS.md](AGENTS.md#team-and-lanes)).
 3. Fix what CI and the reviewer find. Push to the same branch.
 4. When approved and green: **Squash and merge**.
 

@@ -57,7 +57,7 @@ Decision log D-27. If it is not written in this repository, the project does not
 
 ## Rules for AI agents
 - **Work only on an issue in [`docs/project-plan.md`](docs/project-plan.md) that is assigned to your person.** No issue, no work. Only the project lead changes the plan. Use the `work-an-issue` skill.
-- **Stay inside the issue's lane** (table below). To change another lane's folder, say so in the PR and let that lane's owner review it.
+- **Stay inside the issue's lane** (table below). To change another lane's folder, say so in the PR and ask that lane's owner to look at it.
 - **Small pull requests:** about 400 changed lines or fewer, not counting generated files and the lockfile. Split bigger work into several issues.
 - **Never approve or merge** a pull request, and never weaken a ruleset, CI job or `CODEOWNERS` line to get one through.
 - **Say which agent wrote the code** in the PR description (for example "Written with Claude Code, reviewed by …").
@@ -65,7 +65,7 @@ Decision log D-27. If it is not written in this repository, the project does not
 - **Search before building:** check the issue board, `packages/ui` and `packages/contracts` first. A shared piece is one small PR to the shared package, never a copy.
 
 ## Team and lanes
-Five developers. Each lane owns folders; `CODEOWNERS` follows the lanes. Owners set by the project lead on 17 and 18 Dec 2026 (decision log D-18, D-22).
+Five developers. Each lane owns folders. Only `NavarMP` or the ADSA organisation account `alathurpadidars` approves pull requests (decision log D-30): `CODEOWNERS` lists those two, not the lanes. Owners set by the project lead on 17 and 18 Dec 2026 (decision log D-18, D-22).
 
 | Lane | Owner | Owns |
 |---|---|---|

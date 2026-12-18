@@ -1,47 +1,16 @@
-# CODEOWNERS: who GitHub asks to review a pull request, by path.
-# The LAST matching line wins. Lanes and owners: AGENTS.md "Team and lanes"
-# and docs/project-plan.md (decision log D-18, D-22). See also
-# docs/27-github-repository-rules.md.
-# Every username here must have write access to the repository, or GitHub
-# ignores the line.
+# CODEOWNERS: who must approve a pull request before it reaches main.
+# Decision log D-30 (18 Dec 2026): the ruleset `main` requires a code owner's
+# approval, and only these two accounts are code owners. One approval from
+# either is enough:
+#   @NavarMP         the project lead
+#   @alathurpadidars the ADSA organisation account, so the project can be
+#                    managed when the lead is away and after he leaves
+# A PR can never be approved by its own author: PRs opened as alathurpadidars
+# (agent PRs) are approved as NavarMP, and PRs opened as NavarMP are approved
+# as alathurpadidars.
+# Lane owners (AGENTS.md "Team and lanes") are not code owners: they may be
+# asked to look at a PR that touches their folders, but their approval does
+# not count. Every username here must have write access to the repository,
+# or GitHub ignores the line. See docs/27-github-repository-rules.md.
 
-# Default: the project lead (lanes 1, 2 and 3: platform, sign-in and payments
-# API, learning API) reviews anything not covered below.
-*                                   @NavarMP
-
-# Repository rules, CI and agent instructions: project lead.
-/.github/                           @NavarMP
-/CLAUDE.md                          @NavarMP
-/AGENTS.md                          @NavarMP
-/.agents/                           @NavarMP
-/.claude/                           @NavarMP
-/.gemini/                           @NavarMP
-/scripts/                           @NavarMP
-/infra/                             @NavarMP
-/docs/decisions/                    @NavarMP
-
-# Lane 6, super admin and the shared web set-up: Ramshad V.
-# Covers everything in apps/web that lane 4 below does not.
-/apps/web/                          @rmshd
-
-# Lane 4, website and student pages, shared look and design: Shanib.
-# "*" stands for the [locale] folder.
-/apps/web/app/*/(public)/           @shanibofficial
-/apps/web/app/*/(auth)/             @shanibofficial
-/apps/web/app/*/(student)/          @shanibofficial
-/apps/web/components/site/          @shanibofficial
-/apps/web/components/home/          @shanibofficial
-/apps/web/components/learn/         @shanibofficial
-/apps/web/components/brand/         @shanibofficial
-/apps/web/lib/site/                 @shanibofficial
-/apps/web/lib/learn/                @shanibofficial
-/apps/web/assets/                   @shanibofficial
-/packages/ui/                       @shanibofficial
-/design/                            @shanibofficial
-
-# Lane 5, Android: Ramshad V (leads) and Atheeq Rahman.
-/apps/mobile/                       @rmshd @atheeqrahmanr-blip
-
-# Lane 7, quality and text: Muhammed Thoyyib.
-/packages/i18n/                     @muhammed-thoyyib
-/apps/web/e2e/                      @muhammed-thoyyib
+*                                   @NavarMP @alathurpadidars

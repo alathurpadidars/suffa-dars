@@ -23,7 +23,7 @@ Only the project lead changes this plan, through a pull request. Agents may prop
 
 ## Who does what (lanes)
 
-Decided by the project lead on 17 and 18 Dec 2026 (decision log D-18, D-22). Each lane owns folders, and `.github/CODEOWNERS` asks the owner to review them. The folders of each lane are listed in [`AGENTS.md`](../AGENTS.md#team-and-lanes).
+Decided by the project lead on 17 and 18 Dec 2026 (decision log D-18, D-22). Each lane owns folders; only `NavarMP` or `alathurpadidars` approves pull requests (D-30). The folders of each lane are listed in [`AGENTS.md`](../AGENTS.md#team-and-lanes).
 
 | Lane | Owner | In short |
 |---|---|---|
@@ -78,6 +78,15 @@ Decided by the project lead on 17 and 18 Dec 2026 (decision log D-18, D-22). Eac
 | SMS codes are not ready | Google and email codes only on 23 Dec |
 | The email domain is not verified | SMS and Google only; receipts show on "My course" and are emailed later |
 | A pull request is not reviewed in time | It waits. Nothing reaches production without review |
+
+## Shared dev app (milestone "Admissions live")
+
+Added by the project lead on 18 Dec 2026 (decision log D-31). One always-running copy of the website and API on the dev server, for everyone to open over Tailscale. It runs `main` on the shared database; developers still run their own branch on their laptop. It is not staging or production (D-25 still holds).
+
+| Issue | What | Owner | Waits for |
+|---|---|---|---|
+| [#111](https://github.com/alathurpadidars/suffa-dars/issues/111) | Website, API and sign-in emulator always running in Docker on the dev server, images built by GitHub Actions | Navar (Ramshad reviews the `apps/web` set-up) | Nothing |
+| [#112](https://github.com/alathurpadidars/suffa-dars/issues/112) | `pnpm shared:status`, `restart`, `update` and `logs` from any laptop over Tailscale | Navar | #111; the dev server's owner turns on OpenSSH Server once |
 
 ## Docs clean-up (milestone "Admissions live")
 

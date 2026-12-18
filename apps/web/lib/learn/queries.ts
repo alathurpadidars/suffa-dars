@@ -23,6 +23,7 @@ export const learnKeys = {
   receipts: ['learn', 'receipts'] as const,
   enrolments: ['learn', 'enrolments'] as const,
   payments: ['learn', 'payments'] as const,
+  profile: ['learn', 'profile'] as const,
 };
 
 export function isSignedOut(error: unknown): boolean {
@@ -105,6 +106,15 @@ export function useMyPayment(paymentId: string, poll: boolean) {
     retry: (failures, error) => !isSignedOut(error) && failures < 1,
     refetchInterval: (query) =>
       poll && query.state.data?.status === 'pending' ? PAYMENT_POLL_MS : false,
+  });
+}
+
+/** The sign-up form as saved on the API, or null before it is saved (#36). */
+export function useMyProfile() {
+  return useQuery({
+    queryKey: learnKeys.profile,
+    queryFn: () => studentApi().profile(),
+    retry: (failures, error) => !isSignedOut(error) && failures < 1,
   });
 }
 

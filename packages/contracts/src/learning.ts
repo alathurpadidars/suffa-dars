@@ -286,8 +286,13 @@ export type StartRecordingRequest = z.infer<typeof StartRecordingRequest>;
 export const FileUpload = z.object({
   uploadId: z.uuid(),
   url: z.url(),
-  /** "tus": resumable upload (video service); "put": one HTTP PUT (storage). */
-  protocol: z.enum(['tus', 'put']),
+  /**
+   * "tus": a resumable upload to the video service. "post": a multipart form to
+   * our storage, with every entry of `fields` first and then the file as `file`.
+   */
+  protocol: z.enum(['tus', 'post']),
+  /** Empty for "tus". */
+  fields: z.record(z.string(), z.string()),
   expiresAt: z.iso.datetime(),
 });
 export type FileUpload = z.infer<typeof FileUpload>;

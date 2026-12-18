@@ -52,7 +52,7 @@ Settings → [General](https://github.com/alathurpadidars/suffa-dars/settings):
 | [`dependabot.yml`](../.github/dependabot.yml) | Weekly updates for GitHub Actions, monthly for dev-server images; npm to enable after scaffolding |
 | [`pull_request_template.md`](../.github/pull_request_template.md), [`ISSUE_TEMPLATE/`](../.github/ISSUE_TEMPLATE/) | What a PR or issue must say; blank issues are off and security reports go to private advisories |
 
-The fuller CI in [09 §6](09-sdlc-and-workflow.md#1-code-quality-gates-ci) (API tests with PostgreSQL, migrations, build, E2E, Flutter) is added by seat A while scaffolding. **Keep the job names `checks` and `pr-title`**, or update the ruleset in the same PR, otherwise every PR waits forever for a check that never runs.
+The fuller CI in [09 §6](09-sdlc-and-workflow.md#1-code-quality-gates-ci) (API tests with PostgreSQL, migrations, build, E2E, Flutter) is added by lane 1 (platform, the project lead) while scaffolding. **Keep the job names `checks` and `pr-title`**, or update the ruleset in the same PR, otherwise every PR waits forever for a check that never runs.
 
 ## 5. People and access
 
@@ -61,7 +61,7 @@ The repository is owned by the **personal account** `alathurpadidars`, not by a 
 | Who | Access | How |
 |---|---|---|
 | `alathurpadidars` (ADSA account) | Owner / admin | The only account that can change settings or bypass the ruleset |
-| Seat developers, project lead (`NavarMP`) | Collaborator (Write) | [Settings → Collaborators](https://github.com/alathurpadidars/suffa-dars/settings/access) → Add people |
+| Lane owners ([`AGENTS.md`](../AGENTS.md#team-and-lanes)), project lead (`NavarMP`) | Collaborator (Write) | [Settings → Collaborators](https://github.com/alathurpadidars/suffa-dars/settings/access) → Add people |
 | Volunteers, alumni helpers | Collaborator (Write) | After the contributor agreement ([CONTRIBUTING.md](../CONTRIBUTING.md)) |
 | AI agents | Act through a person's or the ADSA account | A person reviews every agent PR |
 

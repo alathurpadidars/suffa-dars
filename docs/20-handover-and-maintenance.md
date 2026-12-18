@@ -13,9 +13,9 @@ The ladder below describes how a developer **grows**, not a timetable. People mo
 ```mermaid
 flowchart LR
   Y1["Learner"] --> Y3["Contributor<br/>and backup owner"]
-  Y3 --> Y5["Seat or module owner<br/>and reviewer"]
+  Y3 --> Y5["Lane or module owner"]
   Y5 --> Y7["Tech lead<br/>and mentor"]
-  Y5 --> AL["After graduation:<br/>keeps the seat as an alumnus,<br/>or steps back to advisor"]
+  Y5 --> AL["After graduation:<br/>keeps the lane as an alumnus,<br/>or steps back to advisor"]
   Y7 --> AL
 ```
 
@@ -23,12 +23,12 @@ flowchart LR
 |---|---|---|---|
 | **Learner** | A student who has just joined the team | Courses, small `good first issue` tasks, docs fixes, testing | Repo (write via PR), preview/staging |
 | **Contributor / backup owner** | Has merged real work in one module | Features in one module, reviews in that module, on-call shadow | + staging admin |
-| **Seat or module owner** | Holds a seat, for as many years as they wish | Design, reviews, releases, keeping the module README current | + production read (logs, Sentry) |
-| **Tech lead / mentor** | The holder of seat A, or a senior owner | Architecture, ADRs, releases, accounts, mentoring | + production admin (2FA) |
-| **Alumnus who keeps a seat** | A graduate who continues the same job | The same as before graduation | The same as the seat, while active; checked at the yearly review |
+| **Lane or module owner** | Owns a lane or module, for as many years as they wish | Design, releases, keeping the module README current | + production read (logs, Sentry) |
+| **Tech lead / mentor** | The owner of lane 1 (platform; now the project lead), or a senior owner | Architecture, ADRs, releases, accounts, mentoring | + production admin (2FA) |
+| **Alumnus who keeps a lane** | A graduate who continues the same job | The same as before graduation | The same as the lane, while active; checked at the yearly review |
 | **Alumni advisor** | A graduate who has stepped back | Occasional reviews, emergencies | Read-only, checked at the yearly review |
 
-**Rule of two:** every module, account and process has an **owner and a backup**, where possible from **different batches**, so that one person's exams, illness, new job or departure never leaves a module orphaned. Long service makes the backup more important, not less: the longer one person holds a seat, the more of it lives only in their head.
+**Rule of two:** every module, account and process has an **owner and a backup**, where possible from **different batches**, so that one person's exams, illness, new job or departure never leaves a module orphaned. Long service makes the backup more important, not less: the longer one person owns a lane, the more of it lives only in their head.
 
 ## 2. Recruiting and training
 
@@ -50,15 +50,15 @@ Onboarding checklist for every new developer:
 
 ## 3. Handover and the yearly review
 
-### 3.1 When a seat changes hands
+### 3.1 When a lane changes hands
 
 Only when one of these happens, at any time of year:
 
-- the holder **steps down** (other duties, a job, leaving the team), or asks to swap seats;
+- the holder **steps down** (other duties, a job, leaving the team), or asks to swap lanes;
 - the holder has been **unreachable** for a long time and the backup has been covering;
 - the tech lead and the project lead agree that a change is needed.
 
-A short absence (exams, monthly leave, travel) is **not** a handover: the backup covers and the seat stays with its holder.
+A short absence (exams, monthly leave, travel) is **not** a handover: the backup covers and the lane stays with its owner.
 
 | Step | Activity |
 |---|---|
@@ -74,11 +74,11 @@ An outgoing owner who stays on as an alumni advisor keeps read access.
 
 ### 3.2 Yearly review (Sha'ban)
 
-Sha'ban is the last month before each new batch (1 Ramadan). The team uses it for a **check, not a rotation**. Everyone keeps their seat unless they choose otherwise.
+Sha'ban is the last month before each new batch (1 Ramadan). The team uses it for a **check, not a rotation**. Everyone keeps their lane unless they choose otherwise.
 
 | Week | Activity |
 |---|---|
-| Week 1 | Each seat holder and backup, alumni included, confirms that they are continuing. Anyone stepping down starts the steps in §3.1 |
+| Week 1 | Each lane owner and backup, alumni included, confirms that they are continuing. Anyone stepping down starts the steps in §3.1 |
 | Week 2 | Every module, account and process is checked for a named owner **and** a backup; gaps are filled, first from the learners |
 | Week 3 | **Access review**: remove access no longer needed, rotate secrets (Razorpay webhook secret, API keys, WhatsApp token), update password-manager collections |
 | Week 3 | Update `CLAUDE.md`, module READMEs, these docs; retrospective of the year |
@@ -105,7 +105,7 @@ Sha'ban is the last month before each new batch (1 Ramadan). The team uses it fo
 | Weekly | Dependabot PRs; release (Fri evening / Sat morning) | Module owners / tech lead |
 | Monthly | Dependency upgrade day; cost review (hosting, video, OTP); restore drill | Tech lead + Treasurer |
 | Per phase | Retrospective; docs refresh; ADR review | Team |
-| Yearly (Sha'ban) | Yearly review ([§3.2](#32-yearly-review-shaban)): seat holders and backups confirmed; secret rotation; access review; major framework upgrades; curriculum versioning for the new batch | Everyone |
+| Yearly (Sha'ban) | Yearly review ([§3.2](#32-yearly-review-shaban)): lane owners and backups confirmed; secret rotation; access review; major framework upgrades; curriculum versioning for the new batch | Everyone |
 | Yearly | Renew domain, Apple developer membership, WhatsApp templates review; review Tailscale members and move the dev server if its owner is stepping down | Tech lead |
 
 ## 6. Technical debt policy

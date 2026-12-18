@@ -1,6 +1,6 @@
 ---
 name: handover-notes
-description: Produce a handover document for a SUFFA module, seat or role when its owner steps down or it changes hands, at any time of year. Use when ownership of a module, account or process changes.
+description: Produce a handover document for a SUFFA module, lane or role when its owner steps down or it changes hands, at any time of year. Use when ownership of a module, account or process changes.
 ---
 
 # Handover notes

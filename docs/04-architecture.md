@@ -20,7 +20,7 @@
 | Backend API | **Fastify** | 5.12 | Your choice; fast, plugin system maps perfectly to modules |
 | Validation / contracts | **Zod** + `fastify-type-provider-zod` + `@fastify/swagger` | Zod 4 | One schema → validation, TS types, OpenAPI docs, Dart client |
 | Database | **PostgreSQL** | 18 (or newest the host supports) | Your choice |
-| ORM / migrations | **Drizzle ORM + drizzle-kit** | 0.45+ | SQL-like, light, no binary engine; migrations as SQL files students can read. 🟡 ([I5](00-open-questions.md#i-technology-and-infrastructure)) |
+| ORM / migrations | **Drizzle ORM + drizzle-kit** | 0.45+ | SQL-like, light, no binary engine; migrations as SQL files students can read. 🟡 (I5) |
 | Auth | **Better Auth** (self-hosted, inside the API) | 1.7+ | Email OTP, Google, phone OTP, 2FA, sessions in our Postgres, no per-user fees |
 | Background jobs | **pg-boss** (queue in Postgres) | latest | No Redis needed ([ADR 0013](decisions/0013-no-redis-at-launch.md)); retries, cron |
 | Object storage | **Amazon S3** (ap-south-1 Mumbai) in production; **MinIO** on the dev server in development | — | Your choice; PDFs, images, voice doubts, video masters. Code uses the S3 API only, so the switch is a setting ([ADR 0010](decisions/0010-local-first-development.md)) |
@@ -216,7 +216,7 @@ Details: [13-backend-api](13-backend-api.md).
 
 ✅ **Decided** (11 Dec 2026, [ADR 0010](decisions/0010-local-first-development.md)): **develop locally, use the cloud only for production.** Development data lives on one **dev server** (a computer at the dars) reached over Tailscale.
 
-> 🟡 **Assumption** for production ([I1](00-open-questions.md#i-technology-and-infrastructure), [Q7](00-open-questions.md)): managed platforms, because nobody in a volunteer student team should have to patch servers.
+> 🟡 **Assumption** for production (I1, Q7): managed platforms, because nobody in a volunteer student team should have to patch servers.
 
 | Environment | Purpose | Web + API + worker | Database | Files | Video | Deploys |
 |---|---|---|---|---|---|---|
@@ -251,11 +251,11 @@ Until the cloud is switched on (≈ 1 Jan 2027) the running cost is about **$5 a
 
 **Alternative (all-AWS, phase 3+ if needed):** ECS Fargate or App Runner + RDS PostgreSQL + CloudFront, all in Mumbai. More control and data residency, but needs more DevOps skill. Revisit when monthly users > 5,000 or cost > ₹25,000/month.
 
-> Prices change; re-check before signing up. Keep every account under an **ADSA-owned email** ([I2](00-open-questions.md#i-technology-and-infrastructure)).
+> Prices change; re-check before signing up. Keep every account under an **ADSA-owned email** (I2).
 
 ## 10. Domains
 
-> 🟡 **Assumption** ([Q9](00-open-questions.md)):
+> 🟡 **Assumption** (Q9):
 
 | Host | Serves |
 |---|---|

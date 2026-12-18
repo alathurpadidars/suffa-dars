@@ -9,7 +9,7 @@ apps/api/
 │   ├── server.ts              # starts HTTP server
 │   ├── env.ts                 # Zod-validated environment variables
 │   ├── core/                  # cross-cutting plugins
-│   │   ├── auth.ts            # Better Auth mount + request user
+│   │   ├── auth.ts            # Firebase token check, our session, request user
 │   │   ├── permissions.ts     # can(user, permission, scope)
 │   │   ├── errors.ts          # problem+json
 │   │   ├── db.ts              # Drizzle client
@@ -58,7 +58,7 @@ await can(ctx.user, 'doubt.answer', { batchId: doubt.batchId }); // throws 403 p
 
 | Area | Endpoints (examples) |
 |---|---|
-| Auth | `POST /v1/auth/firebase/exchange` (Firebase ID token from SMS OTP → our session), `POST /v1/auth/whatsapp/send-otp`, `POST /v1/auth/whatsapp/verify`, `POST /v1/auth/email-otp/send-verification-otp` and `POST /v1/auth/sign-in/email-otp` (Better Auth's email code, [24 §4](24-email.md#4-sign-in-with-an-email-code)), `GET /v1/auth/google`, `POST /v1/auth/sign-out`, `GET /v1/me` |
+| Auth | `POST /v1/auth/firebase/exchange` (Firebase ID token from any sign-in method → our session), `POST /v1/auth/whatsapp/send-otp`, `POST /v1/auth/whatsapp/verify`, the email sign-in endpoints (method to be chosen, [24 §4](24-email.md#4-sign-in-with-an-email-code)), `GET /v1/auth/google`, `POST /v1/auth/sign-out`, `GET /v1/me` |
 | Account | `GET /v1/me/account` (built: the signed-in account and its permissions; the first request of a new Firebase user creates it) |
 | Profile | `GET/PATCH /v1/me/profile`, `GET /v1/me/devices`, `DELETE /v1/me/devices/{id}` |
 | Catalogue | `GET /v1/courses`, `GET /v1/courses/{code}` (built: courses with subjects, plans and the next start day), `GET /v1/teachers` |

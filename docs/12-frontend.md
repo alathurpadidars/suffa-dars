@@ -18,7 +18,7 @@ apps/web/
 ├── components/                       # app-specific components (by area)
 ├── lib/
 │   ├── api.ts                        # typed API client from packages/contracts (server + client)
-│   ├── auth.ts                       # session helpers (Better Auth client)
+│   ├── auth.ts                       # session helpers (Firebase sign-in, our session cookie)
 │   └── format.ts                     # money, dates (local + Hijri)
 ├── messages/ → packages/i18n
 └── public/                           # icons, manifest (PWA)
@@ -66,7 +66,7 @@ apps/web/
 
 ## 5. Auth on the web
 
-- Better Auth client; session cookie set on the parent domain so `app.` and `api.` share it.
+- Session cookie set by the API on the parent domain so `app.` and `api.` share it; every change sends the CSRF token ([ADR 0015](../decisions/0015-firebase-auth-for-all-sign-in.md)).
 - **SMS OTP:** the sign-in page runs the Firebase phone flow, then posts the Firebase ID token to `/v1/auth/firebase/exchange`. After that the page signs out of Firebase; only our session is used ([ADR 0012](decisions/0012-firebase-phone-otp.md)).
 - Middleware (`proxy.ts` in Next.js 16) redirects unauthenticated users from `(student)`, `(teacher)`, `(admin)` to sign-in, and users without profile completion to the profile step.
 - Admin area also requires 2FA verified in the session.

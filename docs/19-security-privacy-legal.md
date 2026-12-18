@@ -61,7 +61,7 @@ India's **Digital Personal Data Protection Act, 2023** and its Rules apply to pe
 | **Security** | Section 2 controls; encryption at rest (provider) and in transit |
 | **Breach** | Incident process in [21](21-operations-and-support.md); notify affected users and authorities as the law requires ⚖️ |
 | **Grievance officer** | Named person and contact on the privacy page (🟡 L2) |
-| **Processors** | List of vendors (Vercel, Railway, Neon, AWS, Cloudflare, Google Firebase, LiveKit, Razorpay, Meta, Resend, Sentry) on the privacy page. Phone numbers used for SMS codes are processed by Google; email addresses and the emails we send are processed by Resend and stored in the United States ([24 §10](24-email.md#10-privacy-and-security)) |
+| **Processors** | List of vendors (web, API and database hosts: not chosen yet, D-12; AWS, Cloudflare, Google Firebase, LiveKit, Razorpay, Meta, Resend, Sentry) on the privacy page. Sign-in data (phone numbers, email addresses and Google accounts) is processed by Google through Firebase; email addresses and the emails we send are processed by Resend and stored in the United States ([24 §10](24-email.md#10-privacy-and-security)) |
 | **Retention** | As in [06 §8](06-database.md#8-backups-and-data-retention) |
 
 **Women's track extra care:** no profile photos, names hidden from other students in chat/forum, staff access logged.

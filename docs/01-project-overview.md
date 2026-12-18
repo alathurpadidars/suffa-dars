@@ -138,7 +138,7 @@ flowchart TB
 | # | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|---|
 | R1 | Platform not ready for 1 Ramadan 1448 | High | High | Lean MVP; cut scope, never outside tools; "If something is late" in the [project plan](project-plan.md) |
-| R2 | A developer becomes unavailable (exams, illness, work after graduation) | High | High | Owner + backup per module, docs, small PRs; developers may keep their seat as alumni |
+| R2 | A developer becomes unavailable (exams, illness, work after graduation) | High | High | Owner + backup per module, docs, small PRs; developers may keep their lane as alumni |
 | R3 | Razorpay activation delayed (entity/KYC) | Medium | High | Start KYC now; payment pages as fallback |
 | R4 | Video costs grow faster than fees | Medium | Medium | Cloudflare Stream is billed per minute watched: no preloading, monthly cost review against fees, cost alerts; provider can be swapped behind `VideoProvider` |
 | R5 | Paid lessons pirated / shared | Medium | Low–Med | Signed URLs, name watermark, per-device limits |

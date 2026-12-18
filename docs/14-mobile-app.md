@@ -4,7 +4,7 @@
 
 | Phase | App scope |
 |---|---|
-| **P1 (launch)** | Sign-in (WhatsApp/SMS/email OTP, Google) · My Courses · lesson player (HLS, audio mode, speed, resume, progress) · notes PDF · schedule (Hijri + local time) · push reminders · Ask a doubt (text) · profile & receipts view |
+| **P1 (launch)** | Sign-in (WhatsApp/SMS/email OTP, Google) · buy a plan with Google Play billing (D-03) · My Courses · lesson player (HLS, audio mode, speed, resume, progress) · notes PDF · schedule (Hijri + local time) · push reminders · Ask a doubt (text) · profile & receipts view |
 | **P2** | Live classes (LiveKit) · voice doubts · quizzes · notification centre |
 | **P3** | Offline downloads · notes & bookmarks · exams · recitation upload |
 | **iPhone (after Android is in review, D-26)** | iOS release · Sign in with Apple · Apple in-app purchase (D-26) |
@@ -12,11 +12,12 @@
 
 ## 1. Scope
 
-The app is for **studying**, not for buying:
+The app is mainly for **studying**. Students can also **buy a plan inside the Android app with Google Play billing** (decision log D-03); the website takes payments with Razorpay. Still open: whether the app price is the same as the website's, and whether plans renew automatically (`TODO(lead)`, ADR 0018 to follow).
 
 | In the app | On the web only |
 |---|---|
-| Sign in (WhatsApp/SMS/email OTP, Google, Apple on iOS) | Buying courses (avoids app-store commission rules for digital goods — 🟡 H2) |
+| Sign in (WhatsApp/SMS/email OTP, Google, Apple on iOS) | Paying with Razorpay (the app uses Google Play billing instead, D-03) |
+| Buying a plan with Google Play billing (D-03; Apple in-app purchase on iPhone, D-26) | |
 | My Learning, lessons, audio mode, notes | Admin, finance, curriculum management |
 | Offline downloads (encrypted) | Teacher grading (P3: maybe in app) |
 | Schedule, reminders, push notifications | |

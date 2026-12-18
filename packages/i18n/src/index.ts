@@ -11,7 +11,7 @@ import mlLearn from '../messages/ml/learn.json';
 import mlMedia from '../messages/ml/media.json';
 import mlSite from '../messages/ml/site.json';
 
-/** UI languages (docs/00-open-questions.md Q10). Malayalam is the default. */
+/** UI languages (open question Q10, accepted 11 Dec 2026). Malayalam is the default. */
 export const locales = ['ml', 'en'] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = 'ml';

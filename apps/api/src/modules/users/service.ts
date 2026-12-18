@@ -1,6 +1,7 @@
 import type { Account } from '@suffa/contracts/account';
 import type { Db } from '@suffa/db';
 import { schema } from '@suffa/db';
+import { defaultLocale, type Locale, locales } from '@suffa/i18n';
 import { recordAudit } from '../../core/audit';
 import { ApiProblem, CoreCode } from '../../core/errors';
 import { toPage } from '../../core/paging';
@@ -289,4 +290,17 @@ export async function getUserForStaff(
     consents: profile.consents,
     roles: await listRoleCodes(db, row.id),
   };
+}
+
+/** Where to email a person, and in which language (for the notifications module). */
+export async function getContact(
+  db: Db,
+  userId: string,
+): Promise<{ email: string | null; fullName: string | null; locale: Locale } | undefined> {
+  const row = await findUserById(db, userId);
+  if (!row) return undefined;
+  const locale = (locales as readonly string[]).includes(row.locale)
+    ? (row.locale as Locale)
+    : defaultLocale;
+  return { email: row.email, fullName: row.displayName, locale };
 }

@@ -177,11 +177,13 @@ export const paymentRoutes: FastifyPluginAsyncZod = async (app) => {
         },
       },
       async (request, reply) => {
-        const outcome = await handleRazorpayWebhook(app.db, app.razorpay, {
+        const { outcome, confirmed } = await handleRazorpayWebhook(app.db, app.razorpay, {
           rawBody: request.body as string,
           signature: header(request.headers['x-razorpay-signature']),
           eventId: header(request.headers['x-razorpay-event-id']),
         });
+        // After the commit: the receipt and welcome emails (notifications module).
+        if (confirmed) app.events.emit('payment.confirmed', confirmed);
         if (outcome === 'amount_mismatch') {
           request.log.error('Razorpay paid a different amount than the order: not accepted');
         } else {

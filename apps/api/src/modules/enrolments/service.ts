@@ -13,6 +13,7 @@ import {
   type EnrolmentWithSubjects,
   extendEnrolment,
   findEnrolment,
+  findEnrolmentWithSubjects,
   findLiveEnrolment,
   insertEnrolment,
   listEnrolmentsForStaff as listEnrolmentsForStaffRows,
@@ -350,15 +351,15 @@ export async function getEnrolmentToPay(
 /**
  * Razorpay confirmed a payment (its verified webhook, never the browser:
  * AGENTS.md rule 5). Call it inside the payments module's transaction. A
- * waiting enrolment turns active with the plan paid for; a live one gets the
- * months added (D-20). False when the enrolment has ended: staff must look.
+ * waiting enrolment turns active with the plan paid for ('activated'); a live
+ * one gets the months added ('extended', D-20); 'ended': staff must look.
  */
 export async function applyConfirmedPayment(
   db: Db,
   payment: { enrolmentId: string; planId: string; paidAt: Date },
-): Promise<boolean> {
+): Promise<'activated' | 'extended' | 'ended'> {
   const row = await findEnrolment(db, payment.enrolmentId);
-  if (!row || !['pending_payment', 'active', 'suspended'].includes(row.status)) return false;
+  if (!row || !['pending_payment', 'active', 'suspended'].includes(row.status)) return 'ended';
   const course = (await getCourseFacts(db, [row.courseId], 'en')).get(row.courseId);
   const plan = course?.plans.find((p) => p.id === payment.planId);
   const batch = course?.batches.find((b) => b.id === row.batchId);
@@ -372,10 +373,10 @@ export async function applyConfirmedPayment(
   });
   if (!pending) {
     await extendEnrolment(db, row.id, accessUntil);
-    return true;
+    return 'extended';
   }
   const values = { source: 'paid', accessUntil, activatedAt: payment.paidAt, planId: plan.id };
-  return (await activateEnrolment(db, row.id, values)) !== undefined;
+  return (await activateEnrolment(db, row.id, values)) ? 'activated' : 'ended';
 }
 
 // ---- Staff: the enrolments list (#34) ----------------------------------------
@@ -426,4 +427,16 @@ export async function listEnrolmentsForStaff(
     }),
     nextCursor,
   };
+}
+
+/** An enrolment as its student sees it (for the welcome email, notifications module). */
+export async function getEnrolmentFacts(
+  db: Db,
+  enrolmentId: string,
+  locale: Locale,
+): Promise<Enrolment | undefined> {
+  const row = await findEnrolmentWithSubjects(db, enrolmentId);
+  if (!row) return undefined;
+  const course = (await getCourseFacts(db, [row.courseId], locale)).get(row.courseId);
+  return course ? toEnrolment(row, course) : undefined;
 }

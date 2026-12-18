@@ -7,7 +7,7 @@ Paying for an enrolment on the website with Razorpay. Words: [glossary](../../..
 | **Owner**       | Lane 2, sign-in and payments (Muhammed Navar). TODO(lead): name the backup owner                                                                                       |
 | **Tables**      | `payments`, `payment_events`, `receipt_counters` (`packages/db/src/schema/payments.ts`)                                                                                |
 | **Uses**        | `app.razorpay` (`src/providers/razorpay`); `getEnrolmentToPay()`, `applyConfirmedPayment()` from enrolments; `getCourseFacts()` from courses; `getPeople()` from users |
-| **Events sent** | None yet. The receipt and welcome emails (#33) add `payment.confirmed`                                                                                                 |
+| **Events sent** | `payment.confirmed` (after the webhook's transaction commits): the receipt and welcome emails                                                                          |
 | **Permissions** | None for a student's own payments. Staff lists: `payment.view`, and `women_track.view` for women's-track payments                                                      |
 
 ## Endpoints

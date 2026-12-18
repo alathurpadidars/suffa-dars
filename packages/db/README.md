@@ -35,22 +35,23 @@ pnpm db:generate --name <what_changed>   # after you change src/schema (no datab
 
 ## Tables so far
 
-| Table                                      | Module     | What                                                                                                                                   |
-| ------------------------------------------ | ---------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `users`                                    | users      | One person, linked to their Firebase user, with the sign-up details. `track` is computed from `gender`                                 |
-| `roles`, `permissions`, `role_permissions` | users      | What each role may do. Code checks permissions, never role names                                                                       |
-| `user_roles`                               | users      | A role given to a person, everywhere or for one course, batch or subject                                                               |
-| `consents`                                 | users      | Each agreement to a policy version, with when and from which internet address. Never changed                                           |
-| `audit_logs`                               | audit      | Staff actions and reads of women's-track personal data, with the student's track so staff without the permission never see those lines |
-| `email_codes`                              | auth       | Sign-in codes sent by email: a salted hash (never the code), when it ends, wrong tries. Rows older than a day are removed              |
-| `courses`                                  | courses    | What a student joins: the Men's and Women's courses (paid) and Tahseen al-Qira'ah and Qasas al-Nabiyyin (free)                         |
-| `subjects`, `course_subjects`              | courses    | One kitab taught as a series of lessons, and which course teaches it in which year. A subject is shared by both paid courses           |
-| `lessons`                                  | courses    | The numbered lessons of a subject, with titles copied from the academic team's lists                                                   |
-| `plans`                                    | courses    | How often a student pays: 3, 6 or 12 months, in paise. A price change retires the old plan and adds a new one                          |
-| `batches`                                  | courses    | One intake of a paid course, e.g. `men-1448`, with its first class day                                                                 |
-| `enrolments`, `enrolment_subjects`         | enrolments | A student's place in a batch of a paid course, with the plan and the chosen subjects. Keeps the course's track for staff filters       |
-| `payments`                                 | payments   | One payment for an enrolment: amount in paise, provider, status. Paid only by a verified webhook, with a receipt number                |
-| `payment_events`, `receipt_counters`       | payments   | Provider notifications already acted on (by event id, no payload), and the last receipt number of each year                            |
+| Table                                      | Module        | What                                                                                                                                   |
+| ------------------------------------------ | ------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `users`                                    | users         | One person, linked to their Firebase user, with the sign-up details. `track` is computed from `gender`                                 |
+| `roles`, `permissions`, `role_permissions` | users         | What each role may do. Code checks permissions, never role names                                                                       |
+| `user_roles`                               | users         | A role given to a person, everywhere or for one course, batch or subject                                                               |
+| `consents`                                 | users         | Each agreement to a policy version, with when and from which internet address. Never changed                                           |
+| `audit_logs`                               | audit         | Staff actions and reads of women's-track personal data, with the student's track so staff without the permission never see those lines |
+| `email_codes`                              | auth          | Sign-in codes sent by email: a salted hash (never the code), when it ends, wrong tries. Rows older than a day are removed              |
+| `courses`                                  | courses       | What a student joins: the Men's and Women's courses (paid) and Tahseen al-Qira'ah and Qasas al-Nabiyyin (free)                         |
+| `subjects`, `course_subjects`              | courses       | One kitab taught as a series of lessons, and which course teaches it in which year. A subject is shared by both paid courses           |
+| `lessons`                                  | courses       | The numbered lessons of a subject, with titles copied from the academic team's lists                                                   |
+| `plans`                                    | courses       | How often a student pays: 3, 6 or 12 months, in paise. A price change retires the old plan and adds a new one                          |
+| `batches`                                  | courses       | One intake of a paid course, e.g. `men-1448`, with its first class day                                                                 |
+| `enrolments`, `enrolment_subjects`         | enrolments    | A student's place in a batch of a paid course, with the plan and the chosen subjects. Keeps the course's track for staff filters       |
+| `payments`                                 | payments      | One payment for an enrolment: amount in paise, provider, status. Paid only by a verified webhook, with a receipt number                |
+| `payment_events`, `receipt_counters`       | payments      | Provider notifications already acted on (by event id, no payload), and the last receipt number of each year                            |
+| `email_deliveries`                         | notifications | One row per receipt or welcome email, so each goes out once; its status (sent, failed, no address)                                     |
 
 **The seed and staff edits:** the seed adds courses, plans and lessons that are missing and never changes ones already there, because staff will edit them in the super admin dashboard. `pnpm db:reset` starts your database again from the seed.
 

@@ -1,11 +1,26 @@
 {
   "email": {
     "footer": "SUFFA Online Dars · Alathurpadi Dars Students Association",
+    "greeting": "Dear {name},",
+    "greetingNoName": "Dear student,",
     "signInCode": {
       "subject": "Your SUFFA sign-in code: {code}",
       "intro": "Use this code to sign in to SUFFA Online Dars:",
       "expires": "It works once, for {minutes} minutes.",
       "ignore": "If you did not ask for this code, you can ignore this email. Nobody can sign in without it."
+    },
+    "receipt": {
+      "subject": "SUFFA receipt {receiptNo}",
+      "intro": "We have received your payment. Thank you.",
+      "details": "Receipt {receiptNo} · {course}, {months}-month plan · paid on {date}",
+      "keep": "Keep this email as your receipt."
+    },
+    "welcome": {
+      "subject": "Welcome to {course}",
+      "intro": "You are enrolled in {course}. Welcome to SUFFA Online Dars.",
+      "start": "The first class day is {date}.",
+      "paidUntil": "Your paid months end on {date}.",
+      "next": "Sign in to SUFFA Online Dars to see your course."
     }
   }
 }

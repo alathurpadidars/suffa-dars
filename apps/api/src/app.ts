@@ -15,6 +15,7 @@ import {
 import { authPlugin, type SignInProvider } from './core/auth';
 import { dbPlugin } from './core/db';
 import { registerErrorHandling } from './core/errors';
+import { eventsPlugin } from './core/events';
 import { healthRoutes, type ReadinessCheck } from './core/health';
 import { providersPlugin } from './core/providers';
 import { rateLimitPlugin } from './core/rate-limit';
@@ -23,6 +24,7 @@ import { auditModule } from './modules/audit';
 import { authModule } from './modules/auth';
 import { coursesModule } from './modules/courses';
 import { enrolmentsModule } from './modules/enrolments';
+import { notificationsModule } from './modules/notifications';
 import { paymentsModule } from './modules/payments';
 import { usersModule } from './modules/users';
 import type { EmailProvider } from './providers/email';
@@ -149,6 +151,7 @@ export async function buildApp({
   await app.register(cookie);
   await app.register(authPlugin, { signIn, allowedOrigins: env.CORS_ORIGINS });
   await app.register(providersPlugin, { storage, email, razorpay });
+  await app.register(eventsPlugin);
   await app.register(healthRoutes, { checks: readinessChecks });
 
   // Feature modules, one line each, under /v1 (see apps/api/src/modules/README.md).
@@ -156,6 +159,7 @@ export async function buildApp({
   await app.register(authModule);
   await app.register(coursesModule);
   await app.register(enrolmentsModule);
+  await app.register(notificationsModule);
   await app.register(paymentsModule);
   await app.register(usersModule);
 

@@ -6,7 +6,7 @@ import tasawwuf from '@/assets/covers/tasawwuf.jpg';
 
 // What the home page shows about the course, taken from the approved website prototype
 // (design/prototypes/website). These are SAMPLES until the catalogue API serves them.
-// TODO(lead): confirm against docs/01 and docs/00-open-questions.md: the prototype
+// TODO(lead): confirm against docs/01 and docs/decision-log.md (D-02): the prototype
 // counts four subjects (Qasas al-Nabiyyin included) and Tahseen and Qasas as free
 // courses; the curriculum docs list three subjects and Tahseen in year 1 (C3, C6).
 

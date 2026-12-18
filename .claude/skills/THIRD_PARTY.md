@@ -43,4 +43,4 @@ Never edit a third-party skill in place to fit SUFFA. Write a SUFFA skill next t
 ## Related skills not installed
 
 - `next-performance` points to Vercel's [`next-bundle-optimizer`](https://github.com/vercel/next.js/tree/canary/skills/next-bundle-optimizer) for deep bundle audits, and that one points to `next-cache-components-optimizer`, `next-partial-prefetching-optimizer` and `next-dev-loop`. They are not installed. Add them the same way once `apps/web` exists and the team needs them.
-- Anthropic's `doc-coauthoring` was suggested in [docs/10](../../docs/10-ai-agent-setup.md) but not chosen for the repo. Install it on your own machine if you want it.
+- Anthropic's `doc-coauthoring` was suggested earlier but not chosen for the repo. Install it on your own machine if you want it.

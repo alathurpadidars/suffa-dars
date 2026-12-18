@@ -8,7 +8,7 @@ Words used on this page (SPF, DKIM, DMARC, transactional email) are explained in
 
 ## 1. What email is for
 
-Email is the fourth sign-in channel (after WhatsApp, SMS and Google, [ADR 0008](decisions/0008-sign-in-methods.md)) and one of three notification channels (WhatsApp, push and email, [G3](00-open-questions.md#g-features-and-ux)).
+Email is the fourth sign-in channel (after WhatsApp, SMS and Google, [ADR 0008](decisions/0008-sign-in-methods.md)) and one of three notification channels (WhatsApp, push and email, G3).
 
 | Email | Sent when | Owning module (seat) | Sent by | Phase |
 |---|---|---|---|---|
@@ -158,7 +158,7 @@ Mail providers decide whether to trust an email by checking three things. All th
 | **DKIM** | The email was signed by the domain's key and not changed on the way | A seal on every email; the public key sits in DNS |
 | **DMARC** | What to do when SPF and DKIM fail, and where to send reports | "If it is not really from us, reject it, and tell us" |
 
-**⏳ The sending domain is not chosen yet.** It depends on the domain question ([Q9](00-open-questions.md), row 8 of "Still needed from the project lead"). `TODO(lead): the sending domain`. Proposal: a subdomain of the domain ADSA already owns, so that work can start now, and a second sending domain on the new SUFFA domain once that is bought. The rest of this page writes `<sending-domain>`.
+**⏳ The sending domain is not chosen yet.** It depends on the domain question (Q9, row 8 of ["Still needed from the project lead"](decision-log.md#still-needed-from-the-project-lead)). `TODO(lead): the sending domain`. Proposal: a subdomain of the domain ADSA already owns, so that work can start now, and a second sending domain on the new SUFFA domain once that is bought. The rest of this page writes `<sending-domain>`.
 
 When the domain is added, Resend gives the exact records. They follow this pattern (names are shown in full; most DNS panels want only the part before the root domain):
 
@@ -204,7 +204,7 @@ Key rules:
 - Most developers never need a Resend key: daily work uses Mailpit.
 - Keys live in the password manager and in the hosting provider's secret store. Never in git, chat, screenshots or issues. A key that has been pasted anywhere is **replaced**, not trusted.
 - Rotation: create the new key, switch the secret, deploy, delete the old key. This goes into `rotate-secrets.md` ([21 §6](21-operations-and-support.md#6-runbooks-to-be-written-with-the-scaffold)).
-- The Resend account follows the account rules in [18 §6](18-environment-setup.md#6-accounts-owned-by-adsa-not-by-individuals): ADSA-owned email, two admins, 2FA.
+- The Resend account follows the account rules in [18 §6](18-environment-setup.md#2-accounts-owned-by-adsa-not-by-individuals): ADSA-owned email, two admins, 2FA.
 
 ## 7. Environment variables
 
@@ -313,7 +313,7 @@ Ways to stay smaller: send class reminders by email only to students who have no
 
 ## 13. Build plan
 
-Follows the week plan in [22 §12](22-modular-development-guide.md#12-who-builds-what-week-by-week).
+Follows the [project plan](project-plan.md).
 
 | When | Seat | Work |
 |---|---|---|

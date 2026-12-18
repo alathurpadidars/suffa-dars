@@ -1,7 +1,7 @@
 # 25 · Google Play: developer account and first release
 
 > **Status:** Draft v0.1 · 16 Dec 2026 (7 Rajab 1448) · Google's rules checked on the web on 16 Dec 2026 (sources at the end).
-> **Owner:** Seat D (Android) with the project lead. **Related:** [14 Mobile app](14-mobile-app.md), [ADR 0009](decisions/0009-android-app-at-launch.md), [08 Timeline](08-timeline-and-roadmap.md), [19 Security, privacy and legal](19-security-privacy-legal.md).
+> **Owner:** Seat D (Android) with the project lead. **Related:** [14 Mobile app](14-mobile-app.md), [ADR 0009](decisions/0009-android-app-at-launch.md), [Project plan](project-plan.md), [19 Security, privacy and legal](19-security-privacy-legal.md).
 
 This is the step-by-step guide to (1) opening the Google Play developer account for SUFFA Online Dars and (2) publishing the first version of the Android study app before **1 Ramadan 1448 (≈ 8 Feb 2027)**.
 
@@ -51,9 +51,9 @@ Education apps are **not** in the list of apps that must use an organisation acc
 ## 3. Before you sign up (👤, 30 minutes)
 
 1. **A dedicated Google account for ADSA**, not anyone's private Gmail. Use the project's shared address that is already stored in the password manager (or create one such as a `play@` address on the ADSA domain). It becomes the Play Console **owner**, and it should also be the **owner of `alathurpadidars.in` in Search Console**, so that Play approves the website automatically.
-   - Turn on **2-Step Verification** with two phones of two different trustees as backup, and store the recovery codes in the password manager ([00 "Still needed" row 5](00-open-questions.md#-still-needed-from-the-project-lead)).
+   - Turn on **2-Step Verification** with two phones of two different trustees as backup, and store the recovery codes in the password manager ([decision log, "Still needed" row 5](decision-log.md#still-needed-from-the-project-lead)).
    - Developers never sign in as the owner. They are invited later as users with limited permissions (§4b step 6).
-2. **ADSA's documents**, the same set Razorpay and Meta need ([00 "Still needed" row 3](00-open-questions.md#-still-needed-from-the-project-lead)):
+2. **ADSA's documents**, the same set Razorpay and Meta need ([decision log, "Still needed" row 3](decision-log.md#still-needed-from-the-project-lead)):
    - the **registration certificate** of the body (trust deed / society registration), showing the exact legal name and address;
    - ADSA's **PAN**; a recent document showing the address (utility bill or bank statement in ADSA's name) is useful if D&B or Google asks;
    - the **contact person's photo ID** (a trustee or office bearer), Aadhaar, PAN card, passport or driving licence.
@@ -69,7 +69,7 @@ Education apps are **not** in the list of apps that must use an organisation acc
 ### 4a. D-U-N-S number and website (👤, start 17–18 Dec)
 
 1. Open **Apple's free D-U-N-S lookup**: <https://developer.apple.com/enroll/duns-lookup/> (sign in with any free Apple Account if asked). Search ADSA by legal name and address; if it already has a number, note it.
-2. If not, submit the request **from the same tool**. Apple passes it to Dun & Bradstreet; Apple says to **allow up to 5 business days**, free (D&B India also says Apple-developer requests are assigned free within 5 business days). The number is the same worldwide D&B number that Google Play accepts, and it is also what the iOS app will need later ([H1](00-open-questions.md#h-mobile-app-flutter)). If it takes more than two weeks, contact D&B at <https://support.dnb.com/?CUST=APPLEDEV>.
+2. If not, submit the request **from the same tool**. Apple passes it to Dun & Bradstreet; Apple says to **allow up to 5 business days**, free (D&B India also says Apple-developer requests are assigned free within 5 business days). The number is the same worldwide D&B number that Google Play accepts, and it is also what the iOS app will need later (H1). If it takes more than two weeks, contact D&B at <https://support.dnb.com/?CUST=APPLEDEV>.
    - Alternative: D&B India's own free form (<https://www.dnb.co.in/duns>), which can take up to 30 business days. Use Apple's tool first.
    - Type the legal name and address **exactly** as on the registration certificate; Google compares them later, and any difference (spelling, "Association" vs "Assn.", PIN code) causes a rejection.
 3. Answer D&B's calls and emails quickly; most delays come from unanswered verification calls. Write the request number into the project's account list.
@@ -101,13 +101,13 @@ Education apps are **not** in the list of apps that must use an organisation acc
 
 **Create app** → name `SUFFA Online Dars`, default language **English (en-IN)**, **App** (not game), **Free**, accept the declarations.
 
-The package name (application ID) is **`in.alathurpadidars.suffa`** ([R5](00-open-questions.md#r-local-first-development-and-the-11-dec-evening-decisions)). Google registers it to our account at the first upload, and from then on it **can never change**.
+The package name (application ID) is **`in.alathurpadidars.suffa`** (R5). Google registers it to our account at the first upload, and from then on it **can never change**.
 
 Then complete **Dashboard → Set up your app** (all of it is required before any testing track beyond internal can be reviewed):
 
 | Task | What we answer | Who / where |
 |---|---|---|
-| **Privacy policy** | URL of the privacy page on the website, e.g. `https://alathurpadidars.in/privacy` (`TODO(lead):` final domain, [Q9](00-open-questions.md)). Must be public, not a PDF, mention SUFFA and the app, and match the data safety answers | Seat C builds the page; text reviewed by the advocate ([19](19-security-privacy-legal.md), [L3](00-open-questions.md#l-legal-privacy-compliance)) |
+| **Privacy policy** | URL of the privacy page on the website, e.g. `https://alathurpadidars.in/privacy` (`TODO(lead):` final domain, Q9). Must be public, not a PDF, mention SUFFA and the app, and match the data safety answers | Seat C builds the page; text reviewed by the advocate ([19](19-security-privacy-legal.md), L3) |
 | **App access** | "All or some functionality is restricted" → give Google's reviewers a **demo login** (§8) | Seat D |
 | **Ads** | **No ads** | — |
 | **Content rating** | IARC questionnaire, category **Education / Reference**. No violence, no user-to-user chat at launch (doubts are private to teachers), no gambling. Expect an "Everyone / 3+" rating | Seat D |
@@ -182,7 +182,7 @@ All text in **English (default) and Malayalam (`ml-IN`)**. The text describes th
 | App name | ≤ 30 characters | `SUFFA Online Dars` |
 | Short description | ≤ 80 characters | `TODO(marketing):` e.g. "Learn classical dars kitabs online from recognised asatid." |
 | Full description | ≤ 4,000 characters | What the app does at launch (recorded classes, audio mode, notes, schedule with Hijri dates, doubts). No "best/No. 1" claims, no prices, no links to buy (§11) |
-| App icon | 512 × 512 PNG, 32-bit, ≤ 1 MB | From the logo (`TODO(lead):` logo, [G6](00-open-questions.md)) |
+| App icon | 512 × 512 PNG, 32-bit, ≤ 1 MB | From the logo (`TODO(lead):` logo, G6) |
 | Feature graphic | 1024 × 500 PNG/JPEG | Required |
 | Phone screenshots | 2–8, PNG/JPEG, 16:9 or 9:16, at least 1080 px on the short side recommended | 4–6 real screens: sign-in, My Courses, lesson player, notes, schedule. In Malayalam and English sets |
 | Tablet screenshots | Optional | Skip at launch |
@@ -245,7 +245,7 @@ Date | Build | Testers opted in | What testers reported | What we changed
 
 **Latest safe date for the D-U-N-S number: ≈ 25 Jan 2027.** Later than that, the Android app cannot reliably be live on 8 Feb.
 
-**Plan B** if the number is late: launch on the **web app (installable PWA)** on 8 Feb and publish the Android app as soon as Google approves it, normally within one to two weeks. Students see "Android app coming soon" on the website ([08 §3](08-timeline-and-roadmap.md#3-plan-b)). A personal account is no longer a quick fallback after 8 Jan, because its 14-day test would itself finish after launch.
+**Plan B** if the number is late: launch on the **web app (installable PWA)** on 8 Feb and publish the Android app as soon as Google approves it, normally within one to two weeks. Students see "Android app coming soon" on the website. A personal account is no longer a quick fallback after 8 Jan, because its 14-day test would itself finish after launch.
 
 ---
 

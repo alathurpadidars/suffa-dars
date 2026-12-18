@@ -51,7 +51,7 @@ Keep placeholders such as `{title}`, `{count}` and `{fields}` unchanged. Keep th
 | `common.labels.fee.toBeAnnounced`               | Fee to be announced                                                                                              |
 | `common.labels.fee.from`                        | From {amount} for {months} months                                                                                |
 
-## messages/ml/site.json (239)
+## messages/ml/site.json (241)
 
 | Key                                | English                                                                                                                                                                                                |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -239,6 +239,8 @@ Keep placeholders such as `{title}`, `{count}` and `{fields}` unchanged. Keep th
 | `site.home.how.free.body`          | Free classes are open to everyone with an account.                                                                                                                                                     |
 | `site.home.how.learn.title`        | Learn and ask                                                                                                                                                                                          |
 | `site.home.how.learn.body`         | Watch the classes, read the notes and ask your doubts.                                                                                                                                                 |
+| `site.page.home`                   | Home                                                                                                                                                                                                   |
+| `site.page.breadcrumb`             | Breadcrumb                                                                                                                                                                                             |
 | `site.courses.title`               | Courses                                                                                                                                                                                                |
 | `site.courses.description`         | Choose a course for your track. Free courses are open to everyone.                                                                                                                                     |
 | `site.courses.loading`             | Loading courses…                                                                                                                                                                                       |

@@ -80,10 +80,17 @@ export async function seed(db: Db, { demo }: SeedOptions) {
           email: person.email,
           displayName: person.displayName,
           gender: person.gender,
+          // A finished sign-up form, so the demo people can enrol straight away.
+          country: 'IN',
         })
         .onConflictDoUpdate({
           target: users.firebaseUid,
-          set: { email: person.email, displayName: person.displayName, gender: person.gender },
+          set: {
+            email: person.email,
+            displayName: person.displayName,
+            gender: person.gender,
+            country: 'IN',
+          },
         })
         .returning({ id: users.id });
       if (!user) throw new Error(`Could not save demo user ${person.email}`);

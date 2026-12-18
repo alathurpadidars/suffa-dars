@@ -72,6 +72,7 @@ In code, modules use `app.storage` (signed upload and download links: the browse
 | `src/core/permissions.ts`   | `loadRequestUser()`, `can()` and `hasPermission()`                                            |
 | `src/core/track.ts`         | The women's-track rule: `trackFilter()`, `assertTrackVisible()`                               |
 | `src/core/audit.ts`         | `recordAudit()` for every staff action that changes data                                      |
+| `src/core/paging.ts`        | Cursor paging for staff lists: `afterCursor()`, `newestFirst()`, `toPage()`                   |
 | `src/core/locale.ts`        | The language a request asks for (`Accept-Language`: ml or en)                                 |
 | `src/modules/`              | Feature modules, one folder each ([README](src/modules/README.md))                            |
 | `src/cli/emulator-token.ts` | `pnpm auth:token`: a sign-in token from the emulator, for trying the API                      |

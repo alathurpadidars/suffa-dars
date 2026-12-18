@@ -6,6 +6,7 @@ import { POLICY_VERSIONS } from './policies';
 import {
   addConsent,
   type ConsentRow,
+  findPeople,
   findUserById,
   listConsents,
   saveProfile,
@@ -185,4 +186,19 @@ export async function getEnrolmentReadiness(
       (consent) => consent.policy === 'privacy_policy' && consent.version === current,
     ),
   };
+}
+
+/**
+ * Names and tracks of people, for other modules' staff lists (audit log,
+ * enrolments, payments). The caller has already checked the staff member's
+ * permission and applies the women's-track rule to its own rows.
+ */
+export async function getPeople(
+  db: Db,
+  ids: readonly string[],
+): Promise<Map<string, { id: string; fullName: string | null; track: 'men' | 'women' | null }>> {
+  const rows = await findPeople(db, ids);
+  return new Map(
+    rows.map((row) => [row.id, { ...row, track: row.track as 'men' | 'women' | null }]),
+  );
 }

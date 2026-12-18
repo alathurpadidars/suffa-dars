@@ -11,6 +11,7 @@
     "test": "vitest run",
     "auth:token": "tsx src/cli/emulator-token.ts",
     "pay:confirm": "tsx src/cli/pay-confirm.ts",
+    "check:admissions": "tsx src/cli/check-admissions.ts",
     "services:check": "tsx src/cli/check-services.ts"
   },
   "dependencies": {

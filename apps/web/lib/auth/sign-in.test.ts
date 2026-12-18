@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ApiError } from '../api/api-error';
 import { firebaseConfig } from './firebase';
 import { signInProblem } from './sign-in';
 
@@ -36,5 +37,25 @@ describe('signInProblem', () => {
     expect(signInProblem({ code: 'auth/internal-error' })).toBe('failed');
     expect(signInProblem(new Error('boom'))).toBe('failed');
     expect(signInProblem(null)).toBe('failed');
+  });
+});
+
+describe('signInProblem for the email code', () => {
+  const apiError = (code: string, errors?: { field: string; code: string }[]) =>
+    new ApiError({ title: 'x', status: 400, code, errors });
+
+  it('turns the API problem codes into the screen messages', () => {
+    expect(signInProblem(apiError('EMAIL_CODE_WRONG'))).toBe('wrongCode');
+    expect(signInProblem(apiError('EMAIL_CODE_EXPIRED'))).toBe('codeExpired');
+    expect(signInProblem(apiError('EMAIL_CODE_TOO_MANY_TRIES'))).toBe('tooManyTries');
+    expect(signInProblem(apiError('EMAIL_CODE_TOO_MANY_SENT'))).toBe('tooManySent');
+    expect(signInProblem(apiError('EMAIL_NOT_SENT'))).toBe('emailNotSent');
+    expect(signInProblem(apiError('NETWORK_ERROR'))).toBe('offline');
+  });
+
+  it('points at the email box when the API refuses the address', () => {
+    expect(
+      signInProblem(apiError('VALIDATION_FAILED', [{ field: 'email', code: 'invalid' }])),
+    ).toBe('invalidEmail');
   });
 });

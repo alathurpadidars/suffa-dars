@@ -1,13 +1,14 @@
 'use client';
 
-import { PhoneE164 } from '@suffa/contracts/common';
+import { Email, PhoneE164 } from '@suffa/contracts/common';
 import { Button, describedBy, Field, Input, Notice, Select } from '@suffa/ui';
-import type { ConfirmationResult } from 'firebase/auth';
 import { useTranslations } from 'next-intl';
 import { type FormEvent, useState } from 'react';
 import {
+  checkEmailCode,
   confirmSmsCode,
   type SignInProblem,
+  sendEmailCode,
   sendSmsCode,
   signInProblem,
   signInWithGoogle,
@@ -31,34 +32,29 @@ function ProblemNotice({ problem }: { problem: SignInProblem | null }) {
 }
 
 /**
- * Sign-in with the real API (#36): an SMS code or Google, both through Firebase
+ * Sign-in with the real API (#36): an SMS code, an email code or Google, all through Firebase
  * Authentication (the emulator in development). Shown when the website uses the
  * SUFFA API (NEXT_PUBLIC_API_MODE=http).
  */
 export function FirebaseSignIn(props: { register: boolean; onSignedIn: () => void }) {
-  const [confirmation, setConfirmation] = useState<{
-    result: ConfirmationResult;
-    sentTo: string;
-  } | null>(null);
-  return confirmation ? (
-    <SmsCodeStep
-      confirmation={confirmation.result}
-      sentTo={confirmation.sentTo}
-      onBack={() => setConfirmation(null)}
-      onSignedIn={props.onSignedIn}
-    />
+  const [sent, setSent] = useState<SentCode | null>(null);
+  return sent ? (
+    <CodeStep sent={sent} onBack={() => setSent(null)} onSignedIn={props.onSignedIn} />
   ) : (
-    <PhoneOrGoogleStep
-      register={props.register}
-      onSent={(result, sentTo) => setConfirmation({ result, sentTo })}
-      onSignedIn={props.onSignedIn}
-    />
+    <StartStep register={props.register} onSent={setSent} onSignedIn={props.onSignedIn} />
   );
 }
 
-function PhoneOrGoogleStep(props: {
+/** A code that is on its way: where it went, and how to check it. */
+type SentCode = {
+  sentTo: string;
+  by: 'sms' | 'email';
+  check: (code: string) => Promise<unknown>;
+};
+
+function StartStep(props: {
   register: boolean;
-  onSent: (result: ConfirmationResult, sentTo: string) => void;
+  onSent: (sent: SentCode) => void;
   onSignedIn: () => void;
 }) {
   const t = useTranslations('auth.start');
@@ -67,7 +63,9 @@ function PhoneOrGoogleStep(props: {
   const [country, setCountry] = useState('IN');
   const [phone, setPhone] = useState('');
   const [phoneError, setPhoneError] = useState<string | null>(null);
-  const [busy, setBusy] = useState<'sms' | 'google' | null>(null);
+  const [email, setEmail] = useState('');
+  const [emailError, setEmailError] = useState<string | null>(null);
+  const [busy, setBusy] = useState<'sms' | 'email' | 'google' | null>(null);
   const [problem, setProblem] = useState<SignInProblem | null>(null);
 
   async function sendCode(event: FormEvent) {
@@ -83,9 +81,42 @@ function PhoneOrGoogleStep(props: {
     setPhoneError(null);
     setBusy('sms');
     try {
-      props.onSent(await sendSmsCode(e164, SMS_BUTTON), e164);
+      const confirmation = await sendSmsCode(e164, SMS_BUTTON);
+      props.onSent({
+        sentTo: e164,
+        by: 'sms',
+        check: (code) => confirmSmsCode(confirmation, code),
+      });
     } catch (error) {
       setProblem(signInProblem(error));
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function sendByEmail(event: FormEvent) {
+    event.preventDefault();
+    if (busy) return;
+    setProblem(null);
+    const checked = Email.safeParse(email);
+    if (!checked.success) {
+      setEmailError(email.trim() ? te('invalid_email') : te('required'));
+      document.getElementById('sign-in-email')?.focus();
+      return;
+    }
+    setEmailError(null);
+    setBusy('email');
+    try {
+      await sendEmailCode(checked.data);
+      props.onSent({
+        sentTo: checked.data,
+        by: 'email',
+        check: (code) => checkEmailCode(checked.data, code),
+      });
+    } catch (error) {
+      const found = signInProblem(error);
+      if (found === 'invalidEmail') setEmailError(te('invalid_email'));
+      else setProblem(found);
     } finally {
       setBusy(null);
     }
@@ -148,6 +179,27 @@ function PhoneOrGoogleStep(props: {
           {busy === 'sms' ? t('sending') : t('sendSms')}
         </Button>
       </form>
+      <form
+        noValidate
+        onSubmit={sendByEmail}
+        className="mt-6 flex flex-col gap-4 border-t border-line pt-6"
+      >
+        <Field id="sign-in-email" label={t('email')} error={emailError ?? undefined}>
+          <Input
+            id="sign-in-email"
+            type="email"
+            autoComplete="email"
+            dir="ltr"
+            value={email}
+            aria-invalid={emailError ? true : undefined}
+            aria-describedby={describedBy('sign-in-email', { error: emailError })}
+            onChange={(event) => setEmail(event.target.value)}
+          />
+        </Field>
+        <Button type="submit" variant="secondary" aria-disabled={busy !== null || undefined}>
+          {busy === 'email' ? t('sending') : t('sendEmail')}
+        </Button>
+      </form>
       <div className="mt-6 flex flex-col gap-2 border-t border-line pt-6">
         <Button variant="secondary" aria-disabled={busy !== null || undefined} onClick={google}>
           {t('google')}
@@ -157,12 +209,7 @@ function PhoneOrGoogleStep(props: {
   );
 }
 
-function SmsCodeStep(props: {
-  confirmation: ConfirmationResult;
-  sentTo: string;
-  onBack: () => void;
-  onSignedIn: () => void;
-}) {
+function CodeStep(props: { sent: SentCode; onBack: () => void; onSignedIn: () => void }) {
   const t = useTranslations('auth.code');
   const tf = useTranslations('auth.firebase');
   const te = useTranslations('auth.errors');
@@ -183,7 +230,7 @@ function SmsCodeStep(props: {
     setError(null);
     setBusy(true);
     try {
-      await confirmSmsCode(props.confirmation, code);
+      await props.sent.check(code);
       props.onSignedIn();
     } catch (caught) {
       const found = signInProblem(caught);
@@ -200,13 +247,13 @@ function SmsCodeStep(props: {
 
   return (
     <>
-      <StepHeading title={t('title')} body={t('body', { sentTo: props.sentTo })} />
+      <StepHeading title={t('title')} body={t('body', { sentTo: props.sent.sentTo })} />
       <ProblemNotice problem={problem} />
       <form noValidate onSubmit={submit} className="flex flex-col gap-6">
         <Field
           id="sign-in-code"
           label={t('label')}
-          hint={tf('emulatorHint')}
+          hint={tf(props.sent.by === 'sms' ? 'emulatorHint' : 'mailpitHint')}
           error={error ?? undefined}
         >
           <Input

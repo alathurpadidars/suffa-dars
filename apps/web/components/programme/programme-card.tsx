@@ -26,9 +26,11 @@ export function ProgrammeCard({ course }: { course: Course }) {
         <Icon name="cap" className="size-7" />
       </span>
       <h3 className="font-display text-[24px] leading-[1.15] font-bold">
+        {/* The whole card is the link. Its focus ring is drawn just inside the card's edge,
+            as the card clips anything outside it. */}
         <Link
           href={`/courses/${course.code}`}
-          className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:rounded-[28px] focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-white"
+          className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:rounded-[28px] focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-white"
         >
           {course.title}
         </Link>

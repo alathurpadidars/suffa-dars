@@ -42,7 +42,7 @@ export function ProgrammePage({ course }: { course: Course }) {
 /**
  * The catalogue API did not answer. Says so plainly and offers to load the page again;
  * nothing about the course is guessed. Any course page (free or paid) uses it. At least
- * one screen tall, as the loading state before it, so the footer does not jump into view.
+ * one screen tall, so the footer stays below the fold.
  */
 export function ProgrammeError({ code }: { code: string }) {
   const t = useTranslations('site.programme');

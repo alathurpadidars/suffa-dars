@@ -10,7 +10,7 @@ Next.js 16 (App Router), strict TypeScript, Tailwind CSS 4, next-intl. See [docs
 | **Student area** (as the app) | `/en/learn`  | My learning (my courses and free classes), Course, Lesson (player frame and Ask a doubt), My doubts (with answers), Profile (details, courses, receipts)                       |
 | **Admin**                     | `/en/admin`  | Overview (counts, open doubts, recent payments, recent classes), Classes (list, add, edit, publish), Students (list, add, detail), Payments (read-only), Doubts (list, answer) |
 
-All of it runs on a **development mock** of the API until the API's modules exist. The three areas share one mock database in the browser: a class that admin publishes as free appears on the website, a student who registers appears in admin, and an answer that admin gives appears in the student's My doubts.
+The **public website pages** (home, courses, course, fees) read the courses and their plans from the **real API**, on the server; see [The public website pages](#the-public-website-pages). Everything else (sign-in, the student area, admin, free classes) runs on a **development mock** of the API until the API's modules exist. Those areas share one mock database in the browser: a class that admin publishes as free appears on the website, a student who registers appears in admin, and an answer that admin gives appears in the student's My doubts.
 
 ## Run it
 
@@ -26,7 +26,7 @@ pnpm dev                         # web on http://localhost:3000 (turbo runs ever
 pnpm --filter @suffa/web dev
 ```
 
-Open **http://localhost:3000/en** (website), **/en/sign-in** (any 6-digit code works in the mock), **/en/learn** (student area) and **/en/admin** (admin). Malayalam is `/ml/…`, which shows English text until it is translated ([packages/i18n/NEEDS_TRANSLATION.md](../../packages/i18n/NEEDS_TRANSLATION.md)).
+The website pages need the API running too (`pnpm dev` from the root starts both); without it they show "could not load" messages. Open **http://localhost:3000/en** (website), **/en/sign-in** (any 6-digit code works in the mock), **/en/learn** (student area) and **/en/admin** (admin). Malayalam is `/ml/…`, which shows English text until it is translated ([packages/i18n/NEEDS_TRANSLATION.md](../../packages/i18n/NEEDS_TRANSLATION.md)).
 
 | Command (from the root)              | What it does                                                                                                                                                                                                                                                         |
 | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -44,13 +44,40 @@ There is no sign-in API yet (auth module, seat A). Until there is:
 
 Both checks call `isPreviewAvailable()` in [lib/preview-access.ts](lib/preview-access.ts). Replace it with real session and permission checks (see below), then delete it.
 
+## The public website pages
+
+The home page, the course list (`/courses`), each course (`/courses/{code}`) and the fees page (`/fees`) are Server Components. They get the courses, subjects and fee plans from `GET /v1/courses` and `GET /v1/courses/{code}` through [lib/api/site.server.ts](lib/api/site.server.ts). The About, Help, Privacy and Refund pages use only text from `packages/i18n`.
+
+- **Always the real API.** These requests go to `NEXT_PUBLIC_API_URL`, whatever `NEXT_PUBLIC_API_MODE` says. The browser mock cannot run on the server, so mock mode does **not** replace them. Without a reachable API the pages still open, with their "could not load" messages; a course page never turns that into a 404.
+- **Environment variables** (names only; values go in your own `.env.local`, never in the repository): `NEXT_PUBLIC_API_URL`, the API's address, for example `http://localhost:4000` in development. Next.js writes `NEXT_PUBLIC_*` values into the build, so set it **before** `pnpm build`, not only before `next start`. `NEXT_PUBLIC_API_MODE` changes only the browser parts (sign-in, student area, admin, free classes).
+- **Services needed:** the API (`apps/api`) and, behind it, your PostgreSQL database on the dev server with the seed data (`pnpm db:migrate`, `pnpm db:seed`). See [docs/run-on-your-laptop.md](../../docs/run-on-your-laptop.md).
+- **Caching:** each answer is kept for 60 seconds per language, tagged `catalogue` (`CATALOGUE_REVALIDATE_SECONDS`, `CATALOGUE_TAG`). A request gives up after 8 seconds (`CATALOGUE_TIMEOUT_MS`) and the page shows its "could not load" state.
+- **When the API is down:** the home page and `/courses` are built ahead of time and rebuilt in the background. If a rebuild cannot reach the API, the running server keeps the last good page and tries again on the next visit (`loadPrebuiltCourses`). During `pnpm build` the build does not fail: the page is built with its "could not load" message and the home page's own text, and it is replaced by the first rebuild that reaches the API. The course and fees pages are built on each visit; they show the last good answer from the cache, or their "could not load" state if there is none. An unexpected error shows the website's error page (`app/[locale]/(public)/error.tsx`, "Try again" and "Go to the home page"), never the error's details.
+- **Free classes** wait for `GET /v1/classes`, which the API does not serve yet (proposed in `packages/contracts/src/catalogue.ts`). Until then [lib/site/free-classes.ts](lib/site/free-classes.ts) sets `FREE_CLASSES_LIVE = false`: the free course pages say the first lesson is being prepared, `/free-classes` says nothing is published yet (and asks search engines not to index it), and `/classes/{id}` answers 404. Set it to `true` once the API serves both endpoints.
+
+**Testing without the real API.** The unit tests pass their own `fetch` with contract-valid sample answers (`lib/api/site.server.test.ts`, `components/**/*.test.ts`), so `pnpm --filter @suffa/web test` needs no network. For a browser check you may point `NEXT_PUBLIC_API_URL` at a small local server that answers `GET /v1/courses` with data shaped by `CourseSchema` (sample titles only, never real fees or academic text). Such a check proves the pages, not the API: say so in the pull request, and delete `apps/web/.next` and build again with the real address afterwards, because the build keeps the address it was given.
+
+**Checking against the real API:**
+
+1. Start the API and your database (`pnpm dev` from the root), then open <http://127.0.0.1:4000/v1/courses>: it lists the published courses.
+2. Open <http://localhost:3000/en> and <http://localhost:3000/ml>: the course cards, subjects and fees match the API's answer; a course without plans says its fees are not announced yet.
+3. Open `/en/courses/men`, `/en/courses/women`, `/en/courses/tahseen`, `/en/courses/qasas` and `/en/fees`; then `/en/courses/no-such-course` answers 404.
+4. Stop the API and reload: the pages show "could not load" messages, not a 404 and not an endless spinner. Start it again: the pages recover within a minute.
+5. For the background rebuild, run `pnpm --filter @suffa/web build` and `pnpm --filter @suffa/web start` with the API running, then repeat step 4: the home page and `/courses` keep their last good content while the API is down.
+
+**Known limitations:**
+
+- A 404 page (an unknown course, for example) arrives as an empty page that the browser fills in with JavaScript. The status (404) and `noindex` are correct. This is how Next.js 16.5 renders `notFound()` from a page; a follow-up may revisit it.
+- When the API stops answering in the middle of a background rebuild, the page is not delayed (8 seconds at most), but Next.js drops our time limit for that background request, so its connection can stay open for up to about five minutes, and the fresh answer may wait that long.
+- The scroll reveal (`site-reveal` in [app/globals.css](app/globals.css)) needs CSS scroll-driven animations; older browsers, printing and "reduce motion" show the pages without it. A full-page screenshot taken without scrolling shows the row that sits on the fold half faded in, as a visitor sees it at that point.
+
 ## Where the data comes from
 
 Each area talks to one interface, which has two adapters, chosen by `NEXT_PUBLIC_API_MODE` ([lib/api/mode.ts](lib/api/mode.ts)):
 
 | Interface                                                                | Used by                                     | HTTP adapter                                           |
 | ------------------------------------------------------------------------ | ------------------------------------------- | ------------------------------------------------------ |
-| `SiteApi` ([lib/api/site.ts](lib/api/site.ts))                           | website                                     | [site.http.ts](lib/api/site.http.ts)                   |
+| `SiteApi` ([lib/api/site.ts](lib/api/site.ts))                           | website: free classes in the browser        | [site.http.ts](lib/api/site.http.ts)                   |
 | `LearnerApi` ([lib/api/learner.ts](lib/api/learner.ts))                  | sign-in, student area                       | [learner.http.ts](lib/api/learner.http.ts)             |
 | `AdminApi` ([lib/api/admin.ts](lib/api/admin.ts))                        | admin: students, payments, doubts, overview | [admin.http.ts](lib/api/admin.http.ts)                 |
 | `AdminClassesApi` ([lib/api/admin-classes.ts](lib/api/admin-classes.ts)) | admin: classes                              | [admin-classes.http.ts](lib/api/admin-classes.http.ts) |
@@ -68,7 +95,7 @@ What is sample data in the mock: the courses, the fee (shown as "to be announced
 
 ```
 app/[locale]/layout.tsx                 html, fonts, shared strings for the browser
-app/[locale]/(public)/…                 website: home, courses, free-classes, classes/[id]
+app/[locale]/(public)/…                 website: home, courses, fees, about, help, privacy, refund, free-classes, classes/[id]; error.tsx
 app/[locale]/(auth)/sign-in/            sign-in and registration, in the website's frame
 app/[locale]/(student)/learn/…          student area: home, courses/[code], classes/[id], doubts, profile
 app/[locale]/(admin)/admin/…            admin: overview, classes, students, payments, doubts
@@ -82,6 +109,8 @@ components/labels.tsx, states.tsx       badges and loading / error / empty state
 lib/site, lib/learn, lib/admin          TanStack Query hooks per area; a change in one area refreshes the others
 lib/admin-classes/                      class list and form helpers
 lib/api/                                interfaces, HTTP adapters, ApiError, the development mock
+lib/api/site.server.ts                  the public catalogue for Server Components (always the real API)
+lib/site/free-classes.ts                FREE_CLASSES_LIVE: off until the API serves GET /v1/classes
 lib/countries.ts                        country list, phone numbers to E.164
 e2e/                                    browser journeys (class publishing; register, ask, answer; add student; privacy)
 ```
@@ -141,7 +170,7 @@ Errors are RFC 9457 `application/problem+json` with `code`. On a 400, add `error
 
 When the API is ready:
 
-1. Set `NEXT_PUBLIC_API_MODE=http` and `NEXT_PUBLIC_API_URL=http://localhost:4000` in `.env.local`, and run the e2e journeys by hand.
+1. Set `NEXT_PUBLIC_API_MODE=http` and `NEXT_PUBLIC_API_URL=http://localhost:4000` in `.env.local`, and run the e2e journeys by hand. (The public website pages already use the API; see above.)
 2. Replace `isPreviewAvailable()` with session checks: for `/admin`, signed in, 2FA verified and the right permission from `GET /v1/admin/me`; for `/learn`, a student session. Redirect signed-out users to sign-in in `proxy.ts`. Remove the `enabled` guard in `useMe()` (lib/learn/queries.ts).
 3. Delete `lib/api/mock/`, the dev banner and notice, and the `NEXT_PUBLIC_API_MODE` switch.
 

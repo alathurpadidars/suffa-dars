@@ -2,7 +2,7 @@
 
 **For every developer, in plain words.** Follow this once, from top to bottom. It takes under an hour. At the end, your laptop runs:
 
-- the **website** at <http://localhost:3000>. For now it still shows sample data; it uses the API from phase 2.
+- the **website** at <http://localhost:3000>. Its home, course and fee pages show the courses and plans from the API below; sign-in, the student area and admin still use sample data until phase 2.
 - the **API** at <http://127.0.0.1:4000>, with the real courses and plans from your own database,
 - the **sign-in emulator**, a stand-in for Firebase, so you can sign in with a made-up phone number. No SMS and no cost.
 

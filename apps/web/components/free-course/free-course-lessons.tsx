@@ -9,6 +9,7 @@ import { LoadError, Loading } from '@/components/states';
 import { Link } from '@/i18n/navigation';
 import { useDate } from '@/lib/format';
 import { classesOfCourse } from '@/lib/site/catalogue';
+import { FREE_CLASSES_LIVE } from '@/lib/site/free-classes';
 import { useFreeClasses } from '@/lib/site/queries';
 
 /**
@@ -16,8 +17,20 @@ import { useFreeClasses } from '@/lib/site/queries';
  * from the free classes list (GET /v1/classes?access=free, still PROPOSED in
  * packages/contracts/src/catalogue.ts), matched to the course by subject. Each row opens
  * the class page that already exists (/classes/{id}), which decides who may watch.
+ * Until the API serves that list (lib/site/free-classes.ts), the section says the first
+ * lesson is being prepared, with nothing to load: no spinner, no error, no layout shift.
  */
 export function FreeCourseLessons({ course }: { course: Course }) {
+  const t = useTranslations('site.freeCourse');
+  if (!FREE_CLASSES_LIVE) {
+    return (
+      <p className={leadClass}>{course.format === 'audio' ? t('partsEmpty') : t('lessonsEmpty')}</p>
+    );
+  }
+  return <FreeCourseLessonList course={course} />;
+}
+
+function FreeCourseLessonList({ course }: { course: Course }) {
   const t = useTranslations('site.freeCourse');
   const tc = useTranslations('site.freeClasses');
   const date = useDate();

@@ -21,7 +21,9 @@ export async function PublicSite({ children, hero }: { children: ReactNode; hero
   const { hero: homeHero, app } = site.home;
   return (
     <NextIntlClientProvider messages={{ common, site: { ...site, home: { hero: homeHero, app } } }}>
-      <SiteShell hero={hero}>{children}</SiteShell>
+      <SiteShell hero={hero} reveal>
+        {children}
+      </SiteShell>
     </NextIntlClientProvider>
   );
 }
@@ -30,7 +32,16 @@ export async function PublicSite({ children, hero }: { children: ReactNode; hero
  * The public website's frame, as in the approved prototype (design/prototypes/website):
  * the blue header and the deep navy footer. Admin has its own, separate layout.
  */
-export async function SiteShell({ children, hero }: { children: ReactNode; hero?: boolean }) {
+export async function SiteShell({
+  children,
+  hero,
+  reveal,
+}: {
+  children: ReactNode;
+  hero?: boolean;
+  /** Fade the page's blocks in as they scroll into view ("site-reveal", app/globals.css). */
+  reveal?: boolean;
+}) {
   const t = await getTranslations('site');
 
   return (
@@ -43,7 +54,7 @@ export async function SiteShell({ children, hero }: { children: ReactNode; hero?
       </a>
       <DevNotice />
       <SiteHeader hero={hero} />
-      <main id="main" className="flex-1">
+      <main id="main" className={reveal ? 'site-reveal flex-1' : 'flex-1'}>
         {children}
       </main>
       <SiteFooter />

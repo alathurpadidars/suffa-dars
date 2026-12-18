@@ -42,10 +42,11 @@ export function FreeCourseCard(props: {
       </div>
       <div className="flex flex-1 flex-col gap-1.5 px-[22px] pt-5 pb-6">
         <h3 className="font-display text-[22px] leading-[1.15] font-bold">
-          {/* The whole card is the link; the title names it. */}
+          {/* The whole card is the link; the title names it. Its focus ring is drawn just
+              inside the card's edge, as the card clips anything outside it. */}
           <Link
             href={props.href}
-            className="rounded-sm after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:rounded-[26px] focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-brand"
+            className="rounded-sm after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:rounded-[26px] focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-brand"
           >
             {props.title}
           </Link>

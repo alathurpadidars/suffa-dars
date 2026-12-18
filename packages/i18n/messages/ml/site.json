@@ -441,6 +441,12 @@
       "watchMessage": "You are signed in. Open the class in My learning.",
       "soonMessage": "Watching opens when sign-in is ready.",
       "subject": "Subject"
+    },
+    "error": {
+      "title": "Something went wrong",
+      "body": "This page could not be shown. Please try again in a moment.",
+      "retry": "Try again",
+      "home": "Go to the home page"
     }
   }
 }

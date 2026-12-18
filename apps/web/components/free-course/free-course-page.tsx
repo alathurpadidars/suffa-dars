@@ -11,6 +11,7 @@ import { PageHero } from '@/components/site/page-hero';
 import { SoonPill } from '@/components/site/site-nav';
 import { Link } from '@/i18n/navigation';
 import { coverCode } from '@/lib/site/catalogue';
+import { FREE_CLASSES_LIVE } from '@/lib/site/free-classes';
 import { FreeCourseLessons } from './free-course-lessons';
 
 // The page of a free course (Tahseen, Qasas: decision log D-02), built to `course(id)` in
@@ -55,9 +56,12 @@ export function FreeCoursePage({ course }: { course: Course }) {
         <div className="mt-[30px] flex flex-wrap gap-3">
           {/* Watching needs the lesson player and sign-in (issues #27 and #36). */}
           <SoonPill tone="dark" label={audio ? t('listen') : t('watch')} />
-          <Link href="/free-classes" className={pillClasses({ variant: 'glass' })}>
-            {t('allFree')}
-          </Link>
+          {/* Left out until the API serves the free classes (lib/site/free-classes.ts). */}
+          {FREE_CLASSES_LIVE ? (
+            <Link href="/free-classes" className={pillClasses({ variant: 'glass' })}>
+              {t('allFree')}
+            </Link>
+          ) : null}
         </div>
       </PageHero>
 

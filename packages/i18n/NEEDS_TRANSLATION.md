@@ -52,7 +52,7 @@ Keep placeholders such as `{title}`, `{count}` and `{fields}` unchanged. Keep th
 | `common.labels.fee.toBeAnnounced`               | Fee to be announced                                                                                              |
 | `common.labels.fee.from`                        | From {amount}                                                                                                    |
 
-## messages/ml/site.json (334)
+## messages/ml/site.json (338)
 
 | Key                                | English                                                                                                                                                                                                                              |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -390,6 +390,10 @@ Keep placeholders such as `{title}`, `{count}` and `{fields}` unchanged. Keep th
 | `site.home.doubts.shared.body`     | Students of the same batch and track see the same chat.                                                                                                                                                                              |
 | `site.home.doubts.women.title`     | Private for women                                                                                                                                                                                                                    |
 | `site.home.doubts.women.body`      | Women’s chats are seen only by women students and permitted staff.                                                                                                                                                                   |
+| `site.error.title`                 | Something went wrong                                                                                                                                                                                                                 |
+| `site.error.body`                  | This page could not be shown. Please try again in a moment.                                                                                                                                                                          |
+| `site.error.retry`                 | Try again                                                                                                                                                                                                                            |
+| `site.error.home`                  | Go to the home page                                                                                                                                                                                                                  |
 
 ## messages/ml/auth.json (43)
 

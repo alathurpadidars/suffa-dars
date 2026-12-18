@@ -101,8 +101,8 @@ All variables are validated at start-up (`env.ts`). `.env.example` lists every o
 | `DATABASE_URL` | api, worker | Your database on `suffa-dev` | Neon |
 | `BETTER_AUTH_SECRET` | api | Any random 32+ bytes | Secret store |
 | `APP_URL`, `API_URL` | web, api | `http://localhost:3000`, `http://localhost:4000` | Public URLs |
-| `NEXT_PUBLIC_API_URL` | web (browser) | `http://localhost:4000` | Public API URL |
-| `NEXT_PUBLIC_API_MODE` | web | `mock` (website, student area and admin on sample data in the browser) or `http` | Ignored: production always uses the API |
+| `NEXT_PUBLIC_API_URL` | web (server and browser; written into the build, so set it before `pnpm build`) | `http://localhost:4000` | Public API URL |
+| `NEXT_PUBLIC_API_MODE` | web | `mock` (sign-in, student area, admin and free classes on sample data in the browser; the website's course and fee pages always call the API) or `http` | Ignored: production always uses the API |
 | `S3_ENDPOINT`, `S3_FORCE_PATH_STYLE` | api, worker | `http://suffa-dev:9000`, `true` (MinIO) | Unset (Amazon S3) |
 | `S3_REGION`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | api, worker | `us-east-1`, `suffa-<name>`, shared dev key | `ap-south-1`, least-privilege IAM user |
 | `EMAIL_PROVIDER`, `SMTP_URL` | api, worker | `smtp`, `smtp://suffa-dev:1025` (Mailpit) | `resend`, `SMTP_URL` unset |

@@ -1,6 +1,6 @@
 import { Course, PublicClass } from '@suffa/contracts/catalogue';
 import { createElement, type ReactNode } from 'react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   CATALOGUE_FIXTURE,
   FREE_CLASSES_FIXTURE,
@@ -31,6 +31,13 @@ vi.mock('@/components/site/course-detail', () => ({
 }));
 const freeClasses = vi.fn();
 vi.mock('@/lib/site/queries', () => ({ useFreeClasses: () => freeClasses() }));
+// GET /v1/classes is not served yet (lib/site/free-classes.ts): off unless a test turns it on.
+const classesApi = vi.hoisted(() => ({ live: false }));
+vi.mock('@/lib/site/free-classes', () => ({
+  get FREE_CLASSES_LIVE() {
+    return classesApi.live;
+  },
+}));
 
 const { FreeCoursePage } = await import('./free-course-page');
 const { FreeCourseLessons } = await import('./free-course-lessons');
@@ -75,15 +82,25 @@ describe('FreeCoursePage', () => {
     expect(text).toContain('The first part is being prepared.');
   });
 
-  it('offers watching only as "Soon", and opens the existing free classes', () => {
+  it('offers watching only as "Soon", with no link to free classes the API does not serve', () => {
     const { html, text } = renderWithIntl(
       createElement(FreeCoursePage, { course: TAHSEEN_COURSE_FIXTURE }),
     );
     expect(text).toContain('Watch the lessons');
     expect(text).toContain('(not available yet)');
-    expect(links(html)).toContain('/free-classes');
+    expect(links(html)).not.toContain('/free-classes');
+    expect(text).not.toContain('All free classes');
     expect(html).not.toContain('<button');
     expect(html).not.toContain('<form');
+  });
+
+  it('links to all free classes once the API serves them', () => {
+    classesApi.live = true;
+    const { html } = renderWithIntl(
+      createElement(FreeCoursePage, { course: TAHSEEN_COURSE_FIXTURE }),
+    );
+    classesApi.live = false;
+    expect(links(html)).toContain('/free-classes');
   });
 
   it('says nothing the API does not send: no lesson count, teacher, class day or length', () => {
@@ -103,7 +120,25 @@ describe('FreeCoursePage', () => {
   });
 });
 
-describe('FreeCourseLessons', () => {
+describe('FreeCourseLessons while the API does not serve free classes', () => {
+  it('says the first lesson or part is being prepared, asking nothing and linking nowhere', () => {
+    freeClasses.mockClear();
+    const video = lessons(TAHSEEN_COURSE_FIXTURE);
+    expect(video.text).toBe('The first lesson is being prepared.');
+    expect(lessons(QASAS_COURSE_FIXTURE).text).toBe('The first part is being prepared.');
+    expect(freeClasses).not.toHaveBeenCalled();
+    expect(video.html).not.toMatch(/<a |role="status"|role="alert"|<button/);
+  });
+});
+
+describe('FreeCourseLessons once the API serves free classes', () => {
+  beforeEach(() => {
+    classesApi.live = true;
+  });
+  afterEach(() => {
+    classesApi.live = false;
+  });
+
   it('lists the course’s own free classes, each opening its class page', () => {
     freeClasses.mockReturnValue({ data: FREE_CLASSES_FIXTURE });
     const { html, text } = lessons(TAHSEEN_COURSE_FIXTURE);

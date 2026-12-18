@@ -5,8 +5,11 @@ import {
   CATALOGUE_REVALIDATE_SECONDS,
   CATALOGUE_TAG,
   CATALOGUE_TIMEOUT_MS,
+  CatalogueUnavailableError,
   loadCourse,
   loadCourses,
+  loadPrebuiltCourses,
+  rebuildsInBackground,
 } from './site.server';
 
 // Test fixture only: the shape of GET /v1/courses (packages/contracts/src/catalogue.ts).
@@ -158,5 +161,60 @@ describe('server catalogue', () => {
     const result = await loadCourses('en');
     expect(result.status).toBe('error');
     vi.unstubAllEnvs();
+  });
+});
+
+// The home page and the course list are built ahead of time and rebuilt in the background
+// (issue #35, audit B2). The environments: the running server, `next build`, `next dev`.
+const RUNNING = { NODE_ENV: 'production' };
+const BUILDING = { NODE_ENV: 'production', NEXT_PHASE: 'phase-production-build' };
+const DEV = { NODE_ENV: 'development' };
+
+describe('catalogue for pages built ahead of time', () => {
+  beforeEach(() => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+  });
+  afterEach(() => vi.restoreAllMocks());
+
+  it('rebuilds in the background only on the running production server', () => {
+    expect(rebuildsInBackground(RUNNING)).toBe(true);
+    expect(rebuildsInBackground(BUILDING)).toBe(false);
+    expect(rebuildsInBackground(DEV)).toBe(false);
+    expect(rebuildsInBackground({ NODE_ENV: 'test' })).toBe(false);
+  });
+
+  it('returns the courses as loadCourses does', async () => {
+    const { options } = api(200, { items: [men] });
+    for (const env of [RUNNING, BUILDING, DEV]) {
+      expect(await loadPrebuiltCourses('en', options, env)).toEqual({ status: 'ok', data: [men] });
+    }
+  });
+
+  it('throws while the server rebuilds the page, so the last good page stays', async () => {
+    const { options } = api(503, { title: 'Unavailable', status: 503, code: 'UNAVAILABLE' });
+    const rebuild = loadPrebuiltCourses('ml', options, RUNNING);
+    await expect(rebuild).rejects.toThrow(CatalogueUnavailableError);
+    await expect(rebuild).rejects.toThrow('Catalogue unavailable (UNAVAILABLE)');
+  });
+
+  it('throws on a timeout while rebuilding, never treating it as no courses', async () => {
+    vi.useFakeTimers();
+    const hang: typeof fetch = (_input, init) =>
+      new Promise((_resolve, reject) => {
+        init?.signal?.addEventListener('abort', () => reject(new DOMException('', 'AbortError')));
+      });
+    const rebuild = loadPrebuiltCourses('en', { baseUrl: BASE, fetchImpl: hang }, RUNNING);
+    const caught = rebuild.catch((error: unknown) => error);
+    await vi.advanceTimersByTimeAsync(CATALOGUE_TIMEOUT_MS);
+    expect(await caught).toBeInstanceOf(CatalogueUnavailableError);
+    vi.useRealTimers();
+  });
+
+  it('returns the failure while `next build` makes the first copy, and in development', async () => {
+    const { options } = api(503, { title: 'Unavailable', status: 503, code: 'UNAVAILABLE' });
+    for (const env of [BUILDING, DEV]) {
+      const result = await loadPrebuiltCourses('en', options, env);
+      expect(result.status).toBe('error');
+    }
   });
 });

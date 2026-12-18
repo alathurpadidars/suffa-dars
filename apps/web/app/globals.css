@@ -102,24 +102,43 @@
 }
 
 /*
- * The home page's scroll reveal (the prototype's `.rv`): titles, text, cards and
- * questions fade up a little as they scroll into view. CSS only, no script:
- * - without support for scroll-driven animations, or with reduced motion asked for,
- *   nothing moves and everything is simply there;
- * - nothing is hidden from search engines or screen readers, and an element already
- *   on screen is shown as it is;
- * - only opacity and translate change, so nothing around it moves (no layout shift).
- * The hero is left out (it is on screen when the page opens), and so is anything inside
- * a card that already fades, so each card moves as one.
+ * The website's scroll reveal (the prototype's `.rv`, design/prototypes/website): titles,
+ * text, cards and questions fade up out of a light blur as they scroll into view, the
+ * cards of a row one after another. CSS only, no script:
+ * - only where the browser has scroll-driven animations (tested in Chromium 160,
+ *   Firefox 162 and WebKit 27); in older browsers, with reduced motion asked for, and
+ *   in print, nothing moves and everything is simply there;
+ * - nothing is hidden from search engines or screen readers, and an element already on
+ *   screen is shown as it is;
+ * - an element that has not reached the screen yet is not hidden either (`forwards`, not
+ *   `both`): it fades out only at the very edge, with none of it showing, then fades in.
+ *   So full-page screenshots and anything that reads the page without scrolling see it all;
+ * - only opacity, translate and blur change, so nothing around it moves (no layout shift).
+ * The first block of each page (its hero) is left out, as it is on screen when the page
+ * opens, and so is anything inside a block that already fades, so each card moves as one.
+ * On <main> of the public website (PublicSite in components/site/site-shell.tsx).
  */
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .home-reveal
+    .site-reveal
+      > *
       > :not(:first-child)
-      :is(h2, p, ul > li, ol > li, details, figure):not(li *, figure *) {
-      animation: suffa-reveal linear both;
+      :is(h2, p, ul > li, ol > li, details, figure):not(li *, figure *, details *) {
+      animation: suffa-reveal forwards cubic-bezier(0.22, 0.61, 0.36, 1);
       animation-timeline: view();
       animation-range: entry 0% entry 70%;
+    }
+    /* Cards side by side settle one after another, as the prototype's do. They all start
+       at the edge (entry 0%), so none is ever partly shown and then hidden; only the end
+       moves. (The same start of selector as the rule above, so these win over its range.) */
+    .site-reveal > * > :not(:first-child) :is(ul, ol) > li:nth-child(4n + 2) {
+      animation-range: entry 0% entry 76%;
+    }
+    .site-reveal > * > :not(:first-child) :is(ul, ol) > li:nth-child(4n + 3) {
+      animation-range: entry 0% entry 82%;
+    }
+    .site-reveal > * > :not(:first-child) :is(ul, ol) > li:nth-child(4n + 4) {
+      animation-range: entry 0% entry 88%;
     }
   }
 }
@@ -128,6 +147,7 @@
   from {
     opacity: 0;
     translate: 0 16px;
+    filter: blur(6px);
   }
 }
 

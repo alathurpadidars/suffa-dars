@@ -21,9 +21,10 @@ vi.mock(
   'next-intl/server',
   async () => (await import('@/lib/test-utils/render-server')).intlServerMock,
 );
+// The page asks through loadPrebuiltCourses (lib/api/site.server.ts, tested there).
 const loadCourses = vi.fn();
 vi.mock('@/lib/api/site.server', () => ({
-  loadCourses: (...args: unknown[]) => loadCourses(...args),
+  loadPrebuiltCourses: (...args: unknown[]) => loadCourses(...args),
 }));
 vi.mock('@/i18n/locale', () => ({
   localeFrom: async (params: Promise<{ locale: string }>) => (await params).locale,

@@ -1,5 +1,6 @@
 'use client';
 
+import type { AccessStatus } from '@suffa/contracts/admissions';
 import type { Course, CourseAudience } from '@suffa/contracts/catalogue';
 import type { Track } from '@suffa/contracts/common';
 import type { DoubtStatus } from '@suffa/contracts/doubts';
@@ -58,9 +59,18 @@ export function PaymentStatusBadge({ status }: { status: PaymentStatus }) {
   return <Badge tone={status === 'captured' ? 'success' : 'neutral'}>{t(status)}</Badge>;
 }
 
-export function AccessBadge({ accessLevel }: { accessLevel: AccessLevel }) {
-  const t = useTranslations('common.labels.access');
-  return <Badge tone={accessLevel === 'free' ? 'accent' : 'brand'}>{t(accessLevel)}</Badge>;
+const accessTone = { active: 'success', payment_due: 'warning', ended: 'neutral' } as const;
+
+export function AccessBadge(props: { accessLevel: AccessLevel } | { access: AccessStatus }) {
+  const level = useTranslations('common.labels.access');
+  const status = useTranslations('learn.myCourse.access');
+  if ('access' in props)
+    return <Badge tone={accessTone[props.access]}>{status(props.access)}</Badge>;
+  return (
+    <Badge tone={props.accessLevel === 'free' ? 'accent' : 'brand'}>
+      {level(props.accessLevel)}
+    </Badge>
+  );
 }
 
 /**

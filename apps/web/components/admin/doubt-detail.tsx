@@ -5,13 +5,13 @@ import { type AdminDoubt, ANSWER_MAX, AnswerDoubtRequest } from '@suffa/contract
 import { Button, describedBy, Field, Notice, Textarea } from '@suffa/ui';
 import { useTranslations } from 'next-intl';
 import { type FormEvent, useState } from 'react';
+import { BackLink } from '@/components/back-link';
 import { DoubtStatusBadge, TrackBadge } from '@/components/labels';
 import { DetailList, EmptyState, LoadError, Loading, Panel } from '@/components/states';
 import { useAnswerDoubt, useCan, useDoubt } from '@/lib/admin/queries';
 import { ApiError } from '@/lib/api/api-error';
 import { check } from '@/lib/form-errors';
 import { useDate, useRelativeTime } from '@/lib/format';
-import { BackLink } from './student-detail';
 
 export function DoubtDetail({ doubtId }: { doubtId: string }) {
   const t = useTranslations('admin.doubt');

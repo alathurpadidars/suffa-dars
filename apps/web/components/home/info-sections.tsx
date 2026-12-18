@@ -82,7 +82,7 @@ export async function DoubtsSection() {
           <p className="max-w-[80%] self-start rounded-[18px] rounded-es-[6px] bg-band px-3.5 py-2.5 text-[15px]">
             {t('reply')}
             <small className="mt-0.5 block text-xs opacity-75">
-              <span className="font-bold text-[#a86a00]">{t('sampleReply')}</span> ·{' '}
+              <span className="font-bold text-(color:--suffa-reply)">{t('sampleReply')}</span> ·{' '}
               {t('replyTime')}
             </small>
           </p>
@@ -210,10 +210,10 @@ export async function AboutSection() {
     colour: string;
     icon: IconName;
   }[] = [
-    { key: 'asatid', colour: '#0859df', icon: 'star' },
-    { key: 'anywhere', colour: '#157a58', icon: 'globe' },
-    { key: 'women', colour: '#0e7490', icon: 'shield' },
-    { key: 'kitabs', colour: '#6d4ae0', icon: 'book' },
+    { key: 'asatid', colour: 'var(--suffa-blue)', icon: 'star' },
+    { key: 'anywhere', colour: 'var(--suffa-green-ink-fixed)', icon: 'globe' },
+    { key: 'women', colour: 'var(--suffa-teal)', icon: 'shield' },
+    { key: 'kitabs', colour: 'var(--suffa-violet)', icon: 'book' },
   ];
 
   return (
@@ -284,19 +284,19 @@ export async function AppBand() {
   return (
     <section id="app" aria-labelledby="app-title">
       <div className={wrap}>
-        <div className="surface-dark relative isolate grid grid-cols-[minmax(0,1fr)_auto] items-center gap-7 overflow-hidden rounded-[32px] bg-[linear-gradient(150deg,#0d63ea,#062a66)] p-[clamp(28px,5vw,56px)] text-white max-[700px]:grid-cols-1">
+        <div className="surface-dark relative isolate grid grid-cols-[minmax(0,1fr)_auto] items-center gap-7 overflow-hidden rounded-[32px] bg-[linear-gradient(150deg,var(--suffa-banner-start),var(--suffa-banner-end))] p-[clamp(28px,5vw,56px)] text-white max-[700px]:grid-cols-1">
           <StarField />
           <div>
             <h2 id="app-title" className={h2Class}>
               {t('title')}
             </h2>
-            <p className="mt-2.5 text-[17px] text-[#c9dbff]">{t('body')}</p>
+            <p className="mt-2.5 text-[17px] text-(color:--suffa-banner-body)">{t('body')}</p>
             <StoreButtons />
           </div>
           <Image
             src={appIcon}
             alt={t('iconAlt')}
-            className="size-[120px] rounded-[30px] shadow-[0_20px_40px_-20px_#000] max-[700px]:hidden"
+            className="size-[120px] rounded-[30px] shadow-[0_20px_40px_-20px_var(--suffa-black)] max-[700px]:hidden"
           />
         </div>
       </div>

@@ -38,7 +38,7 @@ export function AdminNav({ onNavigate }: { onNavigate?: () => void }) {
     <nav aria-label={t('label')}>
       {visibleNav(permissions).map((group) => (
         <div key={group.key}>
-          <p className="px-2.5 pt-3.5 pb-1 text-xs font-semibold text-[#9db8ea]">
+          <p className="px-2.5 pt-3.5 pb-1 text-xs font-semibold text-(color:--suffa-sidebar-caption)">
             {t(`groups.${group.key}`)}
           </p>
           <ul className="flex flex-col gap-1">
@@ -55,8 +55,8 @@ export function AdminNav({ onNavigate }: { onNavigate?: () => void }) {
                       'flex min-h-[42px] items-center gap-3 rounded-xl px-3 text-[15px] transition-colors',
                       'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white',
                       current
-                        ? 'bg-white font-semibold text-[#0a3a9a] shadow-[0_10px_20px_-12px_#000]'
-                        : 'font-medium text-[#dce8ff] hover:bg-white/8 hover:text-white',
+                        ? 'bg-white font-semibold text-(color:--suffa-sidebar-active) shadow-[0_10px_20px_-12px_var(--suffa-black)]'
+                        : 'font-medium text-(color:--suffa-navigation-text) hover:bg-white/8 hover:text-white',
                     )}
                   >
                     <Icon aria-hidden="true" className="size-[1.125rem] shrink-0" />

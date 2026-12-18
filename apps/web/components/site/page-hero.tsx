@@ -28,7 +28,7 @@ export function PageHero(props: {
   return (
     <section
       aria-labelledby={titleId}
-      className="surface-dark relative isolate -mt-[72px] overflow-hidden bg-[radial-gradient(60%_80%_at_90%_0,#7fb2ff55,transparent_70%),linear-gradient(150deg,#0d63ea,#0a43ae_55%,#062a66)] pt-[112px] pb-24 text-white rtl:bg-[radial-gradient(60%_80%_at_10%_0,#7fb2ff55,transparent_70%),linear-gradient(210deg,#0d63ea,#0a43ae_55%,#062a66)]"
+      className="surface-dark relative isolate -mt-[72px] overflow-hidden bg-[radial-gradient(60%_80%_at_90%_0,var(--suffa-banner-glow),transparent_70%),linear-gradient(150deg,var(--suffa-banner-start),#0a43ae_55%,var(--suffa-banner-end))] pt-[112px] pb-24 text-white rtl:bg-[radial-gradient(60%_80%_at_10%_0,var(--suffa-banner-glow),transparent_70%),linear-gradient(210deg,var(--suffa-banner-start),#0a43ae_55%,var(--suffa-banner-end))]"
     >
       <StarField />
       <div
@@ -40,7 +40,7 @@ export function PageHero(props: {
       >
         <div>
           <nav aria-label={t('breadcrumb')}>
-            <ol className="flex flex-wrap gap-1.5 text-sm text-[#bcd2fa]">
+            <ol className="flex flex-wrap gap-1.5 text-sm text-(color:--suffa-banner-caption)">
               <li>
                 <Link href="/" className="font-medium text-white hover:underline">
                   {t('home')}
@@ -67,7 +67,9 @@ export function PageHero(props: {
             {props.title}
           </h1>
           {props.lead ? (
-            <p className="mt-3 max-w-[60ch] text-lg text-[#d3e2ff]">{props.lead}</p>
+            <p className="mt-3 max-w-[60ch] text-lg text-(color:--suffa-banner-description)">
+              {props.lead}
+            </p>
           ) : null}
           {props.children}
         </div>
@@ -90,8 +92,8 @@ function PageWave() {
     >
       <defs>
         <linearGradient id={id} x1="0" y1="0" x2="1" y2="0">
-          <stop stopColor="#48c099" />
-          <stop offset="1" stopColor="#3d86ff" />
+          <stop stopColor="var(--suffa-green)" />
+          <stop offset="1" stopColor="var(--suffa-illustration-highlight)" />
         </linearGradient>
       </defs>
       <path

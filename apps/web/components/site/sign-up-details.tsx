@@ -33,21 +33,9 @@ import { useCountryName } from '@/lib/format';
 import { learnKeys, useMyProfile } from '@/lib/learn/queries';
 import { INDIAN_STATES, KERALA_DISTRICTS } from '@/lib/regions';
 import { StepHeading } from './sign-in-flow';
+import { useErrorText } from './use-error-text';
 
-const KNOWN_ERRORS = ['required', 'invalid', 'invalid_phone', 'too_long'] as const;
 const FIELDS = ['fullName', 'gender', 'country', 'state', 'district', 'place', 'whatsapp'];
-
-function useErrorText() {
-  const t = useTranslations('auth.errors');
-  return (code: string | undefined) =>
-    code
-      ? t(
-          (KNOWN_ERRORS as readonly string[]).includes(code)
-            ? (code as (typeof KNOWN_ERRORS)[number])
-            : 'invalid',
-        )
-      : undefined;
-}
 
 /**
  * After the Firebase sign-in (#36): a new student agrees to the privacy policy
@@ -167,7 +155,7 @@ function ConsentStep() {
 function DetailsStep() {
   const t = useTranslations('auth.details');
   const tg = useTranslations('common.labels.gender');
-  const errorText = useErrorText();
+  const errorText = useErrorText('profile');
   const countryName = useCountryName();
   const save = useSaveSignUp();
   const [form, setForm] = useState<DetailsForm>(() => {

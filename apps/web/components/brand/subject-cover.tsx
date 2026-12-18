@@ -39,7 +39,7 @@ export function SubjectCover(props: {
       {props.shade ? (
         <span
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-linear-to-b from-transparent via-navy/60 to-[#041a3d]/95"
+          className="absolute inset-0 -z-10 bg-linear-to-b from-transparent via-navy/60 to-(color:--suffa-cover-shade)/95"
         />
       ) : null}
       {props.children}

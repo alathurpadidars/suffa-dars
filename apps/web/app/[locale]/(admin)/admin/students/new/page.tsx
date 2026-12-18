@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { PageHeader } from '@/components/admin/page-header';
-import { BackLink } from '@/components/admin/student-detail';
 import { StudentForm } from '@/components/admin/student-form';
+import { BackLink } from '@/components/back-link';
 import { localeFrom, prepareLocale } from '@/i18n/locale';
 
 type Params = { params: Promise<{ locale: string }> };

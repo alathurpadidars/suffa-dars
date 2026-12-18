@@ -65,7 +65,8 @@ export function SiteHeader() {
     <header
       className={cn(
         'surface-dark sticky top-0 z-50 transition-[background-color,box-shadow] duration-200',
-        solid && 'bg-[#062a66]/92 shadow-[0_10px_30px_-20px_#000] backdrop-blur-[14px]',
+        solid &&
+          'bg-(color:--suffa-banner-end)/92 shadow-[0_10px_30px_-20px_var(--suffa-black)] backdrop-blur-[14px]',
       )}
     >
       <div className="relative mx-auto flex h-[72px] max-w-[1240px] items-center gap-5 px-[max(5vw,16px)]">
@@ -78,7 +79,7 @@ export function SiteHeader() {
           className={cn(
             'ms-auto gap-1 min-[961px]:flex',
             open
-              ? 'absolute inset-x-4 top-[72px] flex flex-col rounded-[18px] border border-white/15 bg-[#062a66] p-2 shadow-[0_20px_40px_-20px_#000]'
+              ? 'absolute inset-x-4 top-[72px] flex flex-col rounded-[18px] border border-white/15 bg-(color:--suffa-banner-end) p-2 shadow-[0_20px_40px_-20px_var(--suffa-black)]'
               : 'hidden',
           )}
         >
@@ -94,7 +95,7 @@ export function SiteHeader() {
                   'rounded-[10px] px-3 py-2.5 text-[15px] font-medium max-[960px]:p-3.5',
                   current
                     ? 'bg-white/12 text-white'
-                    : 'text-[#dce8ff] hover:bg-white/8 hover:text-white',
+                    : 'text-(color:--suffa-navigation-text) hover:bg-white/8 hover:text-white',
                 )}
               >
                 {t(key)}
@@ -130,7 +131,7 @@ function MenuSignIn({ label, onNavigate }: { label: string; onNavigate: () => vo
     <Link
       href="/sign-in"
       onClick={onNavigate}
-      className="rounded-[10px] p-3.5 text-[15px] font-medium text-[#dce8ff] hover:bg-white/8 hover:text-white min-[961px]:hidden"
+      className="rounded-[10px] p-3.5 text-[15px] font-medium text-(color:--suffa-navigation-text) hover:bg-white/8 hover:text-white min-[961px]:hidden"
     >
       {label}
     </Link>
@@ -217,7 +218,7 @@ function AccountMenu({ name }: { name: string }) {
       {open ? (
         <div
           id={menuId}
-          className="absolute end-0 top-[calc(100%+10px)] z-60 w-[min(340px,calc(100vw-32px))] rounded-[20px] border border-line bg-paper p-2 text-ink shadow-[0_30px_60px_-30px_#000]"
+          className="absolute end-0 top-[calc(100%+10px)] z-60 w-[min(340px,calc(100vw-32px))] rounded-[20px] border border-line bg-paper p-2 text-ink shadow-[0_30px_60px_-30px_var(--suffa-black)]"
         >
           {entries.map(({ key, href, icon }) => (
             <Link key={key} href={href} className={item} onClick={() => setOpen(false)}>

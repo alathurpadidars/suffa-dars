@@ -1,21 +1,14 @@
 'use client';
 
-import type { AccessStatus, Enrolment, Payment } from '@suffa/contracts/admissions';
+import type { Enrolment, Payment } from '@suffa/contracts/admissions';
 import { Badge, buttonClasses, Notice } from '@suffa/ui';
 import { useNow, useTranslations } from 'next-intl';
-import { EnrolmentStatusBadge } from '@/components/labels';
+import { AccessBadge, EnrolmentStatusBadge } from '@/components/labels';
 import { DetailList, EmptyState, LoadError, Loading, Panel } from '@/components/states';
 import { Link } from '@/i18n/navigation';
 import { useDate, useMoney } from '@/lib/format';
 import { isPaymentWaiting, lessonsOpenOn, receiptsOf } from '@/lib/learn/my-course';
 import { isSignedOut, useMyEnrolments, useMyPayments } from '@/lib/learn/queries';
-
-const accessTone = { active: 'success', payment_due: 'warning', ended: 'neutral' } as const;
-
-function AccessBadge({ access }: { access: AccessStatus }) {
-  const t = useTranslations('learn.myCourse.access');
-  return <Badge tone={accessTone[access]}>{t(access)}</Badge>;
-}
 
 /**
  * "My course" (#38): each course the student is in, with the plan, the access dates

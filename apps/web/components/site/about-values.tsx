@@ -9,11 +9,11 @@ const values: readonly {
   colour: string;
   icon: IconName;
 }[] = [
-  { key: 'asatid', colour: '#0859df', icon: 'star' },
-  // #157a58 rather than the prototype's #178a63, so white on it passes 4.5 : 1.
-  { key: 'anywhere', colour: '#157a58', icon: 'globe' },
-  { key: 'women', colour: '#0e7490', icon: 'shield' },
-  { key: 'kitabs', colour: '#6d4ae0', icon: 'book' },
+  { key: 'asatid', colour: 'var(--suffa-blue)', icon: 'star' },
+  // Use the darker green for sufficient contrast with white.
+  { key: 'anywhere', colour: 'var(--suffa-green-ink-fixed)', icon: 'globe' },
+  { key: 'women', colour: 'var(--suffa-teal)', icon: 'shield' },
+  { key: 'kitabs', colour: 'var(--suffa-violet)', icon: 'book' },
 ];
 
 export function AboutValues() {

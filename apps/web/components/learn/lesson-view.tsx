@@ -4,6 +4,7 @@ import { AskDoubtRequest, DOUBT_MAX } from '@suffa/contracts/doubts';
 import { Button, buttonClasses, describedBy, Field, Notice, Textarea } from '@suffa/ui';
 import { useTranslations } from 'next-intl';
 import { type FormEvent, useState } from 'react';
+import { BackLink } from '@/components/back-link';
 import { AccessBadge, MediaTypeText } from '@/components/labels';
 import { MediaPlayer } from '@/components/media-player';
 import { EmptyState, LoadError, Loading, Panel } from '@/components/states';
@@ -13,7 +14,6 @@ import { check } from '@/lib/form-errors';
 import { useDate } from '@/lib/format';
 import { useAskDoubt, useLesson, useMyDoubts } from '@/lib/learn/queries';
 import { DoubtCard } from './class-row';
-import { BackLink } from './my-course';
 
 export function LessonView({ classId }: { classId: string }) {
   const t = useTranslations('learn.lesson');

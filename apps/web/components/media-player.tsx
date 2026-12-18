@@ -16,7 +16,7 @@ export function MediaPlayer(props: {
 }) {
   const Icon = props.locked ? Lock : props.mediaType === 'audio' ? AudioLines : Play;
   return (
-    <div className="surface-sig surface-dark relative isolate flex aspect-video w-full flex-col items-center justify-center gap-4 overflow-hidden rounded-[24px] px-6 text-center shadow-[0_24px_48px_-30px_rgb(6_40_90/0.8)]">
+    <div className="surface-sig surface-dark relative isolate flex aspect-video w-full flex-col items-center justify-center gap-4 overflow-hidden rounded-[24px] px-6 text-center shadow-[0_24px_48px_-30px_var(--suffa-navy-shadow)]">
       <FlowWaves className="opacity-60" />
       <span
         aria-hidden="true"

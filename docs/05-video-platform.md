@@ -17,7 +17,7 @@
 | Simple API, good docs | Student developers, frequent handover | ★★★ |
 | Playback only for enrolled students | Paid courses | ★★☆ |
 | Live with chat/Q&A, raise hand, automatic recording | Live classes and doubt sessions | ★★☆ |
-| Strong DRM | Stop screen recording | ★☆☆ (🟡 [D6](00-open-questions.md#d-classes-recorded-live-schedule)) |
+| Strong DRM | Stop screen recording | ★☆☆ (🟡 D6) |
 
 ## 2. Recorded lessons: Cloudflare Stream
 
@@ -68,12 +68,12 @@ The development account needs its own small storage purchase: 1,000 minutes ($5 
 | Option | How it works | Teacher goes live from | Student experience | Recording | Fit |
 |---|---|---|---|---|---|
 | **LiveKit** (Cloud, open source) | WebRTC rooms; React + **Flutter** SDKs and UI components | **Teacher portal in the browser** (camera + mic), or app | Watch inside SUFFA; chat via data channel; **raise hand → teacher can let a student speak** (audio only) | Egress → MP4 in **our storage** → auto-import to Cloudflare Stream | ✅ **Chosen** |
-| Cloudflare Stream Live | RTMP/SRT ingest → HLS to viewers (WebRTC also offered) | OBS or an encoder app (browser WebRTC broadcasts **cannot be recorded**) | Watch-only; chat must be built separately | Auto-recorded (RTMP/SRT only) | 🟠 Same vendor as recorded video; fits one-way broadcasts. Decide before phase 2 ([R6](00-open-questions.md#r-local-first-development-and-the-11-dec-evening-decisions)) |
+| Cloudflare Stream Live | RTMP/SRT ingest → HLS to viewers (WebRTC also offered) | OBS or an encoder app (browser WebRTC broadcasts **cannot be recorded**) | Watch-only; chat must be built separately | Auto-recorded (RTMP/SRT only) | 🟠 Same vendor as recorded video; fits one-way broadcasts. Decide before phase 2 (R6) |
 | 100ms, Agora, Daily, Vonage | Hosted WebRTC SDKs | Browser/app | Similar to LiveKit | Yes | 🟠 Comparable; less open (no self-host path) |
 | Jitsi (self-hosted) | Open-source meetings | Browser | Meeting-style UI, harder to embed in Flutter cleanly | Extra server (Jibri) | ❌ DevOps heavy |
 | Zoom / Meet / YouTube Live | External apps or links | — | Leaves SUFFA | — | ❌ Not allowed by the in-platform rule |
 
-**Why LiveKit:** it gives us **both** a Flutter and a React SDK, **browser-based teacher broadcasting with recording**, interactive features (hand raise, letting a student speak) and a path to **self-hosting** later if costs grow. Students' cameras are never enabled; on the women's track students are always audio-only or listen-only ([Q5](00-open-questions.md)).
+**Why LiveKit:** it gives us **both** a Flutter and a React SDK, **browser-based teacher broadcasting with recording**, interactive features (hand raise, letting a student speak) and a path to **self-hosting** later if costs grow. Students' cameras are never enabled; on the women's track students are always audio-only or listen-only (Q5).
 
 ### LiveKit Cloud plans (checked 11 Dec 2026)
 

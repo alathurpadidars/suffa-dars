@@ -1,6 +1,6 @@
 # 0013 · No Redis at launch
 
-- **Status:** Accepted (11 Dec 2026: the project lead chose to proceed with the defaults; [R7](../00-open-questions.md#r-local-first-development-and-the-11-dec-evening-decisions))
+- **Status:** Accepted (11 Dec 2026: the project lead chose to proceed with the defaults; R7)
 - **Date:** 2026-12-11 (1448-07-02)
 - **Deciders:** SUFFA Online (project lead), tech lead
 - **Related:** I-series · [0002](0002-modular-monorepo.md), [0005](0005-better-auth.md)

@@ -2,7 +2,7 @@
 
 > ⚠️ **Transcribed by hand from the PDF page images on 11 Dec 2026** (the PDFs' text layers are unreliable). The academic team must verify every title before it is used in the platform. Source of truth for seeding: the CSV in [`data/`](data/).
 
-**Modules:** 28 + 2 revision · **Classes:** 30 · **Duration:** 20–30 min · **Day (from hidden PDF text):** Monday 🟡 ([C3](../00-open-questions.md#c-academics-and-curriculum-from-your-pdfs))
+**Modules:** 28 + 2 revision · **Classes:** 30 · **Duration:** 20–30 min · **Day (from hidden PDF text):** Monday 🟡 (C3)
 
 Reference column = **الباب** (chapter). Source: the academic team's `SUFFA_Fiqh_Module_Distribution_Revision.pdf` (kept privately outside this repository) · Data: [`data/year1-fiqh-al-mutafarrid.csv`](data/year1-fiqh-al-mutafarrid.csv)
 

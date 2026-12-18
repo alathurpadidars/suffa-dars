@@ -5,6 +5,7 @@ import { buildApp } from './app';
 import { firebaseSignIn } from './core/firebase';
 import { type Env, loadEnv } from './env';
 import { createEmailProvider } from './providers/email';
+import { razorpayFromEnv } from './providers/razorpay';
 import { createStorage } from './providers/storage';
 
 // Settings come from the .env file at the root of your checkout: copy
@@ -37,6 +38,7 @@ const app = await buildApp({
   signIn: firebaseSignIn(env.FIREBASE_PROJECT_ID),
   storage,
   email,
+  razorpay: razorpayFromEnv(env),
   readinessChecks: [
     { name: 'database', check: database.ping },
     { name: 'storage', check: storage.ping },

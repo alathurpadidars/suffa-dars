@@ -10,6 +10,7 @@ import { accessOf, accessUntilAfterPayment } from './access';
 import {
   activateEnrolment,
   type EnrolmentWithSubjects,
+  findEnrolment,
   findLiveEnrolment,
   insertEnrolment,
   listEnrolmentsOfUser,
@@ -285,4 +286,55 @@ export async function enrolByHand(
     throw err;
   }
   return { enrolment: toEnrolment(result, course, now), created: !existing };
+}
+
+// ---- For the payments module (#31) --------------------------------------------
+
+export type EnrolmentToPay = {
+  enrolmentId: string;
+  courseId: string;
+  track: 'men' | 'women';
+  course: { id: string; code: string; title: string };
+  plan: CourseFacts['plans'][number];
+};
+
+/**
+ * The signed-in student's own enrolment that waits for its first payment, with
+ * its plan's price. 404 for anyone else's; 409 PAYMENT_NOT_DUE once it is
+ * active (renewals come later); 409 PLAN_RETIRED when the plan's price changed.
+ */
+export async function getEnrolmentToPay(
+  db: Db,
+  userId: string,
+  enrolmentId: string,
+  locale: Locale,
+): Promise<EnrolmentToPay> {
+  const row = await findEnrolment(db, enrolmentId, userId);
+  if (!row) {
+    throw new ApiProblem({
+      status: 404,
+      code: AdmissionsProblemCode.enrolmentNotFound,
+      title: 'No such enrolment',
+    });
+  }
+  if (row.status !== 'pending_payment') {
+    throw conflict(AdmissionsProblemCode.paymentNotDue, 'Nothing to pay for this enrolment now');
+  }
+  const course = (await getCourseFacts(db, [row.courseId], locale)).get(row.courseId);
+  const plan = course?.plans.find((p) => p.id === row.planId);
+  if (!course || !plan) throw new Error(`Enrolment ${row.id} points at a missing course or plan`);
+  if (!plan.active) {
+    throw conflict(
+      AdmissionsProblemCode.planRetired,
+      'This plan is no longer offered',
+      'Choose a plan again.',
+    );
+  }
+  return {
+    enrolmentId: row.id,
+    courseId: row.courseId,
+    track: row.track as 'men' | 'women',
+    course: { id: course.id, code: course.code, title: course.title },
+    plan,
+  };
 }

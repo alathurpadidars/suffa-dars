@@ -32,6 +32,30 @@ Each entry says what was decided, where the project lead said it, and which docu
 | D-24 | 18 Dec 2026 | **One shared development database.** Every developer's laptop uses the same database and bucket on the dev server (`suffa_shared`, settings file `shared.env`) instead of one each. Everyone sees the same test data. `pnpm db:reset` is refused on it (`packages/db/src/guard.ts`), and only `main`'s migrations are applied to it: new migrations come from lane 1 and are applied after they merge. The per-person databases stay on the server, unused. Replaces "one database per developer" in ADR 0010 and docs/22 |
 | D-25 | 18 Dec 2026 | **Local first.** No discussion of hosting, staging or production until the whole admission works on our laptops (sign-up, profile, course and plan, Razorpay test payment, "My course", super admin, in Malayalam and English), even if the 23 Dec date slips. Staging (#22) and production (#23) wait for that. Tools that make the local run complete come first: #72, #73, #74 |
 | D-26 | 18 Dec 2026 | **The iPhone app comes after the Android app.** It is the same Flutter app (`apps/mobile`), built and released by **Navar** on his MacBook once the Android app is sent for Google Play review; it is not part of the 8 Feb launch, and iPhone users use the website until then. Meanwhile the Flutter project must keep building for iPhone (#42), and ADSA's Apple developer account is started early. **iPhone users pay inside the app with Apple in-app purchase,** like Google Play billing on Android (D-03), chosen by the project lead on a decision card on 18 Dec. Apple keeps 15% under its Small Business Program, and Apple's fee waiver no longer applies (US$99 a year). D-03's open questions (same price as the website? renew automatically?) cover the iPhone too. Plan: [project plan, "Later: the iPhone app"](project-plan.md#later-the-iphone-app). Replaces "iOS in phase 4, once a Mac is available" in ADR 0009 |
+| D-27 | 18 Dec 2026 | **The repository is the project's memory.** Every decision, process, lesson, account state and day-by-day action is written in the repository the same day, in [`docs/memory/`](memory/README.md) or this log, so every agent and person on any account knows it. An agent's own memory (Claude's project memory, Codex memory, old chats) is only a shortcut, and the repository wins. **Public repository only:** private facts (logins, phone numbers, emails, money, personal details) stay with the project lead and the password manager; the repository says "held by the project lead". Asked by the project lead in the project chat, approved on a decision card. Issue #81 |
+| D-28 | 18 Dec 2026 | **One shared Tailscale login.** The team does not use one Tailscale user per person: the project's shared Tailscale login is signed in on every developer's device, so access to the dev server is controlled per device, not per person. Said by the project lead in the project chat. Replaces "invite each developer" in `infra/dev-server/README.md` §2.3 and ADR 0010 |
+
+## Waiting for the lead
+
+Choices an agent made while building, so work could go on, that the project lead has not confirmed yet. Each stays as built until the project lead says otherwise. To confirm one, move it to the table above as a D- row; to change it, open an issue. Collected on 18 Dec 2026 from the pull requests that made them.
+
+| Choice | Made in | What was built |
+|---|---|---|
+| Profile fields | #21 (PR 46) | The V12 form (name, gender, place, state, district) plus country and WhatsApp number; only name, gender and country are required |
+| Gender is locked after the profile is saved | #21 (PR 46) | A student cannot change it; staff correct it |
+| Consent | #21 (PR 46) | Only the privacy policy; its version is the policy's date |
+| Free courses need no enrolment | #21 (PR 46) | Tahseen and Qasas have no enrolment or payment |
+| Receipt numbers | #31 | `SUFFA-2026-27-00001` style, one series per financial year. `TODO(lead)`: check with the CA |
+| Renewals and refunds | #31 | Not built yet |
+| Staff list of people | #34 | `/v1/admin/users` (all people), not a students-only list |
+| The audit log records a track | #34 | Each audit line keeps the track (men or women) of the student it is about, so the women's-track rule applies to the log too |
+| Events inside the API | #33 | A small in-API event bus until the worker (pg-boss) exists |
+| Subjects and course codes | Phase 1 | Fiqh and Tasawwuf are shared by the men's and women's courses; course codes `men`, `women`, `tahseen`, `qasas` |
+| Fee plan prices | Phase 1 | A price change retires the old plan and adds a new one, so paid enrolments keep their price |
+| Seed data | Phase 1 | The seed never overwrites what staff changed |
+| Settings and tests | Phase 1 | One `.env` at the repository root; tests use PGlite (an in-memory PostgreSQL) |
+| Sign-in rate limit | Phase 1 | Kept in the API's memory for now. `TODO(lead)`: decide with hosting (trusted proxy, a PostgreSQL store) |
+| Email sending domain | docs/24 | Proposed `suffa.alathurpadidars.in`, to be confirmed with Still needed row 8 |
 
 ## Still needed from the project lead
 

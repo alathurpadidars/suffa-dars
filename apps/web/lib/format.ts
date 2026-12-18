@@ -8,8 +8,14 @@ import { useFormatter, useLocale, useNow } from 'next-intl';
  */
 export function useMoney() {
   const format = useFormatter();
+  // Whole rupees without paise ("₹500"), otherwise two digits ("₹1.50").
   return (amountMinor: number, currency = 'INR') =>
-    format.number(amountMinor / 100, { style: 'currency', currency });
+    format.number(amountMinor / 100, {
+      style: 'currency',
+      currency,
+      minimumFractionDigits: amountMinor % 100 === 0 ? 0 : 2,
+      maximumFractionDigits: 2,
+    });
 }
 
 /** A calendar date, e.g. "8 Feb 2027". TODO(hijri): show the Hijri date first via packages/hijri. */

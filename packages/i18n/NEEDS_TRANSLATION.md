@@ -4,7 +4,7 @@ Every key below is in `messages/ml/`, but its value is still the English text. T
 
 Keep placeholders such as `{title}`, `{count}` and `{fields}` unchanged. Keep the ICU `plural` structure: translate only the text inside it. Keep tags such as `<em>…</em>` around the words they highlight (in `site.home.phone.greeting`, the name shown in green).
 
-## messages/ml/common.json (41)
+## messages/ml/common.json (42)
 
 | Key                                             | English                                                                                                          |
 | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
@@ -49,6 +49,7 @@ Keep placeholders such as `{title}`, `{count}` and `{fields}` unchanged. Keep th
 | `common.labels.paymentStatus.refunded`          | Refunded                                                                                                         |
 | `common.labels.fee.free`                        | Free                                                                                                             |
 | `common.labels.fee.toBeAnnounced`               | Fee to be announced                                                                                              |
+| `common.labels.fee.from`                        | From {amount} for {months} months                                                                                |
 
 ## messages/ml/site.json (239)
 

@@ -63,13 +63,21 @@ export function AccessBadge({ accessLevel }: { accessLevel: AccessLevel }) {
   return <Badge tone={accessLevel === 'free' ? 'accent' : 'brand'}>{t(accessLevel)}</Badge>;
 }
 
-/** "Free" or "Fee to be announced" or the amount, from integer paise. */
+/**
+ * "Free", "Fee to be announced", or the shortest plan on sale ("From ₹500 for
+ * 3 months"), from integer paise. Plans come shortest first (D-04).
+ */
 export function FeeText({ course }: { course: Course }) {
   const t = useTranslations('common.labels.fee');
   const money = useMoney();
   if (course.isFree) return <span>{t('free')}</span>;
-  if (course.feeMinor === null) return <span>{t('toBeAnnounced')}</span>;
-  return <span>{money(course.feeMinor, course.currency)}</span>;
+  const first = course.plans[0];
+  if (!first) return <span>{t('toBeAnnounced')}</span>;
+  return (
+    <span>
+      {t('from', { amount: money(first.priceMinor, first.currency), months: first.months })}
+    </span>
+  );
 }
 
 export function AudienceText({ audience }: { audience: CourseAudience }) {

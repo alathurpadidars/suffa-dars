@@ -62,7 +62,9 @@ Each area talks to one interface, which has two adapters, chosen by `NEXT_PUBLIC
 
 To switch, copy [.env.example](.env.example) to `.env.local` and change the values. Never commit `.env.local`.
 
-What is sample data in the mock: the courses, the fee (shown as "to be announced"; sample payments use a ₹1.00 placeholder, `TODO(lead)`), course summaries (`TODO(academic)`), students, payments, doubts and answers. None of it is real, and none of it is academic content.
+Moving to the real API one area at a time (#40): with `http`, the **courses and plans** come from the API. In `next dev`, the free classes still come from the sample data, because the API has no classes yet ([lib/api/site.ts](lib/api/site.ts)).
+
+What is sample data in the mock: the courses and their 3, 6 and 12-month plans (the prices of decision log D-04; sample payments use a ₹1.00 placeholder), course summaries (`TODO(academic)`), students, payments, doubts and answers. None of it is real, and none of it is academic content.
 
 ## File map
 

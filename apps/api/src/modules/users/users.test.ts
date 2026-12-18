@@ -4,7 +4,7 @@ import { schema } from '@suffa/db';
 import { eq } from '@suffa/db/orm';
 import { createTestDatabase } from '@suffa/db/testing';
 import { afterEach, describe, expect, it } from 'vitest';
-import { buildTestApp, fakeTokenVerifier, signedInAs } from '../../../test/helpers';
+import { buildTestApp, fakeSignIn, signedInAs } from '../../../test/helpers';
 import type { App } from '../../app';
 import type { VerifiedToken } from '../../core/auth';
 
@@ -23,7 +23,7 @@ afterEach(async () => {
 async function freshApp(claims: Record<string, Partial<VerifiedToken>> = {}) {
   const database = await createTestDatabase();
   close = database.close;
-  app = await buildTestApp({ db: database.db, verifyIdToken: fakeTokenVerifier(claims) });
+  app = await buildTestApp({ db: database.db, signIn: fakeSignIn(claims) });
   return { app, db: database.db };
 }
 

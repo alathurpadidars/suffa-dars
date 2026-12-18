@@ -22,12 +22,6 @@ const API_SRC = fileURLToPath(new URL('../../../api/src/', import.meta.url));
  * but no longer missing, so the list never goes stale.
  */
 const NOT_IN_API_YET: Record<string, string> = {
-  // Old student client (LearnerApi): replaced by the admissions endpoints in #97.
-  'POST /v1/auth/code': '#97',
-  'POST /v1/auth/code/verify': '#97',
-  'GET /v1/me': '#97',
-  'GET /v1/me/receipts': '#97',
-  'POST /v1/courses/:param/applications': '#97',
   // Lessons and subject chats for students: #92 and #94.
   'GET /v1/me/learning': '#92',
   'GET /v1/me/classes/:param': '#92',

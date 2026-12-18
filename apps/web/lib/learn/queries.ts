@@ -1,5 +1,6 @@
 'use client';
 
+import { AdmissionsProblemCode } from '@suffa/contracts/admissions';
 import type { AskDoubtRequest, StudentDoubt } from '@suffa/contracts/doubts';
 import type {
   CompleteProfileRequest,
@@ -27,6 +28,11 @@ export function isSignedOut(error: unknown): boolean {
   return error instanceof ApiError && error.status === 401;
 }
 
+/** Signed in on the real API, but the sign-up form is not saved yet (#36 shows it). */
+export function needsProfile(error: unknown): boolean {
+  return error instanceof ApiError && error.code === AdmissionsProblemCode.profileNotFound;
+}
+
 /**
  * The signed-in student. Errors with 401 when signed out; that is not retried.
  * TODO(auth): sign-in exists only in the development preview (lib/preview-access.ts),
@@ -36,7 +42,7 @@ export function useMe() {
   return useQuery({
     queryKey: learnKeys.me,
     queryFn: () => learnerApi().me(),
-    retry: (failures, error) => !isSignedOut(error) && failures < 1,
+    retry: (failures, error) => !isSignedOut(error) && !needsProfile(error) && failures < 1,
     enabled: isPreviewAvailable(),
   });
 }
@@ -91,8 +97,11 @@ export function useSendCode() {
   return useMutation({ mutationFn: (request: SendCodeRequest) => learnerApi().sendCode(request) });
 }
 
-/** After sign-in or sign-out every cached answer may belong to someone else. */
-function useResetAfterAccountChange() {
+/**
+ * After sign-in or sign-out every cached answer may belong to someone else. The
+ * Firebase sign-in (#36) calls this once our session has started.
+ */
+export function useResetAfterAccountChange() {
   const queryClient = useQueryClient();
   return () => queryClient.resetQueries({ queryKey: learnKeys.all });
 }

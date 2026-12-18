@@ -302,6 +302,12 @@
       "subjects": "Subjects",
       "audience": "For"
     },
+    "plans": {
+      "title": "{months, plural, other {#-month plan}}",
+      "forMonths": "for {months, plural, one {# month} other {# months}}",
+      "listPrice": "Regular price",
+      "save": "Save {amount}"
+    },
     "course": {
       "back": "All courses",
       "loading": "Loading course…",

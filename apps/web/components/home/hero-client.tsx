@@ -2,10 +2,8 @@
 
 import { pillClasses } from '@suffa/ui';
 import { useTranslations } from 'next-intl';
-import { useEffect, useState } from 'react';
 import { Link } from '@/i18n/navigation';
 import { useMe } from '@/lib/learn/queries';
-import { FIRST_CLASS_DAY } from '@/lib/site/home-sample';
 import { Icon } from './icons';
 
 /** Start free / See the course, or Go to my classes once signed in. */
@@ -22,32 +20,6 @@ export function HeroActions() {
       <Link href={signedIn ? '/courses' : '/#course'} className={pillClasses({ variant: 'glass' })}>
         {signedIn ? t('allCourses') : t('seeCourse')}
       </Link>
-    </div>
-  );
-}
-
-/** Days from today (the visitor's own calendar) to the first class day. */
-export function Countdown() {
-  const t = useTranslations('site.home.hero');
-  // Worked out after loading, so the page can be built ahead and never shows a stale count.
-  const [days, setDays] = useState<number | null>(null);
-  useEffect(() => {
-    const now = new Date();
-    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const { year, monthIndex, day } = FIRST_CLASS_DAY;
-    const start = new Date(year, monthIndex, day);
-    setDays(Math.round((start.getTime() - today.getTime()) / 86_400_000));
-  }, []);
-  const begun = days !== null && days <= 0;
-
-  return (
-    <div className="flex flex-col">
-      <b className="font-display text-[30px] leading-none font-bold text-[#7ef0c8]">
-        {days === null ? '—' : begun ? t('begun') : days}
-      </b>
-      <small className="mt-1.5 text-sm text-[#bcd2fa]">
-        {begun ? t('begunNote') : t('daysLeft', { count: days ?? 0 })}
-      </small>
     </div>
   );
 }

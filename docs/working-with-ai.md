@@ -15,6 +15,8 @@ We share one Claude account, so the agent cannot tell who you are. Copy this, fi
 
 > I am **[your name]**, lane **[your lane]**. I want to work on issue **#[number]**: [title]. Please explain each step in simple words.
 
+You can write it in Malayalam too. **The agent answers in Malayalam** (the project lead gets English). Commands, file names and some technical words stay in English. Prefer English? Say "Reply in English" (or "English-il parayoo"). Code, pull requests and the notes on GitHub stay in English whatever you choose.
+
 No issue yet? Send: "I am [your name]. Which issue should I work on next?" The agent lists the issues assigned to you.
 
 Carrying on from yesterday, or from another app or computer? Send: "I am [your name]. Continue my work." The agent finds your issue and reads its latest **📌 Where I stopped** note, which says where the work is and what comes next.

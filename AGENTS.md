@@ -122,7 +122,7 @@ Each API feature module lives in `apps/api/src/modules/<module>/` with `README.m
 ## Git and GitHub (docs/27, CONTRIBUTING.md)
 - `main` is protected: never push to it; work on a branch (`feat/<module>-<short>`, `fix/…`, `docs/…`, `chore/…`) and open a PR.
 - PRs are squash-merged, so the **PR title must be a Conventional Commit** (`feat(payments): add refund approval`); CI job `pr-title` checks it.
-- CI job `checks` runs `.github/scripts/check-repo-rules.sh` (no `.env`/keys, no `.js` in TS folders, no files over 10 MB, skills copy in step), then lint, type-check and tests. Run them locally before pushing.
+- CI job `checks` runs `.github/scripts/check-repo-rules.sh` (no `.env`/keys, no `.js` in TS folders, no files over 10 MB, skills copy in step, no phone numbers, emails or IP addresses in `docs/memory/`), then lint, type-check and tests. Run them locally before pushing.
 - A person reviews and approves every PR, including an agent's. Never weaken a ruleset, CI job or `CODEOWNERS` line to get a PR through; keep the job names `checks` and `pr-title`.
 - The repository is public: commit nothing that is not fit to publish.
 

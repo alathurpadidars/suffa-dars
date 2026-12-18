@@ -10,6 +10,7 @@
     },
     "notFound": {
       "title": "Page not found",
+      "crumb": "Not found",
       "body": "The link may be wrong, or the page has moved.",
       "home": "Go to the home page"
     },

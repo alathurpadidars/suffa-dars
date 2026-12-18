@@ -1,4 +1,5 @@
 import type { Course } from '@suffa/contracts/catalogue';
+import { cn } from '@suffa/ui';
 import { useLocale, useTranslations } from 'next-intl';
 import { useId } from 'react';
 import { SubjectCover } from '@/components/brand/subject-cover';
@@ -32,7 +33,7 @@ export function ProgrammeSubjects({ course }: { course: Course }) {
           {t('subjectsTitle')}
         </h2>
         {course.subjects.length > 0 ? (
-          <ul className="mt-6 grid grid-cols-4 gap-4 max-[1000px]:grid-cols-2">
+          <ul className={cn('mt-6 grid gap-4', subjectGrid(course.subjects.length))}>
             {course.subjects.map((subject) => (
               <li
                 key={subject.id}
@@ -63,6 +64,18 @@ export function ProgrammeSubjects({ course }: { course: Course }) {
       </div>
     </section>
   );
+}
+
+/**
+ * Columns for the subject cards, from how many subjects the API gives the course. Four in
+ * a row is the prototype's layout; fewer subjects get fewer columns, so no card stretches
+ * wide and no column stands empty. Two sit over the "What you get" column below them.
+ */
+export function subjectGrid(count: number): string {
+  if (count <= 1) return 'max-w-[360px] grid-cols-1';
+  if (count === 2) return 'grid-cols-2 min-[901px]:w-[calc((100%_-_2rem)*1.6/2.6)]';
+  if (count === 3) return 'grid-cols-3 max-[720px]:grid-cols-2';
+  return 'grid-cols-4 max-[1000px]:grid-cols-2';
 }
 
 /**

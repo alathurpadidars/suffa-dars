@@ -46,7 +46,7 @@ export default async function HomePage({ params }: Params) {
       <FreeCourses catalogue={catalogue} />
       <FullCourse catalogue={catalogue} />
       <JoinSteps />
-      <DoubtsSection />
+      <DoubtsSection catalogue={catalogue} />
       <FeesSection catalogue={catalogue} />
       <TimetableSection />
       <AboutSection />

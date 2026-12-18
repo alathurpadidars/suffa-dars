@@ -96,6 +96,7 @@
         "title": "Start with a free course",
         "lead": "Open to everyone, at no cost.",
         "all": "All courses",
+        "start": "Start free",
         "loadError": "The courses could not be loaded. Please try again in a moment.",
         "empty": "No free courses are published yet."
       },
@@ -134,6 +135,7 @@
         "lead": "Each subject has a chat with its ustad. Asking a doubt is not open yet.",
         "action": "Ask a doubt",
         "chatLabel": "Example doubt chat",
+        "subjectChats": "Subject chats",
         "question": "When is the next class?",
         "questionTime": "8:10 pm ✓",
         "reply": "Sample reply. Your ustad’s real answer appears here.",

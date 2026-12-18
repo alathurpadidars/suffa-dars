@@ -1,4 +1,5 @@
-import { getTranslations } from 'next-intl/server';
+import { NextIntlClientProvider } from 'next-intl';
+import { getMessages, getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { DevNotice } from '@/components/dev-notice';
 import { Link } from '@/i18n/navigation';
@@ -9,10 +10,27 @@ import { LogoPill, SiteHeader } from './site-header';
 export const MAIN_SITE_URL = 'https://alathurpadidars.in';
 
 /**
+ * The public website with the texts its client parts need: the (public) layout, and the
+ * "Page not found" page, which is outside that layout (app/[locale]/not-found.tsx).
+ * `hero`: the page opens with a blue hero though its address is not listed in
+ * lib/site/navigation.ts.
+ */
+export async function PublicSite({ children, hero }: { children: ReactNode; hero?: boolean }) {
+  const { common, site } = await getMessages();
+  // The home page renders on the server; its client parts need only these texts.
+  const { hero: homeHero, app } = site.home;
+  return (
+    <NextIntlClientProvider messages={{ common, site: { ...site, home: { hero: homeHero, app } } }}>
+      <SiteShell hero={hero}>{children}</SiteShell>
+    </NextIntlClientProvider>
+  );
+}
+
+/**
  * The public website's frame, as in the approved prototype (design/prototypes/website):
  * the blue header and the deep navy footer. Admin has its own, separate layout.
  */
-export async function SiteShell({ children }: { children: ReactNode }) {
+export async function SiteShell({ children, hero }: { children: ReactNode; hero?: boolean }) {
   const t = await getTranslations('site');
 
   return (
@@ -24,7 +42,7 @@ export async function SiteShell({ children }: { children: ReactNode }) {
         {t('skipToContent')}
       </a>
       <DevNotice />
-      <SiteHeader />
+      <SiteHeader hero={hero} />
       <main id="main" className="flex-1">
         {children}
       </main>

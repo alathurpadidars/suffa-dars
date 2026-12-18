@@ -73,9 +73,12 @@ export function CourseCatalogue({ courses }: { courses: readonly Course[] }) {
  */
 export function FreeCourseList({
   courses,
+  action,
   className,
 }: {
   courses: readonly Course[];
+  /** The button text on each card: "Open course" unless the page gives its own. */
+  action?: string;
   className?: string;
 }) {
   const t = useTranslations('site.courses');
@@ -97,7 +100,7 @@ export function FreeCourseList({
           tag={t('tag')}
           format={course.format}
           formatLabel={course.format === 'audio' ? t('formatAudio') : t('formatVideo')}
-          action={t('open')}
+          action={action ?? t('open')}
         />
       ))}
     </ul>

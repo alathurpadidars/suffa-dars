@@ -151,6 +151,10 @@ describe('CourseCatalogue', () => {
     ]);
     expect(html).toContain('data-cover="TAHSEEN"');
     expect(html).toContain('data-cover="QASAS"');
+    // The course list's cards say "Open course" (the home page's say "Start free"); the
+    // button wraps to the start of its row on phones, as in the prototype.
+    expect(text.match(/Open course/g)).toHaveLength(2);
+    expect(html).toContain('ms-auto max-[520px]:ms-0');
     expect(text).toContain('1 year');
     expect(text).toContain('2 years');
   });

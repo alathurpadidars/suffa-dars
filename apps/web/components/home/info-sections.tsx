@@ -10,8 +10,9 @@ import { StarField } from '@/components/site/pattern';
 import { SoonPill } from '@/components/site/site-nav';
 import { Link } from '@/i18n/navigation';
 import { samePlans, sortPlans } from '@/lib/plans';
-import { splitCatalogue } from '@/lib/site/catalogue';
+import { distinctSubjects, splitCatalogue } from '@/lib/site/catalogue';
 import { DESTINATIONS } from '@/lib/site/navigation';
+import { subjectColour } from '@/lib/site/subjects';
 import { type CatalogueAnswer, CatalogueNotice } from './catalogue-state';
 import { Icon, type IconName, PlayIcon } from './icons';
 import { band, gradientBlue, h2Class, leadClass, Pill, SectionHead, wrap } from './parts';
@@ -20,11 +21,17 @@ import { StoreButtons } from './store-buttons';
 /**
  * "Chat with the ustad for each subject", with a sample chat. It says only what decision
  * log D-06 decides: one chat per subject, shared by the batch and track, and women's
- * chats private. Asking is not open yet, so the button says "Soon". The prototype's four
- * ustads and its list of chat features are left out until the doubts feature is built.
+ * chats private. Asking is not open yet, so the button says "Soon". The chat is a picture
+ * with a sample reply; its subject tabs are the paid courses' subjects from the API. The
+ * prototype's ustads and its list of chat features wait for the doubts feature.
  */
-export async function DoubtsSection() {
+export async function DoubtsSection({ catalogue }: { catalogue: CatalogueAnswer }) {
   const t = await getTranslations('site.home.doubts');
+  // The prototype's subject tabs, one per subject of the paid courses in the API. Only the
+  // subject: no ustad's name, photo or "online" dot, as none is confirmed. None when the
+  // catalogue did not load or has no paid subjects.
+  const subjects =
+    catalogue.status === 'ok' ? distinctSubjects(splitCatalogue(catalogue.data).paid) : [];
   const features: { key: 'shared' | 'women'; icon: IconName }[] = [
     { key: 'shared', icon: 'chat' },
     { key: 'women', icon: 'shield' },
@@ -61,6 +68,31 @@ export async function DoubtsSection() {
           aria-label={t('chatLabel')}
           className="flex flex-col gap-2.5 rounded-[28px] border border-line bg-paper p-[18px]"
         >
+          {subjects.length > 0 ? (
+            <ul
+              aria-label={t('subjectChats')}
+              className="mb-1.5 grid grid-cols-4 gap-2 max-[420px]:grid-cols-2"
+            >
+              {subjects.map((subject, index) => (
+                <li
+                  key={subject.id}
+                  // The first chat is the one shown open, as in the prototype.
+                  className={`flex flex-col items-center gap-1.5 rounded-2xl border px-1 py-2.5 text-center text-[12.5px] leading-tight font-semibold break-words ${
+                    index === 0 ? 'border-brand bg-brand-soft' : 'border-line'
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="grid size-[38px] place-items-center rounded-full text-white"
+                    style={{ backgroundColor: subjectColour(subject.code) }}
+                  >
+                    <Icon name="user" />
+                  </span>
+                  {subject.title}
+                </li>
+              ))}
+            </ul>
+          ) : null}
           <p
             className={`max-w-[80%] self-end rounded-[18px] rounded-ee-[6px] px-3.5 py-2.5 text-[15px] text-white ${gradientBlue}`}
           >
@@ -190,9 +222,15 @@ export async function TimetableSection() {
         <SectionHead
           id="schedule-title"
           title={t('title')}
-          lead={t('lead')}
           action={<SoonPill label={t('full')} />}
         />
+        {/* In place of the prototype's week of classes, its "no class" day (`.day.off`) as
+            one line. TODO(lead): the class days and times need the project lead's approval
+            before the weekly timetable is shown here. */}
+        <p className="flex items-center gap-3 rounded-[20px] border border-dashed border-line px-5 py-4 text-[15px] text-muted">
+          <Icon name="calendar" className="size-5 shrink-0" />
+          {t('lead')}
+        </p>
       </div>
     </section>
   );

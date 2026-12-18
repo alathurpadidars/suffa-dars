@@ -1,18 +1,21 @@
-import { buttonClasses } from '@suffa/ui';
 import { useTranslations } from 'next-intl';
-import { Link } from '@/i18n/navigation';
+import { NotFoundHero } from '@/components/site/not-found-hero';
+import { PublicSite } from '@/components/site/site-shell';
 
+// "Page not found" for any unknown address under a locale ([...rest]/page.tsx), and for
+// the pages whose layout calls notFound() (admin, learn and sign-in when the preview is
+// off), whose own layouts are not used then. Sent with HTTP status 404 and "noindex" by
+// Next.js. It wears the public website's frame, with its hero under the see-through header.
 export default function NotFound() {
   const t = useTranslations('common.notFound');
   return (
-    <main className="mx-auto flex min-h-dvh max-w-xl flex-col justify-center gap-4 px-6 py-16">
-      <h1 className="font-display text-2xl font-semibold">{t('title')}</h1>
-      <p className="text-muted">{t('body')}</p>
-      <div>
-        <Link href="/" className={buttonClasses({ variant: 'secondary' })}>
-          {t('home')}
-        </Link>
-      </div>
-    </main>
+    <PublicSite hero>
+      <NotFoundHero
+        title={t('title')}
+        lead={t('body')}
+        crumbs={[{ label: t('crumb') }]}
+        action={{ label: t('home'), href: '/' }}
+      />
+    </PublicSite>
   );
 }

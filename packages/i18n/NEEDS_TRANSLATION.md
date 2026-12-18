@@ -4,13 +4,14 @@ Every key below is in `messages/ml/`, but its value is still the English text. T
 
 Keep placeholders such as `{title}`, `{count}` and `{fields}` unchanged. Keep the ICU `plural` structure: translate only the text inside it. Keep tags such as `<em>…</em>` around the words they highlight (in `site.home.phone.greeting`, the name shown in green).
 
-## messages/ml/common.json (42)
+## messages/ml/common.json (43)
 
 | Key                                             | English                                                                                                          |
 | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | `common.meta.title`                             | SUFFA Online Dars                                                                                                |
 | `common.meta.description`                       | Study the classical dars kitabs online with recognised asatid of Alathurpadi Dars, wherever you live.            |
 | `common.notFound.title`                         | Page not found                                                                                                   |
+| `common.notFound.crumb`                         | Not found                                                                                                        |
 | `common.notFound.body`                          | The link may be wrong, or the page has moved.                                                                    |
 | `common.notFound.home`                          | Go to the home page                                                                                              |
 | `common.devNotice.title`                        | Development preview                                                                                              |
@@ -51,7 +52,7 @@ Keep placeholders such as `{title}`, `{count}` and `{fields}` unchanged. Keep th
 | `common.labels.fee.toBeAnnounced`               | Fee to be announced                                                                                              |
 | `common.labels.fee.from`                        | From {amount}                                                                                                    |
 
-## messages/ml/site.json (332)
+## messages/ml/site.json (334)
 
 | Key                                | English                                                                                                                                                                                                                              |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -131,6 +132,7 @@ Keep placeholders such as `{title}`, `{count}` and `{fields}` unchanged. Keep th
 | `site.home.free.title`             | Start with a free course                                                                                                                                                                                                             |
 | `site.home.free.lead`              | Open to everyone, at no cost.                                                                                                                                                                                                        |
 | `site.home.free.all`               | All courses                                                                                                                                                                                                                          |
+| `site.home.free.start`             | Start free                                                                                                                                                                                                                           |
 | `site.home.free.loadError`         | The courses could not be loaded. Please try again in a moment.                                                                                                                                                                       |
 | `site.home.free.empty`             | No free courses are published yet.                                                                                                                                                                                                   |
 | `site.home.course.pill`            | Recorded classes                                                                                                                                                                                                                     |
@@ -156,6 +158,7 @@ Keep placeholders such as `{title}`, `{count}` and `{fields}` unchanged. Keep th
 | `site.home.doubts.shared.title`    | Shared with your batch                                                                                                                                                                                                               |
 | `site.home.doubts.action`          | Ask a doubt                                                                                                                                                                                                                          |
 | `site.home.doubts.chatLabel`       | Example doubt chat                                                                                                                                                                                                                   |
+| `site.home.doubts.subjectChats`    | Subject chats                                                                                                                                                                                                                        |
 | `site.home.doubts.question`        | When is the next class?                                                                                                                                                                                                              |
 | `site.home.doubts.questionTime`    | 8:10 pm ✓                                                                                                                                                                                                                            |
 | `site.home.doubts.reply`           | Sample reply. Your ustad’s real answer appears here.                                                                                                                                                                                 |

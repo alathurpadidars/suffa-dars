@@ -1,4 +1,4 @@
-import { pillClasses } from '@suffa/ui';
+import { cn, pillClasses } from '@suffa/ui';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { SubjectCover } from '@/components/brand/subject-cover';
 import { FreeCourseList } from '@/components/site/course-catalogue';
@@ -39,7 +39,9 @@ async function FreeCourseCards({ catalogue }: { catalogue: CatalogueAnswer }) {
   if (catalogue.status !== 'ok') return <CatalogueNotice>{t('loadError')}</CatalogueNotice>;
   const { free } = splitCatalogue(catalogue.data);
   if (free.length === 0) return <CatalogueNotice>{t('empty')}</CatalogueNotice>;
-  return <FreeCourseList courses={free} />;
+  // The prototype's home cards say "Start free"; the course page still shows which lessons
+  // are published, so the button does not promise a lesson that is not out yet.
+  return <FreeCourseList courses={free} action={t('start')} />;
 }
 
 /**
@@ -55,7 +57,7 @@ export async function FullCourse({ catalogue }: { catalogue: CatalogueAnswer }) 
       <div className={wrap}>
         <div className="surface-dark relative isolate overflow-hidden rounded-[32px] bg-[linear-gradient(160deg,#06285a,#0a43ae)] p-[clamp(24px,4vw,48px)] text-white">
           <StarField />
-          <div className="grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-start gap-9 max-[900px]:grid-cols-1">
+          <div className="grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-start gap-9 max-[900px]:grid-cols-1 min-[901px]:items-stretch">
             <div>
               <Pill className="bg-accent/20 text-[#9af2d2]">{t('pill')}</Pill>
               <h2 id="course-title" className={`${h2Class} mt-3`}>
@@ -140,19 +142,43 @@ async function CourseSubjects({ catalogue }: { catalogue: CatalogueAnswer }) {
   const formatOf = (subjectId: string) =>
     paid.find((course) => course.subjects.some((subject) => subject.id === subjectId))?.format;
 
+  // As many tiles as the API has subjects. Beside the course list (wide screens) the tiles
+  // share its height, so a short list of subjects leaves no empty space under them; a lone
+  // last tile spans its row. Two subjects sit one above the other there, each with its
+  // cover beside its name, so the covers keep their shape. On phones the tiles are the
+  // prototype's, two in a row with 16:10 covers.
+  const two = subjects.length === 2;
   return (
-    <ul aria-label={t('subjectsLabel')} className="grid grid-cols-2 gap-3.5">
+    <ul
+      aria-label={t('subjectsLabel')}
+      className={cn(
+        'grid gap-3.5 min-[901px]:auto-rows-fr',
+        subjects.length === 1 && 'grid-cols-1',
+        two && 'grid-cols-2 min-[901px]:grid-cols-1',
+        subjects.length > 2 && 'grid-cols-2 [&>li:last-child:nth-child(odd)]:col-span-2',
+      )}
+    >
       {subjects.map((subject) => (
         <li
           key={subject.id}
-          className="overflow-hidden rounded-[22px] border border-white/15 bg-white/7"
+          className={cn(
+            'flex flex-col overflow-hidden rounded-[22px] border border-white/15 bg-white/7',
+            two && 'min-[901px]:flex-row',
+          )}
         >
           <SubjectCover
             code={subject.code}
             sizes="(min-width: 901px) 25vw, 50vw"
-            className="aspect-[16/10]"
+            className={cn(
+              'aspect-[16/10] min-[901px]:aspect-auto',
+              two
+                ? 'min-[901px]:w-[58%] min-[901px]:shrink-0'
+                : 'min-[901px]:min-h-[120px] min-[901px]:flex-1',
+            )}
           />
-          <div className="px-3.5 pt-3 pb-3.5">
+          <div
+            className={cn('px-3.5 pt-3 pb-3.5', two && 'min-[901px]:self-center min-[901px]:py-4')}
+          >
             <b className="block font-display text-base font-semibold">{subject.title}</b>
             <small className="text-[13.5px] text-[#c9dbff]">
               {formatOf(subject.id) === 'audio'

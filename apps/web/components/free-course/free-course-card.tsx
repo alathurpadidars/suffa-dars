@@ -56,9 +56,14 @@ export function FreeCourseCard(props: {
           </span>
         ) : null}
         {props.about ? <p className="text-muted">{props.about}</p> : null}
+        {/* The prototype's `.fc .row`: the note and the button share a wrapping row. The
+            button sits at the end on wide cards and wraps to the start on phones. */}
         <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-3.5">
-          {props.note ? <span className="text-sm text-muted">{props.note}</span> : <span />}
-          <span aria-hidden="true" className={pillClasses()}>
+          {props.note ? <span className="text-sm text-muted">{props.note}</span> : null}
+          <span
+            aria-hidden="true"
+            className={pillClasses({ className: 'ms-auto max-[520px]:ms-0' })}
+          >
             {props.action}
           </span>
         </div>

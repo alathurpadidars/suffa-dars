@@ -20,6 +20,36 @@ const render = (course: Course, locale: 'en' | 'ml' = 'en') =>
   renderWithIntl(createElement(ProgrammePage, { course }), locale);
 const links = (html: string) => [...html.matchAll(/<a href="([^"]*)"/g)].map((m) => m[1]);
 
+/** The classes of the list of subject cards. */
+const subjectList = (html: string) => html.match(/<ul class="(mt-6 grid gap-4[^"]*)"/)?.[1] ?? '';
+const withSubjects = (count: number): Course => ({
+  ...MEN_COURSE_FIXTURE,
+  subjects: Array.from({ length: count }, (_, index) => ({
+    id: `0193b5a0-0000-7000-8000-0000000001${String(index).padStart(2, '0')}`,
+    code: `S${index}`,
+    title: `Subject ${index}`,
+  })),
+});
+
+describe('the subject cards', () => {
+  it('get as many columns as the course has subjects, up to four', () => {
+    expect(subjectList(render(withSubjects(1)).html)).toBe(
+      'mt-6 grid gap-4 max-w-[360px] grid-cols-1',
+    );
+    // Two (the launch courses): over the "What you get" column, not across the page.
+    const two = subjectList(render(MEN_COURSE_FIXTURE).html);
+    expect(two).toContain('grid-cols-2 min-[901px]:w-[calc((100%_-_2rem)*1.6/2.6)]');
+    expect(subjectList(render(withSubjects(3)).html)).toContain(
+      'grid-cols-3 max-[720px]:grid-cols-2',
+    );
+    for (const count of [4, 6]) {
+      const { html } = render(withSubjects(count));
+      expect(subjectList(html)).toContain('grid-cols-4 max-[1000px]:grid-cols-2');
+      expect(html.match(/data-cover="S\d"/g)).toHaveLength(count);
+    }
+  });
+});
+
 describe('test fixtures', () => {
   it('match the catalogue contract', () => {
     expect(Course.parse(MEN_COURSE_FIXTURE)).toEqual(MEN_COURSE_FIXTURE);

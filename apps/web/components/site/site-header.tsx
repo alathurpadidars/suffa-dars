@@ -35,7 +35,7 @@ export function LogoPill({ className }: { className?: string }) {
  * Home, Courses and Ask a doubt, then a "⋯" button that opens the other pages. On phones
  * (960 px and below) one menu button opens every link as a list, as in the prototype.
  */
-export function SiteHeader() {
+export function SiteHeader({ hero }: { hero?: boolean }) {
   const t = useTranslations('site.nav');
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -106,7 +106,8 @@ export function SiteHeader() {
     };
   }, [open, moreOpen]);
 
-  const solid = !startsWithHero(pathname) || scrolled || open;
+  // `hero` is for a page whose address says nothing, such as "Page not found".
+  const solid = !(hero ?? startsWithHero(pathname)) || scrolled || open;
   const closeMenus = () => {
     setOpen(false);
     setMoreOpen(false);
@@ -177,7 +178,10 @@ export function SiteHeader() {
               id={moreId}
               className={cn(
                 'max-[960px]:contents min-[961px]:absolute min-[961px]:end-0 min-[961px]:top-[calc(100%+10px)] min-[961px]:z-60 min-[961px]:min-w-[230px] min-[961px]:flex-col min-[961px]:rounded-[18px] min-[961px]:border min-[961px]:border-line min-[961px]:bg-paper min-[961px]:p-1.5 min-[961px]:shadow-[0_30px_60px_-30px_#000]',
-                moreOpen ? 'min-[961px]:flex' : 'min-[961px]:hidden',
+                // Shown, it pops in as the prototype's menu does; not with reduced motion.
+                moreOpen
+                  ? 'min-[961px]:flex min-[961px]:motion-safe:animate-[suffa-pop_0.25s_ease]'
+                  : 'min-[961px]:hidden',
               )}
             >
               {MORE_NAV.map((name) => (

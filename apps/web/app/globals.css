@@ -131,6 +131,14 @@
   }
 }
 
+/* The header's More menu opening, as the prototype's `mpop` (components/site/site-header.tsx). */
+@keyframes suffa-pop {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+}
+
 /* The notes floating beside the phone on the home page. */
 @keyframes suffa-bob {
   50% {

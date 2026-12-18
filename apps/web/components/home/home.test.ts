@@ -56,6 +56,24 @@ async function page(answer: unknown, locale: Locale = 'en') {
 const flat = (text: string) => text.replace(/\s+/g, '');
 const sectionIds = (html: string) =>
   [...html.matchAll(/<section id="([^"]+)"/g)].map((match) => match[1]);
+/** The HTML of one section of the page. */
+const section = (html: string, id: string) => {
+  const start = html.indexOf(`<section id="${id}"`);
+  return html.slice(start, html.indexOf('</section>', start));
+};
+/** The classes of the full course's list of subjects. */
+const subjectList = (html: string) =>
+  html.match(/<ul aria-label="Subjects in the courses" class="([^"]*)"/)?.[1] ?? '';
+const subject = (n: number) => ({
+  id: `0193b5a0-0000-7000-8000-0000000001${String(n).padStart(2, '0')}`,
+  code: `S${n}`,
+  title: `Subject ${n}`,
+});
+/** The Men's course with this many subjects. */
+const withSubjects = (count: number): Course => ({
+  ...MEN_COURSE_FIXTURE,
+  subjects: Array.from({ length: count }, (_, index) => subject(index + 1)),
+});
 
 /** What the static sections say, which must show whatever the API answers. */
 const STATIC_TEXT = [
@@ -201,6 +219,52 @@ describe('the home page', () => {
     expect(html).not.toContain('aria-label="Subjects in the courses"');
     expect(text).toContain('The fees for this course are not announced yet.');
     expect(text).toContain('1 free course');
+  });
+
+  it('says "Start free" on the free course cards, which open the course page', async () => {
+    const free = section((await page(ok(CATALOGUE_FIXTURE))).html, 'free');
+    expect(free.match(/>Start free</g)).toHaveLength(2);
+    expect(free).not.toContain('Open course');
+    expect(free).toContain('href="/courses/tahseen"');
+    expect(free).toContain('href="/courses/qasas"');
+  });
+
+  it('sizes the full course’s subject tiles to the number of subjects the API sends', async () => {
+    // Two (the launch courses, D-02): one column beside the course list, two on phones.
+    const two = subjectList((await page(ok(CATALOGUE_FIXTURE))).html);
+    expect(two).toContain('grid-cols-2 min-[901px]:grid-cols-1');
+    expect(two).toContain('min-[901px]:auto-rows-fr');
+    const one = subjectList((await page(ok([withSubjects(1)]))).html);
+    expect(one).toContain('grid-cols-1');
+    expect(one).not.toContain('grid-cols-2');
+    // Three: two columns, the last tile across both.
+    const three = subjectList((await page(ok([withSubjects(3)]))).html);
+    expect(three).toContain('grid-cols-2 [&amp;&gt;li:last-child:nth-child(odd)]:col-span-2');
+    expect(three).not.toContain('min-[901px]:grid-cols-1');
+    const five = await page(ok([withSubjects(5)]));
+    expect(five.html.match(/data-cover="S\d"/g)).toHaveLength(5);
+  });
+
+  it('shows the paid subjects as the sample chat’s tabs, naming no ustad', async () => {
+    const doubts = section((await page(ok(CATALOGUE_FIXTURE))).html, 'doubts');
+    const tabs = doubts.match(/<ul aria-label="Subject chats"[^>]*>(.*?)<\/ul>/)?.[1] ?? '';
+    const names = [...tabs.matchAll(/<\/span>([^<]*)<\/li>/g)].map((match) => match[1]);
+    expect(names).toEqual(['Fiqh', 'Tasawwuf']); // each subject once, no free course
+    expect(tabs).toMatch(/^<li class="[^"]*border-brand bg-brand-soft/);
+    expect(doubts).toContain('Sample reply');
+    expect(doubts).not.toMatch(/<img|ustad [A-Z]|online/);
+    for (const answer of [{ status: 'error', error: new Error('down') }, ok([])]) {
+      expect((await page(answer)).html).not.toContain('Subject chats');
+    }
+    expect((await page(ok([TAHSEEN_COURSE_FIXTURE]))).html).not.toContain('Subject chats');
+  });
+
+  it('says in one line that the timetable is not published, under the Timetable anchor', async () => {
+    const schedule = section((await page(ok(CATALOGUE_FIXTURE))).html, 'schedule');
+    expect(schedule).toMatch(
+      /<p class="[^"]*border-dashed[^"]*">.*The weekly timetable is not published yet\.<\/p>/,
+    );
+    expect(schedule).not.toMatch(/Mon|Tue|Wed|Thu|Fri|Sat|Sun|IST|\d:\d\d/);
   });
 
   it('shows a plan without a discount without a saving', async () => {

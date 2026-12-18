@@ -51,7 +51,7 @@ Keep placeholders such as `{title}`, `{count}` and `{fields}` unchanged. Keep th
 | `common.labels.fee.toBeAnnounced`               | Fee to be announced                                                                                              |
 | `common.labels.fee.from`                        | From {amount} for {months} months                                                                                |
 
-## messages/ml/site.json (239)
+## messages/ml/site.json (240)
 
 | Key                                | English                                                                                                                                                                                                |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -283,6 +283,7 @@ Keep placeholders such as `{title}`, `{count}` and `{fields}` unchanged. Keep th
 | `site.freeClasses.loadError`       | Free classes could not be loaded.                                                                                                                                                                      |
 | `site.freeClasses.empty`           | No free classes are published yet.                                                                                                                                                                     |
 | `site.freeClasses.published`       | Published {date}                                                                                                                                                                                       |
+| `site.policy.placeholder`          | To be filled in:                                                                                                                                                                                       |
 | `site.class.back`                  | Free classes                                                                                                                                                                                           |
 | `site.class.loading`               | Loading class…                                                                                                                                                                                         |
 | `site.class.notFoundTitle`         | Class not found                                                                                                                                                                                        |

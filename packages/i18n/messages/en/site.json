@@ -334,6 +334,9 @@
       "empty": "No free classes are published yet.",
       "published": "Published {date}"
     },
+    "policy": {
+      "placeholder": "To be filled in:"
+    },
     "class": {
       "back": "Free classes",
       "loading": "Loading class…",

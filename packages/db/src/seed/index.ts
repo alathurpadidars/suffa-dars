@@ -2,17 +2,38 @@ import { and, eq, notInArray, sql } from 'drizzle-orm';
 import type { Db } from '../client';
 import { permissions, rolePermissions, roles, userRoles, users } from '../schema';
 import { seedCatalogue } from './catalogue';
+import { seedDemoAdmissions } from './demo-admissions';
 import { DEMO_USERS } from './demo-users';
 import { PERMISSIONS, ROLES } from './roles';
 
 export { COURSES, STANDARD_PLANS, SUBJECTS } from './courses';
 export { readLessons } from './curriculum';
+
+import { DEMO_STUDENTS, demoStudentPhone, demoStudentUid } from './demo-admissions';
+
 export { DEMO_USERS } from './demo-users';
 export { PERMISSIONS, type PermissionCode, ROLES } from './roles';
+export { DEMO_STUDENTS, demoStudentPhone, demoStudentUid };
+
+/**
+ * The Firebase id of the made-up demo person with this phone number, or null.
+ * `pnpm auth:token` uses it so an emulator sign-in lands on the seeded account.
+ */
+export function demoFirebaseUidFor(phone: string): string | null {
+  const staff = DEMO_USERS.find((person) => person.phone === phone);
+  if (staff) return staff.firebaseUid;
+  const student = DEMO_STUDENTS.find((s) => demoStudentPhone(s.n) === phone);
+  return student ? demoStudentUid(student.n) : null;
+}
 
 export type SeedOptions = {
   /** Add the made-up demo users. Development and tests only. */
   demo: boolean;
+  /**
+   * Also add made-up students at every step of the admission (demo-admissions.ts).
+   * `pnpm db:seed` only, so the screens have data; never in tests.
+   */
+  demoAdmissions?: boolean;
 };
 
 /**
@@ -21,7 +42,7 @@ export type SeedOptions = {
  * system roles back in line with src/seed/roles.ts, and leaves courses that are
  * already there as they are.
  */
-export async function seed(db: Db, { demo }: SeedOptions) {
+export async function seed(db: Db, { demo, demoAdmissions = false }: SeedOptions) {
   await db.transaction(async (tx) => {
     const codes = Object.keys(PERMISSIONS);
     await tx
@@ -78,6 +99,7 @@ export async function seed(db: Db, { demo }: SeedOptions) {
         .values({
           firebaseUid: person.firebaseUid,
           email: person.email,
+          phoneE164: person.phone,
           displayName: person.displayName,
           gender: person.gender,
           // A finished sign-up form, so the demo people can enrol straight away.
@@ -87,6 +109,7 @@ export async function seed(db: Db, { demo }: SeedOptions) {
           target: users.firebaseUid,
           set: {
             email: person.email,
+            phoneE164: person.phone,
             displayName: person.displayName,
             gender: person.gender,
             country: 'IN',
@@ -112,6 +135,14 @@ export async function seed(db: Db, { demo }: SeedOptions) {
             notInArray(userRoles.roleId, ids),
           ),
         );
+    }
+
+    if (demoAdmissions) {
+      const [admin] = await tx
+        .select({ id: users.id })
+        .from(users)
+        .where(eq(users.firebaseUid, 'demo-admin'));
+      await seedDemoAdmissions(tx, admin?.id ?? null);
     }
   });
 }

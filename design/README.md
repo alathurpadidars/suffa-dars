@@ -1,6 +1,6 @@
 # Design prototypes
 
-Clickable prototypes of the three SUFFA interfaces. They use **sample data only** and are **not production code**. The real apps are built in `apps/web` (Next.js: website and admin) and `apps/mobile` (Flutter). Use these prototypes as the visual and flow reference when building them.
+Clickable prototypes of the three SUFFA interfaces. They hold **no sample records** (everything is added in the admin panel) and are **not production code**. The real apps are built in `apps/web` (Next.js: website and admin) and `apps/mobile` (Flutter). Use these prototypes as the visual and flow reference when building them.
 
 | Prototype | Open | What it shows |
 |---|---|---|
@@ -12,15 +12,31 @@ Clickable prototypes of the three SUFFA interfaces. They use **sample data only*
 
 Double-click the `index.html` file, or in VS Code right-click it and choose **Open with Live Server** (extension "Live Server"). No install or build is needed to view them.
 
+## Website and admin panel are connected
+
+The website and the admin panel share one set of data through `prototypes/shared/suffa-store.js` (kept in the browser: records in localStorage, uploaded video, audio and voice files in IndexedDB). It starts empty: no lessons, students, payments, doubts, expenses or announcements. Only the setup is there: the four subjects, the two courses, fee plans, roles, site text and FAQ. Add lessons and videos in admin → Media. Open both from the **same address** (one local server started in the `prototypes` folder, for example Live Server), such as `http://localhost:8080/website/index.html` and `http://localhost:8080/admin/index.html`, in two tabs. A change in one shows in the other at once:
+
+| Made in | Shows in | What |
+|---|---|---|
+| Website | Admin | New sign-ups (Users), payments (Enrolments and payments), doubts sent to an ustad (Doubts) |
+| Admin | Website | Lessons and their video or audio (Media), home page and About text, FAQ (Site content), support contacts (Settings), fees, class day of each subject, the ustad's answer to a doubt, refunds and "End access / Give access", the voice-message feature flag, published announcements (home page badge) |
+
+Admin changes are written to the Audit log. Women's track students and their doubts stay hidden from staff without `track.women.view`. **System → Reset data** clears everything and goes back to the empty start.
+
+This is for the prototype only: the data lives in the browser. In the real apps both sides share data through the API (`apps/api`), and payment status comes only from the payment provider's verified webhook.
+
 The website and admin load fonts from Google Fonts, so they need internet for the right fonts; everything else is local.
 
 ## How to edit
 
 - **Admin panel:** edit `prototypes/admin/index.html` directly.
-- **Website:** edit files in `prototypes/website/src/`, then run `python3 prototypes/website/src/build.py`. It writes `prototypes/website/index.html`.
+- **Shared data** between website and admin: `prototypes/shared/suffa-store.js`.
+- **Website:** edit files in `prototypes/website/src/`, then run `python3 prototypes/website/src/build.py`. It writes `prototypes/website/index.html`. Without Python on Windows, run `powershell -ExecutionPolicy Bypass -File prototypes/website/src/build.ps1`, which gives the same result.
+  - Text and boxes fade in as you scroll (`reveal()` in `app.js`): everything that comes into view appears together, in about half a second; the phone picture in the home hero is not animated.
+  - When a 3 minute free preview ends, a small window in the middle of the screen asks the guest to sign in, or a signed-in student to join the course (`previewEnded()` in `app.js`).
   - `home.src.html` is the home page and the shared CSS.
   - `extra.css` is the CSS for the other pages.
-  - `app.js` has the pages, the router and the sample data.
+  - `app.js` has the pages and the router; all data comes from the shared store.
   - `header.html` and `footer.html` are the site header and footer.
 - **Mobile app:** edit `prototypes/mobile-app/src/app.src.html`, then run `python3 prototypes/mobile-app/src/build.py`. It puts the images into one file, `prototypes/mobile-app/index.html`.
 - **Privacy policy** text for both is in `content/privacy-policy.txt`. Its placeholders (date of publication, names, the official email and support number) must be filled by SUFFA and reviewed by a lawyer before launch.
@@ -45,8 +61,8 @@ The website and admin load fonts from Google Fonts, so they need internet for th
 
 ## Rules that still apply
 
-- No real personal data. Names, numbers, prices, dates and ustad names here are samples.
+- No real personal data. The ustad names ("Ustad for Fiqh" …), prices and dates here are placeholders.
 - Fees are sample prices stored as paise. SUFFA confirms the real fees.
-- Payment and video status in the real apps come from verified webhooks. The prototypes only show demo states.
+- Payment and video status in the real apps come from verified webhooks. The prototypes set them in the browser only.
 - Ustad replies in the doubt chat are placeholders. Real answers come only from the ustads.
 - Women's track data is hidden unless the staff member has permission. The admin preview shows this.

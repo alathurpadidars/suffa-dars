@@ -4,7 +4,14 @@ import { ApiError, NETWORK_ERROR, UNEXPECTED_RESPONSE } from './api-error';
 
 export type HttpClient = {
   get<T>(path: string, schema: z.ZodType<T>): Promise<T>;
-  send<T>(method: 'POST' | 'PUT', path: string, body: unknown, schema: z.ZodType<T>): Promise<T>;
+  /** `body` undefined sends no body. `headers` adds headers, e.g. the CSRF token. */
+  send<T>(
+    method: 'POST' | 'PUT',
+    path: string,
+    body: unknown,
+    schema: z.ZodType<T>,
+    headers?: Record<string, string>,
+  ): Promise<T>;
 };
 
 /**
@@ -20,6 +27,7 @@ export function createHttpClient(
     path: string,
     schema: z.ZodType<T>,
     body?: unknown,
+    extraHeaders: Record<string, string> = {},
   ): Promise<T> {
     let response: Response;
     try {
@@ -28,8 +36,8 @@ export function createHttpClient(
         credentials: 'include',
         headers:
           body === undefined
-            ? { accept: 'application/json' }
-            : { accept: 'application/json', 'content-type': 'application/json' },
+            ? { accept: 'application/json', ...extraHeaders }
+            : { accept: 'application/json', 'content-type': 'application/json', ...extraHeaders },
         body: body === undefined ? undefined : JSON.stringify(body),
       });
     } catch {
@@ -60,7 +68,7 @@ export function createHttpClient(
 
   return {
     get: (path, schema) => call('GET', path, schema),
-    send: (method, path, body, schema) => call(method, path, schema, body),
+    send: (method, path, body, schema, headers) => call(method, path, schema, body, headers),
   };
 }
 

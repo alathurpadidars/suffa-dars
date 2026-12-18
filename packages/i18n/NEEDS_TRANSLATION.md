@@ -51,7 +51,7 @@ Keep placeholders such as `{title}`, `{count}` and `{fields}` unchanged. Keep th
 | `common.labels.fee.toBeAnnounced`               | Fee to be announced                                                                                              |
 | `common.labels.fee.from`                        | From {amount} for {months} months                                                                                |
 
-## messages/ml/site.json (246)
+## messages/ml/site.json (264)
 
 | Key                                | English                                                                                                                                                                                                |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -301,6 +301,24 @@ Keep placeholders such as `{title}`, `{count}` and `{fields}` unchanged. Keep th
 | `site.class.watchMessage`          | You are signed in. Open the class in My learning.                                                                                                                                                      |
 | `site.class.soonMessage`           | Watching opens when sign-in is ready.                                                                                                                                                                  |
 | `site.class.subject`               | Subject                                                                                                                                                                                                |
+| `site.help.title                   ` | Help and support                                                                                                                                                                                       |
+| `site.help.lead                    ` | Answers to common questions, and how to reach the SUFFA team.                                                                                                                                          |
+| `site.help.contact.title           ` | Contact SUFFA                                                                                                                                                                                          |
+| `site.help.contact.whatsApp        ` | We reply on WhatsApp.                                                                                                                                                                                  |
+| `site.help.contact.whatsAppHours   ` | We reply on WhatsApp during office hours: {hours}.                                                                                                                                                     |
+| `site.help.contact.email           ` | We reply by email.                                                                                                                                                                                     |
+| `site.help.contact.emailHours      ` | We reply by email during office hours: {hours}.                                                                                                                                                        |
+| `site.help.contact.form            ` | Send us a message with the form below. The SUFFA team reads every message.                                                                                                                             |
+| `site.help.contact.formHours       ` | Send us a message with the form below. The SUFFA team reads every message during office hours: {hours}.                                                                                                |
+| `site.help.contact.pending         ` | SUFFA will add its contact details here soon.                                                                                                                                                          |
+| `site.help.contact.whatsAppButton  ` | Message on WhatsApp                                                                                                                                                                                    |
+| `site.help.contact.newTab          ` | (opens in a new tab)                                                                                                                                                                                   |
+| `site.help.feedback.title          ` | Send feedback                                                                                                                                                                                          |
+| `site.help.feedback.unavailable    ` | Sending feedback opens soon.                                                                                                                                                                           |
+| `site.help.feedback.name           ` | Your name (optional)                                                                                                                                                                                   |
+| `site.help.feedback.message        ` | Your message                                                                                                                                                                                           |
+| `site.help.feedback.placeholder    ` | Tell us what helps and what does not                                                                                                                                                                   |
+| `site.help.feedback.send           ` | Send                                                                                                                                                                                                   |
 
 ## messages/ml/auth.json (77)
 

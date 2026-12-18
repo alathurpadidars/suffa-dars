@@ -98,7 +98,18 @@ Not now: moving the docs into new folders. It would break every link and isn't w
 | [#42](https://github.com/alathurpadidars/suffa-dars/issues/42) | Android app: Flutter project, theme, navigation | Ramshad |
 | [#43](https://github.com/alathurpadidars/suffa-dars/issues/43) | Android app: splash, language choice, sign-in | Ramshad |
 
-Atheeq joins the Android app once #42 (the Flutter project) is merged; his screen issues are added then. The student dashboard, lessons and video, doubts, and the rest of the super admin get their issues after 23 Dec.
+**Learning API (Navar, lanes 1 and 3).** Added on 18 Dec, because the admissions API is done: the project lead chose on a decision card to start it now, on laptops only (D-25), while the admission screens are finished. Each step's screens follow as their own issues.
+
+| Issue | What | Owner | Waits for |
+|---|---|---|---|
+| [#90](https://github.com/alathurpadidars/suffa-dars/issues/90) | Learning contracts: lessons, lesson schedule, playback, progress, recordings, subject chats | Navar | Nothing |
+| [#91](https://github.com/alathurpadidars/suffa-dars/issues/91) | Lesson recordings: upload, ready only from a verified webhook, a laptop provider with no Cloudflare account | Navar | #90 |
+| [#92](https://github.com/alathurpadidars/suffa-dars/issues/92) | Lessons for students: my learning, one lesson and its playback, the lesson schedule | Navar | #90, #91 |
+| [#93](https://github.com/alathurpadidars/suffa-dars/issues/93) | Lesson progress: resume, mark as watched | Navar | #92 |
+| [#94](https://github.com/alathurpadidars/suffa-dars/issues/94) | Subject chats: students ask, ustads answer, by batch and track (D-06) | Navar | #90 |
+| [#95](https://github.com/alathurpadidars/suffa-dars/issues/95) | Demo lessons, recordings and chats, and `pnpm check:learning` | Navar | #92, #93, #94 |
+
+Atheeq joins the Android app once #42 (the Flutter project) is merged; his screen issues are added then. The student dashboard screens, the lesson player screens, the subject chat screens and the rest of the super admin get their issues once the contracts (#90) are merged.
 
 ## Later: the iPhone app
 

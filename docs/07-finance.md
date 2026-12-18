@@ -30,8 +30,8 @@ Razorpay needs a **KYC-verified business** with PAN, bank account, and a live we
 
 | Product | Price idea | Notes |
 |---|---|---|
-| Dars track — men, 1 year | ₹ **1,500** / year (or 3 × ₹550) | Includes all 3 subjects, notes, doubts, exam, certificate |
-| Dars track — women, per year | ₹ **1,500** / year | Year 2 billed when year 2 starts |
+| Dars track — men, 1 year | ₹ **1,699** for the full year, or ₹899 every 6 months, or ₹500 every 3 months (D-04; the same whatever subjects are chosen) | Fiqh and Tasawwuf (D-02), notes, doubts, exam, certificate |
+| Dars track — women, per course | Same prices as the men's course (D-04) | Two years; year 2 is paid in its own plan when it starts |
 | Students abroad | Same INR price (simple) **or** a slightly higher "abroad" price to subsidise free seats | 🟡 decide in K1 |
 | Free courses / series | ₹0 | Marketing + service to the community |
 | Free seats | ₹0 on approval | Need-based; max 10% of batch, or sponsored |
@@ -76,10 +76,13 @@ sequenceDiagram
 
 Razorpay's advertised standard pricing is around **2% for domestic** payments and **up to 3% for international cards**, plus **18% GST on the fee**. Some methods and negotiated plans differ; check the Razorpay dashboard for the account's actual rates.
 
-| ₹1,500 fee paid by | Approx. fee + GST | Net received |
-|---|---|---|
-| UPI / Indian card | ~₹35 | ~₹1,465 |
-| International card | ~₹53 + FX difference | ~₹1,445 |
+| Plan paid by | UPI / Indian card: approx. fee + GST | International card: approx. fee + GST | Net, UPI |
+|---|---|---|---|
+| ₹1,699 full year | ~₹40 | ~₹60 + FX difference | ~₹1,659 |
+| ₹899 every 6 months | ~₹21 | ~₹32 + FX difference | ~₹878 |
+| ₹500 every 3 months | ~₹12 | ~₹18 + FX difference | ~₹488 |
+
+> Worked out from the standard rates above (about 2% + 18% GST, and up to 3% + 18% GST), not the account's real rates. `TODO(lead, K1): confirm the rates on the Razorpay dashboard and the accountant's tax advice.`
 
 ## 6. Expense heads
 
@@ -95,6 +98,8 @@ Razorpay's advertised standard pricing is around **2% for domestic** payments an
 | `MISC` | Miscellaneous | Printing, courier | Treasurer |
 
 ## 7. Year-1 budget (draft)
+
+> ⏳ **Not yet redone for the D-04 plans:** the budget and break-even below still use ₹1,500 a year and the earlier hosts. `TODO(lead, K1): redo with the plans in section 5 and the accountant's advice.`
 
 > 🟡 **Assumptions** (Q7, O2): 300 students, recorded-first, volunteer developers. Updated 11 Dec 2026 for Cloudflare Stream ([ADR 0011](decisions/0011-cloudflare-stream.md)) and Firebase SMS OTP ([ADR 0012](decisions/0012-firebase-phone-otp.md)). ₹83.5 per US dollar.
 

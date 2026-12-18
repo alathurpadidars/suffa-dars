@@ -59,9 +59,7 @@ Fix each one in a small PR, and remove its line here when it is done.
 
 | Document | Out of date because of |
 |---|---|
-| `docs/04-architecture.md` §9 (hosting), `decisions/0007-managed-hosting.md` | D-12 |
-| `decisions/0005-better-auth.md`, `docs/13-backend-api.md` §4–5, `docs/24-email.md` §4 (Better Auth email code) | D-08 |
-| `docs/07-finance.md` (₹1,500 yearly fee) | D-04 |
+| `docs/07-finance.md` §7–8 (budget and break-even still use the ₹1,500 yearly fee; §5 and the price table are done). `TODO(lead, K1)` | D-04 |
 | `docs/14-mobile-app.md`, `docs/25-play-store.md` §11 (buy on the website only) | D-03 |
 | `docs/16-academics.md` (Tahseen as a paid subject) | D-01, D-02 |
 | `docs/22-modular-development-guide.md` (seat names left in its sections) | D-10 |

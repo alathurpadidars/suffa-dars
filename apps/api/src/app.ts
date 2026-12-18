@@ -21,6 +21,7 @@ import { rateLimitPlugin } from './core/rate-limit';
 import type { Env } from './env';
 import { authModule } from './modules/auth';
 import { coursesModule } from './modules/courses';
+import { enrolmentsModule } from './modules/enrolments';
 import { usersModule } from './modules/users';
 import type { EmailProvider } from './providers/email';
 import type { Storage } from './providers/storage';
@@ -147,6 +148,7 @@ export async function buildApp({
   // Feature modules, one line each, under /v1 (see apps/api/src/modules/README.md).
   await app.register(authModule);
   await app.register(coursesModule);
+  await app.register(enrolmentsModule);
   await app.register(usersModule);
 
   return app;

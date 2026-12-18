@@ -3,4 +3,5 @@
 export * from './audit';
 export * from './auth';
 export * from './courses';
+export * from './enrolments';
 export * from './identity';

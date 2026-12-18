@@ -1,0 +1,171 @@
+import type { Db } from '@suffa/db';
+import { ApiProblem, CoreCode, isUniqueViolation } from '../../core/errors';
+import type { Locale } from '../../core/locale';
+import { type RequestUser, requireSignedIn } from '../../core/permissions';
+import { type CourseFacts, getCourseFacts } from '../courses';
+import { getEnrolmentReadiness } from '../users';
+import { accessOf } from './access';
+import {
+  type EnrolmentWithSubjects,
+  findLiveEnrolment,
+  insertEnrolment,
+  listEnrolmentsOfUser,
+  updatePendingEnrolment,
+} from './repository';
+import {
+  AdmissionsProblemCode,
+  type CreateEnrolmentRequest,
+  type Enrolment,
+  type EnrolmentSource,
+  type EnrolmentStatus,
+} from './schemas';
+
+const fieldProblem = (field: string, code = 'invalid') =>
+  new ApiProblem({
+    status: 400,
+    code: CoreCode.validationFailed,
+    title: 'Some fields are not valid',
+    errors: [{ field, code }],
+  });
+
+const conflict = (code: string, title: string, detail?: string) =>
+  new ApiProblem({ status: 409, code, title, detail });
+
+/** Maps a row to the contract, with the course facts in the request's language. */
+export function toEnrolment(
+  row: EnrolmentWithSubjects,
+  course: CourseFacts,
+  now: Date = new Date(),
+): Enrolment {
+  const batch = course.batches.find((b) => b.id === row.batchId);
+  const plan = course.plans.find((p) => p.id === row.planId);
+  if (!batch || !plan) throw new Error(`Enrolment ${row.id} points at a missing batch or plan`);
+  const status = row.status as EnrolmentStatus;
+  return {
+    id: row.id,
+    course: { id: course.id, code: course.code, title: course.title },
+    batch: { id: batch.id, code: batch.code, startsOn: batch.startsOn },
+    subjects: course.subjects.filter((subject) => row.subjectIds.includes(subject.id)),
+    plan: {
+      id: plan.id,
+      months: plan.months,
+      priceMinor: plan.priceMinor,
+      listPriceMinor: plan.listPriceMinor,
+      currency: plan.currency,
+    },
+    status,
+    source: row.source as EnrolmentSource,
+    access: accessOf(status, row.accessUntil, now),
+    accessUntil: row.accessUntil?.toISOString() ?? null,
+    createdAt: row.createdAt.toISOString(),
+    activatedAt: row.activatedAt?.toISOString() ?? null,
+  };
+}
+
+/**
+ * A student chooses a paid course, a package (its subjects) and a plan. The
+ * answer is an enrolment waiting for payment, in the batch that is taking
+ * admissions. The price comes from the plan in the database, never from the
+ * client. A student who changes their mind before paying gets the same
+ * enrolment with the new choice (`created: false`).
+ *
+ * Anyone signed in may enrol themselves, so there is no can() check; the
+ * rules are the profile, the consent and the track.
+ */
+export async function createMyEnrolment(
+  db: Db,
+  user: RequestUser | null,
+  input: CreateEnrolmentRequest,
+  locale: Locale,
+): Promise<{ enrolment: Enrolment; created: boolean }> {
+  requireSignedIn(user);
+  if (user.status !== 'active') throw ApiProblem.forbidden('This account is suspended.');
+
+  const ready = await getEnrolmentReadiness(db, user.id);
+  if (!ready.profileComplete || ready.track === null) {
+    throw conflict(AdmissionsProblemCode.profileRequired, 'Fill in your details first');
+  }
+  if (!ready.policyAccepted) {
+    throw conflict(AdmissionsProblemCode.consentRequired, 'Agree to the privacy policy first');
+  }
+
+  const course = (await getCourseFacts(db, [input.courseId], locale)).get(input.courseId);
+  if (!course?.published) throw fieldProblem('courseId');
+  if (course.isFree) {
+    throw conflict(
+      AdmissionsProblemCode.freeCourse,
+      'This course is free',
+      'Free courses need no enrolment: they open for everyone who is signed in.',
+    );
+  }
+  if (course.audience !== ready.track) {
+    throw new ApiProblem({
+      status: 400,
+      code: AdmissionsProblemCode.wrongTrack,
+      title: 'This course is for the other track',
+      errors: [{ field: 'courseId', code: 'wrong_track' }],
+    });
+  }
+  const plan = course.plans.find((p) => p.id === input.planId);
+  if (!plan?.active) throw fieldProblem('planId');
+  const offered = new Set(course.subjects.map((subject) => subject.id));
+  if (!input.subjectIds.every((id) => offered.has(id))) throw fieldProblem('subjectIds');
+  const batch = course.batches.find((b) => b.status === 'admissions_open');
+  if (!batch) {
+    throw conflict(AdmissionsProblemCode.admissionsClosed, 'Admissions are closed for this course');
+  }
+
+  const alreadyEnrolled = () =>
+    conflict(AdmissionsProblemCode.alreadyEnrolled, 'You already have a place in this course');
+  const existing = await findLiveEnrolment(db, user.id, course.id);
+  if (existing && existing.status !== 'pending_payment') throw alreadyEnrolled();
+
+  let row: EnrolmentWithSubjects | undefined;
+  try {
+    row = existing
+      ? await updatePendingEnrolment(
+          db,
+          existing.id,
+          { batchId: batch.id, planId: plan.id },
+          input.subjectIds,
+        )
+      : await insertEnrolment(
+          db,
+          {
+            userId: user.id,
+            courseId: course.id,
+            batchId: batch.id,
+            planId: plan.id,
+            track: course.audience as 'men' | 'women',
+          },
+          input.subjectIds,
+        );
+  } catch (err) {
+    // Another request enrolled this person in this course a moment before.
+    if (isUniqueViolation(err)) throw alreadyEnrolled();
+    throw err;
+  }
+  // The payment was confirmed between reading and updating.
+  if (!row) throw alreadyEnrolled();
+  return { enrolment: toEnrolment(row, course), created: !existing };
+}
+
+/** The signed-in student's own enrolments, newest first. */
+export async function listMyEnrolments(
+  db: Db,
+  user: RequestUser | null,
+  locale: Locale,
+): Promise<Enrolment[]> {
+  requireSignedIn(user);
+  const rows = await listEnrolmentsOfUser(db, user.id);
+  const courses = await getCourseFacts(
+    db,
+    rows.map((row) => row.courseId),
+    locale,
+  );
+  return rows.map((row) => {
+    const course = courses.get(row.courseId);
+    if (!course) throw new Error(`Enrolment ${row.id} points at a missing course`);
+    return toEnrolment(row, course);
+  });
+}

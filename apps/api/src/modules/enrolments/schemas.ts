@@ -1,0 +1,10 @@
+// The enrolments module's request and response schemas, from packages/contracts.
+export {
+  type AccessStatus,
+  AdmissionsProblemCode,
+  CreateEnrolmentRequest,
+  Enrolment,
+  type EnrolmentSource,
+  type EnrolmentStatus,
+  ListEnrolmentsResponse,
+} from '@suffa/contracts/admissions';

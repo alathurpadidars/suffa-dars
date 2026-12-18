@@ -55,7 +55,10 @@ Changed a skill? Edit it in `.agents/skills/`, then `pnpm skills:sync`.
 - **Say who wrote it:** for example "Written with Claude Code; checked by <name>".
 - Review is requested from the folder's owner automatically (`CODEOWNERS`).
 
-## 8. After review
+## 8. Write down what you learned
+In the same pull request, use the `record-memory` skill: a line in today's `docs/memory/journal/YYYY-MM-DD.md`, every decision the project lead made in this chat in `docs/decision-log.md`, every choice of yours he has not confirmed under "Waiting for the lead", and any lesson or account change in `docs/memory/`. The repository is the project's memory (D-27); your own memory is not.
+
+## 9. After review
 Answer every comment, push fixes as new commits, and re-request review. Before each push, run `pnpm sync` (it merges the latest `main`; never rebase).
 
 ## Whenever you stop: leave a "Where I stopped" note
@@ -72,7 +75,7 @@ Before the chat ends, when the developer says they are stopping, or when you are
 - Checks: <passing, or what fails>
 ```
 
-Write a new comment each time; the latest one counts. Never put secrets, passwords, codes or personal data in a note: the repository and its issues are public. Notes need no clean-up: they close with the issue.
+Also add a line to today's journal and any decision of the day (`record-memory` skill), in the branch you push. Write a new comment each time; the latest one counts. Never put secrets, passwords, codes or personal data in a note: the repository and its issues are public. Notes need no clean-up: they close with the issue.
 
 ## Never
 - Approve or merge a pull request, yours or anyone's (an agent never does).

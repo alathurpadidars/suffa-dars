@@ -83,7 +83,7 @@ The Malayalam and Arabic words are added by the language owner and the academic 
 | **ID token** | Short-lived signed proof from Firebase of who the user is; the Android app sends it with every request, and the website swaps it once for a session cookie |
 | **Session cookie** | On the website, a Firebase-signed cookie the browser's scripts cannot read (`httpOnly`), used with a CSRF token |
 | **CSRF token** | A second value the website sends in a header with every change, so another site cannot act as the signed-in user |
-| **Lane** | One of the five areas of work, each with one owner who owns its folders ([`AGENTS.md`](../AGENTS.md#team-and-lanes)). Replaces the four **seats** of [22](22-modular-development-guide.md) |
+| **Lane** | One of the areas of work, each with an owner who owns its folders ([`AGENTS.md`](../AGENTS.md#team-and-lanes)). Replaces the old developer "seats" (decision log D-10) |
 | **Contract** | The Zod schema of an API request/response in `packages/contracts`; agreed before code is written |
 | **Redis** | In-memory data store often used for caches and queues; deliberately not used at launch ([ADR 0013](decisions/0013-no-redis-at-launch.md)) |
 | **Webhook** | A message a service (Razorpay, Cloudflare Stream, LiveKit, WhatsApp) sends to our API when something happens |

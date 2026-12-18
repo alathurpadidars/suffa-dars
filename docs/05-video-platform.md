@@ -3,8 +3,8 @@
 > ✅ **Decided** (11 Dec 2026): **everything runs inside the SUFFA web app and mobile app. Students never need Zoom, Meet, YouTube or any other outside tool** ([ADR 0006](decisions/0006-video-in-platform.md)). Features that cannot be built in time are built later rather than replaced by outside tools.
 >
 > - **Recorded lessons:** **[Cloudflare Stream](https://developers.cloudflare.com/stream/)** as the video backend, played in **our own player** inside web and app ([ADR 0011](decisions/0011-cloudflare-stream.md), which replaced the earlier Bunny Stream choice). Masters archived in our own storage (MinIO in development, **S3** in production).
-> - **Live classes:** **[LiveKit](https://livekit.io)** (open source, with a managed cloud) embedded in web (React SDK) and app (Flutter SDK). The teacher goes live from the teacher portal; students watch, chat and raise a hand inside SUFFA. Recordings flow automatically into the recorded-lesson library.
-> - **Timing:** recorded lessons at launch (1 Ramadan 1448); **embedded live in phase 2**, targeting the second half of Ramadan or 1 Shawwal 1448 at the latest.
+> - **Live classes (later phase):** **[LiveKit](https://livekit.io)** (open source, with a managed cloud) embedded in web (React SDK) and app (Flutter SDK). The teacher goes live from the teacher portal; students watch, chat and raise a hand inside SUFFA. Recordings flow automatically into the recorded-lesson library.
+> - **Timing:** recorded lessons only at launch (1 Ramadan 1448). **No live classes in phase 1** (decision log D-05), even though the V12 design shows them; they come in a later phase. `TODO(lead)`: the date for live classes.
 
 ## 1. What we need
 
@@ -39,7 +39,7 @@ Prices checked on 11 Dec 2026 from [Cloudflare's pricing page](https://developer
 | Option | Pricing model | Verdict |
 |---|---|---|
 | **Cloudflare Stream** | Per minute stored and delivered | ✅ **Chosen** by the project lead: simple, one price, account already set up |
-| Bunny Stream | Per GB stored and delivered; cheapest; optional DRM at $99/month | 🟠 First proposal; about 4 to 5 times cheaper for us |
+| Bunny Stream | Per GB stored and delivered; cheapest; optional DRM at $99/month | ❌ Not chosen (history): the first proposal, about 4 to 5 times cheaper for us, replaced by Cloudflare Stream in ADR 0011 |
 | Mux | Per-minute encoding, storage and delivery | 🟠 Costlier for a non-profit |
 | VdoCipher (Indian) | Plan-based, strong DRM and dynamic watermark | 🟠 Only if piracy becomes a real problem |
 | AWS (S3 + MediaConvert + CloudFront) | Many line items | ❌ Too much DevOps for a volunteer student team |
@@ -49,7 +49,7 @@ Prices checked on 11 Dec 2026 from [Cloudflare's pricing page](https://developer
 
 > 🟡 **Assumptions:** 100 classes × 25 min per student per year; 70% of lessons actually watched; ≈ 85 hours (5,100 minutes) of lessons stored by the end of year 1, so 6,000 minutes of capacity.
 
-| Students | Minutes watched / year | Delivery ($1 per 1,000 min) | Storage (6,000 min × $5 × 12) | **Cloudflare Stream / year** | Bunny, for comparison |
+| Students | Minutes watched / year | Delivery ($1 per 1,000 min) | Storage (6,000 min × $5 × 12) | **Cloudflare Stream / year** | Bunny (not chosen), for comparison only |
 |---|---|---|---|---|---|
 | 300 | 525,000 | $525 | $360 | ≈ **$885** (≈ ₹74,000) | ≈ $170 |
 | 1,000 | 1.75 M | $1,750 | $360 | ≈ **$2,110** (≈ ₹1.76 lakh) | ≈ $560 |
@@ -68,7 +68,7 @@ The development account needs its own small storage purchase: 1,000 minutes ($5 
 | Option | How it works | Teacher goes live from | Student experience | Recording | Fit |
 |---|---|---|---|---|---|
 | **LiveKit** (Cloud, open source) | WebRTC rooms; React + **Flutter** SDKs and UI components | **Teacher portal in the browser** (camera + mic), or app | Watch inside SUFFA; chat via data channel; **raise hand → teacher can let a student speak** (audio only) | Egress → MP4 in **our storage** → auto-import to Cloudflare Stream | ✅ **Chosen** |
-| Cloudflare Stream Live | RTMP/SRT ingest → HLS to viewers (WebRTC also offered) | OBS or an encoder app (browser WebRTC broadcasts **cannot be recorded**) | Watch-only; chat must be built separately | Auto-recorded (RTMP/SRT only) | 🟠 Same vendor as recorded video; fits one-way broadcasts. Decide before phase 2 (R6) |
+| Cloudflare Stream Live | RTMP/SRT ingest → HLS to viewers (WebRTC also offered) | OBS or an encoder app (browser WebRTC broadcasts **cannot be recorded**) | Watch-only; chat must be built separately | Auto-recorded (RTMP/SRT only) | 🟠 Same vendor as recorded video; fits one-way broadcasts. Decide before live classes start (R6) |
 | 100ms, Agora, Daily, Vonage | Hosted WebRTC SDKs | Browser/app | Similar to LiveKit | Yes | 🟠 Comparable; less open (no self-host path) |
 | Jitsi (self-hosted) | Open-source meetings | Browser | Meeting-style UI, harder to embed in Flutter cleanly | Extra server (Jibri) | ❌ DevOps heavy |
 | Zoom / Meet / YouTube Live | External apps or links | — | Leaves SUFFA | — | ❌ Not allowed by the in-platform rule |
@@ -138,7 +138,7 @@ sequenceDiagram
   ST->>CF: Play HLS
 ```
 
-### Live class sequence (phase 2)
+### Live class sequence (later phase, D-05)
 
 ```mermaid
 sequenceDiagram
@@ -182,7 +182,7 @@ sequenceDiagram
 - Direct uploads set `maxDurationSeconds` close to the real length (it reserves storage until the upload completes).
 - One webhook address per account. Production points at the production API. In development, `VIDEO_STATUS_MODE=poll` makes the worker ask Cloudflare for the status instead.
 
-**LiveKit** (phase 2)
+**LiveKit** (later phase, D-05)
 
 - One project per environment. Room name `<batch>-<session-id>`; tokens valid 2 h; students `canPublish: false` until the teacher allows audio; `canPublishData: true` for chat.
 
@@ -200,5 +200,5 @@ sequenceDiagram
 ## Sources
 
 - [Cloudflare Stream pricing](https://developers.cloudflare.com/stream/pricing) · [Secure your Stream (signed URLs)](https://developers.cloudflare.com/stream/viewing-videos/securing-your-stream/) · [Cloudflare Stream docs](https://developers.cloudflare.com/stream/)
-- [Bunny Stream pricing](https://bunny.net/docs/stream/pricing) (comparison)
+- [Bunny Stream pricing](https://bunny.net/docs/stream/pricing) (comparison only; not chosen)
 - [LiveKit Cloud pricing](https://livekit.io/pricing) · [LiveKit Flutter SDK](https://github.com/livekit/client-sdk-flutter) · [LiveKit Flutter components](https://github.com/livekit/components-flutter)

@@ -58,7 +58,7 @@ Decided by the project lead on 17 and 18 Dec 2026 (decision log D-18, D-22). Eac
 | [#33](https://github.com/alathurpadidars/suffa-dars/issues/33) | Receipt and welcome emails | Navar | #31 |
 | [#34](https://github.com/alathurpadidars/suffa-dars/issues/34) | Super admin read endpoints | Navar | #30 |
 | [#26](https://github.com/alathurpadidars/suffa-dars/issues/26) | Demo logo in one shared place | Shanib | Nothing |
-| [#35](https://github.com/alathurpadidars/suffa-dars/issues/35) | Website pages | Shanib | Nothing |
+| [#35](https://github.com/alathurpadidars/suffa-dars/issues/35) | Website pages | Ramshad (moved from Shanib by the project lead on 18 Dec; Shanib reviews, as lane 4's folders) | Nothing |
 | [#36](https://github.com/alathurpadidars/suffa-dars/issues/36) | Sign-up and sign-in screens | Shanib | #27, #28, #29 |
 | [#37](https://github.com/alathurpadidars/suffa-dars/issues/37) | Apply: choose, pay, result | Shanib | #30, #31 |
 | [#38](https://github.com/alathurpadidars/suffa-dars/issues/38) | "My course" page | Shanib | #30 |

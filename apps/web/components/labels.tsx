@@ -67,7 +67,7 @@ export function AccessBadge({ accessLevel }: { accessLevel: AccessLevel }) {
  * "Free", "Fee to be announced", or the shortest plan on sale ("From ₹500 for
  * 3 months"), from integer paise. Plans come shortest first (D-04).
  */
-export function FeeText({ course }: { course: Course }) {
+export function FeeText({ course }: { course: Pick<Course, 'isFree' | 'plans'> }) {
   const t = useTranslations('common.labels.fee');
   const money = useMoney();
   if (course.isFree) return <span>{t('free')}</span>;

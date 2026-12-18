@@ -123,9 +123,11 @@ describe('the home page', () => {
     expect(html).toContain('href="/courses/qasas"');
     // The paid courses, with their length, privacy and lowest price.
     expect(html).toContain('href="/courses/men"');
-    expect(flat(text)).toContain(flat('Men’s course 1 year From ₹500'));
+    expect(flat(text)).toContain(flat('Men’s course 1 year From ₹500 for 3 months'));
     expect(flat(text)).toContain(
-      flat('Women’s course 2 years · private to women students and permitted staff From ₹500'),
+      flat(
+        'Women’s course 2 years · private to women students and permitted staff From ₹500 for 3 months',
+      ),
     );
     // Each subject once, with its cover.
     expect(html.match(/data-cover="FIQH"/g)).toHaveLength(1);

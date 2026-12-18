@@ -25,9 +25,9 @@ describe('FeeText', () => {
     expect(feeText({ isFree: false, plans: [] })).toBe('<span>Fee to be announced</span>');
   });
 
-  it('shows the cheapest plan from the API, whatever the order', () => {
+  it('shows the first plan the API sends, which is the shortest (D-04)', () => {
     expect(
-      feeText({ isFree: false, plans: [plan(12, 169900), plan(3, 50000), plan(6, 89900)] }),
-    ).toBe('<span>From ₹500</span>');
+      feeText({ isFree: false, plans: [plan(3, 50000), plan(6, 89900), plan(12, 169900)] }),
+    ).toBe('<span>From ₹500 for 3 months</span>');
   });
 });

@@ -119,6 +119,7 @@ async function CourseTracks({ catalogue }: { catalogue: CatalogueAnswer }) {
                 <span className="ms-auto rounded-full bg-accent/20 px-3 py-[5px] text-[13px] font-semibold whitespace-nowrap text-[#9af2d2] max-[520px]:hidden">
                   {fee('from', {
                     amount: formatMoney(cheapest.priceMinor, cheapest.currency, locale),
+                    months: cheapest.months,
                   })}
                 </span>
               ) : null}

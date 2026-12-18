@@ -6,6 +6,7 @@
     "nav": {
       "label": "Student sections",
       "learning": "My learning",
+      "myCourse": "My course",
       "doubts": "My doubts",
       "profile": "Profile",
       "courses": "Courses",
@@ -103,6 +104,39 @@
       "noReceipts": "No payments yet.",
       "receiptNo": "Receipt {number}",
       "paidOn": "Paid {date}"
+    },
+    "myCourse": {
+      "title": "My course",
+      "description": "Your course, plan, access dates and receipts.",
+      "signedOutTitle": "Sign in to see your course",
+      "signedOutBody": "Your course, plan and receipts show here once you are signed in.",
+      "signIn": "Sign in",
+      "noCourseTitle": "You have not joined a course yet",
+      "noCourseBody": "Choose a course and a plan. Your course and receipts then show here.",
+      "browseCourses": "See the courses",
+      "batch": "Batch",
+      "subjects": "Subjects",
+      "plan": "Plan",
+      "planValue": "{months, plural, one {# month} other {# months}} · {price}",
+      "accessLabel": "Access",
+      "access": {
+        "active": "Paid and open",
+        "payment_due": "Payment due",
+        "ended": "Ended"
+      },
+      "accessUntil": "Paid up to",
+      "notPaidYet": "Not paid yet",
+      "joined": "Joined",
+      "opensTitle": "Lessons open on {date} (1 Ramadan)",
+      "opensBody": "Your place is ready. The lessons of your batch open on that day.",
+      "paymentWaitingTitle": "Your payment is being confirmed",
+      "paymentWaitingBody": "This can take a few minutes. Do not pay again.",
+      "receipts": "Receipts",
+      "noReceipts": "No receipts yet. A receipt is added here each time a payment is confirmed.",
+      "receiptNo": "Receipt {number}",
+      "paidOn": "Paid {date}",
+      "paid": "Paid",
+      "refunded": "Refunded"
     }
   }
 }

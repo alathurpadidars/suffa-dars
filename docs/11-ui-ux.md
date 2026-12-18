@@ -46,7 +46,7 @@ The way to get **simple and powerful at the same time** is: a **very simple surf
 - **Class cards** show the subject's cover picture (`apps/web/assets/covers`). TODO(media): the covers are the V12 placeholders until the media team supplies the real ones; they carry no text and no Quran script.
 - **Buttons and badges** are pills or rounded rectangles (radius 12–16 px); the main action is the blue gradient, and on dark surfaces it is white.
 - **Phones**: the student area has the app's floating tab bar at the bottom (My learning, My doubts, Profile, Courses).
-- **Logo**: the leaf icon from V12 (`apps/web/assets/brand/suffa-icon.png`, also the browser icon) beside the words **SUFFA** (ink; white on navy) over **ONLINE DARS** (logo blue). TODO(lead): an official logo file (SVG) to replace the copy taken from the prototype.
+- **Logo**: the demo logo mark (decision log D-17; every size in `packages/ui/brand/`, made by `pnpm brand:logo`, also the browser icon) beside the words **SUFFA** (ink; white on navy) over **ONLINE DARS** (logo blue). TODO(lead): the final logo and brand guide.
 
 Design tokens live in `packages/ui/src/tokens.css` (CSS variables), are named for Tailwind in `packages/ui/src/theme.css` (`brand` = blue, `accent` = green), and are mirrored to Flutter `ThemeData`. **Dark mode** is a token swap (G7).
 

@@ -22,4 +22,5 @@
 - [ ] No secrets, `.env` files or real personal data
 - [ ] No AI-generated religious content
 - [ ] Module README / docs / ADR updated if behaviour changed
+- [ ] Decisions, choices waiting for the lead, lessons or account changes written to `docs/decision-log.md` or `docs/memory/` (today's journal line added)
 - [ ] Feature flag set if the feature is unfinished

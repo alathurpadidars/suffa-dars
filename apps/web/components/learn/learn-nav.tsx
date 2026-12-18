@@ -1,7 +1,7 @@
 'use client';
 
 import { Button, cn } from '@suffa/ui';
-import { GraduationCap, House, MessageCircleQuestion, UserRound } from 'lucide-react';
+import { BookOpen, GraduationCap, House, MessageCircleQuestion, UserRound } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { type ReactNode, useEffect } from 'react';
 import { LoadError, Loading } from '@/components/states';
@@ -10,6 +10,7 @@ import { isSignedOut, useMe, useSignOut } from '@/lib/learn/queries';
 
 const links = [
   { key: 'learning', href: '/learn', exact: true, Icon: House },
+  { key: 'myCourse', href: '/learn/my-course', exact: false, Icon: BookOpen },
   { key: 'doubts', href: '/learn/doubts', exact: false, Icon: MessageCircleQuestion },
   { key: 'profile', href: '/learn/profile', exact: false, Icon: UserRound },
   { key: 'courses', href: '/courses', exact: false, Icon: GraduationCap },
@@ -67,7 +68,7 @@ export function LearnTabBar() {
       aria-label={t('label')}
       className="fixed inset-x-3 bottom-3 z-30 pb-[env(safe-area-inset-bottom)] md:hidden"
     >
-      <ul className="mx-auto grid max-w-md grid-cols-4 gap-1 rounded-[26px] border border-white/60 bg-paper/90 p-1.5 shadow-[0_18px_40px_-18px_rgb(11_31_75/0.45)] backdrop-blur-md">
+      <ul className="mx-auto grid max-w-md grid-cols-5 gap-1 rounded-[26px] border border-white/60 bg-paper/90 p-1.5 shadow-[0_18px_40px_-18px_rgb(11_31_75/0.45)] backdrop-blur-md">
         {links.map(({ key, href, exact, Icon }) => {
           const current = isCurrent(href, exact);
           return (

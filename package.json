@@ -23,6 +23,7 @@
     "check:admissions": "pnpm --filter @suffa/api check:admissions",
     "services:check": "pnpm --filter @suffa/api services:check",
     "skills:sync": "bash scripts/sync-skills.sh",
+    "brand:logo": "pnpm --filter @suffa/ui brand:logo",
     "sync": "node scripts/sync.mts"
   },
   "devDependencies": {

@@ -1,7 +1,7 @@
 import { cn, pillClasses } from '@suffa/ui';
+import appIcon from '@suffa/ui/brand/logo.svg';
 import Image from 'next/image';
 import { getFormatter, getTranslations } from 'next-intl/server';
-import appIcon from '@/assets/brand/suffa-icon.png';
 import { StarField } from '@/components/site/pattern';
 import { Link } from '@/i18n/navigation';
 import { apiMode } from '@/lib/api/mode';

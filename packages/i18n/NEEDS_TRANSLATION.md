@@ -355,94 +355,124 @@ Keep placeholders such as `{title}`, `{count}` and `{fields}` unchanged. Keep th
 | `auth.firebase.problems.tooManySent`  | Too many codes were sent to this address in the last hour. Wait a while, or sign in another way.              |
 | `auth.firebase.problems.emailNotSent` | The email could not be sent just now. Try again, or sign in another way.                                      |
 
-## messages/ml/learn.json (84)
+## messages/ml/learn.json (114)
 
-| Key                          | English                                                                                              |
-| ---------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `learn.meta.title`           | My learning                                                                                          |
-| `learn.nav.label`            | Student sections                                                                                     |
-| `learn.nav.learning`         | My learning                                                                                          |
-| `learn.nav.doubts`           | My doubts                                                                                            |
-| `learn.nav.profile`          | Profile                                                                                              |
-| `learn.nav.courses`          | Courses                                                                                              |
-| `learn.nav.signOut`          | Sign out                                                                                             |
-| `learn.nav.signingOut`       | Signing out…                                                                                         |
-| `learn.gate.checking`        | Checking your sign-in…                                                                               |
-| `learn.gate.redirecting`     | Taking you to sign in…                                                                               |
-| `learn.home.greeting`        | Welcome, {name}                                                                                      |
-| `learn.home.lead`            | Your courses and the free classes open to you.                                                       |
-| `learn.home.myCourses`       | My courses                                                                                           |
-| `learn.home.noCoursesTitle`  | You have not joined a course yet                                                                     |
-| `learn.home.noCoursesBody`   | Start with the free classes below, or choose a course for your track.                                |
-| `learn.home.browseCourses`   | Browse courses                                                                                       |
-| `learn.home.freeClasses`     | Free classes                                                                                         |
-| `learn.home.noFreeClasses`   | No free classes are published yet.                                                                   |
-| `learn.home.openCourse`      | Open course                                                                                          |
-| `learn.home.openCourseLabel` | Open {title}                                                                                         |
-| `learn.home.classCount`      | {count, plural, =0 {No classes published yet} one {# class} other {# classes}}                       |
-| `learn.home.pendingTitle`    | Waiting for payment                                                                                  |
-| `learn.home.pendingBody`     | Payment opens when the fee is announced. The classes open once it is paid.                           |
-| `learn.course.back`          | My learning                                                                                          |
-| `learn.course.notFoundTitle` | Course not found                                                                                     |
-| `learn.course.notFoundBody`  | You are not in this course, or the link is wrong.                                                    |
-| `learn.course.classes`       | Classes                                                                                              |
-| `learn.course.noClasses`     | No classes are published in this course yet.                                                         |
-| `learn.course.since`         | Joined {date}                                                                                        |
-| `learn.classItem.locked`     | Locked                                                                                               |
-| `learn.classItem.watch`      | Watch                                                                                                |
-| `learn.classItem.watchLabel` | Watch {title}                                                                                        |
-| `learn.lesson.back`          | My learning                                                                                          |
-| `learn.lesson.loading`       | Loading class…                                                                                       |
-| `learn.lesson.notFoundTitle` | Class not found                                                                                      |
-| `learn.lesson.notFoundBody`  | It may have been removed, or the link is wrong.                                                      |
-| `learn.lesson.lockedTitle`   | This class is locked                                                                                 |
-| `learn.lesson.lockedBody`    | It is for students enrolled in its course.                                                           |
-| `learn.lesson.seeCourses`    | See courses                                                                                          |
-| `learn.lesson.playerSoon`    | Playback is not connected in this preview. The real player streams the class from the video service. |
-| `learn.lesson.published`     | Published {date}                                                                                     |
-| `learn.lesson.subject`       | Subject                                                                                              |
-| `learn.lesson.doubtsTitle`   | Doubts on this class                                                                                 |
-| `learn.lesson.doubtsEmpty`   | You have not asked anything on this class yet.                                                       |
-| `learn.ask.title`            | Ask a doubt                                                                                          |
-| `learn.ask.label`            | Your doubt                                                                                           |
-| `learn.ask.hint`             | Ask about something in this class. Up to {max} characters.                                           |
-| `learn.ask.anonymous`        | Ask without showing my name                                                                          |
-| `learn.ask.anonymousHint`    | Your name is hidden from the teacher answering.                                                      |
-| `learn.ask.submit`           | Send doubt                                                                                           |
-| `learn.ask.sending`          | Sending…                                                                                             |
-| `learn.ask.sentTitle`        | Doubt sent                                                                                           |
-| `learn.ask.sentBody`         | You will see the answer here and in My doubts.                                                       |
-| `learn.ask.failedTitle`      | Your doubt was not sent                                                                              |
-| `learn.ask.failedBody`       | Please try again in a moment.                                                                        |
-| `learn.ask.required`         | Write your doubt first.                                                                              |
-| `learn.ask.tooLong`          | Your doubt is too long. Shorten it a little.                                                         |
-| `learn.doubts.title`         | My doubts                                                                                            |
-| `learn.doubts.description`   | Everything you have asked, with the answers.                                                         |
-| `learn.doubts.loading`       | Loading your doubts…                                                                                 |
-| `learn.doubts.loadError`     | Your doubts could not be loaded.                                                                     |
-| `learn.doubts.empty`         | You have not asked any doubts yet. Open a class to ask one.                                          |
-| `learn.doubts.asked`         | Asked {when}                                                                                         |
-| `learn.doubts.anonymous`     | Asked without your name                                                                              |
-| `learn.doubts.answerBy`      | Answered by {name}, {when}                                                                           |
-| `learn.doubts.waiting`       | Waiting for an answer from the asatid.                                                               |
-| `learn.doubts.openClass`     | Open class                                                                                           |
-| `learn.profile.title`        | Profile                                                                                              |
-| `learn.profile.description`  | Your details, courses and receipts.                                                                  |
-| `learn.profile.details`      | Your details                                                                                         |
-| `learn.profile.fullName`     | Name                                                                                                 |
-| `learn.profile.track`        | Track                                                                                                |
-| `learn.profile.phone`        | Phone                                                                                                |
-| `learn.profile.whatsapp`     | WhatsApp                                                                                             |
-| `learn.profile.email`        | Email                                                                                                |
-| `learn.profile.country`      | Country                                                                                              |
-| `learn.profile.notGiven`     | Not given                                                                                            |
-| `learn.profile.changeHint`   | To change your name or track, contact the SUFFA office.                                              |
-| `learn.profile.courses`      | My courses                                                                                           |
-| `learn.profile.noCourses`    | You have not joined a course yet.                                                                    |
-| `learn.profile.receipts`     | Receipts                                                                                             |
-| `learn.profile.noReceipts`   | No payments yet.                                                                                     |
-| `learn.profile.receiptNo`    | Receipt {number}                                                                                     |
-| `learn.profile.paidOn`       | Paid {date}                                                                                          |
+| Key                                  | English                                                                                              |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| `learn.meta.title`                   | My learning                                                                                          |
+| `learn.nav.label`                    | Student sections                                                                                     |
+| `learn.nav.learning`                 | My learning                                                                                          |
+| `learn.nav.myCourse`                 | My course                                                                                            |
+| `learn.nav.doubts`                   | My doubts                                                                                            |
+| `learn.nav.profile`                  | Profile                                                                                              |
+| `learn.nav.courses`                  | Courses                                                                                              |
+| `learn.nav.signOut`                  | Sign out                                                                                             |
+| `learn.nav.signingOut`               | Signing out…                                                                                         |
+| `learn.gate.checking`                | Checking your sign-in…                                                                               |
+| `learn.gate.redirecting`             | Taking you to sign in…                                                                               |
+| `learn.home.greeting`                | Welcome, {name}                                                                                      |
+| `learn.home.lead`                    | Your courses and the free classes open to you.                                                       |
+| `learn.home.myCourses`               | My courses                                                                                           |
+| `learn.home.noCoursesTitle`          | You have not joined a course yet                                                                     |
+| `learn.home.noCoursesBody`           | Start with the free classes below, or choose a course for your track.                                |
+| `learn.home.browseCourses`           | Browse courses                                                                                       |
+| `learn.home.freeClasses`             | Free classes                                                                                         |
+| `learn.home.noFreeClasses`           | No free classes are published yet.                                                                   |
+| `learn.home.openCourse`              | Open course                                                                                          |
+| `learn.home.openCourseLabel`         | Open {title}                                                                                         |
+| `learn.home.classCount`              | {count, plural, =0 {No classes published yet} one {# class} other {# classes}}                       |
+| `learn.home.pendingTitle`            | Waiting for payment                                                                                  |
+| `learn.home.pendingBody`             | Payment opens when the fee is announced. The classes open once it is paid.                           |
+| `learn.course.back`                  | My learning                                                                                          |
+| `learn.course.notFoundTitle`         | Course not found                                                                                     |
+| `learn.course.notFoundBody`          | You are not in this course, or the link is wrong.                                                    |
+| `learn.course.classes`               | Classes                                                                                              |
+| `learn.course.noClasses`             | No classes are published in this course yet.                                                         |
+| `learn.course.since`                 | Joined {date}                                                                                        |
+| `learn.classItem.locked`             | Locked                                                                                               |
+| `learn.classItem.watch`              | Watch                                                                                                |
+| `learn.classItem.watchLabel`         | Watch {title}                                                                                        |
+| `learn.lesson.back`                  | My learning                                                                                          |
+| `learn.lesson.loading`               | Loading class…                                                                                       |
+| `learn.lesson.notFoundTitle`         | Class not found                                                                                      |
+| `learn.lesson.notFoundBody`          | It may have been removed, or the link is wrong.                                                      |
+| `learn.lesson.lockedTitle`           | This class is locked                                                                                 |
+| `learn.lesson.lockedBody`            | It is for students enrolled in its course.                                                           |
+| `learn.lesson.seeCourses`            | See courses                                                                                          |
+| `learn.lesson.playerSoon`            | Playback is not connected in this preview. The real player streams the class from the video service. |
+| `learn.lesson.published`             | Published {date}                                                                                     |
+| `learn.lesson.subject`               | Subject                                                                                              |
+| `learn.lesson.doubtsTitle`           | Doubts on this class                                                                                 |
+| `learn.lesson.doubtsEmpty`           | You have not asked anything on this class yet.                                                       |
+| `learn.ask.title`                    | Ask a doubt                                                                                          |
+| `learn.ask.label`                    | Your doubt                                                                                           |
+| `learn.ask.hint`                     | Ask about something in this class. Up to {max} characters.                                           |
+| `learn.ask.anonymous`                | Ask without showing my name                                                                          |
+| `learn.ask.anonymousHint`            | Your name is hidden from the teacher answering.                                                      |
+| `learn.ask.submit`                   | Send doubt                                                                                           |
+| `learn.ask.sending`                  | Sending…                                                                                             |
+| `learn.ask.sentTitle`                | Doubt sent                                                                                           |
+| `learn.ask.sentBody`                 | You will see the answer here and in My doubts.                                                       |
+| `learn.ask.failedTitle`              | Your doubt was not sent                                                                              |
+| `learn.ask.failedBody`               | Please try again in a moment.                                                                        |
+| `learn.ask.required`                 | Write your doubt first.                                                                              |
+| `learn.ask.tooLong`                  | Your doubt is too long. Shorten it a little.                                                         |
+| `learn.doubts.title`                 | My doubts                                                                                            |
+| `learn.doubts.description`           | Everything you have asked, with the answers.                                                         |
+| `learn.doubts.loading`               | Loading your doubts…                                                                                 |
+| `learn.doubts.loadError`             | Your doubts could not be loaded.                                                                     |
+| `learn.doubts.empty`                 | You have not asked any doubts yet. Open a class to ask one.                                          |
+| `learn.doubts.asked`                 | Asked {when}                                                                                         |
+| `learn.doubts.anonymous`             | Asked without your name                                                                              |
+| `learn.doubts.answerBy`              | Answered by {name}, {when}                                                                           |
+| `learn.doubts.waiting`               | Waiting for an answer from the asatid.                                                               |
+| `learn.doubts.openClass`             | Open class                                                                                           |
+| `learn.profile.title`                | Profile                                                                                              |
+| `learn.profile.description`          | Your details, courses and receipts.                                                                  |
+| `learn.profile.details`              | Your details                                                                                         |
+| `learn.profile.fullName`             | Name                                                                                                 |
+| `learn.profile.track`                | Track                                                                                                |
+| `learn.profile.phone`                | Phone                                                                                                |
+| `learn.profile.whatsapp`             | WhatsApp                                                                                             |
+| `learn.profile.email`                | Email                                                                                                |
+| `learn.profile.country`              | Country                                                                                              |
+| `learn.profile.notGiven`             | Not given                                                                                            |
+| `learn.profile.changeHint`           | To change your name or track, contact the SUFFA office.                                              |
+| `learn.profile.courses`              | My courses                                                                                           |
+| `learn.profile.noCourses`            | You have not joined a course yet.                                                                    |
+| `learn.profile.receipts`             | Receipts                                                                                             |
+| `learn.profile.noReceipts`           | No payments yet.                                                                                     |
+| `learn.profile.receiptNo`            | Receipt {number}                                                                                     |
+| `learn.profile.paidOn`               | Paid {date}                                                                                          |
+| `learn.myCourse.title`               | My course                                                                                            |
+| `learn.myCourse.description`         | Your course, plan, access dates and receipts.                                                        |
+| `learn.myCourse.signedOutTitle`      | Sign in to see your course                                                                           |
+| `learn.myCourse.signedOutBody`       | Your course, plan and receipts show here once you are signed in.                                     |
+| `learn.myCourse.signIn`              | Sign in                                                                                              |
+| `learn.myCourse.noCourseTitle`       | You have not joined a course yet                                                                     |
+| `learn.myCourse.noCourseBody`        | Choose a course and a plan. Your course and receipts then show here.                                 |
+| `learn.myCourse.browseCourses`       | See the courses                                                                                      |
+| `learn.myCourse.batch`               | Batch                                                                                                |
+| `learn.myCourse.subjects`            | Subjects                                                                                             |
+| `learn.myCourse.plan`                | Plan                                                                                                 |
+| `learn.myCourse.planValue`           | {months, plural, one {# month} other {# months}} · {price}                                           |
+| `learn.myCourse.accessLabel`         | Access                                                                                               |
+| `learn.myCourse.access.active`       | Paid and open                                                                                        |
+| `learn.myCourse.access.payment_due`  | Payment due                                                                                          |
+| `learn.myCourse.access.ended`        | Ended                                                                                                |
+| `learn.myCourse.accessUntil`         | Paid up to                                                                                           |
+| `learn.myCourse.notPaidYet`          | Not paid yet                                                                                         |
+| `learn.myCourse.joined`              | Joined                                                                                               |
+| `learn.myCourse.opensTitle`          | Lessons open on {date} (1 Ramadan)                                                                   |
+| `learn.myCourse.opensBody`           | Your place is ready. The lessons of your batch open on that day.                                     |
+| `learn.myCourse.paymentWaitingTitle` | Your payment is being confirmed                                                                      |
+| `learn.myCourse.paymentWaitingBody`  | This can take a few minutes. Do not pay again.                                                       |
+| `learn.myCourse.receipts`            | Receipts                                                                                             |
+| `learn.myCourse.noReceipts`          | No receipts yet. A receipt is added here each time a payment is confirmed.                           |
+| `learn.myCourse.receiptNo`           | Receipt {number}                                                                                     |
+| `learn.myCourse.paidOn`              | Paid {date}                                                                                          |
+| `learn.myCourse.paid`                | Paid                                                                                                 |
+| `learn.myCourse.refunded`            | Refunded                                                                                             |
 
 ## messages/ml/admin.json (200)
 

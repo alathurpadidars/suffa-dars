@@ -3,7 +3,7 @@
 > **SUFFA Online Dars** is an online dars platform by the **Alathurpadi Dars Students Association (ADSA)**, Alathurpadi Dars, Melmuri, Malappuram, Kerala ([alathurpadidars.in](https://alathurpadidars.in)), in the tradition of Samastha Kerala Jam'iyyat al-Ulama.
 > It brings traditional dars kitab teaching by recognised asatid to Malayalis anywhere in the world who cannot sit in a physical dars.
 
-**Status:** 17 Dec 2026 · What we build now and by when: [project plan](project-plan.md) · What is decided, and what is still needed from the project lead: [decision log](decision-log.md)
+**Status:** 19 Dec 2026 · [Current project status report](project-status/2026-12-19.md) · What we build now and by when: [project plan](project-plan.md) · What is decided, and what is still needed from the project lead: [decision log](decision-log.md)
 
 ## How to read these docs
 
@@ -53,6 +53,7 @@ On 11 Dec 2026 the project lead accepted all the defaults, so these are working 
 | 26 | [Apple App Store](26-app-store.md) | Apple developer account for ADSA (D-U-N-S, domain email, fee waiver) and App Store rules for the later iOS app |
 | 27 | [GitHub repository rules](27-github-repository-rules.md) | `main` branch protection, merge settings, CI checks, CODEOWNERS, access and security settings |
 | — | [Project plan](project-plan.md) | **The one plan every chat follows:** dates, lanes and owners, the open issues and what each waits for |
+| — | [Project status report (19 Dec 2026)](project-status/2026-12-19.md) | Current progress against the plan, open risks and next steps |
 | — | [Working with AI](working-with-ai.md) | **Start here as a developer:** how to start a chat with the agent and what to check |
 | — | [Run SUFFA on your laptop](run-on-your-laptop.md) | Set up your laptop once, step by step: programs, Tailscale, settings, database, start everything |
 | — | [Admissions test list and go-live checklist](admissions-test-list.md) | The tests every person runs on 22 Dec (three devices, two languages), and what must be true before admissions go live on 23 Dec |

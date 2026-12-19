@@ -16,7 +16,7 @@ export function PageIntro(props: {
         </h1>
         <span aria-hidden="true" className="title-rule-light" />
         {props.description ? (
-          <p className="max-w-2xl text-[17px] leading-relaxed text-[#dce8ff]">
+          <p className="max-w-2xl text-[17px] leading-relaxed text-(color:--suffa-navigation-text)">
             {props.description}
           </p>
         ) : null}

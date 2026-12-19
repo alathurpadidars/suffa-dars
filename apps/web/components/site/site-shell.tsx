@@ -68,7 +68,7 @@ async function SiteFooter() {
   ];
 
   return (
-    <footer className="surface-dark bg-[#061532] pt-14 pb-8 text-[#a3b6d9]">
+    <footer className="surface-dark bg-(color:--suffa-midnight) pt-14 pb-8 text-(color:--suffa-footer-text)">
       <div className="mx-auto max-w-[1240px] px-[max(5vw,16px)]">
         <div className="grid grid-cols-2 gap-8 min-[801px]:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))]">
           <div className="col-span-full min-[801px]:col-span-1">
@@ -85,7 +85,7 @@ async function SiteFooter() {
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="inline-block py-1.5 text-[15px] text-[#a3b6d9] hover:text-white"
+                      className="inline-block py-1.5 text-[15px] text-(color:--suffa-footer-text) hover:text-white"
                     >
                       {link.label}
                     </Link>
@@ -95,7 +95,7 @@ async function SiteFooter() {
             </div>
           ))}
         </div>
-        <div className="mt-10 flex flex-wrap justify-between gap-3 border-t border-[#1b3b75] pt-5 text-sm">
+        <div className="mt-10 flex flex-wrap justify-between gap-3 border-t border-(color:--suffa-footer-line) pt-5 text-sm">
           <span>{t('copy')}</span>
           <a href={MAIN_SITE_URL} className="hover:text-white">
             {t('mainSite')}

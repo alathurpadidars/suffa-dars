@@ -49,7 +49,7 @@ export function StoreButtons() {
       </div>
       <p
         role="status"
-        className={`pointer-events-none fixed bottom-6 left-1/2 z-[95] max-w-[calc(100%-32px)] -translate-x-1/2 rounded-[14px] bg-[#0b1f4b] px-[18px] py-3.5 text-[15px] text-white shadow-[0_20px_40px_-16px_#000] transition-opacity duration-200 ${message ? 'opacity-100' : 'opacity-0'}`}
+        className={`pointer-events-none fixed bottom-6 left-1/2 z-[95] max-w-[calc(100%-32px)] -translate-x-1/2 rounded-[14px] bg-(color:--suffa-ink-fixed) px-[18px] py-3.5 text-[15px] text-white shadow-[0_20px_40px_-16px_var(--suffa-black)] transition-opacity duration-200 ${message ? 'opacity-100' : 'opacity-0'}`}
       >
         {message}
       </p>

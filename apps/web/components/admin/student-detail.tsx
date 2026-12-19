@@ -1,8 +1,8 @@
 'use client';
 
 import { Notice } from '@suffa/ui';
-import { ArrowLeft } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { BackLink } from '@/components/back-link';
 import {
   DoubtStatusBadge,
   EnrolmentSourceText,
@@ -16,18 +16,6 @@ import { ApiError } from '@/lib/api/api-error';
 import { formatPhone } from '@/lib/countries';
 import { useCountryName, useDate, useMoney, useRelativeTime } from '@/lib/format';
 import { DataTable, TableHead, tableCell, tableHead } from './filters';
-
-export function BackLink({ href, label }: { href: string; label: string }) {
-  return (
-    <Link
-      href={href}
-      className="inline-flex min-h-9 items-center gap-1.5 self-start rounded-full bg-brand-tint ps-2.5 pe-3.5 text-sm font-semibold text-brand hover:bg-brand-soft"
-    >
-      <ArrowLeft aria-hidden="true" className="size-4 rtl:rotate-180" />
-      {label}
-    </Link>
-  );
-}
 
 export function StudentDetail({ studentId, added }: { studentId: string; added: boolean }) {
   const t = useTranslations('admin.student');

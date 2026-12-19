@@ -52,7 +52,7 @@ export function FreeCourseCards({ altLang }: { altLang: 'ml' | 'en' }) {
             <span className="absolute start-3.5 top-3.5 rounded-full bg-accent px-3 py-[5px] text-[13px] font-bold text-on-accent">
               {t('tag')}
             </span>
-            <span className="absolute end-3.5 bottom-3.5 flex items-center gap-1.5 rounded-full bg-[#06285a]/80 px-3 py-1.5 text-[13px] font-semibold text-white backdrop-blur-[6px]">
+            <span className="absolute end-3.5 bottom-3.5 flex items-center gap-1.5 rounded-full bg-navy/80 px-3 py-1.5 text-[13px] font-semibold text-white backdrop-blur-[6px]">
               <Icon name={format === 'audio' ? 'audio' : 'play'} />
               {format === 'audio' ? t('audioBook') : t('video')}
             </span>
@@ -103,7 +103,9 @@ export function SubjectCards() {
           />
           <div className="px-3.5 pt-3 pb-3.5">
             <b className="block font-display text-base font-semibold">{ts(`${id}.name`)}</b>
-            <small className="text-[13.5px] text-[#c9dbff]">{ts(`${id}.meta`)}</small>
+            <small className="text-[13.5px] text-(color:--suffa-banner-body)">
+              {ts(`${id}.meta`)}
+            </small>
           </div>
         </li>
       ))}
@@ -221,10 +223,10 @@ export function Countdown() {
 
   return (
     <div className="flex flex-col">
-      <b className="font-display text-[30px] leading-none font-bold text-[#7ef0c8]">
+      <b className="font-display text-[30px] leading-none font-bold text-(color:--suffa-banner-highlight)">
         {days === null ? '—' : begun ? t('begun') : days}
       </b>
-      <small className="mt-1.5 text-sm text-[#bcd2fa]">
+      <small className="mt-1.5 text-sm text-(color:--suffa-banner-caption)">
         {begun ? t('begunNote') : t('daysLeft', { count: days ?? 0 })}
       </small>
     </div>

@@ -1,27 +1,14 @@
 'use client';
 
 import { Badge } from '@suffa/ui';
-import { ArrowLeft } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { BackLink } from '@/components/back-link';
 import { CourseBand } from '@/components/brand/course-band';
 import { AudienceText, EnrolmentStatusBadge } from '@/components/labels';
 import { EmptyState, LoadError, Loading } from '@/components/states';
-import { Link } from '@/i18n/navigation';
 import { useDate } from '@/lib/format';
 import { useLearning } from '@/lib/learn/queries';
 import { ClassRow } from './class-row';
-
-export function BackLink({ href, label }: { href: string; label: string }) {
-  return (
-    <Link
-      href={href}
-      className="inline-flex min-h-9 items-center gap-1.5 self-start rounded-full bg-brand-tint ps-2.5 pe-3.5 text-sm font-semibold text-brand hover:bg-brand-soft"
-    >
-      <ArrowLeft aria-hidden="true" className="size-4 rtl:rotate-180" />
-      {label}
-    </Link>
-  );
-}
 
 export function MyCourseDetail({ code }: { code: string }) {
   const t = useTranslations('learn.course');
@@ -42,7 +29,7 @@ export function MyCourseDetail({ code }: { code: string }) {
         <>
           <CourseBand
             audience={item.course.audience}
-            className="flex flex-col gap-3 rounded-[28px] px-5 py-6 shadow-[0_24px_48px_-30px_rgb(6_40_90/0.8)] sm:px-8 sm:py-8"
+            className="flex flex-col gap-3 rounded-[28px] px-5 py-6 shadow-[0_24px_48px_-30px_var(--suffa-navy-shadow)] sm:px-8 sm:py-8"
           >
             <div className="flex flex-wrap items-center gap-2">
               <Badge tone="onDark">

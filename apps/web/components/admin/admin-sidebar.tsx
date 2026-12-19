@@ -8,7 +8,8 @@ import { LogoPill } from '@/components/site/site-header';
 import { Link } from '@/i18n/navigation';
 import { AdminNav } from './admin-nav';
 
-const sidebarBackground = 'bg-[linear-gradient(170deg,#0d63ea,#0a43ae_45%,#062a66)]';
+const sidebarBackground =
+  'bg-[linear-gradient(170deg,var(--suffa-banner-start),#0a43ae_45%,var(--suffa-banner-end))]';
 
 /** The sidebar's contents: brand, grouped links, and the way back to the website. */
 function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
@@ -23,14 +24,16 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
         <LogoPill className="px-[9px]" />
         <span>
           <span className="block font-display text-sm font-semibold">{t('brand.area')}</span>
-          <span className="block text-xs leading-tight text-[#bcd2fa]">{t('brand.panel')}</span>
+          <span className="block text-xs leading-tight text-(color:--suffa-banner-caption)">
+            {t('brand.panel')}
+          </span>
         </span>
       </Link>
       <AdminNav onNavigate={onNavigate} />
       <Link
         href="/"
         onClick={onNavigate}
-        className="mt-auto flex min-h-[42px] items-center gap-3 rounded-xl px-3 text-sm text-[#dce8ff] hover:bg-white/8 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        className="mt-auto flex min-h-[42px] items-center gap-3 rounded-xl px-3 text-sm text-(color:--suffa-navigation-text) hover:bg-white/8 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
         <ExternalLink aria-hidden="true" className="size-4" />
         {t('nav.website')}
@@ -115,7 +118,7 @@ export function AdminMenu() {
         ref={dialogRef}
         aria-label={t('nav.label')}
         onClose={close}
-        className="fixed inset-y-0 start-0 end-auto m-0 h-dvh max-h-none w-[252px] max-w-[85vw] bg-transparent p-0 backdrop:bg-[#020a1c99]"
+        className="fixed inset-y-0 start-0 end-auto m-0 h-dvh max-h-none w-[252px] max-w-[85vw] bg-transparent p-0 backdrop:bg-(color:--suffa-drawer-overlay)"
       >
         <div
           className={`surface-dark relative isolate flex h-full flex-col gap-1 overflow-y-auto px-3.5 py-[18px] text-white ${sidebarBackground}`}
@@ -125,7 +128,7 @@ export function AdminMenu() {
             type="button"
             onClick={close}
             aria-label={t('nav.closeMenu')}
-            className="absolute end-3 top-3 grid size-11 place-items-center rounded-xl text-[#dce8ff] hover:bg-white/8 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="absolute end-3 top-3 grid size-11 place-items-center rounded-xl text-(color:--suffa-navigation-text) hover:bg-white/8 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <X aria-hidden="true" className="size-5" />
           </button>

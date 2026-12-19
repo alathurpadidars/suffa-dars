@@ -31,7 +31,7 @@ export function Sparkle({ className }: { className?: string }) {
       viewBox="0 0 60 60"
       className={className}
       fill="currentColor"
-      style={{ filter: 'drop-shadow(0 4px 10px rgb(242 201 107 / 0.4))' }}
+      style={{ filter: 'drop-shadow(0 4px 10px var(--suffa-sparkle-shadow))' }}
     >
       <path d="M30 4q5 18 22 22-17 4-22 22-5-18-22-22 17-4 22-22Z" />
       <path d="M50 42q2 7 8 8-6 2-8 8-2-6-8-8 6-1 8-8Z" opacity=".8" />
@@ -58,7 +58,7 @@ export function StarField({ className }: { className?: string }) {
           <path
             d="M28 6 34 22 50 28 34 34 28 50 22 34 6 28 22 22Z"
             fill="none"
-            stroke="#cfe0ff"
+            stroke="var(--suffa-pattern)"
             strokeOpacity=".1"
             strokeWidth="1"
           />

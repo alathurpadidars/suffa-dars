@@ -45,15 +45,15 @@ export async function FullCourse() {
   return (
     <section id="course" aria-labelledby="course-title" className={`${band} pt-0`}>
       <div className={wrap}>
-        <div className="surface-dark relative isolate overflow-hidden rounded-[32px] bg-[linear-gradient(160deg,#06285a,#0a43ae)] p-[clamp(24px,4vw,48px)] text-white">
+        <div className="surface-dark relative isolate overflow-hidden rounded-[32px] bg-[linear-gradient(160deg,var(--suffa-navy),var(--suffa-banner-middle))] p-[clamp(24px,4vw,48px)] text-white">
           <StarField />
           <div className="grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-start gap-9 max-[900px]:grid-cols-1">
             <div>
-              <Pill className="bg-accent/20 text-[#9af2d2]">{t('pill')}</Pill>
+              <Pill className="bg-accent/20 text-(color:--suffa-banner-badge)">{t('pill')}</Pill>
               <h2 id="course-title" className={`${h2Class} mt-3`}>
                 {t('title')}
               </h2>
-              <p className={`${leadBase} text-[#c9dbff]`}>{t('lead')}</p>
+              <p className={`${leadBase} text-(color:--suffa-banner-body)`}>{t('lead')}</p>
               <ul className="mt-[26px] grid gap-3">
                 {tracks.map((track) => (
                   <li
@@ -65,9 +65,11 @@ export async function FullCourse() {
                     </span>
                     <span>
                       <b className="block font-display text-[17px] font-semibold">{track.title}</b>
-                      <small className="text-sm text-[#c9dbff]">{track.note}</small>
+                      <small className="text-sm text-(color:--suffa-banner-body)">
+                        {track.note}
+                      </small>
                     </span>
-                    <span className="ms-auto rounded-full bg-accent/20 px-3 py-[5px] text-[13px] font-semibold whitespace-nowrap text-[#9af2d2] max-[520px]:hidden">
+                    <span className="ms-auto rounded-full bg-accent/20 px-3 py-[5px] text-[13px] font-semibold whitespace-nowrap text-(color:--suffa-banner-badge) max-[520px]:hidden">
                       {t('batch')}
                     </span>
                   </li>
@@ -79,7 +81,11 @@ export async function FullCourse() {
                     key={item}
                     className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-2 text-sm font-semibold"
                   >
-                    <Icon name="check" strokeWidth={2} className="size-[18px] text-[#7ef0c8]" />
+                    <Icon
+                      name="check"
+                      strokeWidth={2}
+                      className="size-[18px] text-(color:--suffa-banner-highlight)"
+                    />
                     {item}
                   </li>
                 ))}
@@ -97,10 +103,10 @@ export async function FullCourse() {
 export async function JoinSteps() {
   const t = await getTranslations('site.home.steps');
   const steps: { key: 'watch' | 'signIn' | 'plan' | 'learn'; colour: string; icon: IconName }[] = [
-    { key: 'watch', colour: '#0859df', icon: 'play' },
-    { key: 'signIn', colour: '#157a58', icon: 'phone' },
-    { key: 'plan', colour: '#0e7490', icon: 'card' },
-    { key: 'learn', colour: '#6d4ae0', icon: 'cap' },
+    { key: 'watch', colour: 'var(--suffa-blue)', icon: 'play' },
+    { key: 'signIn', colour: 'var(--suffa-green-ink-fixed)', icon: 'phone' },
+    { key: 'plan', colour: 'var(--suffa-teal)', icon: 'card' },
+    { key: 'learn', colour: 'var(--suffa-violet)', icon: 'cap' },
   ];
 
   return (

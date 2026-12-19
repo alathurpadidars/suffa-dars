@@ -10,7 +10,8 @@ export const h2Class =
 /** The lead paragraph without its colour, for dark cards that set their own. */
 export const leadBase = 'mt-3 max-w-[60ch] text-[17px]';
 export const leadClass = `${leadBase} text-muted`;
-export const gradientBlue = 'bg-[linear-gradient(160deg,#2f7bff,#0859df)]';
+export const gradientBlue =
+  'bg-[linear-gradient(160deg,var(--suffa-illustration-blue),var(--suffa-blue))]';
 
 /** A small green label above a section title. */
 export function Pill({ children, className }: { children: ReactNode; className?: string }) {

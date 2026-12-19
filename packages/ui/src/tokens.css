@@ -31,7 +31,8 @@
   /* Accent: green, for free / done / good news */
   --suffa-green: #48c099;
   --suffa-green-light: #6fe3bb;
-  --suffa-green-ink: #157a58;
+  --suffa-green-ink-fixed: #157a58;
+  --suffa-green-ink: var(--suffa-green-ink-fixed);
   --suffa-green-soft: #e7faf8;
   --suffa-on-green: #03231a;
 
@@ -48,19 +49,23 @@
   --suffa-track-women-soft: #fce7f3;
 
   /* Text and surfaces */
-  --suffa-ink: #0b1f4b;
-  --suffa-muted: #5a6b85;
+  --suffa-ink-fixed: #0b1f4b;
+  --suffa-ink: var(--suffa-ink-fixed);
+  --suffa-muted-fixed: #5a6b85;
+  --suffa-muted: var(--suffa-muted-fixed);
   --suffa-dim: #8a97ad;
   --suffa-paper: #ffffff;
-  --suffa-paper-alt: #f5f9ff;
-  --suffa-line: #dfe9f8;
+  --suffa-paper-alt-fixed: #f5f9ff;
+  --suffa-paper-alt: var(--suffa-paper-alt-fixed);
+  --suffa-line-fixed: #dfe9f8;
+  --suffa-line: var(--suffa-line-fixed);
   --suffa-line-strong: #c3d3ea;
   /* Text on navy and blue surfaces */
   --suffa-on-dark: #eef4ff;
   --suffa-on-dark-muted: #c3d2ee;
 
   /* States */
-  --suffa-success: #157a58;
+  --suffa-success: var(--suffa-green-ink-fixed);
   --suffa-success-soft: #e7faf8;
   --suffa-warning: #92400e;
   --suffa-warning-soft: #fdf3e3;
@@ -71,6 +76,50 @@
   --suffa-card-shadow: 0 8px 24px -18px rgb(11 31 75 / 0.25);
 
   /* From the approved prototypes (design/README.md, "Theme used in the prototypes"). */
+  /* Fixed colours for gradients, illustrations and dark surfaces. */
+  --suffa-sidebar-caption: #9db8ea;
+  --suffa-sidebar-active: #0a3a9a;
+  --suffa-black: #000;
+  --suffa-navigation-text: #dce8ff;
+  --suffa-banner-start: #0d63ea;
+  --suffa-banner-middle: #0a43ae;
+  --suffa-banner-end: #062a66;
+  --suffa-banner-caption: #bcd2fa;
+  --suffa-drawer-overlay: #020a1c99;
+  --suffa-banner-glow: #7fb2ff55;
+  --suffa-banner-description: #d3e2ff;
+  --suffa-course-blue: #0848c2;
+  --suffa-course-green: #13785e;
+  --suffa-course-green-deep: #0f6152;
+  --suffa-course-teal: #0b5a73;
+  --suffa-course-teal-deep: #083b4f;
+  --suffa-illustration-blue: #2f7bff;
+  --suffa-illustration-sky: #8fc1ff;
+  --suffa-illustration-mint: #7fe6c6;
+  --suffa-white: #fff;
+  --suffa-pattern: #cfe0ff;
+  --suffa-illustration-highlight: #3d86ff;
+  --suffa-cover-shade: #041a3d;
+  --suffa-banner-body: #c9dbff;
+  --suffa-banner-highlight: #7ef0c8;
+  --suffa-banner-badge: #9af2d2;
+  --suffa-accent-glow: #48c09966;
+  --suffa-phone-frame: #02060f;
+  --suffa-phone-edge: #2a3a5c;
+  --suffa-phone-shadow: #000c;
+  --suffa-sky: #7fb0ff;
+  --suffa-emerald: #178a63;
+  --suffa-deep-teal: #0b3442;
+  --suffa-floating-shadow: #000a;
+  --suffa-reply: #a86a00;
+  --suffa-midnight: #061532;
+  --suffa-footer-text: #a3b6d9;
+  --suffa-footer-line: #1b3b75;
+  --suffa-navy-shadow: rgb(6 40 90 / 0.8);
+  --suffa-hero-glow: rgb(127 178 255 / 0.45);
+  --suffa-nav-shadow: rgb(11 31 75 / 0.45);
+  --suffa-sparkle-shadow: rgb(242 201 107 / 0.4);
+
   /* bg2: tinted bands such as the fees section */
   --suffa-band: #eaf2ff;
   /* Blue for text and icons on page surfaces (lighter in dark mode) */
@@ -89,17 +138,17 @@
 @media (prefers-color-scheme: dark) {
   .theme-auto {
     --suffa-paper: #0c2552;
-    --suffa-paper-alt: #061532;
+    --suffa-paper-alt: var(--suffa-midnight);
     --suffa-band: #081c42;
-    --suffa-line: #1b3b75;
+    --suffa-line: var(--suffa-footer-line);
     --suffa-ink: #eef4ff;
-    --suffa-muted: #a3b6d9;
-    --suffa-blue-ink: #7fb0ff;
+    --suffa-muted: var(--suffa-footer-text);
+    --suffa-blue-ink: var(--suffa-sky);
     --suffa-green-ink: #6fe3bb;
     --suffa-blue-soft: #0e2a5e;
     --suffa-blue-tint: #0e2a5e;
-    --suffa-green-soft: #0b3442;
+    --suffa-green-soft: var(--suffa-deep-teal);
     --suffa-violet-soft: #1a2560;
-    --suffa-teal-soft: #0b3442;
+    --suffa-teal-soft: var(--suffa-deep-teal);
   }
 }

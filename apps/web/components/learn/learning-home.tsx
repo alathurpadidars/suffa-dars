@@ -32,7 +32,7 @@ export function LearningHome() {
 
   return (
     <div className="flex flex-col gap-9">
-      <section className="surface-sig surface-dark relative isolate overflow-hidden rounded-[28px] px-5 py-6 shadow-[0_24px_48px_-30px_rgb(6_40_90/0.8)] sm:px-8 sm:py-8">
+      <section className="surface-sig surface-dark relative isolate overflow-hidden rounded-[28px] px-5 py-6 shadow-[0_24px_48px_-30px_var(--suffa-navy-shadow)] sm:px-8 sm:py-8">
         <FlowWaves />
         <div className="flex items-center gap-4">
           <span

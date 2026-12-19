@@ -30,25 +30,12 @@ import {
 } from '@/lib/learn/queries';
 import { FirebaseSignIn } from './firebase-sign-in';
 import { SignUpDetails } from './sign-up-details';
+import { useErrorText } from './use-error-text';
 
 type Step =
   | { name: 'start' }
   | { name: 'code'; sent: SendCodeResponse; phone: string | null; country: string }
   | { name: 'profile'; phone: string | null; country: string };
-
-const KNOWN_ERRORS = ['required', 'invalid', 'invalid_phone', 'invalid_email', 'too_long'] as const;
-
-function useErrorText() {
-  const t = useTranslations('auth.errors');
-  return (code: string | undefined) => {
-    if (!code) return undefined;
-    return t(
-      (KNOWN_ERRORS as readonly string[]).includes(code)
-        ? (code as (typeof KNOWN_ERRORS)[number])
-        : 'invalid',
-    );
-  };
-}
 
 /**
  * One flow for sign-in and registration (docs/14 P1): a code by WhatsApp, SMS or
@@ -153,7 +140,7 @@ export function StepHeading(props: { title: string; body: ReactNode }) {
 function StartStep(props: { register: boolean; onSent: (step: Step) => void }) {
   const t = useTranslations('auth.start');
   const te = useTranslations('auth.errors');
-  const errorText = useErrorText();
+  const errorText = useErrorText('sign-in');
   const countryName = useCountryName();
   const send = useSendCode();
   const [method, setMethod] = useState<'phone' | 'email'>('phone');
@@ -408,7 +395,7 @@ function ProfileStep(props: { step: Extract<Step, { name: 'profile' }>; onDone: 
   const t = useTranslations('auth.profile');
   const te = useTranslations('auth.errors');
   const tg = useTranslations('common.labels.gender');
-  const errorText = useErrorText();
+  const errorText = useErrorText('sign-in');
   const countryName = useCountryName();
   const complete = useCompleteProfile();
   const [fullName, setFullName] = useState('');

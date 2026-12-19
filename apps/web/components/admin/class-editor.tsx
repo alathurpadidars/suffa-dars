@@ -98,7 +98,7 @@ function toFormErrors(issues: readonly z.core.$ZodIssue[]): FieldErrors<ClassFor
   return errors;
 }
 
-function useErrorText() {
+function useClassErrorText() {
   const t = useTranslations('media.classes.form.errors');
   return (field: ClassFormField, code: string | undefined): string | undefined => {
     switch (code) {
@@ -130,7 +130,7 @@ function ClassForm({ initial }: { initial: AdminClass | null }) {
   const format = useFormatter();
   const since = useRelativeTime();
   const locale = useLocale();
-  const errorText = useErrorText();
+  const errorText = useClassErrorText();
   const subjects = useSubjectOptions();
   const save = useSaveAdminClass();
 

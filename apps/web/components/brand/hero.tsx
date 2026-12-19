@@ -26,10 +26,10 @@ export function HeroSection(props: {
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[linear-gradient(155deg,#0d63ea_0%,#0a43ae_50%,#062a66_100%)]"
       />
-      <StarPattern className="absolute inset-0 -z-10 text-[#cfe0ff]/12 [mask-image:linear-gradient(to_bottom,#000,transparent_90%)]" />
+      <StarPattern className="absolute inset-0 -z-10 text-(color:--suffa-pattern)/12 [mask-image:linear-gradient(to_bottom,var(--suffa-black),transparent_90%)]" />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[radial-gradient(55%_70%_at_88%_6%,rgb(127_178_255/0.45),transparent_70%)] rtl:bg-[radial-gradient(55%_70%_at_12%_6%,rgb(127_178_255/0.45),transparent_70%)]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(55%_70%_at_88%_6%,var(--suffa-hero-glow),transparent_70%)] rtl:bg-[radial-gradient(55%_70%_at_12%_6%,var(--suffa-hero-glow),transparent_70%)]"
       />
       {sparkle ? (
         <Sparkle className="absolute end-[5%] top-6 -z-10 size-12 text-sparkle sm:size-16" />
@@ -46,8 +46,8 @@ export function HeroSection(props: {
       >
         <defs>
           <linearGradient id={id} x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#48c099" />
-            <stop offset="1" stopColor="#3d86ff" />
+            <stop offset="0" stopColor="var(--suffa-green)" />
+            <stop offset="1" stopColor="var(--suffa-illustration-highlight)" />
           </linearGradient>
         </defs>
         <path d="M400 24C334 56 252 6 172 22S42 44 0 18V70H400Z" fill="currentColor" />
@@ -65,7 +65,7 @@ export function HeroSection(props: {
 /** A small frosted label with a green dot, for the top of a hero ("Alathurpadi Dars, online"). */
 export function HeroTag({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-2 self-start rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[13px] font-semibold text-[#dce8ff]">
+    <span className="inline-flex items-center gap-2 self-start rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[13px] font-semibold text-(color:--suffa-navigation-text)">
       <span aria-hidden="true" className="live-dot" />
       {children}
     </span>

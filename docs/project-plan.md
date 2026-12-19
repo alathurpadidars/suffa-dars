@@ -50,6 +50,7 @@ Decided by the project lead on 17 and 18 Dec 2026 (decision log D-18, D-22). Eac
 | [#24](https://github.com/alathurpadidars/suffa-dars/issues/24) | CODEOWNERS by lane | Navar | Nothing (done in the PR that added this plan) |
 | [#25](https://github.com/alathurpadidars/suffa-dars/issues/25) | Test list for 22 Dec and go-live checklist | Navar | Nothing |
 | [#126](https://github.com/alathurpadidars/suffa-dars/issues/126) | [Current project status and next-stage report](project-status/2026-12-19.md) | Navar | Nothing |
+| [#128](https://github.com/alathurpadidars/suffa-dars/issues/128) | Navigation-only project Wiki; repository docs remain authoritative | Navar | Nothing |
 | [#27](https://github.com/alathurpadidars/suffa-dars/issues/27) | Website sign-in: session cookie, CSRF, sign-out | Navar | #21 |
 | [#28](https://github.com/alathurpadidars/suffa-dars/issues/28) | Sign in with an email code | Navar | #27 |
 | [#29](https://github.com/alathurpadidars/suffa-dars/issues/29) | Profile and consent | Navar | #21 |

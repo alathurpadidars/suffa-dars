@@ -20,7 +20,7 @@ export function renderWithIntl(element: ReactNode, locale: Locale = 'en') {
  * The characters outside tags, with spaces collapsed. A character walk, not a regular
  * expression, so no part of a tag can be left behind (CodeQL js/incomplete-multi-character-sanitization).
  */
-function textOf(html: string): string {
+export function textOf(html: string): string {
   let text = '';
   let inTag = false;
   for (const char of html) {

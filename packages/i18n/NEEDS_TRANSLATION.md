@@ -51,7 +51,7 @@ Keep placeholders such as `{title}`, `{count}` and `{fields}` unchanged. Keep th
 | `common.labels.fee.toBeAnnounced`               | Fee to be announced                                                                                              |
 | `common.labels.fee.from`                        | From {amount} for {months} months                                                                                |
 
-## messages/ml/site.json (264)
+## messages/ml/site.json (265)
 
 | Key                                | English                                                                                                                                                                                                |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -253,10 +253,6 @@ Keep placeholders such as `{title}`, `{count}` and `{fields}` unchanged. Keep th
 | `site.courses.duration`            | Duration: {duration}                                                                                                                                                                                   |
 | `site.courses.subjects`            | Subjects                                                                                                                                                                                               |
 | `site.courses.audience`            | For                                                                                                                                                                                                    |
-| `site.plans.title`                 | {months, plural, other {#-month plan}}                                                                                                                                                                 |
-| `site.plans.forMonths`             | for {months, plural, one {# month} other {# months}}                                                                                                                                                   |
-| `site.plans.listPrice`             | Regular price                                                                                                                                                                                          |
-| `site.plans.save`                  | Save {amount}                                                                                                                                                                                          |
 | `site.course.back`                 | All courses                                                                                                                                                                                            |
 | `site.course.loading`              | Loading course…                                                                                                                                                                                        |
 | `site.course.notFoundTitle`        | Course not found                                                                                                                                                                                       |
@@ -290,6 +286,7 @@ Keep placeholders such as `{title}`, `{count}` and `{fields}` unchanged. Keep th
 | `site.freeClasses.loadError`       | Free classes could not be loaded.                                                                                                                                                                      |
 | `site.freeClasses.empty`           | No free classes are published yet.                                                                                                                                                                     |
 | `site.freeClasses.published`       | Published {date}                                                                                                                                                                                       |
+| `site.policy.placeholder`          | To be filled in:                                                                                                                                                                                       |
 | `site.class.back`                  | Free classes                                                                                                                                                                                           |
 | `site.class.loading`               | Loading class…                                                                                                                                                                                         |
 | `site.class.notFoundTitle`         | Class not found                                                                                                                                                                                        |
@@ -319,7 +316,10 @@ Keep placeholders such as `{title}`, `{count}` and `{fields}` unchanged. Keep th
 | `site.help.feedback.message`       | Your message                                                                                                                                                                                           |
 | `site.help.feedback.placeholder`   | Tell us what helps and what does not                                                                                                                                                                   |
 | `site.help.feedback.send`          | Send                                                                                                                                                                                                   |
-
+| `site.plans.title`                 | {months, plural, other {#-month plan}}                                                                                                                                                                 |
+| `site.plans.forMonths`             | for {months, plural, one {# month} other {# months}}                                                                                                                                                   |
+| `site.plans.listPrice`             | Regular price                                                                                                                                                                                          |
+| `site.plans.save`                  | Save {amount}                                                                                                                                                                                          |
 ## messages/ml/auth.json (77)
 
 | Key                                   | English                                                                                                       |
